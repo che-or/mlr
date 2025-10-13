@@ -612130,6 +612130,11 @@
     "Diff":435.0
   },
   {
+    "Hitter ID":3037,
+    "Pitcher ID":2206,
+    "Diff":351.0
+  },
+  {
     "Hitter ID":557,
     "Pitcher ID":3129,
     "Diff":439.0
@@ -612328,5 +612333,25 @@
     "Hitter ID":2878,
     "Pitcher ID":3029,
     "Diff":32.0
+  },
+  {
+    "Hitter ID":226,
+    "Pitcher ID":3029,
+    "Diff":288.0
+  },
+  {
+    "Hitter ID":3092,
+    "Pitcher ID":2350,
+    "Diff":342.0
+  },
+  {
+    "Hitter ID":2754,
+    "Pitcher ID":2350,
+    "Diff":15.0
+  },
+  {
+    "Hitter ID":2800,
+    "Pitcher ID":2350,
+    "Diff":495.0
   }
 ]
