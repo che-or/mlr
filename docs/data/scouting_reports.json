@@ -25350,7 +25350,7 @@
         },
         {
           "label": "200-299",
-          "count": 9
+          "count": 10
         },
         {
           "label": "300-399",
@@ -38007,7 +38007,7 @@
         },
         {
           "label": "600-699",
-          "count": 140
+          "count": 141
         },
         {
           "label": "700-799",
@@ -38133,7 +38133,7 @@
         },
         {
           "label": "600-699",
-          "count": 43
+          "count": 44
         },
         {
           "label": "700-799",
@@ -38153,7 +38153,7 @@
       "repeat_percentage": 0.87,
       "has_tripled_up": false,
       "swing_match_rate": 0.16,
-      "diff_match_rate": 0.32,
+      "diff_match_rate": 0.31,
       "meme_percentage": 0.71
     },
     "conditional_histograms": {
@@ -38478,7 +38478,7 @@
         },
         {
           "label": "600-699",
-          "count": 16
+          "count": 17
         },
         {
           "label": "700-799",
@@ -38816,7 +38816,7 @@
         },
         {
           "label": "600-699",
-          "count": 28
+          "count": 29
         },
         {
           "label": "700-799",
@@ -89142,7 +89142,7 @@
         },
         {
           "label": "200-299",
-          "count": 10
+          "count": 11
         },
         {
           "label": "300-399",
