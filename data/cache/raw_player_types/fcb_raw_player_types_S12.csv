@@ -5,7 +5,7 @@ Player ID,Name,Team,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary
 10,Holden Summers,TBR,BC,BS,H,Left,2B,RF,C,/u/SemiCharmedMike,semicharmedmike,53,1,6,,
 14,Baba Ganoosh,OAK,TT,,,Right,LF,RF,3B,/u/AZAthleticsfan,,53,1,9,,
 20,Q Kimbrel,PHI,WC,NH,S,Right,CF,LF,SS,/u/imcerebrus,qkimmel7,53,1,10,1.0,WWC
-21,Silver Edgeworth,,BN,TD,B,Right,DH,,,/u/Eddytarr,SilverEdgeLord#9453,53,1,3,,
+21,Silver Edgeworth,,BN,TD,B,Right,P,,,/u/Eddytarr,SilverEdgeLord#9453,53,1,2,,
 32,Larry Longshot,BAL,EN,EN,B,Right,CF,RF,LF,/u/TrickyTroy2,larold,23,1,10,1.0,SCR
 34,Dixon Uraz,BOS,WC,EG,H,Left,RF,CF,LF,/u/club_toasty,club_toasty,33,1,11,1.0,SCR
 37,Artanis Jones,FLA,SM,BS,H,Left,P,,,/u/AdmiralJones42,admiraljones,53,1,2,,
@@ -41,7 +41,7 @@ Player ID,Name,Team,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary
 127,Blaise Bailey Finnegan III,OAK,SF,EN,S,Right,RF,CF,LF,/u/zandthesecond,zand37,53,1,11,1.0,DDD
 130,Mongy Whumpus,KCR,1B,TD,H,Left,C,1B,3B,/u/Zephaerus,the_slaw,53,1,4,,
 131,Nori Aru,,TT,FP,H,Left,RF,1B,,/u/Ocelot_Tuga,nori_aru,53,1,11,,
-134,Dart Ragusa,NYM,MH,EG,S,Right,1B,3B,RF,/u/Dart31AF,thedart31,23,1,5,1.0,SAL
+134,Dart Ragusa,NYM,MH,EG,S,Right,1B,3B,RF,/u/Dart31AF,thedart31,23,2,5,1.0,SAL
 138,Donnie Draper,NYY,S,TT,S,Right,2B,SS,3B,/u/-Don-Draper-,thedondraper,33,1,6,,
 140,Rob Patterson,KCR,EN,,,Left,CF,LF,1B,/u/pappy96,pappy96,53,1,10,,
 151,Indy Sayne,KCR,BC,WC,S,Right,C,1B,3B,/u/Museamaniac,museamaniac,53,1,4,,
@@ -84,7 +84,7 @@ Player ID,Name,Team,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary
 301,Joe Pidgeon,CLE,WC,WC,S,Right,P,,,/u/AnAngryPidgeon,anangrypidgeon,33,1,2,1.0,KEG
 305,Dylan Green,PIT,BC,FP,H,Left,1B,3B,RF,/u/RamblingWreckFromGT,dylang5,53,1,5,,
 308,Moose McCracken,PIT,BC,,,Right,C,3B,RF,/u/KitandCanoodle,honorsystem,53,1,4,,
-309,Emer Bock,PIT,BN,,,Left,1B,LF,RF,/u/gitisbaggz,marjoriemynxpitrecorder,53,1,5,,
+309,Emer Bock,PIT,BN,,,Left,1B,LF,RF,/u/gitisbaggz,marjoriemynxpitrecorder,53,2,5,,
 310,Jameson Poe,PHI,WC,TT,H,Right,P,,,/u/Toli820,jamesonpoe,53,1,2,1.0,WWC
 327,Makesiondon Kelkboom,TBR,WC,,,Right,C,1B,3B,/u/AZhawk,Tenny#1917,53,1,4,,
 331,KeyElle,SDP,SM,NH,S,Right,PH,,,/u/Ashbymtg,keyo,13,1,1,1.0,SEF
@@ -588,7 +588,7 @@ Player ID,Name,Team,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary
 3297,Damon Razor,ARI,P,FP,H,Left,P,,,/u/MLR_NoReddit_User,.ikonic,53,1,2,1.0,
 3298,Delly Schmidt,,WC,,,Right,CF,LF,,/u/jaleclaney,jale28711,53,1,10,,
 3299,Dusty Rhodes,TEX,WC,,,Left,RF,CF,,/u/-Who_Knew-,.whoknew,53,1,11,,
-3300,Wick Warrick,PHI,BP,BB,H,Right,1B,3B,,/u/pinstripeswick,wicketwarrick,53,4,5,,
+3300,Wick Warrick,,BP,BB,H,Right,1B,3B,,/u/pinstripeswick,wicketwarrick,53,4,5,,
 3301,London Bridges,CWS,XB,,,Right,LF,RF,,/u/ADMsmith43,admsmith,53,1,9,1.0,MMN
 3302,Tomoharu Kanazaki,CWS,P,NH,S,Right,P,,,/u/MLR_NoReddit_User,skrublord69420,53,1,2,1.0,MMN
 3303,Barry Sosa,BOS,BN,BB,H,Right,SS,3B,,/u/Extreme_Panda_3488,deezus_rich,53,1,8,,
@@ -598,4 +598,6 @@ Player ID,Name,Team,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary
 3307,Joey Tacoma,BOS,BC,,,Right,C,1B,,/u/Thel_Odan,thelodan,53,1,4,,
 3308,Vivi Bluesky,BOS,SM,,,Left,CF,RF,,/u/libra904,zodiac.exe,53,1,10,,
 3309,Roxy Hurricane,,BC,,,Left,CF,LF,,/u/ravenclawroxy,roxyoulikeahurricane,53,1,10,1.0,SEF
-3310,Tasane Keto,,S,,,Left,CF,RF,,/u/Jumpheart,Jumpheart,53,1,10,,
+3310,Tasane Keto,SDP,S,,,Left,CF,RF,,/u/Jumpheart,Jumpheart,53,1,10,,
+3311,Preston Macintosh,,XB,WC,S,Right,CF,LF,,/u/Thegameisaboutglory1,Sickgrof,53,1,10,,
+3312,Fat Lever,,WC,NH,B,Left,2B,1B,,/u/MLR_NoReddit_User,chillsock,53,1,6,,
