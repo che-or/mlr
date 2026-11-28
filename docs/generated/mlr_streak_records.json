@@ -817,15 +817,15 @@
         },
         {
           "record": "8.1",
-          "id": 3025,
+          "id": 3311,
           "season_start": "S13",
           "session_start": 2,
           "season_end": "S13",
-          "session_end": 6
+          "session_end": 5
         },
         {
-          "record": "8.1",
-          "id": 3311,
+          "record": "8.0",
+          "id": 3025,
           "season_start": "S13",
           "session_start": 2,
           "season_end": "S13",
@@ -1587,7 +1587,7 @@
         }
       ],
       "tie_at_boundary": {
-        "count": 8,
+        "count": 9,
         "record": 8
       }
     }
@@ -1940,7 +1940,7 @@
         }
       ],
       "tie_at_boundary": {
-        "count": 7,
+        "count": 8,
         "record": 5
       }
     }
@@ -3856,7 +3856,7 @@
           "session_end": 6
         },
         {
-          "record": 76,
+          "record": 77,
           "id": 151,
           "season_start": "S11",
           "session_start": 6,
