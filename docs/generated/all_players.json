@@ -18,9 +18,9 @@
     "Handedness":"Left",
     "Position":"1B",
     "Former Names":[
-      "Vinny Vedecci",
-      "Bart Harley Jarvis",
       "Rub A. Chikin",
+      "Bart Harley Jarvis",
+      "Vinny Vedecci",
       "Lil' Chikin"
     ]
   },
@@ -43,9 +43,9 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Pete Wheeler",
       "Chip Otle",
-      "Tim Spooneybarger"
+      "Tim Spooneybarger",
+      "Pete Wheeler"
     ]
   },
   {
@@ -101,8 +101,8 @@
     "Handedness":"Left",
     "Position":"2B",
     "Former Names":[
-      "Charlie Scott",
-      "Emmett Michael"
+      "Emmett Michael",
+      "Charlie Scott"
     ]
   },
   {
@@ -200,10 +200,10 @@
     "Handedness":"Right",
     "Position":"CF",
     "Former Names":[
-      "Lil' Q",
-      "Quint Kimbrel",
       "Alvin Lockheart",
-      "Q Kimbrell"
+      "Lil' Q",
+      "Q Kimbrell",
+      "Quint Kimbrel"
     ]
   },
   {
@@ -223,10 +223,10 @@
     "Handedness":"Left",
     "Position":"2B",
     "Former Names":[
-      "Faye Valentine",
-      "Spike Suzuki",
+      "Faye Suzuki",
       "Kenny Kawaguchi",
-      "Faye Suzuki"
+      "Spike Suzuki",
+      "Faye Valentine"
     ]
   },
   {
@@ -348,8 +348,8 @@
     "Handedness":"Left",
     "Position":"RF",
     "Former Names":[
-      "Simba Simba",
       "Idon Treemember",
+      "Simba Simba",
       "Dixon Something"
     ]
   },
@@ -370,9 +370,9 @@
     "Handedness":"Right",
     "Position":"2B",
     "Former Names":[
-      "Weather Report",
-      "Ryosuke Takahashi",
       "Young Money",
+      "Ryosuke Takahashi",
+      "Weather Report",
       "Jose Canyousico"
     ]
   },
@@ -404,9 +404,9 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "Commie Ohtani",
+      "Franz Joseph Hyman Jr",
       "Triscutt Mesmer",
-      "Franz Joseph Hyman Jr"
+      "Commie Ohtani"
     ]
   },
   {
@@ -545,8 +545,8 @@
     "Handedness":"Left",
     "Position":"SS",
     "Former Names":[
-      "Katia W\u00f6lfe",
-      "Markus W\u00f6lfe"
+      "Markus W\u00f6lfe",
+      "Katia W\u00f6lfe"
     ]
   },
   {
@@ -599,12 +599,12 @@
     "Handedness":"Left",
     "Position":"PH",
     "Former Names":[
-      "Nick Tit",
-      "Velvet Scarlatina",
       "Raven Branwen",
       "Nick Tits",
-      "Nora Valkyrie",
-      "May Marigold"
+      "Nick Tit",
+      "May Marigold",
+      "Velvet Scarlatina",
+      "Nora Valkyrie"
     ]
   },
   {
@@ -725,8 +725,8 @@
     "Handedness":"Right",
     "Position":"CF",
     "Former Names":[
-      "Nikolaj Sobodanov",
-      "Miroslav Radovicnovizicidivizcinicizivich"
+      "Miroslav Radovicnovizicidivizcinicizivich",
+      "Nikolaj Sobodanov"
     ]
   },
   {
@@ -746,8 +746,8 @@
     "Handedness":"Right",
     "Position":"3B",
     "Former Names":[
-      "Jack Wallalpha",
-      "Jack Alpha Sr. Jr."
+      "Jack Alpha Sr. Jr.",
+      "Jack Wallalpha"
     ]
   },
   {
@@ -950,8 +950,8 @@
     "Handedness":"Right",
     "Position":"LF",
     "Former Names":[
-      "Master Cashier",
-      "Mackin Tosh"
+      "Mackin Tosh",
+      "Master Cashier"
     ]
   },
   {
@@ -1094,12 +1094,12 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Spiro Agnew",
-      "Wilbur Wood",
       "Chavo Delocho",
-      "Iwastold Theredbecake",
+      "Wilbur Wood",
       "Phillip J Fry",
-      "Sam Wood"
+      "Iwastold Theredbecake",
+      "Sam Wood",
+      "Spiro Agnew"
     ]
   },
   {
@@ -1149,8 +1149,8 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Kevin Ariannatanabe",
-      "Arianna Arianna"
+      "Arianna Arianna",
+      "Kevin Ariannatanabe"
     ]
   },
   {
@@ -1174,8 +1174,8 @@
     "Handedness":"Right",
     "Position":"1B",
     "Former Names":[
-      "BB Bambino Jr.",
-      "Boon Dawg Daniels"
+      "Boon Dawg Daniels",
+      "BB Bambino Jr."
     ]
   },
   {
@@ -1187,8 +1187,8 @@
     "Position":"P",
     "Former Names":[
       "Mattress Soprano",
-      "Mattress Cadaire",
-      "Sir Mattress Cadaire"
+      "Sir Mattress Cadaire",
+      "Mattress Cadaire"
     ]
   },
   {
@@ -1199,9 +1199,9 @@
     "Handedness":"Right",
     "Position":"PH",
     "Former Names":[
-      "Barry McCockiner",
+      "Sammy Capicola",
       "Dan Glesack",
-      "Sammy Capicola"
+      "Barry McCockiner"
     ]
   },
   {
@@ -1267,8 +1267,8 @@
     "Position":"P",
     "Former Names":[
       "James Annino",
-      "John Cheenah",
-      "Duke Nukem"
+      "Duke Nukem",
+      "John Cheenah"
     ]
   },
   {
@@ -1298,11 +1298,11 @@
     "Position":"RF",
     "Former Names":[
       "Petey Biennel",
-      "Zack Andersen",
+      "Zander Ackley",
       "Buster McNutt",
-      "Zaxton Andrews",
       "Baron Butzenkatzen-Butzenkatzen",
-      "Zander Ackley"
+      "Zack Andersen",
+      "Zaxton Andrews"
     ]
   },
   {
@@ -1356,9 +1356,9 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
+      "Carlos Brownstein",
       "Carlos Brownson",
-      "Carlos The great",
-      "Carlos Brownstein"
+      "Carlos The great"
     ]
   },
   {
@@ -1369,9 +1369,9 @@
     "Handedness":"Left",
     "Position":"P",
     "Former Names":[
-      "Yoshigahara Ryutai",
       "Ryutai Yoshigahara",
       "Garren Smudge",
+      "Yoshigahara Ryutai",
       "Jocinda Smith"
     ]
   },
@@ -1383,8 +1383,8 @@
     "Handedness":"Right",
     "Position":"PH",
     "Former Names":[
-      "Jax Ragusa",
-      "Dort Rogoso"
+      "Dort Rogoso",
+      "Jax Ragusa"
     ]
   },
   {
@@ -1395,9 +1395,9 @@
     "Handedness":"Left",
     "Position":"1B",
     "Former Names":[
-      "lloyd",
       "Zachary Awayys",
-      "Finger Lakes"
+      "Finger Lakes",
+      "lloyd"
     ]
   },
   {
@@ -1527,18 +1527,18 @@
     "Handedness":"Left",
     "Position":"P",
     "Former Names":[
-      "Nien Traa",
-      "Azathoth",
-      "Alyx Sabor",
-      "Petra Sabor",
-      "Jork von Bork",
-      "perta rose sabor",
+      "petra",
       "Daniel Collins",
-      "schrodinger manageer",
+      "Nien Traa",
+      "Petra Sabor",
+      "Alyx Sabor",
+      "Jork von Bork",
       "Jared Sabor VII",
+      "perta rose sabor",
       "petra sabor",
-      "Carl \"The Ace\" Kennedy",
-      "petra"
+      "Azathoth",
+      "schrodinger manageer",
+      "Carl \"The Ace\" Kennedy"
     ]
   },
   {
@@ -1571,11 +1571,11 @@
     "Position":"1B",
     "Former Names":[
       "Francis J Wellington IV",
-      "Coleman Waters",
-      "Francis James Wellington IV",
+      "Willy Mays Hays",
       "Kris Jaxon",
+      "Coleman Waters",
       "Maverick Jaxon Gambler",
-      "Willy Mays Hays"
+      "Francis James Wellington IV"
     ]
   },
   {
@@ -1586,8 +1586,8 @@
     "Handedness":"Left",
     "Position":"1B",
     "Former Names":[
-      "Dallas Hamilton",
-      "Luke Milton"
+      "Luke Milton",
+      "Dallas Hamilton"
     ]
   },
   {
@@ -1721,8 +1721,8 @@
     "Handedness":"Right",
     "Position":"2B",
     "Former Names":[
-      "Ronarudo Washi IIIIII",
-      "Ronald Eagle Sr."
+      "Ronald Eagle Sr.",
+      "Ronarudo Washi IIIIII"
     ]
   },
   {
@@ -1797,8 +1797,8 @@
     "Position":"P",
     "Former Names":[
       "Jasmine",
-      "Brigham Young",
-      "Olivia Hyde"
+      "Olivia Hyde",
+      "Brigham Young"
     ]
   },
   {
@@ -1850,8 +1850,8 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Demetrios ooga",
-      "Lil Jimmy Ooga"
+      "Lil Jimmy Ooga",
+      "Demetrios ooga"
     ]
   },
   {
@@ -1880,9 +1880,9 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "Valeria Lisova",
+      "Yuki Kyukon",
       "Egirl Jimenez",
-      "Yuki Kyukon"
+      "Valeria Lisova"
     ]
   },
   {
@@ -1911,9 +1911,9 @@
     "Handedness":"Right",
     "Position":"2B",
     "Former Names":[
-      "Ian Brendan Owen Bust",
       "I.B.O. Bust",
-      "Ian Brandon Owen Bust"
+      "Ian Brandon Owen Bust",
+      "Ian Brendan Owen Bust"
     ]
   },
   {
@@ -1933,8 +1933,8 @@
     "Handedness":"Right",
     "Position":"C",
     "Former Names":[
-      "Tonto Kowalski",
-      "Giminy Schlimjim"
+      "Giminy Schlimjim",
+      "Tonto Kowalski"
     ]
   },
   {
@@ -1947,8 +1947,8 @@
     "Former Names":[
       "Roy Holiday",
       "Jack Kanoff",
-      "Future Trunks",
-      "Haruto Tanaka"
+      "Haruto Tanaka",
+      "Future Trunks"
     ]
   },
   {
@@ -1970,9 +1970,9 @@
     "Handedness":"Right",
     "Position":"LF",
     "Former Names":[
-      "Andrew Supernova",
+      "Andrew Nova",
       "BEST Nova",
-      "Andrew Nova"
+      "Andrew Supernova"
     ]
   },
   {
@@ -1992,10 +1992,10 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "Lemon Juiced",
-      "Lemon Ade",
+      "Jonny Cortez",
       "Jo\u00e3o Cortez",
-      "Jonny Cortez"
+      "Lemon Ade",
+      "Lemon Juiced"
     ]
   },
   {
@@ -2047,8 +2047,8 @@
     "Handedness":"Left",
     "Position":"P",
     "Former Names":[
-      "icna comit",
-      "Icna Comit"
+      "Icna Comit",
+      "icna comit"
     ]
   },
   {
@@ -2223,10 +2223,10 @@
     "Handedness":"Left",
     "Position":"1B",
     "Former Names":[
-      "Petetholomew Jones",
       "Naoki Tentacles",
-      "Pete Jones",
-      "Petey Jones"
+      "Petey Jones",
+      "Petetholomew Jones",
+      "Pete Jones"
     ]
   },
   {
@@ -2246,8 +2246,8 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Thomas Beowulf",
-      "Thomas BEOWULF"
+      "Thomas BEOWULF",
+      "Thomas Beowulf"
     ]
   },
   {
@@ -2363,8 +2363,8 @@
     "Handedness":"Right",
     "Position":"3B",
     "Former Names":[
-      "Mike Oxlong",
-      "Matt Verdin"
+      "Matt Verdin",
+      "Mike Oxlong"
     ]
   },
   {
@@ -2393,9 +2393,9 @@
     "Handedness":"Right",
     "Position":"SS",
     "Former Names":[
-      "Yolanda Martinez",
+      "Jenny Vagshot",
       "Moxie Crimefighter",
-      "Jenny Vagshot"
+      "Yolanda Martinez"
     ]
   },
   {
@@ -2527,8 +2527,8 @@
     "Handedness":"Right",
     "Position":"CF",
     "Former Names":[
-      "Dax Riley JR",
-      "Daxton Riley"
+      "Daxton Riley",
+      "Dax Riley JR"
     ]
   },
   {
@@ -2577,9 +2577,9 @@
     "Former Names":[
       "Lady Syn Thesia",
       "Tara E. Doug",
-      "Bill D. Ahouse",
       "Oscar Vinegrette",
-      "Dean O`Saur"
+      "Dean O`Saur",
+      "Bill D. Ahouse"
     ]
   },
   {
@@ -2618,9 +2618,9 @@
     "Position":"P",
     "Former Names":[
       "Tyrone Jennings lll",
-      "Tyrone Jennings",
+      "Tyrone Jennings III",
       "Bob Jennings III",
-      "Tyrone Jennings III"
+      "Tyrone Jennings"
     ]
   },
   {
@@ -2719,17 +2719,17 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "Jeffy Jefferson",
-      "Wavy Gravy",
+      "Waxon Waxoff",
       "Mecha Godzilla",
-      "Mecha Vulfzilla",
-      "Rex Kwondo",
-      "Mr. Miyagi",
       "Johnny Tsunami",
       "Rich Mahogany",
+      "Mr. Miyagi",
+      "Rex Kwondo",
+      "Jeffy Jefferson",
       "Horsey Surprise",
-      "Waxon Waxoff",
-      "Wavy Gravy VIII"
+      "Mecha Vulfzilla",
+      "Wavy Gravy VIII",
+      "Wavy Gravy"
     ]
   },
   {
@@ -2772,9 +2772,9 @@
     "Handedness":"Right",
     "Position":"LF",
     "Former Names":[
-      "Guadalupe Greerson",
+      "Joe Runzer",
       "Richie Gilboy",
-      "Joe Runzer"
+      "Guadalupe Greerson"
     ]
   },
   {
@@ -2785,8 +2785,8 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "Liam Abercrombie",
       "Mason Miller",
+      "Liam Abercrombie",
       "Goey Jallo"
     ]
   },
@@ -2809,8 +2809,8 @@
     "Handedness":"Left",
     "Position":"1B",
     "Former Names":[
-      "Jimjon Jonjim",
-      "Quaddy J"
+      "Quaddy J",
+      "Jimjon Jonjim"
     ]
   },
   {
@@ -2842,9 +2842,9 @@
     "Position":"P",
     "Former Names":[
       "Benzonatate Dupixent",
-      "Bastille Metalfall",
+      "Richard Humongous",
       "Kyle Lyles",
-      "Richard Humongous"
+      "Bastille Metalfall"
     ]
   },
   {
@@ -2864,9 +2864,9 @@
     "Handedness":"Left",
     "Position":"LF",
     "Former Names":[
-      "Matty Lynn",
+      "becky mcbadbat",
       "Rebecca McDonald's",
-      "becky mcbadbat"
+      "Matty Lynn"
     ]
   },
   {
@@ -2906,9 +2906,9 @@
     "Handedness":"Left",
     "Position":"P",
     "Former Names":[
-      "Bluebird Abernathy",
       "Cy Hadd Jr.",
-      "J.A. Bird"
+      "J.A. Bird",
+      "Bluebird Abernathy"
     ]
   },
   {
@@ -3074,8 +3074,8 @@
     "Handedness":"Left",
     "Position":"SS",
     "Former Names":[
-      "Jeff Hithitter",
-      "Jeff Moneymaker"
+      "Jeff Moneymaker",
+      "Jeff Hithitter"
     ]
   },
   {
@@ -3382,8 +3382,8 @@
     "Position":"CF",
     "Former Names":[
       "Rekt Keyo",
-      "Bill O'Brien",
       "Rekt Kiddo",
+      "Bill O'Brien",
       "Rekt Contract",
       "KeyElle"
     ]
@@ -3423,9 +3423,9 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
+      "Taiki Shuttle",
       "Solf J. Kimblee",
       "Yukino Bijin",
-      "Taiki Shuttle",
       "Chris Yukine"
     ]
   },
@@ -3491,8 +3491,8 @@
     "Handedness":"Left",
     "Position":"LF",
     "Former Names":[
-      "River Ride",
-      "Obama habubger"
+      "Obama habubger",
+      "River Ride"
     ]
   },
   {
@@ -3514,8 +3514,8 @@
     "Handedness":"Left",
     "Position":"3B",
     "Former Names":[
-      "Cookie Mongster",
       "Josh Marino",
+      "Cookie Mongster",
       "Emma Twatson",
       "Maximus Pow"
     ]
@@ -3586,9 +3586,9 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Donghuge Manchild",
+      "Ichigo Kurosaki",
       "Sael",
-      "Ichigo Kurosaki"
+      "Donghuge Manchild"
     ]
   },
   {
@@ -3599,9 +3599,9 @@
     "Handedness":"Left",
     "Position":"P",
     "Former Names":[
+      "Filib Al'Anahar Jr.",
       "Filib Al'Anhar JR.",
-      "Filib Al'anhar JR.",
-      "Filib Al'Anahar Jr."
+      "Filib Al'anhar JR."
     ]
   },
   {
@@ -3632,9 +3632,9 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Catboy Frank",
+      "Chuck Tingle",
       "Alvin and the Chipmunks The Squeakquel",
-      "Chuck Tingle"
+      "Catboy Frank"
     ]
   },
   {
@@ -3666,8 +3666,8 @@
     "Position":"3B",
     "Former Names":[
       "Aaron IceCream",
-      "Aaron Icecream",
-      "Aaron Gelato"
+      "Aaron Gelato",
+      "Aaron Icecream"
     ]
   },
   {
@@ -3698,8 +3698,8 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "Matt Himynamis Jr",
-      "Matthaios Himynamis"
+      "Matthaios Himynamis",
+      "Matt Himynamis Jr"
     ]
   },
   {
@@ -3862,8 +3862,8 @@
     "Handedness":"Left",
     "Position":"P",
     "Former Names":[
-      "Haroldo MacKenzie",
-      "dad"
+      "dad",
+      "Haroldo MacKenzie"
     ]
   },
   {
@@ -3874,8 +3874,8 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Gimino Schlimojima",
-      "Gimpy \"Schlemp\" Schlempteen the 32nd"
+      "Gimpy \"Schlemp\" Schlempteen the 32nd",
+      "Gimino Schlimojima"
     ]
   },
   {
@@ -3992,9 +3992,9 @@
     "Position":"2B",
     "Former Names":[
       "Jasper Waxe",
-      "Mirror Castle",
+      "Maxelia Gray",
       "Amelia Black",
-      "Maxelia Gray"
+      "Mirror Castle"
     ]
   },
   {
@@ -4109,8 +4109,8 @@
     "Position":"2B",
     "Former Names":[
       "Amelia",
-      "June Berg",
-      "Maddy Berg"
+      "Maddy Berg",
+      "June Berg"
     ]
   },
   {
@@ -4166,8 +4166,8 @@
     "Handedness":"Right",
     "Position":"SS",
     "Former Names":[
-      "Jakob Nakhle",
-      "Jonah Fister"
+      "Jonah Fister",
+      "Jakob Nakhle"
     ]
   },
   {
@@ -4241,8 +4241,8 @@
     "Handedness":"Right",
     "Position":"3B",
     "Former Names":[
-      "Austin San Antonio",
-      "Rueben Salazar"
+      "Rueben Salazar",
+      "Austin San Antonio"
     ]
   },
   {
@@ -4866,8 +4866,8 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "Francois Onime",
-      "Francis X. Clampazzo"
+      "Francis X. Clampazzo",
+      "Francois Onime"
     ]
   },
   {
@@ -4888,8 +4888,8 @@
     "Position":"CF",
     "Former Names":[
       "Dick Richards",
-      "cocl octopus",
-      "dick richards"
+      "dick richards",
+      "cocl octopus"
     ]
   },
   {
@@ -4900,12 +4900,12 @@
     "Handedness":"Left",
     "Position":"2B",
     "Former Names":[
-      "Juni ''XOXO'' Panda RX-78-69",
       "AA --xXx-- Main Event Juni Panda --xXx--",
-      "Juniped Catfish",
       "Juni Panda",
+      "Juni Juni Panda",
+      "Juni ''XOXO'' Panda RX-78-69",
       "Major Catfish",
-      "Juni Juni Panda"
+      "Juniped Catfish"
     ]
   },
   {
@@ -5149,8 +5149,8 @@
     "Handedness":"Right",
     "Position":"C",
     "Former Names":[
-      "Brick Bruiser",
-      "Blackbean Burrito"
+      "Blackbean Burrito",
+      "Brick Bruiser"
     ]
   },
   {
@@ -5170,8 +5170,8 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Vinnie Vidi Vici",
-      "Zaphod Beeblebrox"
+      "Zaphod Beeblebrox",
+      "Vinnie Vidi Vici"
     ]
   },
   {
@@ -5266,14 +5266,14 @@
     "Handedness":"Right",
     "Position":"PH",
     "Former Names":[
-      "Wheeler Walker Jr.",
-      "Nipsey Slip",
-      "Wheeler",
-      "Big Telemachus",
-      "Roy Kent",
       "Holden Beers",
+      "Wheeler Walker Jr.",
       "Kyle Mullins",
-      "Psycopathic Goblin"
+      "Roy Kent",
+      "Wheeler",
+      "Psycopathic Goblin",
+      "Big Telemachus",
+      "Nipsey Slip"
     ]
   },
   {
@@ -5385,9 +5385,9 @@
     "Handedness":"Left",
     "Position":"SS",
     "Former Names":[
-      "cocloctopus ikenmouseman",
       "Deep's Victim",
-      "Dookie Stane"
+      "Dookie Stane",
+      "cocloctopus ikenmouseman"
     ]
   },
   {
@@ -5699,9 +5699,9 @@
     "Handedness":"Left",
     "Position":"RF",
     "Former Names":[
-      "Zephraim Donkus",
+      "Richard Donkus IV",
       "Wee Laddy Donkus",
-      "Richard Donkus IV"
+      "Zephraim Donkus"
     ]
   },
   {
@@ -5713,11 +5713,11 @@
     "Position":"CF",
     "Former Names":[
       "Roland Kholin",
-      "Paulie Wag",
-      "NOT Paulie Wag",
-      "Help Im Being Repressed",
       "Paul E. Wag",
-      "Berek Dongiovanni"
+      "NOT Paulie Wag",
+      "Berek Dongiovanni",
+      "Paulie Wag",
+      "Help Im Being Repressed"
     ]
   },
   {
@@ -5865,8 +5865,8 @@
     "Handedness":"Right",
     "Position":"LF",
     "Former Names":[
-      "Opegonna Scootbya",
-      "Johnny Hendrivederci"
+      "Johnny Hendrivederci",
+      "Opegonna Scootbya"
     ]
   },
   {
@@ -6004,8 +6004,8 @@
     "Handedness":"Right",
     "Position":"3B",
     "Former Names":[
-      "Christian Bevan",
-      "Christian King"
+      "Christian King",
+      "Christian Bevan"
     ]
   },
   {
@@ -6247,9 +6247,9 @@
     "Handedness":"Left",
     "Position":"PH",
     "Former Names":[
-      "ViktRon Swanson",
       "jeffie dokkie daddy",
-      "se\u00f1or rustus of house vervulf"
+      "se\u00f1or rustus of house vervulf",
+      "ViktRon Swanson"
     ]
   },
   {
@@ -6288,8 +6288,8 @@
     "Position":"SS",
     "Former Names":[
       "Phuc N Twat",
-      "Finn Twatenson",
-      "Theophylaktos Twatklava"
+      "Theophylaktos Twatklava",
+      "Finn Twatenson"
     ]
   },
   {
@@ -6422,10 +6422,10 @@
     "Handedness":"Left",
     "Position":"1B",
     "Former Names":[
-      "Clay Renett",
       "Claire E. N\u00eatte",
       "Clarinet Clarinet",
-      "Clara Knet"
+      "Clara Knet",
+      "Clay Renett"
     ]
   },
   {
@@ -6758,8 +6758,8 @@
     "Handedness":"Left",
     "Position":"P",
     "Former Names":[
-      "Lil Sandy",
-      "Candy Sollazo"
+      "Candy Sollazo",
+      "Lil Sandy"
     ]
   },
   {
@@ -6770,9 +6770,9 @@
     "Handedness":"Left",
     "Position":"P",
     "Former Names":[
-      "Ark Ansas",
+      "Kurt Anger",
       "Hummingbird Saltalamacchia",
-      "Kurt Anger"
+      "Ark Ansas"
     ]
   },
   {
@@ -6930,8 +6930,8 @@
     "Handedness":"Left",
     "Position":"3B",
     "Former Names":[
-      "Ross Jackson",
-      "Kevin Harrison"
+      "Kevin Harrison",
+      "Ross Jackson"
     ]
   },
   {
@@ -7179,8 +7179,8 @@
     "Handedness":"Left",
     "Position":"PH",
     "Former Names":[
-      "Otter Hooligan",
-      "Dottie Hooligan"
+      "Dottie Hooligan",
+      "Otter Hooligan"
     ]
   },
   {
@@ -7229,9 +7229,9 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "LeCarpetron Dukemarriot",
       "Duke Marriot",
-      "Longrod Von Hugendong"
+      "Longrod Von Hugendong",
+      "LeCarpetron Dukemarriot"
     ]
   },
   {
@@ -7242,11 +7242,11 @@
     "Handedness":"Right",
     "Position":"LF",
     "Former Names":[
-      "Rey Revanchist",
-      "Renoe McRenoeface",
       "Anakin Kendrick",
       "Reno \"El Greco\" McRenoface",
-      "Woolloomooloo AndTylerToo"
+      "Woolloomooloo AndTylerToo",
+      "Rey Revanchist",
+      "Renoe McRenoeface"
     ]
   },
   {
@@ -7336,11 +7336,11 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Hunter Scott",
-      "Hunter Scott CCCXXVII",
+      "Skork Hooker",
       "New Player",
+      "Hunter Scott",
       "Sunter Hcott",
-      "Skork Hooker"
+      "Hunter Scott CCCXXVII"
     ]
   },
   {
@@ -7589,12 +7589,12 @@
     "Handedness":"Left",
     "Position":"SS",
     "Former Names":[
-      "Haachama",
       "Marie Antoinette",
-      "Sarah Curvingsworth",
+      "Alex Curvingsonworth",
+      "Haachama",
       "Usada Pekora",
       "sarah",
-      "Alex Curvingsonworth"
+      "Sarah Curvingsworth"
     ]
   },
   {
@@ -7750,8 +7750,8 @@
     "Handedness":"Left",
     "Position":"RF",
     "Former Names":[
-      "Zack Mouse",
-      "Zack Markel"
+      "Zack Markel",
+      "Zack Mouse"
     ]
   },
   {
@@ -7867,8 +7867,8 @@
     "Handedness":"Left",
     "Position":"CF",
     "Former Names":[
-      "Fir St. Last",
-      "Calcium \u201cCal\u201d McTrowell"
+      "Calcium \u201cCal\u201d McTrowell",
+      "Fir St. Last"
     ]
   },
   {
@@ -8219,10 +8219,10 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "Johnny \"Pudge\" Walker",
       "Pudge",
-      "Adrian \"Pudge\" Young",
-      "Adrian Pudge Young-Walker III"
+      "Adrian Pudge Young-Walker III",
+      "Johnny \"Pudge\" Walker",
+      "Adrian \"Pudge\" Young"
     ]
   },
   {
@@ -8412,8 +8412,8 @@
     "Handedness":"Left",
     "Position":"P",
     "Former Names":[
-      "Dixon Cider",
-      "Simba Martinez"
+      "Simba Martinez",
+      "Dixon Cider"
     ]
   },
   {
@@ -8482,11 +8482,11 @@
     "Handedness":"Left",
     "Position":"RF",
     "Former Names":[
-      "Alternate Site",
       "AllStar Lin",
-      "All Starlin",
       "Alternative Site",
-      "Spider Tack"
+      "Spider Tack",
+      "All Starlin",
+      "Alternate Site"
     ]
   },
   {
@@ -8508,9 +8508,9 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "Doc McBiggins",
       "Doc Quacksilver",
-      "Freddy Quicksilver"
+      "Freddy Quicksilver",
+      "Doc McBiggins"
     ]
   },
   {
@@ -8575,8 +8575,8 @@
     "Handedness":"Right",
     "Position":"3B",
     "Former Names":[
-      "Cap Keeler",
-      "Sir Bobarius Ey MBE HonFREng"
+      "Sir Bobarius Ey MBE HonFREng",
+      "Cap Keeler"
     ]
   },
   {
@@ -8634,8 +8634,8 @@
     "Handedness":"Left",
     "Position":"CF",
     "Former Names":[
-      "Mo Jungo",
-      "Momo Jungogo"
+      "Momo Jungogo",
+      "Mo Jungo"
     ]
   },
   {
@@ -8785,8 +8785,8 @@
     "Handedness":"Left",
     "Position":"CF",
     "Former Names":[
-      "Klubhaus Kanser",
-      "Guido Ligiorno"
+      "Guido Ligiorno",
+      "Klubhaus Kanser"
     ]
   },
   {
@@ -9045,8 +9045,8 @@
     "Position":"P",
     "Former Names":[
       "Declan Decanter",
-      "Fido Dido",
-      "Basethony Balltano"
+      "Basethony Balltano",
+      "Fido Dido"
     ]
   },
   {
@@ -11223,8 +11223,8 @@
     "Handedness":"Right",
     "Position":"SS",
     "Former Names":[
-      "Dog Nipples",
-      "ModeratoSevere PlaquePsoriasis"
+      "ModeratoSevere PlaquePsoriasis",
+      "Dog Nipples"
     ]
   },
   {
@@ -11581,8 +11581,8 @@
     "Handedness":"Left",
     "Position":"P",
     "Former Names":[
-      "Fauxtani",
-      "Tencer Sporkelson"
+      "Tencer Sporkelson",
+      "Fauxtani"
     ]
   },
   {
@@ -12503,8 +12503,8 @@
     "Handedness":"Right",
     "Position":"C",
     "Former Names":[
-      "Sir Roderick Musclestache",
-      "Doctor Otter Brown"
+      "Doctor Otter Brown",
+      "Sir Roderick Musclestache"
     ]
   },
   {
@@ -12515,8 +12515,8 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Tate Spudworth IV",
-      "Tate Spudworth III"
+      "Tate Spudworth III",
+      "Tate Spudworth IV"
     ]
   },
   {
@@ -12584,8 +12584,8 @@
     "Handedness":"Left",
     "Position":"RF",
     "Former Names":[
-      "Markese Rolle",
-      "Lambo Rice"
+      "Lambo Rice",
+      "Markese Rolle"
     ]
   },
   {
@@ -12909,8 +12909,8 @@
     "Handedness":"Left",
     "Position":"RF",
     "Former Names":[
-      "Leashy Hittem",
       "Onionhead ditwit",
+      "Leashy Hittem",
       "Onionhead LEASHY Dirtwit"
     ]
   },
@@ -13448,9 +13448,9 @@
     "Handedness":"Right",
     "Position":"2B",
     "Former Names":[
+      "Peachy Keen",
       "Princess Peach",
-      "peaches",
-      "Peachy Keen"
+      "peaches"
     ]
   },
   {
@@ -14061,8 +14061,8 @@
     "Handedness":"Right",
     "Position":"2B",
     "Former Names":[
-      "Kiwi Cleveland, Esq.",
-      "Leland K. Cleveland"
+      "Leland K. Cleveland",
+      "Kiwi Cleveland, Esq."
     ]
   },
   {
@@ -14266,14 +14266,14 @@
     "Handedness":"Left",
     "Position":"PH",
     "Former Names":[
-      "Evan LOMgoria",
-      "Jamie Voyeur",
+      "Jose Alduvet",
       "Tequila Mockingbird",
-      "Adam Autovino",
       "Cat Atrophy",
+      "Evan LOMgoria",
       "Isiah Minor-Kerfuffle",
+      "Jamie Voyeur",
       "Tomathius Neillson",
-      "Jose Alduvet"
+      "Adam Autovino"
     ]
   },
   {
@@ -14886,8 +14886,8 @@
     "Handedness":"Left",
     "Position":"3B",
     "Former Names":[
-      "Paulie Smash",
-      "Paulie Whippet"
+      "Paulie Whippet",
+      "Paulie Smash"
     ]
   },
   {
@@ -15062,8 +15062,8 @@
     "Handedness":"Left",
     "Position":"P",
     "Former Names":[
-      "Idys Scott",
       "Leigh Dell Leedle Lee-Daughly",
+      "Idys Scott",
       "International Signing Bonus Pool Space"
     ]
   },
@@ -15318,8 +15318,8 @@
     "Handedness":"Left",
     "Position":"PH",
     "Former Names":[
-      "Friday Phd",
-      "fridayphd"
+      "fridayphd",
+      "Friday Phd"
     ]
   },
   {
@@ -15960,10 +15960,10 @@
     "Handedness":"Left",
     "Position":"C",
     "Former Names":[
-      "Dr. Chocochoco Choo Choo",
-      "Choc Tuah",
       "Choc Banana",
-      "XxBlaise Bailey Finnegan IIIxX"
+      "Choc Tuah",
+      "XxBlaise Bailey Finnegan IIIxX",
+      "Dr. Chocochoco Choo Choo"
     ]
   },
   {
@@ -16761,10 +16761,10 @@
     "Handedness":"Left",
     "Position":"SS",
     "Former Names":[
-      "Makoto Date",
-      "Dr. Slime",
       "Keita Matsukawa",
-      "Big Bad Evil Slime"
+      "Dr. Slime",
+      "Big Bad Evil Slime",
+      "Makoto Date"
     ]
   },
   {
@@ -17013,8 +17013,8 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "Dan Van Damme",
-      "Dan Von DOOM"
+      "Dan Von DOOM",
+      "Dan Van Damme"
     ]
   },
   {
@@ -18848,8 +18848,8 @@
     "Handedness":"Right",
     "Position":"P",
     "Former Names":[
-      "Michael Thomas",
-      "Aladdin Sane"
+      "Aladdin Sane",
+      "Michael Thomas"
     ]
   },
   {
