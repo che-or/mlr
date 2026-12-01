@@ -197,6 +197,29 @@ export async function loadSingleGameRecords(league) {
     }
 }
 
+// { seasons: [{ league, season, games, hash }] } - which box score files exist
+export function loadBoxScoreIndex() {
+    if (!state.boxScoreIndex) {
+        state.boxScoreIndex = fetch(`${GENERATED}/box_scores/index.json`, { cache: 'no-cache' }).then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.json();
+        }).catch(err => { state.boxScoreIndex = null; throw err; });
+    }
+    return state.boxScoreIndex;
+}
+
+// All games of one league season. The index hash in the URL stops browsers serving a stale file.
+export function loadBoxScores(league, season, hash) {
+    const key = `${league}_${season}`;
+    if (!state.boxScores[key]) {
+        state.boxScores[key] = fetch(`${GENERATED}/box_scores/${key}.json?v=${hash}`).then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.json();
+        }).then(d => d.games).catch(err => { delete state.boxScores[key]; throw err; });
+    }
+    return state.boxScores[key];
+}
+
 export async function loadStreakRecords() {
     const key = 'mlr_streak_records';
     if (state.loaded.has(key)) return state.streakRecords;

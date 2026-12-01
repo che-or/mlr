@@ -248,9 +248,11 @@ def _runner_attribution(gamelog_df):
                             else:
                                 continue
     
-                            # reassign run scored if necessary
-                            game_df.loc[idx, 'Run'] = game_df.loc[removed_idx, 'Run']
-                            game_df.loc[removed_idx, 'Run'] = 0
+                            # reassign run scored if necessary. Only when the replaced runner's row has the run:
+                            # the log may already have it on the pinch runner's steal row, which must be kept
+                            if game_df.loc[removed_idx, 'Run']:
+                                game_df.loc[idx, 'Run'] = game_df.loc[removed_idx, 'Run']
+                                game_df.loc[removed_idx, 'Run'] = 0
     
         # Add the updated game to list                        
         updated_games.append(game_df)

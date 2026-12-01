@@ -2810,18 +2810,18 @@
           "session_end": 2
         },
         {
+          "record": 4,
+          "id": 100,
+          "season_start": "S12",
+          "session_start": 5,
+          "season_end": "S12",
+          "session_end": 14
+        },
+        {
           "record": 3,
           "id": 485,
           "season_start": "S12",
           "session_start": 1,
-          "season_end": "S13",
-          "session_end": 3
-        },
-        {
-          "record": 3,
-          "id": 3035,
-          "season_start": "S12",
-          "session_start": 8,
           "season_end": "S13",
           "session_end": 3
         }
@@ -4256,6 +4256,14 @@
           "session_end": 16
         },
         {
+          "record": 10,
+          "team": "PIT",
+          "season_start": "S5",
+          "session_start": 1,
+          "season_end": "S5",
+          "session_end": 10
+        },
+        {
           "record": 9,
           "team": "MIN",
           "season_start": "S11",
@@ -4318,17 +4326,12 @@
           "session_start": 2,
           "season_end": "S10",
           "session_end": 9
-        },
-        {
-          "record": 8,
-          "team": "NYM",
-          "season_start": "S4",
-          "session_start": 11,
-          "season_end": "S5",
-          "session_end": 2
         }
       ],
-      "tie_at_boundary": null
+      "tie_at_boundary": {
+        "count": 5,
+        "record": 8
+      }
     },
     "active": {
       "entries": [
