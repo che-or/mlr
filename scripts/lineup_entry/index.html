@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lineup Entry</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --line:#d9dde3; --text:#1c2430; --muted:#6b7686; --accent:#1f5fbf;
+          --warn:#fff4cc; --warnline:#e0b800; --ok:#1f8a4c; --bad:#c0392b; --badbg:#fdeceb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14181f; --card:#1d232d; --line:#333c4a; --text:#e6e9ee; --muted:#8c97a8; --accent:#6aa3ff;
+            --warn:#4a3f12; --warnline:#b3962a; --ok:#4cc27f; --bad:#ff7b6b; --badbg:#3a2220; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; gap:12px; align-items:center; padding:10px 16px; background:var(--card); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 8px 0 0; }
+  select, input, button { font:inherit; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:4px 8px; }
+  button { cursor:pointer; } button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .progress { margin-left:auto; color:var(--muted); }
+  main { display:grid; grid-template-columns:240px 1fr; gap:16px; padding:16px; align-items:start; }
+  #games { background:var(--card); border:1px solid var(--line); border-radius:8px; max-height:calc(100vh - 100px); overflow:auto; position:sticky; top:12px; }
+  #games .filter { padding:6px 10px; border-bottom:1px solid var(--line); }
+  #games .sess { padding:6px 10px; font-weight:600; color:var(--muted); background:var(--bg); position:sticky; top:0; }
+  #games .g { padding:6px 10px; cursor:pointer; display:flex; justify-content:space-between; border-top:1px solid var(--line); }
+  #games .g:hover { background:var(--bg); } #games .g.sel { background:var(--accent); color:#fff; }
+  #games .g .st.ok { color:var(--ok); } #games .g .st.review { color:var(--warnline); font-weight:700; }
+  #games .g.sel .st { color:#fff; }
+  #game-head { display:flex; align-items:baseline; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+  #game-head h2 { margin:0; font-size:18px; } .muted { color:var(--muted); }
+  a.thread { padding:4px 10px; border:1px solid var(--accent); border-radius:6px; color:var(--accent); text-decoration:none; font-weight:600; }
+  a.thread:hover { background:var(--accent); color:#fff; }
+  .nothread { color:var(--muted); font-style:italic; }
+  .threadnote { background:var(--warn); border:1px solid var(--warnline); border-radius:6px; padding:2px 8px; font-size:13px; }
+  .teams { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .team { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .team h3 { margin:0 0 8px; font-size:15px; }
+  .slot { display:flex; gap:8px; border-top:1px solid var(--line); padding:5px 0; }
+  .slot .num { width:18px; color:var(--muted); font-weight:600; padding-top:5px; }
+  .slot .plist { flex:1; display:flex; flex-direction:column; gap:4px; }
+  .p { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .p .name { flex:0 1 150px; min-width:110px; } .p.sub .name { padding-left:14px; color:var(--muted); }
+  .p.sub .name::before { content:'\21B3  '; }
+  .badge { font-size:11px; padding:1px 6px; border-radius:10px; border:1px solid var(--line); color:var(--muted); }
+  .badge.nopa { border-color:var(--warnline); color:var(--warnline); }
+  .badge.sheet { border-color:var(--accent); color:var(--accent); }
+  .note, .seen { font-size:12px; color:var(--muted); font-style:italic; }
+  input.pos, input.inn { font:600 14px ui-monospace, Consolas, monospace; letter-spacing:.5px; text-transform:uppercase; }
+  input.pos { width:84px; } input.inn { width:132px; }
+  input.pos.suggested, input.inn.suggested { background:var(--warn); border-color:var(--warnline); }
+  input.pos.bad, input.inn.bad { border-color:var(--bad); background:var(--badbg); }
+  input.inn:disabled { opacity:.35; background:transparent; }
+  .decoded { flex:1 1 140px; font-size:12px; color:var(--muted); }
+  .decoded.bad { color:var(--bad); }
+  .tiny { padding:1px 6px; font-size:12px; }
+  select.slotsel { padding:1px 2px; font-size:12px; }
+  .box { margin-top:10px; padding:8px; border:1px dashed var(--warnline); border-radius:6px; background:var(--warn); }
+  .box h4 { margin:0 0 6px; font-size:13px; }
+  .add { display:flex; gap:6px; margin-top:10px; } .add input { flex:1; }
+  .warn { color:var(--bad); font-size:13px; margin:4px 0; }
+  .amber { color:var(--warnline); font-size:13px; margin:2px 0; }
+  #problems { cursor:help; }
+  #checks { margin:10px 0; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--card); }
+  #checks.hasErr { border-color:var(--bad); } #checks .okmsg { color:var(--ok); }
+  .actions { margin-top:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  #status.ok { color:var(--ok); } #status.err { color:var(--bad); white-space:pre-line; }
+  .legend { font-size:12px; color:var(--muted); margin-bottom:10px; line-height:1.6; }
+  .legend code { background:var(--bg); padding:0 4px; border-radius:3px; }
+  .legend span.sw { display:inline-block; width:10px; height:10px; background:var(--warn); border:1px solid var(--warnline); vertical-align:middle; margin:0 3px 0 8px; }
+  details.seq { margin-top:10px; border:1px solid var(--line); border-radius:6px; padding:4px 8px; }
+  details.seq summary { cursor:pointer; font-weight:600; font-size:13px; }
+  table.seq { border-collapse:collapse; width:100%; font-size:12px; margin-top:6px; }
+  table.seq td, table.seq th { padding:2px 6px; border-top:1px solid var(--line); text-align:left; }
+  table.seq tr.conf td { background:var(--badbg); }
+  table.seq tr.anch td { background:var(--warn); }
+  table.seq input { width:42px; padding:0 4px; }
+  .fixbanner { margin:6px 0; padding:6px 8px; background:var(--warn); border:1px solid var(--warnline); border-radius:6px; font-size:13px; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; } .teams { grid-template-columns:1fr; } #games { position:static; max-height:200px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lineup Entry</h1>
+  <label>League <select id="league"></select></label>
+  <label>Season <select id="season"></select></label>
+  <button onclick="refreshLinks()" title="Re-download the Reddit links and game-played adjustments sheets">Refresh sheets</button>
+  <span id="problems"></span>
+  <span id="linkstatus" class="muted"></span>
+  <span class="progress" id="progress"></span>
+</header>
+<main>
+  <div id="games"></div>
+  <div id="detail"><p class="muted">Pick a game.</p></div>
+</main>
+<datalist id="rosterlist"></datalist>
+
+<script>
+let POS_NAMES = {}, LEAGUES = {}, GAMES = [], STATE = null, CUR = null, CHECK = {errors: [], warnings: []}, FILTER = 'all', checkTimer = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)} : undefined);
+  const j = await r.json();
+  if (j.error) throw new Error(j.error);
+  return j;
+}
+
+async function init() {
+  const j = await api('/api/leagues');
+  POS_NAMES = j.pos_names; LEAGUES = j.leagues;
+  $('league').innerHTML = Object.keys(LEAGUES).map(l => `<option>${l}</option>`).join('');
+  const saved = JSON.parse(localStorage.getItem('lineupEntry') || '{}');
+  if (saved.league && LEAGUES[saved.league]) $('league').value = saved.league;
+  fillSeasons(saved.season);
+  $('league').onchange = () => { fillSeasons(); loadGames(); };
+  $('season').onchange = loadGames;
+  loadGames();
+}
+
+function fillSeasons(want) {
+  const s = LEAGUES[$('league').value];
+  $('season').innerHTML = s.map(x => `<option>${x}</option>`).join('');
+  $('season').value = want && s.includes(want) ? want : s[s.length - 1];
+}
+
+async function loadGames(selectId) {
+  localStorage.setItem('lineupEntry', JSON.stringify({league: $('league').value, season: $('season').value}));
+  GAMES = await api(`/api/games?league=${$('league').value}&season=${$('season').value}`);
+  renderGames();
+  loadProblems();
+  if (selectId) openGame(selectId);
+  else { $('detail').innerHTML = '<p class="muted">Pick a game.</p>'; CUR = null; }
+}
+async function loadGamesQuiet() { GAMES = await api(`/api/games?league=${$('league').value}&season=${$('season').value}`); renderGames(); }
+
+async function loadProblems() {
+  const el = $('problems');
+  try {
+    const probs = await api(`/api/sheet_problems?league=${$('league').value}&season=${$('season').value}`);
+    el.textContent = probs.length ? `⚠ ${probs.length} game-played sheet row${probs.length > 1 ? 's' : ''} match no game` : '';
+    el.title = probs.join('\n');
+    el.style.color = 'var(--bad)';
+  } catch (e) { el.textContent = ''; }
+}
+
+// ---------- game list ----------
+function renderGames() {
+  const n = s => GAMES.filter(g => g.status === s).length;
+  $('progress').textContent = `${n('ok') + n('irregular')} ok · ${n('review')} need review · ${n('unsaved')} unsaved`;
+  const keep = g => FILTER === 'all' || (FILTER === 'review' && g.status === 'review') || (FILTER === 'todo' && (g.status === 'review' || g.status === 'unsaved')) || (FILTER === 'unsaved' && g.status === 'unsaved');
+  let html = `<div class="filter"><select onchange="FILTER=this.value;renderGames()">
+    ${[['all', 'All games'], ['todo', 'To do (unsaved + review)'], ['review', 'Needs review'], ['unsaved', 'Unsaved']].map(([v, l]) => `<option value="${v}" ${v === FILTER ? 'selected' : ''}>${l}</option>`).join('')}
+    </select></div>`;
+  let sess = null;
+  for (const g of GAMES.filter(keep)) {
+    if (g.session !== sess) { sess = g.session; html += `<div class="sess">Session ${sess}</div>`; }
+    const mark = g.status === 'ok' ? '✓' : g.status === 'irregular' ? '✓*' : g.status === 'review' ? '⚠' : '';
+    const tip = g.status === 'review' ? g.issues.join('\n') : g.status === 'irregular' ? 'Saved as an irregular (manually umpired) game' : '';
+    html += `<div class="g ${g.game_id === CUR ? 'sel' : ''}" onclick="openGame(${g.game_id})" title="${esc(tip)}">
+      <span>${g.away} @ ${g.home} <span class="muted">#${g.game_id}</span>${g.has_thread ? '' : '<span class="muted" title="No Reddit link in the sheet yet"> · no link</span>'}</span><span class="st ${g.status}">${mark}</span></div>`;
+  }
+  $('games').innerHTML = html;
+}
+
+async function openGame(id) {
+  CUR = id;
+  renderGames();
+  STATE = await api(`/api/game?league=${$('league').value}&season=${$('season').value}&game_id=${id}`);
+  $('rosterlist').innerHTML = STATE.roster.map(r => `<option value="${esc(r.name)} (${r.id})">${esc(r.team)}</option>`).join('');
+  render();
+  scheduleCheck(0);
+}
+
+// ---------- positions and innings: two boxes per player ----------
+// Position box: one character per position held, in order: 2-9, 1, D (or 0), H, R  (e.g. H47).
+// Innings box: the half-inning each change happened in, T# (top) or B# (bottom), in the same order (e.g. T6 B6 T8).
+// A starter's first position has no inning, so a starter's box starts at the second position; a substitute's at the first.
+const INN_OK = /^[TB][1-9]\d*$/;
+const nextFielding = h => h[0] === 'T' ? 'B' + h.slice(1) : 'T' + (parseInt(h.slice(1)) + 1);
+const stepStart = starter => starter ? 1 : 0;
+const needCount = (p, starter) => Math.max(p.pos.length - stepStart(starter), 0);
+const decode = p => [...p.pos].map((c, k) => (POS_NAMES[c] || '?') + (p.inn[k] ? ` (${p.inn[k]})` : '')).join(' → ');
+const rowKey = el => `${el.dataset.side}-${el.dataset.i}-${el.dataset.j}`;
+
+function cleanPos(text) { return text.toUpperCase().replace(/0/g, 'D').replace(/[^2-9DHR1]/g, ''); }
+function innTokens(text) { return (text.toUpperCase().match(/[TB]\d*|-/g) || []).map(t => t === '-' ? '' : t); }
+function innText(p, starter) {
+  const toks = p.inn.slice(stepStart(starter), p.pos.length);
+  while (toks.length && !toks[toks.length - 1]) toks.pop();
+  return toks.map(t => t || '-').join(' ');
+}
+
+// Suggestions for a substitute's innings, from the log:
+//   pinch hitter: inning of his first plate appearance; pinch runner: inning of his first steal attempt (if any).
+//   a position right after H/R: the next half-inning, except DH, which starts with the player's next plate appearance
+//   (a pinch hitter's second PA; a pinch runner's first). Later changes and defensive replacements get no suggestion.
+// A step the user typed (or that was saved) is never overwritten; a step that was only ever a suggestion is recomputed.
+function applySuggestions(p, starter) {
+  const n = p.pos.length;
+  p.inn = (p.inn || []).concat(Array(n).fill('')).slice(0, n);
+  p.sug = (p.sug || []).concat(Array(n).fill(false)).slice(0, n);
+  if (starter && n) { p.inn[0] = ''; p.sug[0] = false; }
+  if (starter || !n || !'HR'.includes(p.pos[0])) { for (let k = 0; k < n; k++) if (p.sug[k]) { p.inn[k] = ''; p.sug[k] = false; } return; }
+  const pa = p.pa_inn || [], steal = p.steal_inn || '';
+  const want = [p.pos[0] === 'H' ? (pa[0] || '') : steal];
+  if (n > 1) {
+    const base = p.sug[0] || !p.inn[0] ? want[0] : p.inn[0];
+    want[1] = p.pos[1] === 'D' ? (p.pos[0] === 'H' ? (pa[1] || '') : (pa[0] || '')) : (base ? nextFielding(base) : '');
+  }
+  for (let k = 0; k < n; k++) {
+    const w = want[k] || '';
+    if (!p.inn[k] || p.sug[k]) { p.inn[k] = w; p.sug[k] = !!w; }
+  }
+}
+
+// side: 'away' bats in the top (T) and fields in the bottom (B); 'home' the reverse. The server enforces the same rule on save.
+function fieldProblem(p, starter, side) {
+  if (!p.pos) return 'enter a position';
+  const bat = side === 'away' ? 'T' : side === 'home' ? 'B' : '';
+  for (let k = stepStart(starter); k < p.pos.length; k++) {
+    const c = p.pos[k], label = p.inn[k];
+    if (!label) return `needs an inning for ${POS_NAMES[c]}`;
+    if (!INN_OK.test(label)) return `bad inning ${label}`;
+    if (bat && 'HR'.includes(c) && label[0] !== bat) return `${POS_NAMES[c]} must enter while the team is batting (${bat}#)`;
+    if (bat && '123456789'.includes(c) && label[0] === bat) return `${POS_NAMES[c]} must start while the team is in the field (${bat === 'T' ? 'B' : 'T'}#)`;
+  }
+  return '';
+}
+
+function rowInputs(side, i, j, p, starter) {
+  const prob = fieldProblem(p, starter, side);
+  const need = needCount(p, starter);
+  const posSug = p.source && p.source !== 'saved' && p.pos;
+  const innSug = p.sug && p.sug.some(Boolean);
+  const k = `${side}-${i}-${j}`;
+  const attrs = `data-pos="1" data-side="${side}" data-i="${i}" data-j="${j}" autocomplete="off" spellcheck="false"`;
+  return `<input class="pos${posSug ? ' suggested' : ''}${!p.pos ? ' bad' : ''}" id="pos-${k}" ${attrs} value="${esc(p.pos)}" maxlength="8" placeholder="pos"
+      title="${posSug ? 'Suggested - press Enter to accept' : 'Positions in order, e.g. H47'}" onfocus="this.select()" oninput="onPosInput(this)" onkeydown="onPosKey(event)">
+    <input class="inn${innSug ? ' suggested' : ''}${prob && p.pos ? ' bad' : ''}" id="inn-${k}" ${attrs} value="${esc(innText(p, starter))}" maxlength="40"
+      ${need ? '' : 'disabled'} placeholder="${need ? 'innings, e.g. T6' : 'no inning'}"
+      title="${innSug ? 'Suggested from the log - press Enter to accept' : 'Inning of each change: T# top / B# bottom'}" onfocus="this.select()" oninput="onInnInput(this)" onblur="tidyInn(this)" onkeydown="onPosKey(event)">
+    <span class="decoded${prob ? ' bad' : ''}" id="dec-${k}">${esc(prob || decode(p))}</span>`;
+}
+
+function playerAt(el) {
+  const t = STATE.teams[el.dataset.side], i = +el.dataset.i, j = +el.dataset.j;
+  return i < 0 ? t.unplaced[j] : t.slots[i][j];
+}
+const isStarter = el => +el.dataset.i >= 0 && +el.dataset.j === 0;
+
+// Typing updates the data and the neighbouring boxes in place; re-rendering would steal focus.
+function refreshRow(el, p, starter) {
+  const k = rowKey(el), prob = fieldProblem(p, starter, el.dataset.side), need = needCount(p, starter);
+  const pos = document.getElementById('pos-' + k), inn = document.getElementById('inn-' + k), dec = document.getElementById('dec-' + k);
+  pos.classList.toggle('bad', !p.pos);
+  inn.disabled = !need;
+  inn.placeholder = need ? 'innings, e.g. T6' : 'no inning';
+  inn.classList.toggle('bad', !!(prob && p.pos));
+  inn.classList.toggle('suggested', !!(p.sug && p.sug.some(Boolean)));
+  dec.className = 'decoded' + (prob ? ' bad' : '');
+  dec.textContent = prob || decode(p);
+  scheduleCheck();
+}
+function onPosInput(el) {
+  const clean = cleanPos(el.value);
+  if (clean !== el.value) el.value = clean;
+  const p = playerAt(el), starter = isStarter(el);
+  p.pos = clean; p.source = 'saved';
+  el.classList.remove('suggested');
+  applySuggestions(p, starter);
+  document.getElementById('inn-' + rowKey(el)).value = innText(p, starter);
+  refreshRow(el, p, starter);
+}
+function onInnInput(el) {
+  const clean = el.value.toUpperCase().replace(/[^TB0-9\s-]/g, '');
+  if (clean !== el.value) el.value = clean;
+  const p = playerAt(el), starter = isStarter(el), toks = innTokens(clean);
+  const start = stepStart(starter);
+  for (let k = 0; k < needCount(p, starter); k++) { p.inn[start + k] = toks[k] || ''; p.sug[start + k] = false; }
+  el.classList.remove('suggested');
+  refreshRow(el, p, starter);
+}
+function tidyInn(el) { const p = playerAt(el); el.value = innText(p, isStarter(el)); }
+
+// Enter always goes to the next player's position box (Shift+Enter: the previous one); Tab reaches the innings box.
+function onPosKey(e) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const el = e.target, inInn = el.classList.contains('inn');
+  if (inInn) tidyInn(el);
+  const boxes = [...document.querySelectorAll('input.pos')];
+  const cur = boxes.indexOf(inInn ? document.getElementById('pos-' + rowKey(el)) : el);
+  const next = e.shiftKey ? boxes[cur - 1] : boxes[cur + 1];
+  if (next) next.focus(); else $('savebtn').focus();
+}
+
+// ---------- checks (the rules live on the server) ----------
+function payloadOf() {
+  const slim = p => ({id: p.id, name: p.name, pos: p.pos, inn: p.inn});
+  const teams = {};
+  for (const side of ['away', 'home']) {
+    const t = STATE.teams[side];
+    teams[side] = {team: t.team, slots: t.slots.map(sl => sl.map(slim)), unplaced: t.unplaced.map(slim)};
+  }
+  return {league: STATE.league, season: STATE.season, session: STATE.session, game_id: STATE.game_id, irregular: !!STATE.irregular, teams};
+}
+function scheduleCheck(delay = 250) { clearTimeout(checkTimer); checkTimer = setTimeout(runCheck, delay); }
+async function runCheck() {
+  if (!STATE) return;
+  try { CHECK = await api('/api/check', payloadOf()); } catch (e) { CHECK = {errors: [e.message], warnings: []}; }
+  renderChecks();
+}
+function renderChecks() {
+  const el = $('checks'); if (!el) return;
+  const {errors, warnings} = CHECK;
+  el.className = errors.length ? 'hasErr' : '';
+  el.innerHTML = (errors.length ? errors.map(e => `<div class="warn">✕ ${esc(e)}</div>`).join('') : '<div class="okmsg">✓ Lineups pass every rule.</div>')
+    + warnings.map(w => `<div class="amber">⚠ ${esc(w)}</div>`).join('');
+  const b = $('savebtn'), b2 = $('savebtn2');
+  if (b) {
+    b.disabled = b2.disabled = errors.length > 0;
+    b.textContent = errors.length ? `Save & next (${errors.length} problem${errors.length > 1 ? 's' : ''})` : 'Save & next to-do';
+  }
+  refreshDupWarnings();
+}
+
+// ---------- render ----------
+function render() {
+  const s = STATE;
+  for (const side of ['away', 'home']) s.teams[side].slots.forEach(sl => sl.forEach((p, j) => applySuggestions(p, j === 0)));
+  s.teams.away.unplaced.concat(s.teams.home.unplaced).forEach(p => applySuggestions(p, false));
+  const keepOpen = [...document.querySelectorAll('details.seq')].map(d => d.open);
+  let html = `<div id="game-head"><h2>${s.teams.away.team} @ ${s.teams.home.team}</h2>
+    <span class="muted">${s.season} · Session ${s.session} · Game ${s.game_id} · ${s.away_runs}–${s.home_runs} · ${s.saved ? 'saved' : 'not saved yet'}</span>
+    ${s.thread ? `<a class="thread" href="${esc(s.thread.url)}" target="_blank" rel="noopener noreferrer">Reddit thread ↗</a>` : '<span class="nothread">no Reddit link in the sheet for this game</span>'}
+    ${s.thread && s.thread.notes ? `<span class="threadnote" title="Note from the links sheet">${esc(s.thread.notes)}</span>` : ''}</div>
+    ${(s.sheet_warnings || []).map(w => `<div class="warn">⚠ ${esc(w)}</div>`).join('')}
+    <div class="legend"><b>Positions box:</b> D (or 0) DH · 1 P · 2 C · 3 1B · 4 2B · 5 3B · 6 SS · 7 LF · 8 CF · 9 RF · H pinch hitter · R pinch runner - one character per position held, in order (<code>H47</code> = PH, then 2B, then LF).
+      <br><b>Innings box:</b> the half-inning each position began, T# (top) or B# (bottom), in the same order (<code>T6 B6 T8</code>). A starter's first position takes no inning, so a starter who never moves has nothing to enter.
+      A pinch hitter or runner enters while his team is batting (away: T, home: B); a fielding position starts while his team is in the field.
+      Suggested from the log: a pinch hitter's first plate appearance, a pinch runner's first steal attempt, then the next half-inning for the following position (a DH starts with the next plate appearance).
+      Enter = next player's position box (Shift+Enter = previous), Tab = the innings box. <span class="sw"></span>= suggested, Enter accepts.</div>
+    <div id="checks"></div>
+    <div class="teams">`;
+  for (const side of ['away', 'home']) html += teamHtml(side);
+  html += `</div><div class="actions"><button class="primary" id="savebtn" onclick="save(true)">Save & next to-do</button>
+    <button id="savebtn2" onclick="save(false)">Save</button>
+    <label title="Waives the start and defensive-coverage rules and the re-entry rule; saved with the game"><input type="checkbox" ${s.irregular ? 'checked' : ''} onchange="STATE.irregular=this.checked;scheduleCheck(0)"> Override - allow irregular lineups (manual umpiring, re-entries): waives the start, defensive-coverage and re-entry rules</label>
+    <span id="status"></span></div>`;
+  $('detail').innerHTML = html;
+  document.querySelectorAll('details.seq').forEach((d, k) => { if (keepOpen[k]) d.open = true; });
+  renderChecks();
+}
+
+function dupWarnings(t) {
+  const seen = {}, out = [];
+  t.slots.forEach((slot, i) => { const c = slot[0] && slot[0].pos[0]; if (c && c in POS_NAMES && !'HR'.includes(c)) (seen[c] = seen[c] || []).push(i + 1); });
+  for (const [c, slots] of Object.entries(seen)) if (slots.length > 1) out.push(`Starting lineup has ${POS_NAMES[c]} in slots ${slots.join(' and ')}`);
+  return out;
+}
+function refreshDupWarnings() {
+  for (const side of ['away', 'home']) {
+    const el = $('dups-' + side);
+    if (el) el.innerHTML = dupWarnings(STATE.teams[side]).map(w => `<div class="warn">⚠ ${w}</div>`).join('');
+  }
+}
+
+function slotSelect(side, i, j) {
+  return `<select class="slotsel" title="Move to another batting slot" onchange="moveToSlot('${side}',${i},${j},+this.value)">
+    ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<option value="${n}" ${n === i + 1 ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+}
+
+const seenText = p => p.seen ? `log ${p.seen[0]}${p.seen[0] === p.seen[1] ? '' : '–' + p.seen[1]}` : 'not in log';
+
+function teamHtml(side) {
+  const t = STATE.teams[side];
+  let h = `<div class="team"><h3>${t.team} <span class="muted">(${side})</span></h3>`;
+  t.warnings.forEach(w => h += `<div class="warn">⚠ ${esc(w)}</div>`);
+  h += `<div id="dups-${side}">${dupWarnings(t).map(w => `<div class="warn">⚠ ${w}</div>`).join('')}</div>`;
+  h += sequenceHtml(side);
+  t.slots.forEach((slot, i) => {
+    h += `<div class="slot"><div class="num">${i + 1}</div><div class="plist">`;
+    slot.forEach((p, j) => {
+      h += `<div class="p ${j ? 'sub' : ''}"><span class="name" title="${esc(p.name)}">${esc(p.name)}</span>
+        ${isRe(slot, j) ? '<span class="badge sheet" title="Second (or later) time in the game for this player">re-entry</span>' : p.pa ? '' : '<span class="badge nopa">no PA</span>'}${p.note ? `<span class="note" title="Note from the game-played sheet">${esc(p.note)}</span>` : ''}
+        <span class="seen">${seenText(p)}</span>
+        ${rowInputs(side, i, j, p, j === 0)}
+        <button class="tiny" title="Move up in this slot" onclick="moveWithin('${side}',${i},${j},-1)">↑</button><button class="tiny" title="Move down in this slot" onclick="moveWithin('${side}',${i},${j},1)">↓</button>
+        ${slotSelect(side, i, j)}<button class="tiny" title="${isRe(slot, j) ? 'Delete this re-entry' : 'Take out of the lineup'}" onclick="unplace('${side}',${i},${j})">✕</button></div>`;
+    });
+    if (!slot.length) h += '<span class="muted">empty - place a player here</span>';
+    h += '</div></div>';
+  });
+  if (t.unplaced.length) {
+    h += `<div class="box"><h4>Not in the batting order yet - choose a slot</h4>`;
+    t.unplaced.forEach((p, k) => {
+      h += `<div class="p"><span class="name">${esc(p.name)}</span>${p.from_sheet ? '<span class="badge sheet" title="Listed on the game-played sheet">sheet</span>' : ''}${p.note ? `<span class="note">${esc(p.note)}</span>` : ''}
+        <span class="seen">${seenText(p)}</span>${rowInputs(side, -1, k, p, false)}
+        <select onchange="place('${side}',${k},this.value)"><option value="">slot…</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<option>${n}</option>`).join('')}</select>
+        <button class="tiny" title="Remove" onclick="dropUnplaced('${side}',${k})">✕</button></div>`;
+    });
+    h += '</div>';
+  }
+  h += `<div class="add"><input list="rosterlist" id="add-${side}" placeholder="Add a player not in the log (or one re-entering the game)…"><button onclick="addPlayer('${side}')">Add</button></div></div>`;
+  return h;
+}
+
+// ---------- batting sequence (ECO / manually umpired games) ----------
+function sequenceHtml(side) {
+  const t = STATE.teams[side];
+  if (!t.sequence || !t.sequence.length) return '';
+  const conf = new Set(t.conflicts), anch = t.anchors || {};
+  const hasAnch = Object.keys(anch).length > 0;
+  let h = `<details class="seq" ${conf.size || hasAnch ? 'open' : ''}><summary>Batting sequence from the log${conf.size ? ` - ${conf.size} batter(s) in more than one slot` : ''}</summary>`;
+  if (t.skip_fix && !hasAnch) {
+    const steps = t.skip_fix.steps.map(s => `a slot was skipped before PA ${s.pa}`).join(' and ');
+    h += `<div class="fixbanner">The order looks shifted: <b>${steps}</b> would put every batter in a single slot.
+      <button class="tiny" onclick="applySkipFix('${side}')">Apply</button></div>`;
+  } else if (conf.size && !hasAnch) {
+    h += `<div class="fixbanner">No single skipped slot explains this. Use the slot boxes below, or the move controls on each player.</div>`;
+  }
+  h += `<div class="muted" style="font-size:12px">Change a slot number to re-anchor the order from that plate appearance on; "skip" inserts a skipped slot before it. Re-deriving rebuilds batter placement from the log (positions and innings you typed are kept).</div>
+    <table class="seq"><tr><th>#</th><th>Inn</th><th>Batter</th><th>Slot</th><th></th></tr>`;
+  t.sequence.forEach((r, idx) => {
+    const isA = String(idx) in anch;
+    h += `<tr class="${conf.has(r.id) ? 'conf' : ''} ${isA ? 'anch' : ''}"><td>${r.n}</td><td>${r.inning}</td><td>${esc(r.name)}</td>
+      <td><input type="number" min="1" max="9" value="${r.slot + 1}" onchange="setAnchor('${side}',${idx},+this.value-1)"></td>
+      <td>${idx ? `<button class="tiny" title="Insert a skipped slot before this PA" onclick="setAnchor('${side}',${idx},${(r.slot + 1) % 9})">skip</button>` : ''}
+      ${isA ? `<button class="tiny" title="Remove this anchor" onclick="clearAnchor('${side}',${idx})">✕</button>` : ''}</td></tr>`;
+  });
+  h += `</table><div style="margin-top:6px"><button class="tiny" onclick="resetOrder('${side}')">Reset to the log's natural order</button></div></details>`;
+  return h;
+}
+
+async function rederive(side) {
+  const t = STATE.teams[side];
+  const d = await api('/api/derive', {league: STATE.league, season: STATE.season, game_id: STATE.game_id, side, anchors: t.anchors || {}});
+  const byId = {};
+  [...t.slots.flat(), ...t.unplaced].forEach(p => { byId[p.id] = byId[p.id] || p; });
+  const manual = t.slots.map(sl => sl.filter((p, j) => !p.pa || isRe(sl, j)));
+  const used = new Set();
+  t.slots = Array.from({length: 9}, (_, s) => {
+    const list = d.slots[String(s)].map(id => {
+      const base = byId[id] || {id, name: (d.sequence.find(r => r.id === id) || {}).name || `ID ${id}`, pa: true, pos: '', inn: [], source: ''};
+      const p = used.has(id) ? {...base, inn: [...(base.inn || [])]} : base;  // a conflicted batter appears twice until fixed
+      used.add(id);
+      return p;
+    });
+    return list.concat(manual[s]);
+  });
+  t.unplaced = t.unplaced.filter(p => !p.pa);
+  t.sequence = d.sequence; t.conflicts = d.conflicts;
+  render(); scheduleCheck(0);
+}
+function setAnchor(side, idx, slot) { const t = STATE.teams[side]; t.anchors = t.anchors || {}; t.anchors[idx] = ((slot % 9) + 9) % 9; t.skip_fix = null; rederive(side); }
+function clearAnchor(side, idx) { delete STATE.teams[side].anchors[idx]; rederive(side); }
+function applySkipFix(side) { const t = STATE.teams[side]; t.anchors = {...t.skip_fix.anchors}; rederive(side); }
+function resetOrder(side) {
+  if (!confirm("Rebuild this team's batting slots from the log? Slot placements you changed by hand are replaced.")) return;
+  STATE.teams[side].anchors = {}; rederive(side);
+}
+
+// ---------- manual rearranging (works for every player) ----------
+function place(side, k, slotNum) {
+  if (!slotNum) return;
+  const t = STATE.teams[side];
+  const [p] = t.unplaced.splice(k, 1);
+  const slot = t.slots[slotNum - 1];
+  if (/pinch hit for|replaced in/i.test(p.note || '')) slot.unshift(p); else slot.push(p);  // the player who was replaced was the starter
+  render(); scheduleCheck(0);
+}
+// A player who leaves and later comes back (e.g. a starter replaced and re-entered) has two entries in the same slot.
+const isRe = (slot, j) => !!slot[j].re || slot.slice(0, j).some(q => q.id === slot[j].id);
+function unplace(side, i, j) {
+  const t = STATE.teams[side];
+  const [p] = t.slots[i].splice(j, 1);
+  if (!t.slots.some(sl => sl.some(q => q.id === p.id))) t.unplaced.push(p);  // removing one of a player's several entries just deletes it
+  render(); scheduleCheck(0);
+}
+function moveToSlot(side, i, j, n) {
+  const t = STATE.teams[side];
+  if (n - 1 === i) return;
+  const [p] = t.slots[i].splice(j, 1);
+  t.slots[n - 1].push(p);
+  render(); scheduleCheck(0);
+}
+function dropUnplaced(side, k) { STATE.teams[side].unplaced.splice(k, 1); render(); scheduleCheck(0); }
+function moveWithin(side, i, j, d) {
+  const l = STATE.teams[side].slots[i];
+  if (j + d < 0 || j + d >= l.length) return;
+  [l[j], l[j + d]] = [l[j + d], l[j]];
+  render(); scheduleCheck(0);
+}
+function addPlayer(side) {
+  const m = $(`add-${side}`).value.match(/^(.*) \((\d+)\)$/);
+  if (!m) { alert('Pick a player from the suggestion list so the ID is included.'); return; }
+  const id = +m[2], t = STATE.teams[side];
+  const there = STATE.teams[side].slots.flat().concat(t.unplaced).find(p => p.id === id);  // already in the lineup: a re-entry
+  if (there && t.unplaced.some(p => p.id === id)) { alert('That player is already waiting for a slot below.'); return; }
+  const r = STATE.roster.find(x => x.id === id);
+  t.unplaced.push({id, name: m[1], pa: false, re: !!there, pos: there ? '' : r ? r.pos : '', inn: [], source: there || !r ? '' : 'primary position',
+    seen: there ? there.seen : null, note: '', pa_inn: [], steal_inn: ''});
+  render(); scheduleCheck(0);
+}
+
+// ---------- save ----------
+async function save(advance) {
+  const res = await api('/api/save', payloadOf());
+  const st = $('status');
+  if (!res.ok) { st.className = 'err'; st.textContent = res.errors.join('\n'); return; }
+  const gid = CUR;
+  await loadGamesQuiet();
+  if (advance) {
+    const todo = g => g.status === 'unsaved' || g.status === 'review';
+    const next = GAMES.find(g => todo(g) && g.game_id > gid) || GAMES.find(todo);
+    if (next) return openGame(next.game_id);
+  }
+  STATE.saved = true; renderGames(); render(); scheduleCheck(0);
+  $('status').className = 'ok'; $('status').textContent = 'Saved ✓';
+}
+
+async function refreshLinks() {
+  $('linkstatus').textContent = 'refreshing…';
+  const res = await api('/api/refresh_links');
+  $('linkstatus').textContent = res.error_message ? `refresh failed: ${res.error_message}` : 'sheets updated';
+  loadProblems();
+  await loadGamesQuiet();
+  if (CUR && STATE) {  // only swap in the thread info so unsaved edits to the open game survive a refresh
+    const g = await api(`/api/game?league=${$('league').value}&season=${$('season').value}&game_id=${CUR}`);
+    STATE.thread = g.thread;
+    render(); scheduleCheck(0);
+  }
+}
+
+init().catch(e => { $('detail').innerHTML = `<p class="warn">${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>
