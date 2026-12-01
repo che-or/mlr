@@ -192,7 +192,7 @@ Player ID,Name,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary Posi
 2046,George Ewell,BP,,,Right,C
 2048,Puckun Huckingly,BN,,,Right,CF
 2049,Jimbob Cooter,BN,,,Right,P
-2050,"Logen ""Madis"" Woodluck",BC,,,Left,LF
+2050,Steve Shurwin,BC,,,Left,LF
 2052,Donnie Lindsanity,BP,,,Right,LF
 2053,Larry Wayne,BP,,,Right,LF
 2054,Mince Pelling,BP,,,Left,RF
@@ -233,6 +233,7 @@ Player ID,Name,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary Posi
 2126,Mike Cal,BC,,,Right,2B
 2128,Twinkie Power,BN,,,Left,C
 2129,Tim Burr,BP,BS,B,Left,P
+2133,Jaco Banaco,BC,,,Right,1B
 2136,Garrett Ipnov,BC,,,Right,RF
 2138,Golly McOxbig,BC,,,Right,3B
 2149,Ian Pritchard,BC,,,Left,CF
@@ -255,6 +256,7 @@ Player ID,Name,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary Posi
 2186,Lefty Schweez,BC,,,Left,1B
 2187,Gerrit Linguini,BP,,,Left,RF
 2188,Logen Ninefingers,BC,,,Left,RF
+2189,"Logen ""Madis"" Woodluck",BC,,,Right,DH
 2196,A. Jones,BN,BB,B,Left,2B
 2199,Schlong Schmeckle,BP,BF,B,Right,P
 2200,Julio Fernandez,BN,,,Right,LF
