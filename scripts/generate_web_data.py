@@ -1,5 +1,6 @@
 import json
 import sys
+import traceback
 import numpy as np
 import pandas as pd
 import ast
@@ -24,6 +25,7 @@ from get_single_game_stats import (
 )
 from get_single_game_achievements import get_no_hitters, get_cycles, get_triangles, get_multi_hr_games
 from get_streak_records import get_streak_records, _load_streak_cache
+from generate_box_scores import generate_box_scores
 
 # "Standard" stat columns for the vs-team breakdown, mirroring STAT_DEFINITIONS.batting['Standard Batting']
 # and pitching['Standard Pitching'] in docs/js/constants.js (minus Display Season/Team/Type columns,
@@ -493,8 +495,17 @@ def main():
     generate_brackets('milr')
     print('Playoff brackets generated.')
 
+    # Outside the per-league loop so lineup or adjustment edits are picked up for finished leagues too.
+    # Only seasons whose inputs changed are rebuilt.
+    print('Generating box scores...')
+    try:
+        generate_box_scores()
+    except Exception:
+        traceback.print_exc()
+        failed_leagues.append('box scores')
+
     if failed_leagues:
-        print(f'\nFAILED: {len(failed_leagues)} active league(s) produced no gamelog data: '
+        print(f'\nFAILED: {len(failed_leagues)} step(s) failed (active league with no gamelog data, or a failed build): '
               f'{", ".join(failed_leagues)}')
         sys.exit(1)
 

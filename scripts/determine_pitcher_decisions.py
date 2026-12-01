@@ -436,23 +436,15 @@ def _wls(df, active_season, active_session):
     return wls
 
 
-def get_pitcher_decisions(df, league, against = False):
+def get_active_session(df, league):
     '''
-    Function for getting a dataframe of pitcher decisions, formatted in the same way as stat tables for easy merging.
-        df - gamelog dataframe for a season or league
-        league - league name. Options mlr, mlr_playoff, milr, fcb, gib, eco, wbc
-        against - if True, key each decision to the opponent's team instead of the pitcher's own team
+    Function for finding the in-progress session, whose games don't get decisions yet.
+        df - gamelog dataframe for a season or seasons
+        league - league name
 
-    Outputs:
-        player_decisions - dataframe of pitcher decisions
+    Output:
+        active_season, active_session - both None if the league has no active season
     '''
-
-    win_team_col  = 'LossTeam' if against else 'WinTeam'
-    loss_team_col = 'WinTeam'  if against else 'LossTeam'
-    home_team_col = 'AwayTeam' if against else 'HomeTeam'
-    away_team_col = 'HomeTeam' if against else 'AwayTeam'
-
-    # determine active session
     seasons_df = pd.read_csv(r'../data/gamelog_links.csv') # read file containing season info
     try:
         active_season = seasons_df[(seasons_df['League'].str.upper() == league.upper()) & (seasons_df['Active'])]['Season'].iloc[0]
@@ -473,6 +465,27 @@ def get_pitcher_decisions(df, league, against = False):
             active_session = None
     else:
         active_session = None
+
+    return active_season, active_session
+
+
+def get_pitcher_decisions(df, league, against = False):
+    '''
+    Function for getting a dataframe of pitcher decisions, formatted in the same way as stat tables for easy merging.
+        df - gamelog dataframe for a season or league
+        league - league name. Options mlr, mlr_playoff, milr, fcb, gib, eco, wbc
+        against - if True, key each decision to the opponent's team instead of the pitcher's own team
+
+    Outputs:
+        player_decisions - dataframe of pitcher decisions
+    '''
+
+    win_team_col  = 'LossTeam' if against else 'WinTeam'
+    loss_team_col = 'WinTeam'  if against else 'LossTeam'
+    home_team_col = 'AwayTeam' if against else 'HomeTeam'
+    away_team_col = 'HomeTeam' if against else 'AwayTeam'
+
+    active_season, active_session = get_active_session(df, league)
 
     decisions = _wls(df, active_season, active_session) # get decisions for each game
 

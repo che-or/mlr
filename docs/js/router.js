@@ -9,6 +9,7 @@ import { populateLeaderboardStatSelect } from './views/leaderboards.js';
 import { displayPlayerPage } from './views/player.js';
 import { renderSingleGameRecords } from './views/single_game_records.js';
 import { renderStreaks } from './views/streaks.js';
+import { renderBoxScores } from './views/box_scores.js';
 
 const el = id => document.getElementById(id);
 
@@ -24,6 +25,7 @@ const views = {
     draft:             el('draft-view'),
     singleGameRecords: el('single-game-records-view'),
     streaks:           el('streaks-view'),
+    boxScores:         el('box-scores-view'),
 };
 
 const tabs = {
@@ -132,6 +134,12 @@ export function updateView() {
     if (hash.startsWith('#/streaks')) {
         show('streaks');
         renderStreaks();
+        return;
+    }
+
+    if (hash.startsWith('#/box-scores')) {
+        show('boxScores'); // direct link only while the page is in development: no nav tab
+        renderBoxScores();
         return;
     }
 
