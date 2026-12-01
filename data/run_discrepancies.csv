@@ -1,0 +1,91 @@
+﻿League,Season,Session,Game ID,Inning,Team,Sheet Rows,Runs per score columns,Runs per Run column,Runs per simulation,Likely wrong,Add Run to,Remove Run from
+milr,S5,6,64,T1,SPR,3181-3190,6,5,6,Run column,Fik Seiko (row 3182),
+milr,S5,8,88,B2,SPR,4426-4431,2,1,2,Run column,Fik Seiko (row 4428),
+milr,S5,9,99,T5,GTY,5032-5041,6,5,6,Run column,Xavier Quinn Jr. (row 5034),
+milr,S5,10,114,B4,ISO,5804-5808,1,0,1,Run column,Dirk Digglet (row 5805),
+milr,S6,10,136,B2,POR,6708-6713,2,1,2,Run column,Bobo Bones (row 6708),
+milr,S6,11,146,B5,SAR,7193-7195,0,1,0,Run column,,Burg McTurdBerg (row 7193)
+milr,S6,13,181,T1,FRG,8832-8839,3,4,3,Run column,,Homer Nocker (row 8837)
+milr,S7,4,28,B5,FAP,1359-1363,1,2,1,Run column,,Homer Nocker (row 1360)
+milr,S7,5,40,T3,SCG,1926-1930,1,2,1,Run column,,Barney Summers (row 1928)
+milr,S7,7,52,T3,TRI,2513-2517,1,2,1,Run column,,Cole Schmole (row 2515)
+milr,S7,7,55,B2,KNX,2659-2662,0,1,0,Run column,,Matthew Paul (row 2661)
+milr,S7,8,60,T4,SSC,2923-2926,0,1,0,Run column,,Dermot Mulveiny (row 2925)
+milr,S7,11,81,B5,BBC,3962-3967,2,3,2,Run column,,Mark Schihne (row 3966)
+milr,S7,11,87,T1,BBB,4219-4226,4,3,4,Run column,Larold (row 4219),
+milr,S8A,4,20,T5,CCD,1038-1047,6,5,6,Run column,Tucker Doubt (row 1038),
+milr,S10,4,16,B6,BEE,902-909,4,3,4,Run column,Paulie Wag (row 907),
+milr,S10,5,25,T3,ZAH,1357-1364,2,1,2,Run column,Ross Ewage (row 1357),
+milr_playoff,S7,2,5,T3,STK,227-231,1,0,1,Run column,WoodCutter Jones (row 227),
+mlr,S1,5,28,T6,ATL,1411-1414,1,0,1,Run column,C.J. Bastian (row 1411),
+mlr,S1,5,29,B6,WAS,1464-1467,0,1,0,Run column,,Osmosis Jones (row 1464)
+mlr,S2,1,5,T1,MTL,198-201,0,1,0,Run column,,H.B. Boink (row 198)
+mlr,S2,1,5,T3,MTL,212-214,0,2,0,Run column,,Trey Rangers (row 212); H.B. Boink (row 213)
+mlr,S2,1,5,T5,MTL,229-234,3,0,3,Run column,Charles Lindberg (row 229); Trey Rangers (row 230); Jake Blee (row 232),
+mlr,S2,4,34,B5,CLE,1712-1716,1,2,1,Run column,,G.H. Morello (row 1715)
+mlr,S2,4,43,T5,BOS,2165-2168,0,1,0,Run column,,Kyle Corbett (row 2166)
+mlr,S2,4,43,B5,SEA,2169-2180,8,7,8,Run column,S.M. Brody (row 2174),
+mlr,S2,11,118,T7,DET,6032-6036,2,1,2,Run column,Hans Ali (row 6033),
+mlr,S2,13,132,B6,ARI,6670-6671,2,1,2,Run column,Charles Magnus (row 6670),
+mlr,S2,16,165,B2,OAK,8231-8235,1,2,1,Run column,,Phoenix McDouglas (row 8235)
+mlr,S2,16,165,T3,STL,8236-8242,3,2,3,Run column,Marcus Hammond (row 8238),
+mlr,S2,18,182,B4,SFG,9101-9105,1,0,1,Run column,Ty Johnson (row 9101),
+mlr,S3,2,21,T1,MIL,940-945,2,1,2,Run column,J.J. Guemes (row 941),
+mlr,S3,4,42,B6,DET,1962-1964,1,0,1,Run column,Merodach Baladan (row 1962),
+mlr,S3,6,62,B6,ARI,2966-2971,4,2,4,Run column,Reimer Gonzalez (row 2968); Xavier Quinn Jr. (row 2969),
+mlr,S3,6,63,T6,CHC,3016-3021,1,0,1,Run column,Erin Pickles (row 3016),
+mlr,S3,8,88,B2,TOR,4244-4252,4,5,4,Run column,,Myler Kurray (row 4251)
+mlr,S3,8,92,T7,PIT,4488-4493,1,2,1,Run column,,Buckeye Logan II (row 4488)
+mlr,S3,10,118,B9,STL,5830-5831,3,2,3,Run column,Aaron Icecream (row 5830),
+mlr,S3,11,128,B6,OAK,6327-6331,2,0,2,Run column,Rich Poorman (row 6327); Richard Humongous (row 6328),
+mlr,S3,12,134,T5,DET,6616-6620,1,0,1,Run column,Kenneth Moore (row 6616),
+mlr,S3,12,140,B2,TBD,6900-6904,1,0,1,Run column,Babatunde Oladotun (row 6900),
+mlr,S3,12,144,T6,NYM,7122-7127,3,4,3,Run column,,Cannibal Johnson (row 7124)
+mlr,S3,13,147,T7,TEX,7256-7260,2,3,2,Run column,,Rabbi Chase (row 7259)
+mlr,S3,14,166,T7,CLE,8184-8187,1,2,1,Run column,,Jackson Sanchez (row 8186)
+mlr,S3,15,178,T7,COL,8769-8775,5,4,5,Run column,Gottlieb Giannopolous (row 8771),
+mlr,S6,10,138,T4,MIL,7135-7139,1,0,1,Run column,Theodore Charmsek (row 7135),
+mlr,S6,10,143,T1,BOS,7359-7366,1,0,1,Run column,Haloick Oasis (row 7359),
+mlr,S6,11,160,B3,TEX,8239-8242,0,1,0,Run column,,Tyrone Jennings (row 8241)
+mlr,S6,12,172,B4,BAL,8799-8804,1,0,1,Run column,Juni Panda (row 8799),
+mlr,S6,13,184,T6,SDP,9409-9414,1,2,1,Run column,,Cam'ron Simmons (row 9412)
+mlr,S6,13,190,T6,BAL,9697-9703,2,1,2,Run column,Jacky Wacky (row 9697),
+mlr,S6,14,200,T2,OAK,10172-10178,1,2,1,Run column,,Boots Poffenberger (row 10173)
+mlr,S6,16,227,B5,CHC,11549-11553,1,0,1,Run column,Nikola Tefla (row 11549),
+mlr,S7,1,6,B5,CHC,294-298,1,0,1,Run column,Iosef Mere (row 294),
+mlr,S7,1,10,B1,SDP,492-495,0,1,0,Run column,,Herderber Derperger III (row 493)
+mlr,S7,3,31,T5,MIA,1581-1587,1,2,1,Run column,,Joe Watson (row 1585)
+mlr,S7,3,37,B5,STL,1882-1885,0,1,0,Run column,,Cybeast Falzar (row 1883)
+mlr,S7,3,45,B4,SFG,2308-2313,1,2,1,Run column,,Skippy Gustafsson (row 2311)
+mlr,S7,4,52,T2,OAK,2620-2625,2,3,2,Run column,,Stu PunDous (row 2624)
+mlr,S7,7,105,B5,MTL,5372-5378,3,4,3,Run column,,Garfield Chubbs (row 5377)
+mlr,S7,9,127,T4,STL,6500-6505,2,1,2,Run column,Chuck Tingle (row 6501),
+mlr,S7,9,131,T1,MIN,6686-6691,2,3,2,Run column,,Francis X. Clampazzo (row 6690)
+mlr,S7,10,140,T2,CLE,7168-7174,3,4,3,Run column,,Rabbi Chase (row 7173)
+mlr,S7,10,141,B3,OAK,7226-7230,1,2,1,Run column,,Penny Pupton (row 7229)
+mlr,S7,11,154,B5,LAD,7884-7887,0,1,0,Run column,,Dutch Boggs (row 7886)
+mlr,S7,11,159,B3,TOR,8103-8106,0,1,0,Run column,,Captain Harry C Legs (row 8104)
+mlr,S7,11,159,T5,OAK,8114-8119,2,3,2,Run column,,Stumpy Malone (row 8117)
+mlr,S7,11,163,T6,CHC,8334-8338,1,0,1,Run column,Erin Pickles (row 8334),
+mlr,S7,13,188,T2,CWS,9551-9558,3,4,3,Run column,,Red Fox (row 9556)
+mlr,S7,14,200,T5,DET,10192-10195,0,1,0,Run column,,Tyler Phoenix (row 10193)
+mlr,S7,14,208,T2,SFG,10571-10576,1,0,1,Run column,Haachama (row 10571),
+mlr,S7,15,221,T1,COL,11229-11232,0,1,0,Run column,,Gottlieb Giannopolous (row 11231)
+mlr,S7,16,228,B5,COL,11594-11598,1,2,1,Run column,,Andrew REDACTED Nova (row 11597)
+mlr,S8,1,3,T3,CWS,118-122,1,0,1,Run column,Neddy Edgewise (row 118),
+mlr,S8,1,3,B3,TBR,123-130,3,1,3,Run column,Makesiondon Kelkboom (row 123); Phillip Mahooters (row 127),
+mlr,S8,5,67,T2,SDP,3412-3421,6,7,6,Run column,,Grover Grimes (row 3421)
+mlr,S8,7,91,T5,NYM,4691-4700,5,6,5,Run column,,Shorty McDougall (row 4700)
+mlr,S8,10,143,T2,OAK,7371-7381,5,6,5,Run column,,Teddy Bigstick (row 7381)
+mlr,S9,4,52,B6,SDP,2782-2788,3,2,3,Run column,Skye McDowell (row 2782),
+mlr,S9,9,129,B3,COL,6799-6808,7,8,7,Run column,,Joe Jam (row 6808)
+mlr,S10,9,128,T1,TOR,6817-6828,5,7,5,Run column,,Dick Shitfart (row 6827); Graham Grams (row 6828)
+npr,S1,1,2,T6,RGE,97-102,1,0,1,Run column,Triscutt Mesmer (row 97),
+fcb,S7,5,15,B2,UVA,491-495,0,1,1,score columns,,
+milr,S8A,3,17,T7,NXS,859-863,1,2,2,score columns,,
+mlr,S3,10,118,T7,LAD,5813-5816,1,0,0,score columns,,
+milr_playoff,S5,2,5,T6,LMN,237-242,2,1,2,code bug (gamelog is fine),,
+mlr,S5,5,73,B6,PIT,3828-3832,1,0,1,code bug (gamelog is fine),,
+mlr,S5,13,192,T6,CHC,10096-10100,1,0,1,code bug (gamelog is fine),,
+mlr,S6,1,14,B6,LAD,752-756,2,1,2,code bug (gamelog is fine),,
+mlr,S6,7,97,B4,BOS,5065-5072,1,0,1,code bug (gamelog is fine),,
