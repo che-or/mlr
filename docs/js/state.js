@@ -54,6 +54,10 @@ export const state = {
     // Lazy-loaded streak records — MLR only
     streakRecords: null,
 
+    // Lazy-loaded box scores: the index promise, and one promise per "<league>_<season>"
+    boxScoreIndex: null,
+    boxScores: {},
+
     // UI state
     currentPlayerId: null,
     lastTeamStatsUrl: '#/team-stats',

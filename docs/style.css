@@ -2275,3 +2275,124 @@ span.draft-pick-name {
     flex-direction: column;
     gap: 12px;
 }
+
+/* ── Box Scores ──────────────────────────────────────────────────────────── */
+
+.box-content {
+    background-color: var(--primary-color);
+    padding: 20px;
+    border-radius: 8px;
+}
+.box-logo { vertical-align: middle; margin-right: 5px; }
+.box-session { margin: 20px 0 8px; }
+.box-session:first-child { margin-top: 0; }
+.box-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+}
+.box-card {
+    display: block;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-color);
+    text-decoration: none;
+}
+.box-card:hover { background-color: var(--secondary-color); }
+.box-card-team { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+.box-winner { font-weight: bold; color: var(--header-color); }
+.box-ending { display: block; color: var(--accent-color); font-size: 0.85em; }
+p.box-ending { text-align: center; font-size: 1em; font-weight: bold; }
+.box-all-games { text-align: center; margin-bottom: 12px; }
+.box-all-games a, .box-content > p a { color: var(--accent-color); }
+.box-team-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+.box-button {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    text-decoration: none;
+    white-space: nowrap;
+}
+a.box-button:hover { border-color: var(--accent-color); }
+.box-disabled { opacity: 0.35; }
+.box-scoreboard { display: flex; justify-content: center; gap: 56px; margin-top: 16px; }
+.box-score-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+.box-big-logo { width: 76px; height: 76px; object-fit: contain; }
+.box-record { color: var(--subtle-text-color); }
+.box-team-name { text-align: center; margin: 16px 0 8px; }
+.box-scoreboard + .stats-table-container { margin-top: 20px; }
+.box-score-runs { font-family: 'IBM Plex Sans', sans-serif; font-size: 3.2em; font-weight: bold; line-height: 1; color: var(--header-color); }
+.box-lost .box-score-runs { color: var(--subtle-text-color); }
+.box-tabs { display: none; }
+.box-tab {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border: none;
+    border-bottom: 3px solid var(--border-color);
+    background: none;
+    color: var(--subtle-text-color);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+.box-tab.active { border-bottom-color: var(--accent-color); background-color: var(--secondary-color); color: var(--text-color); }
+.box-meta { text-align: center; color: var(--subtle-text-color); margin-top: 20px; }
+.box-line { width: auto; margin: 0 auto; }
+.box-line th, .box-line td { min-width: 18px; }
+@media (min-width: 901px) {
+    .stats-table.box-line th, .stats-table.box-line td { font-size: 1.15em; padding: 8px 11px; }
+    .box-line .box-logo { width: 24px; height: 24px; }
+}
+.box-total { font-weight: bold; }
+.box-decisions { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
+/* phones: the whole line score has to fit without scrolling, extra innings included */
+@media (max-width: 600px) {
+    .stats-table.box-line { width: 100%; }
+    .stats-table.box-line th, .stats-table.box-line td { min-width: 0; padding: 6px 1px; text-align: center; }
+    .stats-table.box-line .box-name { text-align: left; padding-left: 4px; padding-right: 3px; }
+    .box-line .box-logo { display: none; }
+    .box-decisions { font-size: 0.85em; }
+}
+.stats-table th.box-name, .stats-table td.box-name { text-align: left; }
+.box-table td.box-name { font-weight: normal; }
+.stats-table td.box-sub { padding-left: 22px; }
+.box-pos, .box-dec { color: var(--subtle-text-color); font-size: 0.9em; margin-left: 3px; }
+/* season-to-date columns, set apart from the single-game ones */
+.stats-table th.box-rate, .stats-table td.box-rate { color: var(--subtle-text-color); padding-left: 10px; }
+.box-notes { margin-top: 8px; font-size: 0.85em; line-height: 1.6; }
+.box-table tr.box-totals td, .box-table tr.box-totals td.box-name {
+    font-weight: bold;
+    color: var(--header-color);
+    background-color: var(--secondary-color);
+    border-top: 2px solid var(--accent-color);
+}
+.box-teams {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 10px;
+}
+@media (max-width: 900px) {
+    .box-teams { grid-template-columns: minmax(0, 1fr); }
+    /* one column: tabs pick which team's tables show */
+    .box-scoreboard { gap: 20px; }
+    .box-big-logo { width: 52px; height: 52px; }
+    .box-score-runs { font-size: 2.4em; }
+    .box-team-nav { gap: 5px; }
+    .box-team-nav .box-button { padding: 5px 7px; font-size: 0.8em; }
+    .box-tabs { display: flex; margin-top: 16px; }
+    .box-panels[data-show="away"] > .box-panel-home,
+    .box-panels[data-show="home"] > .box-panel-away { display: none; }
+}
