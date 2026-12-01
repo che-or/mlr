@@ -43,6 +43,7 @@
     },
     "player_default": {
         "3367": { "league": "mlr", "franchise": "WSH (S1-2)", "season": "S1" },
-        "2866": { "image": "./img/mlb_logos/Homestar.png" }
+        "2866": { "image": "./img/mlb_logos/Homestar.png" },
+        "2189": { "league": "mlr", "franchise": "TOR", "season": "S2" }
     }
 }
