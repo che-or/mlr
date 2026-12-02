@@ -400,6 +400,30 @@
   "cycles": [],
   "triangles": [
     {
+      "id": 3265,
+      "team": "CWS",
+      "opponent": "CLE",
+      "location": "Away",
+      "season": "S13",
+      "session": 6,
+      "h": 3,
+      "2b": 1,
+      "3b": 1,
+      "hr": 1
+    },
+    {
+      "id": 516,
+      "team": "MIL",
+      "opponent": "CIN",
+      "location": "Away",
+      "season": "S13",
+      "session": 6,
+      "h": 3,
+      "2b": 1,
+      "3b": 1,
+      "hr": 1
+    },
+    {
       "id": 3223,
       "team": "CHC",
       "opponent": "CIN",
