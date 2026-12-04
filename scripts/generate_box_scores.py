@@ -160,7 +160,7 @@ def _left_on_base(game):
             last = half.iloc[-1]
             runners = ['r' if last['OBC'] in on else None for on in ((1, 4, 5, 7), (2, 4, 6, 7), (3, 5, 6, 7))]
             play = _simulate_runners(runners, last['Outs'], last['Exact Result'], last['Diff'], last['Season'],
-                                     last['PA Type'], 'r')
+                                     last['PA Type'], 'r', last['Lineout Season'])
             outs = min(3, int(last['Outs']) + play['outs'])
         team = half['Batter Team'].iloc[0]
         stranded = int(completed[inning]) + int((half['PA Type'] == 0).sum()) - int(half['Run'].sum()) - outs
@@ -188,7 +188,7 @@ def _inherited_runners(df):
                         passed_on.append((key, on_base))
                 pitcher = key
             outcome = _simulate_runners(runners, play['Outs'], play['Exact Result'], play['Diff'], play['Season'],
-                                        play['PA Type'], number)
+                                        play['PA Type'], number, play['Lineout Season'])
             runners = outcome['runners']
             scored.update(outcome['runs'])
         for key, on_base in passed_on:
