@@ -458,8 +458,8 @@ Bo-Horse Jackman,168,376,Artanis Jones,37,985,K,391,B4,2,0,3,1,-0.86%,0.86%,0,0,
 Hakuna Moncada,2501,667,Assassin Xekutioner,271,555,1B,112,T5,0,0,3,1,5.36%,-5.36%,0,0,103,9,3,MIA,LAD,1B,1B,,1
 Sablo Panchez,638,168,Assassin Xekutioner,271,555,PO,387,T5,0,1,3,1,-4.68%,4.68%,0,0,103,9,3,MIA,LAD,PO,RGO,,1
 Hakuna Moncada,2501,555,Assassin Xekutioner,271,667,SB,112,T5,1,1,3,1,2.43%,-2.43%,0,0,103,9,3,MIA,LAD,Steal 2B,Steal 2B,,4
-Dirtbag Darrell,262,405,Assassin Xekutioner,271,3,RGO,402,T5,1,2,3,1,-5.82%,5.82%,0,0,103,9,3,MIA,LAD,RGO,RGO,,1
-Bench Warmer,665,566,Assassin Xekutioner,271,987,RGO,421,T5,2,2,3,1,-5.61%,5.61%,0,0,103,9,3,MIA,LAD,RGO,RGO,,1
+Dirtbag Darrell,262,405,Assassin Xekutioner,271,3,RGO,402,T5,1,2,3,1,-5.85%,5.85%,0,0,103,9,3,MIA,LAD,RGO,RGO,,1
+Bench Warmer,665,566,Assassin Xekutioner,271,987,RGO,421,T5,2,3,3,1,-5.58%,5.58%,0,0,103,9,3,MIA,LAD,RGO,RGO,,1
 Coco Watanabe,204,985,Artanis Jones,37,414,RGO,429,B5,0,0,3,1,-0.67%,0.67%,0,0,104,9,3,LAD,MIA,RGO,RGO,,1
 Hans Freii,2622,485,Artanis Jones,37,236,K,249,B5,1,0,3,1,-0.64%,0.64%,0,0,104,9,3,LAD,MIA,K,K,,1
 Brian Taylor,1838,380,Artanis Jones,37,331,2B,49,B5,2,0,3,1,0.97%,-0.97%,0,1,104,9,3,LAD,MIA,2B,2B,,1
@@ -474,8 +474,8 @@ Egor Kucherov,2342,150,Sierra Hightower,776,225,1B,75,T1,0,1,0,0,5.56%,-5.56%,0,
 Tate Spudworth IV,2496,666,Sierra Hightower,776,733,1B,67,T1,0,4,0,0,9.34%,-9.34%,0,1,106,10,3,KCR,OAK,1B,1B,,1
 Doc Crudelly,1811,411,Sierra Hightower,776,95,K,316,T1,0,7,0,0,-5.92%,5.92%,0,0,106,10,3,KCR,OAK,K,K,,1
 Sneky Snek,2638,870,Sierra Hightower,776,927,2B,57,T1,1,7,0,0,16.59%,-16.59%,2,0,106,10,3,KCR,OAK,2B,2B,,1
-Davoin Shower-Handel,1949,69,Sierra Hightower,776,308,Sac,239,T1,1,6,0,2,2.47%,-2.47%,1,0,106,10,3,KCR,OAK,FO,FO,,2
-Mattie Christewson,2598,632,Sierra Hightower,776,155,LGO,477,T1,1,2,0,3,-4.39%,4.39%,0,0,106,10,3,KCR,OAK,LGO,LGO,,1
+Davoin Shower-Handel,1949,69,Sierra Hightower,776,308,Sac,239,T1,1,6,0,2,0.70%,-0.70%,1,0,106,10,3,KCR,OAK,FO,FO,,2
+Mattie Christewson,2598,632,Sierra Hightower,776,155,LGO,477,T1,2,2,0,3,-2.62%,2.62%,0,0,106,10,3,KCR,OAK,LGO,LGO,,1
 Lloyd Gross,135,725,Dogwood Maple,2220,741,HR,16,B1,0,0,0,3,9.28%,-9.28%,1,1,107,10,3,OAK,KCR,HR,HR,,1
 "Dr. Chaos, Esq.",2495,966,Dogwood Maple,2220,971,HR,5,B1,0,0,1,3,11.35%,-11.35%,1,1,107,10,3,OAK,KCR,HR,HR,,1
 Stumpy Malone,2517,170,Dogwood Maple,2220,9,BB,161,B1,0,0,2,3,3.22%,-3.22%,0,1,107,10,3,OAK,KCR,BB,BB,,1
@@ -590,15 +590,15 @@ Picov Andropov,340,701,Dottie,770,485,Sac,216,T6,0,7,6,5,-6.80%,6.80%,1,0,127,11
 Dutch Boggs,2625,280,Dottie,770,729,DP,449,T6,1,4,6,6,-20.42%,20.42%,0,0,127,11,4,LAD,OAK,LGO,LGO,,1
 Kared Jelenik,2327,481,Assassin Xekutioner,271,1,LGO,480,B6,0,0,6,6,-5.27%,5.27%,0,0,128,11,4,OAK,LAD,LGO,LGO,,1
 Stu PunDous,2487,355,Assassin Xekutioner,271,88,K,267,B6,1,0,6,6,-5.09%,5.09%,0,0,128,11,4,OAK,LAD,K,K,,1
-Calvin Guerensk,1729,349,Assassin Xekutioner,271,899,LGO,450,B6,2,0,6,6,-18.50%,18.50%,0,0,128,11,4,OAK,LAD,LGO,LGO,,1
-Tuck,163,617,Dottie,770,620,HR,3,T7,0,2,6,6,28.29%,-28.29%,2,1,129,11,4,LAD,OAK,HR,HR,,1
-Jimmy Payne,2780,580,Dottie,770,18,LGO,438,T7,0,0,6,8,-0.82%,0.82%,0,0,129,11,4,LAD,OAK,LGO,LGO,,1
-Jocko Jones,295,303,Dottie,770,297,HR,6,T7,1,0,6,8,5.00%,-5.00%,1,1,129,11,4,LAD,OAK,HR,HR,,1
-Robert Glasses,2664,685,Dottie,770,277,RGO,408,T7,1,0,6,9,-0.37%,0.37%,0,0,129,11,4,LAD,OAK,RGO,RGO,,1
-Geno Scaramucci,165,666,Dottie,770,14,PO,348,T7,2,0,6,9,-6.78%,6.78%,0,0,129,11,4,LAD,OAK,PO,PO,,1
-Queue Jay,272,120,Assassin Xekutioner,271,601,LGO,481,B7,0,2,6,9,-4.70%,4.70%,0,0,130,11,4,OAK,LAD,LGO,LGO,,1
-Teddy Bigstick,2722,998,Assassin Xekutioner,271,1,HR,3,B7,1,2,6,9,7.82%,-7.82%,2,1,130,11,4,OAK,LAD,HR,HR,,1
-Stumpy Malone,2517,919,Assassin Xekutioner,271,512,RGO,407,B7,1,0,8,9,-7.59%,7.59%,0,0,130,11,4,OAK,LAD,RGO,RGO,,1
-Pork Torkleton,1699,666,Assassin Xekutioner,271,583,1B,83,B7,2,0,8,9,7.10%,-7.10%,0,0,130,11,4,OAK,LAD,1B,1B,,1
-Lloyd Gross,135,617,Assassin Xekutioner,271,777,BB,160,B7,2,1,8,9,7.79%,-7.79%,0,0,130,11,4,OAK,LAD,BB,BB,,1
-Raylees D. Kraken,2225,2,Assassin Xekutioner,271,179,FO,177,B7,2,4,8,9,-21.71%,21.71%,0,0,130,11,4,OAK,LAD,FO,FO,,1
+Calvin Guerensk,1729,349,Assassin Xekutioner,271,899,LGO,450,B6,2,0,6,6,-5.11%,5.11%,0,0,128,11,4,OAK,LAD,LGO,LGO,,1
+Tuck,163,617,Dottie,770,620,HR,3,T7,0,2,6,6,29.92%,-29.92%,2,1,129,11,4,LAD,OAK,HR,HR,,1
+Jimmy Payne,2780,580,Dottie,770,18,LGO,438,T7,0,0,6,8,-2.00%,2.00%,0,0,129,11,4,LAD,OAK,LGO,LGO,,1
+Jocko Jones,295,303,Dottie,770,297,HR,6,T7,1,0,6,8,10.79%,-10.79%,1,1,129,11,4,LAD,OAK,HR,HR,,1
+Robert Glasses,2664,685,Dottie,770,277,RGO,408,T7,1,0,6,9,-0.98%,0.98%,0,0,129,11,4,LAD,OAK,RGO,RGO,,1
+Geno Scaramucci,165,666,Dottie,770,14,PO,348,T7,2,0,6,9,-0.95%,0.95%,0,0,129,11,4,LAD,OAK,PO,PO,,1
+Queue Jay,272,120,Assassin Xekutioner,271,601,LGO,481,B7,0,2,6,9,-5.79%,5.79%,0,0,130,11,4,OAK,LAD,LGO,LGO,,1
+Teddy Bigstick,2722,998,Assassin Xekutioner,271,1,HR,3,B7,1,2,6,9,8.41%,-8.41%,2,1,130,11,4,OAK,LAD,HR,HR,,1
+Stumpy Malone,2517,919,Assassin Xekutioner,271,512,RGO,407,B7,1,0,8,9,-8.10%,8.10%,0,0,130,11,4,OAK,LAD,RGO,RGO,,1
+Pork Torkleton,1699,666,Assassin Xekutioner,271,583,1B,83,B7,2,0,8,9,7.21%,-7.21%,0,0,130,11,4,OAK,LAD,1B,1B,,1
+Lloyd Gross,135,617,Assassin Xekutioner,271,777,BB,160,B7,2,1,8,9,8.67%,-8.67%,0,0,130,11,4,OAK,LAD,BB,BB,,1
+Raylees D. Kraken,2225,2,Assassin Xekutioner,271,179,FO,177,B7,2,4,8,9,-23.62%,23.62%,0,0,130,11,4,OAK,LAD,FO,FO,,1

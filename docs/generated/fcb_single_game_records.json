@@ -93,17 +93,16 @@
         }
       },
       "GIDP": {
-        "record": 2,
-        "holders": [
-          {
-            "id": 2542,
-            "season": "S7",
-            "session": 2,
-            "team": "UVA",
-            "location": "Away",
-            "opponent": "MICH"
-          }
-        ]
+        "record": 1,
+        "tie_count": 180,
+        "most_recent": {
+          "id": 3426,
+          "season": "S13",
+          "session": 6,
+          "team": "KSU",
+          "location": "Home",
+          "opponent": "PSU"
+        }
       },
       "H": {
         "record": 4,
@@ -725,7 +724,7 @@
         ]
       },
       "WPA": {
-        "record": 1.4128,
+        "record": 1.2983,
         "holders": [
           {
             "id": 2245,
@@ -2013,7 +2012,7 @@
         ]
       },
       "WAR": {
-        "record": 0.7828282028392893,
+        "record": 0.7863481584933915,
         "holders": [
           {
             "away": "MCH",

@@ -1,13 +1,15 @@
 import pandas as pd
 from simulate_inning import _simulate_inning
 
-def _calculate_re_matrix(gamelog_df, season):
+def _calculate_re_matrix(gamelog_df, season, lineout_season = 9):
     '''
     This function calculates the run expectancy matrix for a season gamelog and saves it to a .csv
         gamelog_df - dataframe containing a season gamelog
+        lineout_season - first season of this league that uses lineout logic (10 for FCB, 9 otherwise)
     '''
 
     gamelog_df['Season'] = season
+    gamelog_df['Lineout Season'] = lineout_season
     
     all_plays = []
     for inning, inning_df in gamelog_df.groupby('Inning ID'): # iterate through innings, determining the number of runs scored after each play
