@@ -114,7 +114,8 @@ def main():
     we_matrix = _load_we_matrix(args.we_matrix)
 
     blanks_before = df['Batter WPA'].isna().sum()
-    result = _calculate_wpa(df.copy(), we_matrix, mode = args.mode, regulation_innings = args.regulation_innings, season = season, confirmed_tie_games = confirmed_tie_games)
+    result = _calculate_wpa(df.copy(), we_matrix, mode = args.mode, regulation_innings = args.regulation_innings, season = season, confirmed_tie_games = confirmed_tie_games,
+                            lineout_season = 10 if args.league.lower() == 'fcb' else 9)
 
     assert list(result.columns[:len(original_columns)]) == original_columns, 'Output column order does not match input'
 

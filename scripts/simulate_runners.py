@@ -1,4 +1,4 @@
-def _simulate_runners(runners_before_play, current_outs, result, diff, season, pa_type, current_hitter_id):
+def _simulate_runners(runners_before_play, current_outs, result, diff, season, pa_type, current_hitter_id, lineout_season = 9):
     '''
     Function for simulating a play and tracking runners, runs, and outs.
         runners_before_play - list of player IDs for runners on [1st, 2nd, 3rd]
@@ -8,6 +8,8 @@ def _simulate_runners(runners_before_play, current_outs, result, diff, season, p
         season - season number. Necessary for determining if lineout logic should be applied
         pa_type - value representing type of swing. Necessary for determining if infield in logic should be applied
         current_hitter_id - player ID of current hitter
+        lineout_season - first season (of the league being simulated) that uses lineout logic. Most leagues start at S9, but FCB
+            plays by the previous MLR season's rules, so its lineout logic starts at S10. Gamelogs carry this in the 'Lineout Season' column.
 
         !IMPORTANT! This function can also track pitcher responsibility by using responsible pitcher ID in place of the IDs in runners_before_play and current_hitter_id
 
@@ -285,7 +287,7 @@ def _simulate_runners(runners_before_play, current_outs, result, diff, season, p
                         runners_after_play = [None, None, None] # bases are cleared
             elif runners_before_play[2] and runners_before_play[1]:
                 #second and third
-                if diff >= 496 and season >= 9: # lineout logic
+                if diff >= 496 and season >= lineout_season: # lineout logic
                     outs_this_play = 2 # double play - batter out, runner on second doubled off, runner on third stays
                     if current_outs == 0: # inning continues
                         runners_after_play = [None, None, runners_before_play[2]]
@@ -297,7 +299,7 @@ def _simulate_runners(runners_before_play, current_outs, result, diff, season, p
                     runners_after_play = [None, runners_before_play[1], None] # batter is out, runner on second stays
             elif runners_before_play[2] and runners_before_play[0]:
                 # first and third
-                if diff >= 496 and season >= 9: # lineout logic
+                if diff >= 496 and season >= lineout_season: # lineout logic
                     outs_this_play = 2 # double play - batter out, runner on second doubled off, runner on third stays
                     if current_outs == 0: # inning continues
                         runners_after_play = [None, None, runners_before_play[2]]
@@ -312,7 +314,7 @@ def _simulate_runners(runners_before_play, current_outs, result, diff, season, p
                         runners_after_play = [None, None, None] # bases are cleared
             elif runners_before_play[2]:
                 # runner on third
-                if diff >= 496 and season >= 9: # lineout logic
+                if diff >= 496 and season >= lineout_season: # lineout logic
                     outs_this_play = 2 # double play - batter out, runner on third doubled off
                     if current_outs == 0: # inning continues
                         runners_after_play = [None, None, None] # bases now empty
@@ -335,7 +337,7 @@ def _simulate_runners(runners_before_play, current_outs, result, diff, season, p
                         runners_after_play = [None, None, None] # bases are cleared
             elif runners_before_play[1]:
                 # runner on second
-                if diff >= 496 and season >= 9: # lineout logic
+                if diff >= 496 and season >= lineout_season: # lineout logic
                     outs_this_play = 2 # double play - batter out, runner on second doubled off
                     if current_outs == 0: # inning continues
                         runners_after_play = [None, None, None] # bases now empty

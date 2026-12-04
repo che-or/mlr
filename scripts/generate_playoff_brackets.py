@@ -28,7 +28,7 @@ def _final_score(game_df):
 
     result = _simulate_runners(
         runners, fp['Outs'], fp['Exact Result'],
-        fp['Diff'], fp['Season'], fp['PA Type'], 'i'
+        fp['Diff'], fp['Season'], fp['PA Type'], 'i', fp['Lineout Season']
     )
     runs = len(result['runs'])
     home = int(fp['Home Score'])
