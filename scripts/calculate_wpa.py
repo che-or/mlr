@@ -1,6 +1,5 @@
 import pandas as pd
 from we_matrix import _we_lookup
-from extra_inning_we import _load_run_dist, _build_ghost_tables, _ghost_lookup
 from simulate_runners import _simulate_runners
 
 EXCLUDED_PA_TYPES = [0, 15] # Manfred runners and trailing runners on multisteals get no WPA
@@ -56,7 +55,7 @@ def _format_wpa(value):
     return f'{value * 100:.2f}%'
 
 
-def _calculate_wpa(gamelog_df, we_matrix, mode = 'fill_blanks', regulation_innings = 6, season = None, confirmed_tie_games = None, lineout_season = 9, ghost_top = None):
+def _calculate_wpa(gamelog_df, we_matrix, mode = 'fill_blanks', regulation_innings = 6, season = None, confirmed_tie_games = None):
     '''
     Function for calculating Batter WPA / Pitcher WPA for a raw gamelog using a Win Expectancy matrix.
     Operates directly on the raw (non-expanded) gamelog: PA Type 0 (Manfred runners) and 15
@@ -81,10 +80,6 @@ def _calculate_wpa(gamelog_df, we_matrix, mode = 'fill_blanks', regulation_innin
             N + (6 - regulation_innings). For a standard 6-inning league this offset is 0.
         season - season number for this gamelog (needed by simulate_runners.py for season-specific
             play logic). Only required if the file has a game that was called early.
-        lineout_season - first season using lineout logic when simulating a called-early game's last play (10 for FCB, 9 otherwise)
-        ghost_top - win probability tables for extra-inning halves that start with automatic runners, from
-            extra_inning_we._build_ghost_tables (built from the saved simulated run distribution if not given). The
-            regular matrix overstates the away team there because it ignores the home team's own automatic runners.
         confirmed_tie_games - set/list of Game IDs known to have genuinely ended in a permanent tie
             (not just cut off mid-game). A tied final score can't be told apart from an in-progress
             data gap by the data alone, so this must be supplied explicitly. A confirmed tie gets
@@ -120,28 +115,6 @@ def _calculate_wpa(gamelog_df, we_matrix, mode = 'fill_blanks', regulation_innin
     game_ids = gamelog_df['Game ID'].tolist()
     original_batter_wpa = gamelog_df['Batter WPA'].tolist()
 
-    if ghost_top is None:
-        ghost_top = _build_ghost_tables(_load_run_dist())
-
-    # a top half of an extra inning is a 'ghost half' if it started with a runner already on base
-    ghost_half = [0] * n_rows # starting OBC of the ghost half, 0 if not one
-    first_obc = {}
-    for j in range(n_rows):
-        key = (game_ids[j], top_bots[j], inning_nums[j])
-        if key not in first_obc and outs[j] == 0:
-            first_obc[key] = obcs[j]
-    for j in range(n_rows):
-        if inning_nums[j] > regulation_innings and first_obc.get((game_ids[j], top_bots[j], inning_nums[j]), 0) > 0:
-            ghost_half[j] = first_obc[(game_ids[j], top_bots[j], inning_nums[j])]
-
-    def lookup(j, inning, top_bot, obc, out, diff):
-        if ghost_half[j]:
-            start_obc = ghost_half[j] if top_bot == 1 else 0
-            if top_bot == 1 and start_obc not in ghost_top['top']:
-                start_obc = 2
-            return _ghost_lookup(ghost_top, top_bot, start_obc, obc, out, diff), False
-        return _we_lookup(we_matrix, inning + we_inning_offset, top_bot, obc, out, diff)
-
     batter_wpa_out = []
     pitcher_wpa_out = []
     notes_out = []
@@ -165,7 +138,7 @@ def _calculate_wpa(gamelog_df, we_matrix, mode = 'fill_blanks', regulation_innin
             continue
 
         diff_before = (away_scores[i] - home_scores[i]) if top_bot == 1 else (home_scores[i] - away_scores[i])
-        wp_before, clamped_before = lookup(i, inning_num, top_bot, obcs[i], outs[i], diff_before)
+        wp_before, clamped_before = _we_lookup(we_matrix, inning_num + we_inning_offset, top_bot, obcs[i], outs[i], diff_before)
 
         is_terminal = (i == n_rows - 1) or (game_ids[i + 1] != game_ids[i])
         clamped_after = False
@@ -203,7 +176,7 @@ def _calculate_wpa(gamelog_df, we_matrix, mode = 'fill_blanks', regulation_innin
                     raise ValueError('season is required to compute WPA for a game that was called early')
 
                 runners_before = _obc_to_runners(obcs[i])
-                play_outcome = _simulate_runners(runners_before, outs[i], exact_results[i], mechanic_diffs[i], season, pa_type, 'hitter', lineout_season)
+                play_outcome = _simulate_runners(runners_before, outs[i], exact_results[i], mechanic_diffs[i], season, pa_type, 'hitter')
                 outs_after_play = outs[i] + play_outcome['outs']
                 diff_after_play = diff_before + len(play_outcome['runs'])
 
@@ -251,12 +224,12 @@ def _calculate_wpa(gamelog_df, we_matrix, mode = 'fill_blanks', regulation_innin
             # games have a data-entry glitch where Inning ID increments mid-half-inning without
             # the actual Inning changing, which would otherwise be misread as a half-inning flip.
             next_diff = (away_scores[i + 1] - home_scores[i + 1]) if top_bot == 1 else (home_scores[i + 1] - away_scores[i + 1])
-            wp_after, clamped_after = lookup(i + 1, inning_num, top_bot, obcs[i + 1], outs[i + 1], next_diff)
+            wp_after, clamped_after = _we_lookup(we_matrix, inning_num + we_inning_offset, top_bot, obcs[i + 1], outs[i + 1], next_diff)
         else:
             # half-inning just ended; next row's leadoff state is for the OTHER team batting
             next_top_bot, next_inning_num = _parse_inning(gamelog_df['Inning'].iloc[i + 1])
             next_diff = (away_scores[i + 1] - home_scores[i + 1]) if next_top_bot == 1 else (home_scores[i + 1] - away_scores[i + 1])
-            wp_next_team, clamped_after = lookup(i + 1, next_inning_num, next_top_bot, obcs[i + 1], outs[i + 1], next_diff)
+            wp_next_team, clamped_after = _we_lookup(we_matrix, next_inning_num + we_inning_offset, next_top_bot, obcs[i + 1], outs[i + 1], next_diff)
             wp_after = 1 - wp_next_team
 
         batter_wpa = wp_after - wp_before
