@@ -2317,6 +2317,9 @@ p.box-ending { text-align: center; font-size: 1em; font-weight: bold; }
     white-space: nowrap;
 }
 a.box-button:hover { border-color: var(--accent-color); }
+/* team names, logos and abbreviations link to the team's page without changing how they look */
+.box-team-link { color: inherit; text-decoration: none; }
+.box-team-link:hover { text-decoration: underline; }
 .box-disabled { opacity: 0.35; }
 .box-scoreboard { display: flex; justify-content: center; gap: 56px; margin-top: 16px; }
 .box-score-side {
@@ -2327,6 +2330,8 @@ a.box-button:hover { border-color: var(--accent-color); }
     text-align: center;
 }
 .box-big-logo { width: 76px; height: 76px; object-fit: contain; }
+/* the team's abbreviation where it has no logo, so the score still says whose it is */
+.box-big-name { display: flex; align-items: center; justify-content: center; min-width: 76px; height: 76px; font-size: 1.6em; font-weight: bold; color: var(--header-color); }
 .box-record { color: var(--subtle-text-color); }
 .box-team-name { text-align: center; margin: 16px 0 8px; }
 .box-scoreboard + .stats-table-container { margin-top: 20px; }
@@ -2372,6 +2377,9 @@ a.box-button:hover { border-color: var(--accent-color); }
 /* season-to-date columns, set apart from the single-game ones */
 .stats-table th.box-rate, .stats-table td.box-rate { color: var(--subtle-text-color); padding-left: 10px; }
 .box-notes { margin-top: 8px; font-size: 0.85em; line-height: 1.6; }
+/* substitution notes: dimmer, and set apart from the game stat notes below them */
+.box-subnotes { margin-bottom: 12px; color: var(--subtle-text-color); }
+.box-subnotes a { color: inherit; }
 .box-table tr.box-totals td, .box-table tr.box-totals td.box-name {
     font-weight: bold;
     color: var(--header-color);
@@ -2389,6 +2397,7 @@ a.box-button:hover { border-color: var(--accent-color); }
     /* one column: tabs pick which team's tables show */
     .box-scoreboard { gap: 20px; }
     .box-big-logo { width: 52px; height: 52px; }
+    .box-big-name { min-width: 52px; height: 52px; font-size: 1.2em; }
     .box-score-runs { font-size: 2.4em; }
     .box-team-nav { gap: 5px; }
     .box-team-nav .box-button { padding: 5px 7px; font-size: 0.8em; }
