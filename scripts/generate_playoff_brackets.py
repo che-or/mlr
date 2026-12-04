@@ -63,6 +63,7 @@ def _process_season(season_key, meta, league_prefix):
     df = pd.read_csv(gamelog_path)
     df['Season'] = _season_num(season_key)
     df['Exact Result'] = df['Exact Result'].str.upper()
+    df['Lineout Season'] = 10 if league_prefix == 'fcb' else 9
 
     session_matchups = {}
     for gid in df['Game ID'].unique():

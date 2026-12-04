@@ -1075,14 +1075,14 @@
         ]
       },
       "WPA": {
-        "record": 1.1107000000000002,
+        "record": 1.1399,
         "holders": [
           {
-            "team": "LAN",
-            "season": "S3",
+            "team": "SCU",
+            "season": "S8B",
             "session": "PC",
-            "location": "Away",
-            "opponent": "CIN"
+            "location": "Home",
+            "opponent": "NUT"
           }
         ]
       }
@@ -1543,38 +1543,13 @@
       },
       "GIDP": {
         "record": 3,
-        "holders": [
-          {
-            "away": "POS",
-            "home": "BIR",
-            "season": "S9",
-            "session": "PC"
-          },
-          {
-            "away": "SSC",
-            "home": "SCG",
-            "season": "S7",
-            "session": "CS"
-          },
-          {
-            "away": "LMN",
-            "home": "WWC",
-            "season": "S5",
-            "session": "PC"
-          },
-          {
-            "away": "LMN",
-            "home": "DDD",
-            "season": "S4",
-            "session": "PC"
-          },
-          {
-            "away": "LMN",
-            "home": "EEE",
-            "season": "S4",
-            "session": "DS"
-          }
-        ]
+        "tie_count": 7,
+        "most_recent": {
+          "away": "DOG",
+          "home": "WRM",
+          "season": "S11",
+          "session": "PC"
+        }
       },
       "H": {
         "record": 26,
@@ -1743,12 +1718,12 @@
         ]
       },
       "WPA": {
-        "record": 1.7214,
+        "record": 1.7799,
         "holders": [
           {
-            "away": "LAN",
-            "home": "CIN",
-            "season": "S3",
+            "away": "NUT",
+            "home": "SCU",
+            "season": "S8B",
             "session": "PC"
           }
         ]
@@ -1857,38 +1832,13 @@
       },
       "DP": {
         "record": 3,
-        "holders": [
-          {
-            "away": "POS",
-            "home": "BIR",
-            "season": "S9",
-            "session": "PC"
-          },
-          {
-            "away": "SSC",
-            "home": "SCG",
-            "season": "S7",
-            "session": "CS"
-          },
-          {
-            "away": "LMN",
-            "home": "WWC",
-            "season": "S5",
-            "session": "PC"
-          },
-          {
-            "away": "LMN",
-            "home": "DDD",
-            "season": "S4",
-            "session": "PC"
-          },
-          {
-            "away": "LMN",
-            "home": "EEE",
-            "season": "S4",
-            "session": "DS"
-          }
-        ]
+        "tie_count": 7,
+        "most_recent": {
+          "away": "DOG",
+          "home": "WRM",
+          "season": "S11",
+          "session": "PC"
+        }
       },
       "ER": {
         "record": 23,

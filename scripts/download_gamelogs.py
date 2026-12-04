@@ -80,14 +80,14 @@ def _download_gamelogs():
                     re_matrix = pd.read_csv(rf'../data/re_matrices/{row['League'].lower()}_re_matrix_S{row['Season']}.csv')
                 except: # calculate re matrix
                     print(f'Calculating RE matrix for {row['League']} S{row['Season']}...')
-                    re_matrix = _calculate_re_matrix(df, season)
+                    re_matrix = _calculate_re_matrix(df, season, 10 if row['League'].lower() == 'fcb' else 9)
                     re_matrix.to_csv(rf'../data/re_matrices/{row['League'].lower()}_re_matrix_S{row['Season']}.csv')
             except: # download missing gamelogs and calculate re matrix
                 _download_data(row)
                 df = pd.read_csv(rf'../data/raw_gamelogs/{row['League'].lower()}_raw_gamelog_S{row['Season']}.csv')
     
                 print(f'Calculating RE matrix for {row['League']} S{row['Season']}...')
-                re_matrix = _calculate_re_matrix(df, season)
+                re_matrix = _calculate_re_matrix(df, season, 10 if row['League'].lower() == 'fcb' else 9)
                 re_matrix.to_csv(rf'../data/re_matrices/{row['League'].lower()}_re_matrix_S{row['Season']}.csv')
 
         if active == True: # download gamelogs for active seasons and calculate re matrix
@@ -98,7 +98,7 @@ def _download_gamelogs():
                 print(f'No games logged for {row['League']} S{row['Season']}, skipping RE matrix calculation')
             else:
                 print(f'Calculating RE matrix for {row['League']} S{row['Season']}...')
-                re_matrix = _calculate_re_matrix(df, season)
+                re_matrix = _calculate_re_matrix(df, season, 10 if row['League'].lower() == 'fcb' else 9)
                 re_matrix.to_csv(rf'../data/re_matrices/{row['League'].lower()}_re_matrix_S{row['Season']}.csv')
 
         if len(df) > 0:

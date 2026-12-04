@@ -678,7 +678,7 @@
         ]
       },
       "WAR": {
-        "record": 0.5246409478329049,
+        "record": 0.5263417721007921,
         "holders": [
           {
             "id": 275,
@@ -691,7 +691,7 @@
         ]
       },
       "WPA": {
-        "record": 0.8232999999999999,
+        "record": 0.6981999999999999,
         "holders": [
           {
             "id": 275,
@@ -1001,6 +1001,13 @@
             "opponent": "ORL"
           },
           {
+            "team": "FUB",
+            "season": "S2",
+            "session": 2,
+            "location": "Home",
+            "opponent": "NOL"
+          },
+          {
             "team": "GIB",
             "season": "S2",
             "session": 2,
@@ -1060,7 +1067,7 @@
         ]
       },
       "WAR": {
-        "record": 1.0501204501422372,
+        "record": 1.0509072620810138,
         "holders": [
           {
             "team": "NOL",
@@ -1431,6 +1438,13 @@
             "opponent": "SYC"
           },
           {
+            "team": "NOL",
+            "season": "S2",
+            "session": 2,
+            "location": "Away",
+            "opponent": "FUB"
+          },
+          {
             "team": "VIP",
             "season": "S2",
             "session": 2,
@@ -1478,7 +1492,7 @@
         ]
       },
       "WAR": {
-        "record": 0.4872693029758543,
+        "record": 0.4866791940217719,
         "holders": [
           {
             "team": "SYC",
@@ -1490,7 +1504,7 @@
         ]
       },
       "WPA": {
-        "record": 1.0581,
+        "record": 0.6841,
         "holders": [
           {
             "team": "SYC",
@@ -1723,23 +1737,11 @@
         ]
       },
       "RGO": {
-        "record": 7,
+        "record": 8,
         "holders": [
-          {
-            "away": "WBK",
-            "home": "SYC",
-            "season": "S2",
-            "session": 8
-          },
           {
             "away": "NOL",
             "home": "FUB",
-            "season": "S2",
-            "session": 2
-          },
-          {
-            "away": "GIB",
-            "home": "VIP",
             "season": "S2",
             "session": 2
           }
@@ -1779,7 +1781,7 @@
         ]
       },
       "WAR": {
-        "record": 1.3090692419613998,
+        "record": 1.3103337611487194,
         "holders": [
           {
             "away": "FUB",
@@ -2036,23 +2038,11 @@
         ]
       },
       "RGO": {
-        "record": 7,
+        "record": 8,
         "holders": [
-          {
-            "away": "WBK",
-            "home": "SYC",
-            "season": "S2",
-            "session": 8
-          },
           {
             "away": "NOL",
             "home": "FUB",
-            "season": "S2",
-            "session": 2
-          },
-          {
-            "away": "GIB",
-            "home": "VIP",
             "season": "S2",
             "session": 2
           }
@@ -2081,7 +2071,7 @@
         ]
       },
       "WAR": {
-        "record": 0.8882868769101273,
+        "record": 0.8870504581491927,
         "holders": [
           {
             "away": "SYC",
@@ -2092,7 +2082,7 @@
         ]
       },
       "WPA": {
-        "record": 1.6163,
+        "record": 0.8682999999999997,
         "holders": [
           {
             "away": "SYC",

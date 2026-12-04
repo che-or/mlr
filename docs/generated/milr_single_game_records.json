@@ -259,7 +259,7 @@
         ]
       },
       "RE24": {
-        "record": 6.176341323657054,
+        "record": 6.176550123806838,
         "holders": [
           {
             "id": 2367,
@@ -347,7 +347,7 @@
         ]
       },
       "WAR": {
-        "record": 0.6302666910821275,
+        "record": 0.6302182289048843,
         "holders": [
           {
             "id": 2367,
@@ -440,6 +440,14 @@
       "BB": {
         "record": 9,
         "holders": [
+          {
+            "id": 651,
+            "season": "S6",
+            "session": 10,
+            "team": "BBB",
+            "location": "Home",
+            "opponent": "SLT"
+          },
           {
             "id": 1825,
             "season": "S6",
@@ -709,7 +717,7 @@
         ]
       },
       "WAR": {
-        "record": 0.693405372426304,
+        "record": 0.6932557217131521,
         "holders": [
           {
             "id": 2720,
@@ -722,15 +730,15 @@
         ]
       },
       "WPA": {
-        "record": 1.2220999999999995,
+        "record": 0.9546999999999999,
         "holders": [
           {
-            "id": 2478,
-            "season": "S6",
-            "session": 11,
-            "team": "BAC",
-            "location": "Home",
-            "opponent": "CWJ"
+            "id": 2474,
+            "season": "S9",
+            "session": 4,
+            "team": "ARR",
+            "location": "Away",
+            "opponent": "GOP"
           }
         ]
       }
@@ -933,7 +941,7 @@
         ]
       },
       "RBI": {
-        "record": 26,
+        "record": 25,
         "holders": [
           {
             "team": "SAR",
@@ -1054,7 +1062,7 @@
         ]
       },
       "WAR": {
-        "record": 2.4597933350613777,
+        "record": 2.4601091883064714,
         "holders": [
           {
             "team": "SAR",
@@ -1407,7 +1415,7 @@
         ]
       },
       "WAR": {
-        "record": 0.8210793336783916,
+        "record": 0.8209663897439373,
         "holders": [
           {
             "team": "WRM",
@@ -1419,14 +1427,14 @@
         ]
       },
       "WPA": {
-        "record": 1.3306,
+        "record": 1.2482999999999993,
         "holders": [
           {
-            "team": "BAC",
-            "season": "S6",
-            "session": 11,
-            "location": "Home",
-            "opponent": "CWJ"
+            "team": "WRM",
+            "season": "S11",
+            "session": 5,
+            "location": "Away",
+            "opponent": "PRP"
           }
         ]
       }
@@ -1745,7 +1753,7 @@
         ]
       },
       "WAR": {
-        "record": 2.291231872848844,
+        "record": 2.2912318728488437,
         "holders": [
           {
             "away": "POS",
@@ -1992,7 +2000,7 @@
         ]
       },
       "RE24": {
-        "record": -11.043902439024388,
+        "record": -11.025974025974026,
         "holders": [
           {
             "away": "CCF",
@@ -2078,7 +2086,7 @@
         ]
       },
       "WAR": {
-        "record": 1.3461813301959935,
+        "record": 1.3459526187287236,
         "holders": [
           {
             "away": "WRM",
@@ -2089,13 +2097,13 @@
         ]
       },
       "WPA": {
-        "record": 2.1612,
+        "record": 1.9965999999999988,
         "holders": [
           {
-            "away": "CWJ",
-            "home": "BAC",
-            "season": "S6",
-            "session": 11
+            "away": "WRM",
+            "home": "PRP",
+            "season": "S11",
+            "session": 5
           }
         ]
       }

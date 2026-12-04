@@ -94,9 +94,9 @@ Layzer Gunn,259,237,Jared Sabor VII,149,888,K,349,B5,0,0,7,0,-0.01%,0.01%,0,0,22
 Oliver Yu,286,1,Jared Sabor VII,149,389,PO,388,B5,1,0,7,0,-0.02%,0.02%,0,0,22,2,1,HKU,RGE,PO,PO,,1
 A.J. Preller,319,512,Jared Sabor VII,149,517,HR,5,B5,2,0,7,0,0.07%,-0.07%,1,1,22,2,1,HKU,RGE,HR,HR,,1
 KC Bats,287,69,Jared Sabor VII,149,391,K,322,B5,2,0,8,0,0.00%,0.00%,0,0,22,2,1,HKU,RGE,K,K,,1
-Triscutt Mesmer,39,88,Logan Anderson,236,45,2B,43,T6,0,0,8,0,0.09%,-0.09%,0,0,23,2,1,RGE,HKU,2B,2B,,1
+Triscutt Mesmer,39,88,Logan Anderson,236,45,2B,43,T6,0,0,8,0,0.09%,-0.09%,0,1,23,2,1,RGE,HKU,2B,2B,,1
 Naoki Tentacles,216,747,Logan Anderson,236,851,1B,104,T6,0,2,8,0,0.26%,-0.26%,0,0,23,2,1,RGE,HKU,1B,1B,,1
-Jeff Steelflex,268,500,Logan Anderson,236,273,Sac,227,T6,0,5,8,0,-0.29%,0.29%,0,0,23,2,1,RGE,HKU,FO,FO,,1
+Jeff Steelflex,268,500,Logan Anderson,236,273,Sac,227,T6,0,5,8,0,-0.29%,0.29%,1,0,23,2,1,RGE,HKU,FO,FO,,1
 Harry Peritestes,117,687,Logan Anderson,236,617,1B,70,T6,1,1,8,1,0.23%,-0.23%,0,0,23,2,1,RGE,HKU,1B,1B,,1
 Jared Sabor VII,149,420,Logan Anderson,236,711,K,291,T6,1,4,8,1,-0.27%,0.27%,0,0,23,2,1,RGE,HKU,K,K,,1
 Ronarudo Washi IIIIII,167,292,Logan Anderson,236,69,FO,223,T6,2,4,8,1,-0.07%,0.07%,0,0,23,2,1,RGE,HKU,FO,FO,,1
@@ -811,12 +811,12 @@ Alvin Lockheart,20,2,Zander Ackley,127,340,K,338,T6,2,4,1,1,-13.89%,13.89%,0,0,1
 Zander Ackley,127,391,Alvin Lockheart,20,500,1B,109,B6,0,0,1,1,3.24%,-3.24%,0,0,189,16,4,HSH,CHU,1B,1B,,1
 Jack Elliot,76,388,Alvin Lockheart,20,114,K,274,B6,0,1,1,1,-5.58%,5.58%,0,0,189,16,4,HSH,CHU,K,K,,1
 Zander Ackley,127,900,Alvin Lockheart,20,386,CS,486,B6,1,1,1,1,-8.02%,8.02%,0,0,189,16,4,HSH,CHU,CS 2B,CS 2B,,4
-Dart Ragusa,134,742,Alvin Lockheart,20,1000,FO,258,B6,2,0,1,1,-18.50%,18.50%,0,0,189,16,4,HSH,CHU,FO,FO,,1
-Jack Marnette,213,907,Zander Ackley,127,195,K,288,T7,0,2,1,1,-9.04%,9.04%,0,0,190,16,4,CHU,HSH,K,K,,1
-Akiyoshi Yamamoto,289,673,Zander Ackley,127,195,LGO,478,T7,1,2,1,1,-7.31%,7.31%,0,0,190,16,4,CHU,HSH,LGO,LGO,,1
-Steel Pipe Simpson,80,697,Zander Ackley,127,195,LGO,498,T7,2,2,1,1,-25.25%,25.25%,0,0,190,16,4,CHU,HSH,LGO,LGO,,1
-Syd Ryu,3,333,Alvin Lockheart,20,124,FO,209,B7,0,2,1,1,-8.43%,8.43%,0,0,191,16,4,HSH,CHU,FO,FO,,1
-Homer Pimpson,144,414,Alvin Lockheart,20,393,3B,21,B7,1,2,1,1,30.22%,-30.22%,1,0,191,16,4,HSH,CHU,3B,3B,,1
+Dart Ragusa,134,742,Alvin Lockheart,20,1000,FO,258,B6,2,0,1,1,-5.11%,5.11%,0,0,189,16,4,HSH,CHU,FO,FO,,1
+Jack Marnette,213,907,Zander Ackley,127,195,K,288,T7,0,2,1,1,-8.87%,8.87%,0,0,190,16,4,CHU,HSH,K,K,,1
+Akiyoshi Yamamoto,289,673,Zander Ackley,127,195,LGO,478,T7,1,2,1,1,-8.19%,8.19%,0,0,190,16,4,CHU,HSH,LGO,LGO,,1
+Steel Pipe Simpson,80,697,Zander Ackley,127,195,LGO,498,T7,2,2,1,1,-12.03%,12.03%,0,0,190,16,4,CHU,HSH,LGO,LGO,,1
+Syd Ryu,3,333,Alvin Lockheart,20,124,FO,209,B7,0,2,1,1,-7.95%,7.95%,0,0,191,16,4,HSH,CHU,FO,FO,,1
+Homer Pimpson,144,414,Alvin Lockheart,20,393,3B,21,B7,1,2,1,1,28.86%,-28.86%,1,0,191,16,4,HSH,CHU,3B,3B,,1
 Kevin Ariannatanabe,113,5,Alex Brown,444,845,1B,160,T1,0,0,0,0,2.91%,-2.91%,0,1,192,17,4,HKU,HIR,1B,1B,,1
 Thomas Nova,1,745,Alex Brown,444,801,1B,56,T1,0,1,0,0,5.56%,-5.56%,0,0,192,17,4,HKU,HIR,1B,1B,,1
 Kris Jaxon,152,675,Alex Brown,444,207,DP,468,T1,0,4,0,0,-10.00%,10.00%,0,0,192,17,4,HKU,HIR,RGO,RGO,,1

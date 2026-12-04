@@ -679,7 +679,7 @@
         ]
       },
       "WPA": {
-        "record": 1.5675999999999999,
+        "record": 1.1643,
         "holders": [
           {
             "id": 265,
@@ -1038,11 +1038,11 @@
         ]
       },
       "WPA": {
-        "record": 0.9168000000000002,
+        "record": 0.9552,
         "holders": [
           {
-            "team": "OAK",
-            "season": "S8",
+            "team": "KCR",
+            "season": "S4",
             "session": "DS",
             "location": "Home",
             "opponent": "SEA"
@@ -1427,7 +1427,7 @@
         ]
       },
       "WPA": {
-        "record": 1.5675999999999999,
+        "record": 1.1643,
         "holders": [
           {
             "team": "MIN",
@@ -1710,12 +1710,12 @@
         ]
       },
       "WPA": {
-        "record": 1.3336000000000003,
+        "record": 1.4104,
         "holders": [
           {
             "away": "SEA",
-            "home": "OAK",
-            "season": "S8",
+            "home": "KCR",
+            "season": "S4",
             "session": "DS"
           }
         ]
@@ -2001,7 +2001,7 @@
         ]
       },
       "WPA": {
-        "record": 2.6351999999999998,
+        "record": 1.8287,
         "holders": [
           {
             "away": "TOR",

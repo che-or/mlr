@@ -283,7 +283,7 @@
         ]
       },
       "WAR": {
-        "record": 0.666419209793279,
+        "record": 0.6664503982208614,
         "holders": [
           {
             "id": 71,
@@ -703,7 +703,7 @@
         ]
       },
       "WAR": {
-        "record": 0.7766717001299954,
+        "record": 0.7765970890077523,
         "holders": [
           {
             "id": 714,
@@ -716,15 +716,15 @@
         ]
       },
       "WPA": {
-        "record": 1.8717,
+        "record": 1.3843999999999999,
         "holders": [
           {
-            "id": 3,
-            "season": "S7",
-            "session": 5,
-            "team": "KCR",
+            "id": 76,
+            "season": "S5",
+            "session": 7,
+            "team": "COL",
             "location": "Away",
-            "opponent": "MIN"
+            "opponent": "LAD"
           }
         ]
       }
@@ -1039,7 +1039,7 @@
         ]
       },
       "RE24": {
-        "record": 18.662346521145977,
+        "record": 18.661207778915045,
         "holders": [
           {
             "team": "MIN",
@@ -1099,7 +1099,7 @@
         ]
       },
       "WAR": {
-        "record": 2.0624165210498044,
+        "record": 2.0627158934921788,
         "holders": [
           {
             "team": "MIN",
@@ -1111,7 +1111,7 @@
         ]
       },
       "WPA": {
-        "record": 1.5842,
+        "record": 1.5703000000000003,
         "holders": [
           {
             "team": "CHC",
@@ -1517,7 +1517,7 @@
         ]
       },
       "WAR": {
-        "record": 0.8472267322824428,
+        "record": 0.8471334683796391,
         "holders": [
           {
             "team": "CHC",
@@ -1529,14 +1529,14 @@
         ]
       },
       "WPA": {
-        "record": 1.8615,
+        "record": 1.3062,
         "holders": [
           {
-            "team": "CIN",
-            "season": "S7",
-            "session": 2,
-            "location": "Home",
-            "opponent": "SFG"
+            "team": "TOR",
+            "season": "S9",
+            "session": 4,
+            "location": "Away",
+            "opponent": "TBR"
           }
         ]
       }
@@ -1740,7 +1740,7 @@
         ]
       },
       "RE24": {
-        "record": 17.716949152542373,
+        "record": 17.724406779661017,
         "holders": [
           {
             "away": "SFG",
@@ -1795,7 +1795,7 @@
         ]
       },
       "WAR": {
-        "record": 2.0562524752513647,
+        "record": 2.05599333438772,
         "holders": [
           {
             "away": "SFG",
@@ -1806,7 +1806,7 @@
         ]
       },
       "WPA": {
-        "record": 2.5638,
+        "record": 2.6407,
         "holders": [
           {
             "away": "MTL",
@@ -2074,7 +2074,7 @@
         ]
       },
       "WAR": {
-        "record": 1.5536144234689953,
+        "record": 1.5534278956633878,
         "holders": [
           {
             "away": "STL",
@@ -2085,13 +2085,13 @@
         ]
       },
       "WPA": {
-        "record": 3.223,
+        "record": 2.1123999999999996,
         "holders": [
           {
-            "away": "SFG",
-            "home": "CIN",
-            "season": "S7",
-            "session": 2
+            "away": "TOR",
+            "home": "TBR",
+            "season": "S9",
+            "session": 4
           }
         ]
       }
