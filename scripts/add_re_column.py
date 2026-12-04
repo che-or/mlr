@@ -46,7 +46,7 @@ def _add_re_column(gamelog_df, league):
                     if obc in [3, 5, 6, 7]:
                         runners_before_play[2] = 'inherited'
                         
-                    play_outcome = _simulate_runners(runners_before_play, outs, result, diff, season, pa_type, current_hitter_id, row['Lineout Season'])
+                    play_outcome = _simulate_runners(runners_before_play, outs, result, diff, season, pa_type, current_hitter_id)
 
                     # calculate RE24 for the play based on starting state, ending state, and runs scored
                     # if a base-out state hasn't occurred yet this season, it won't be in the RE matrix; treat its RE as 0
