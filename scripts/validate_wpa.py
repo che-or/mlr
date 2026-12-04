@@ -26,8 +26,7 @@ def main():
     actual = df['Batter WPA'].apply(_parse_percent)
 
     we_matrix = _load_we_matrix(args.we_matrix)
-    result = _calculate_wpa(df.copy(), we_matrix, mode = 'recompute_all', season = float(args.season), regulation_innings = args.regulation_innings,
-                            lineout_season = 10 if args.league.lower() == 'fcb' else 9)
+    result = _calculate_wpa(df.copy(), we_matrix, mode = 'recompute_all', season = float(args.season), regulation_innings = args.regulation_innings)
     predicted = result['Batter WPA'].apply(_parse_percent)
 
     mask = actual.notna() & predicted.notna()
