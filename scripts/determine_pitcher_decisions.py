@@ -96,7 +96,7 @@ def _determine_loss(game_df):
         runners_before_play[2] = 'i'
     
     final_play_result = _simulate_runners(runners_before_play, final_play['Outs'], final_play['Exact Result'], 
-                                          final_play['Diff'], final_play['Season'], final_play['PA Type'], 'i') # simulate final play
+                                          final_play['Diff'], final_play['Season'], final_play['PA Type'], 'i', final_play['Lineout Season']) # simulate final play
 
     runs_scored = len(final_play_result['runs'])
 
