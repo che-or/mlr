@@ -59,7 +59,8 @@ def main():
 
         actual = df['Batter WPA'].apply(_parse_wpa)
         try:
-            result = _calculate_wpa(df.copy(), we, mode='recompute_all', season=season_float, regulation_innings=regulation_innings)
+            result = _calculate_wpa(df.copy(), we, mode='recompute_all', season=season_float, regulation_innings=regulation_innings,
+                                lineout_season=10 if league == 'fcb' else 9)
         except Exception as e:
             summary_rows.append({'file': path, 'rows': len(df), 'blanks': blanks, 'error': str(e)})
             continue

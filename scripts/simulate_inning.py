@@ -36,7 +36,7 @@ def _simulate_inning(inning_df, simulation_column):
             pa_type = row['PA Type']
             player_id = row['Pitcher ID']
                 
-            play_outcome = _simulate_runners(runners_before_play, outs, result, diff, season, pa_type, player_id)
+            play_outcome = _simulate_runners(runners_before_play, outs, result, diff, season, pa_type, player_id, row['Lineout Season'])
         
             runners_before_play = play_outcome['runners']
             outs = outs + play_outcome['outs']

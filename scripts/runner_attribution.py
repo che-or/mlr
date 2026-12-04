@@ -149,7 +149,7 @@ def _runner_attribution(gamelog_df):
                         diff = row['Diff']
                         season = row['Season']
     
-                        play_outcome = _simulate_runners(runners, outs, exact_result, diff, season, pa_type, hitter_id)
+                        play_outcome = _simulate_runners(runners, outs, exact_result, diff, season, pa_type, hitter_id, row['Lineout Season'])
                         runners = play_outcome['runners']
                         if play_outcome['runs']: # collect player IDs of all players who scored in the inning
                             runs_this_inning.extend(play_outcome['runs'])
@@ -183,7 +183,7 @@ def _runner_attribution(gamelog_df):
                             diff = row['Diff']
                             season = row['Season']
     
-                            play_outcome = _simulate_runners(runners, outs, exact_result, diff, season, pa_type, hitter_id)
+                            play_outcome = _simulate_runners(runners, outs, exact_result, diff, season, pa_type, hitter_id, row['Lineout Season'])
                             runners = play_outcome['runners']
                             
                         # Create a dataframe row for trailing runners
@@ -235,7 +235,7 @@ def _runner_attribution(gamelog_df):
                                 diff = row['Diff']
                                 season = row['Season']
         
-                                play_outcome = _simulate_runners(runners, outs, exact_result, diff, season, pa_type, hitter_id)
+                                play_outcome = _simulate_runners(runners, outs, exact_result, diff, season, pa_type, hitter_id, row['Lineout Season'])
                                 runners = play_outcome['runners']
                             
                             # determine which player was removed

@@ -53,7 +53,8 @@ def main():
         try:
             result = _calculate_wpa(df.copy(), we_matrix, mode='recompute_all',
                                      regulation_innings=regulation_innings,
-                                     season=season_float, confirmed_tie_games=hrd_ties)
+                                     season=season_float, confirmed_tie_games=hrd_ties,
+                                     lineout_season=10 if league == 'fcb' else 9)
         except Exception as e:
             summary.append({'file': path, 'status': f'CALC ERROR: {e}'})
             continue
