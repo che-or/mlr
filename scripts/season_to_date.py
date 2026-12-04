@@ -12,8 +12,9 @@ import pandas as pd
 from get_single_game_stats import _hitting_pivot_stats, _pitching_pivot_stats
 
 # counting stats listed under the batting tables, in display order
-NOTE_STATS = ['2B', '3B', 'HR', 'RBI', 'IBB', 'GIDP', 'SB', 'CS']
+NOTE_STATS = ['2B', '3B', 'HR', 'RBI', 'IBB', 'GIDP', 'GITP', 'SB', 'CS', 'Auto K']
 _BATTING_TOTALS = NOTE_STATS + ['H', 'BB', 'AB', 'SF', 'TB']
+PITCHING_NOTE_STATS = ['Auto BB']
 
 INNINGS_PER_ERA = 6
 
@@ -34,6 +35,8 @@ def _batting_by_game(df):
     real = df[df['PA Type'] != 31]
     sf = real[(real['Exact Result'] == 'FO') & (real['Old Result'] == 'SAC')]
     sh = real[real['Exact Result'] == 'BUNT SAC']
+    tp = real[(real['Exact Result'] == 'LGO') & (real['Old Result'] == 'TP')]
+    s['GITP'] = tp.groupby(cols).size().reindex(s.index, fill_value=0)
     s['SF'] = sf.groupby(cols).size().reindex(s.index, fill_value=0)
     s['AB'] = s['PA'] - s['BB'] - s['SF'] - sh.groupby(cols).size().reindex(s.index, fill_value=0)
 
@@ -43,7 +46,7 @@ def _batting_by_game(df):
 def _pitching_by_game(df):
     s = _pitching_pivot_stats(df[df['Pitcher ID'].notna()], ['Game ID', 'Pitcher ID'])
     s['Outs'] = (s['IP'] * 3).round()
-    return _per_game(s[['ER', 'Outs']].fillna(0))
+    return _per_game(s[['ER', 'Outs'] + PITCHING_NOTE_STATS].fillna(0))
 
 
 def _rates(t):
@@ -108,7 +111,7 @@ def season_to_date(df, decisions, batters, pitchers):
 
     Output:
         batting  - {(game ID, player ID): {'ba', 'ops', 'n': {stat: [this game, season]}}}
-        pitching - {(game ID, player ID): {'era', 'W', 'L', 'SV'}}
+        pitching - {(game ID, player ID): {'era', 'W', 'L', 'SV', 'n': {stat: [this game, season]}}}
     '''
     batting_games, pitching_games = _batting_by_game(df), _pitching_by_game(df)
     bat_totals = collections.defaultdict(collections.Counter)
@@ -132,6 +135,9 @@ def season_to_date(df, decisions, batters, pitchers):
             batting[(game_id, pid)] = {**_rates(total), 'n': notes}
         for pid in pitchers.get(game_id, ()):
             total = pit_totals[pid]
-            pitching[(game_id, pid)] = {'era': _era(total), 'W': total['W'], 'L': total['L'], 'SV': total['SV']}
+            today = pitching_games.get(game_id, {}).get(pid, {})
+            notes = {stat: [today[stat], total[stat]] for stat in PITCHING_NOTE_STATS if today.get(stat)}
+            pitching[(game_id, pid)] = {'era': _era(total), 'W': total['W'], 'L': total['L'], 'SV': total['SV'],
+                                        'n': notes}
 
     return batting, pitching

@@ -34,7 +34,7 @@ sys.path.append(str(_SCRIPT_DIR / 'lineup_entry'))
 from lineup_rules import POS_NAMES, norm_code  # noqa: E402
 
 # Bump when the output format or the stat logic changes, to force every season to rebuild.
-FORMAT_VERSION = 7
+FORMAT_VERSION = 8
 
 # Column order of the stat arrays in the output (mirrored in docs/js/views/box_scores.js).
 BATTING_COLS = ['AB', 'R', 'H', 'RBI', 'BB', 'K']
@@ -125,7 +125,7 @@ def _game_only_lines(df):
     The batting notes that cover only the game itself.
 
     Output:
-        players - {(game ID, team, player ID): {'tb', 'rbi2'}}, total bases and two-out RBI
+        players - {(game ID, team, player ID): {'tb', 'rbi2', 'd0'}}, total bases, two-out RBI, and each 0-Diff as [inning, pitcher ID]
         risp - {(game ID, team): [hits, at bats]} with a runner on second and/or third
     '''
     cols = ['Game ID', 'Batter Team', 'Hitter ID']
@@ -133,6 +133,11 @@ def _game_only_lines(df):
     two_out = df[df['Outs'] == 2].groupby(cols)['RBI'].sum().reindex(total_bases.index, fill_value=0)
     players = {(int(g), t, int(p)): {'tb': int(tb), 'rbi2': int(rbi)}
                for (g, t, p), tb, rbi in zip(total_bases.index, total_bases, two_out)}
+    # each 0-Diff as [inning, pitcher ID]
+    zero = df[(df['Diff'] == 0) & df['Hitter ID'].notna() & df['Pitcher ID'].notna()]
+    for r in zero.to_dict('records'):
+        players[(int(r['Game ID']), r['Batter Team'], int(r['Hitter ID']))].setdefault('d0', []).append(
+            [r['Inning'], int(r['Pitcher ID'])])
 
     # same definition of an at bat with RISP as BARISP in get_hitting_stats.py
     cols = ['Game ID', 'Batter Team']
@@ -229,9 +234,13 @@ def _pitching_lines(df):
     for key in df[cols].drop_duplicates().itertuples(index=False, name=None):
         g, team, pid = key
         row = stats[key]
-        lines.setdefault((int(g), team), []).append(
-            {'id': int(pid), 'outs': row['Outs'], 's': [row[c] for c in PITCHING_COLS],
-             'gofo': [row['GO'], row['FO']], 'bf': row['BF']})
+        pitcher = {'id': int(pid), 'outs': row['Outs'], 's': [row[c] for c in PITCHING_COLS],
+                   'gofo': [row['GO'], row['FO']], 'bf': row['BF']}
+        # each 500-Diff as [inning, batter ID]
+        hits = df[(df['Game ID'] == g) & (df['Pitcher ID'] == pid) & (df['Diff'] == 500) & df['Hitter ID'].notna()]
+        if len(hits):
+            pitcher['d500'] = [[i, int(b)] for i, b in zip(hits['Inning'], hits['Hitter ID'])]
+        lines.setdefault((int(g), team), []).append(pitcher)
     return lines
 
 
@@ -380,9 +389,11 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
             if rows.empty:
                 warn(f'game {game_id}: no lineup rows for {team}')
 
-            bat, seen = [], {}
+            bat, seen, subs, in_slot = [], {}, [], {}
             for r in rows.to_dict('records'):
                 pid = int(r['Player ID'])
+                replaced = in_slot.get(r['Batting Slot'])
+                in_slot[r['Batting Slot']] = pid
                 entry = {'id': pid, 'slot': int(r['Batting Slot']), 'sub': int(r['Slot Order']) > 1,
                          'pos': _pos_label(r['Pos'])}
                 if r['Innings']:
@@ -397,13 +408,25 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
                         entry.pop('n', None)
                     entry.update({k: v for k, v in game_only.get((game_id, team, pid), {}).items() if v})
                     seen[pid] = entry
+                    if r['Pos'][:1] in ('H', 'R') and replaced is not None:
+                        subs.append((entry, r['Pos'][0], replaced, (r['Innings'].split() or [''])[0]))
                 bat.append(entry)
+
+            # pinch hitters (a, b, ...) and pinch runners (1, 2, ...) are marked in the order they entered
+            marks = {'H': iter('abcdefghijklmnopqrstuvwxyz'), 'R': iter(range(1, 100))}
+            def entered(sub):
+                inn = sub[3]
+                return (0, int(inn[1:]), inn[0] == 'B') if re.fullmatch(r'[TB]\d+', inn) else (1, 0, False)
+            notes = []
+            for entry, kind, replaced, inn in sorted(subs, key=entered):  # stable: ties keep lineup order
+                entry['mark'] = str(next(marks[kind], '?'))
+                notes.append({'mark': entry['mark'], 'kind': kind, 'for': replaced, 'inn': inn})
 
             pit = pitching.get((game_id, team), [])
             hits = int(sum(batting[k]['H'] for k in {(game_id, team, p) for _, p in listed | unlisted}
                            if k in batting))
             teams.append({'team': team, 'line': runs, 'r': sum(x for x in runs if x is not None), 'h': hits,
-                          'batting': bat, 'pitching': pit,
+                          'batting': bat, 'pitching': pit, 'subs': notes,
                           'risp': risp.get((game_id, team), [0, 0]), 'lob': left.get(team, 0), '_seen': seen})
             if teams[-1]['lob'] < 0:
                 warn(f'game {game_id}: {team} has a negative left on base count')
@@ -444,6 +467,8 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
                     got = [k for k in got if (k != 'L') == (t is winner)]
                 so_far = to_date_pit[(game_id, p['id'])]
                 p['era'] = so_far['era']
+                if so_far['n']:
+                    p['n'] = so_far['n']
                 if got:
                     p['dec'] = got[0]
                     # season record after this game: saves for the closer, W-L otherwise

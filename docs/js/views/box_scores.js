@@ -1,6 +1,7 @@
 // Simple box scores: single-game counting stats plus season-to-date (through this game) stats.
-//   #/box-scores?league=mlr&season=S12            list of games
-//   #/box-scores?league=mlr&season=S12&game=12001  one game
+//   #/scores?league=mlr&season=S12&session=3        list of one session's games (latest session if omitted, or
+//                                                  session=first for the earliest)
+//   #/scores?league=mlr&season=S12&game=12001      one game
 // Data comes from scripts/generate_box_scores.py; the order of the stat arrays matches
 // BATTING_COLS / PITCHING_COLS there (pitching IP is stored as outs).
 import { loadBoxScoreIndex, loadBoxScores } from '../data.js';
@@ -13,8 +14,9 @@ const LEAGUES = {
 const BATTING_COLS = ['AB', 'R', 'H', 'RBI', 'BB', 'K'];
 const PITCHING_COLS = ['H', 'R', 'ER', 'BB', 'K', 'HR'];
 const ROUND_NAMES = { WC: 'Wild Card', DS: 'Division Series', CS: 'Championship Series', PC: 'Paper Cup' };
+const MILR_ROUND_NAMES = { ...ROUND_NAMES, PC: 'Styrofoam Cup' };  // the MiLR championship
 
-const ENDINGS = { derby: 'Decided by derby', forfeit: 'Forfeit' };
+const ENDINGS = { derby: 'Decided by HR Derby', forfeit: 'Forfeit' };
 
 let renderCount = 0; // drops the result of a slow load if the user has navigated on
 
@@ -22,8 +24,8 @@ const seasonOrder = s => parseInt(s.slice(1)) + (s.endsWith('B') ? 0.2 : s.endsW
 const ipString = outs => `${Math.floor(outs / 3)}.${outs % 3}`;
 const sum = (rows, i) => rows.reduce((total, r) => total + (r.s ? r.s[i] : 0), 0);
 
-function boxHash(league, season, game) {
-    return `#/box-scores?league=${league}&season=${season}` + (game ? `&game=${game}` : '');
+function boxHash(league, season, game, session) {
+    return `#/scores?league=${league}&season=${season}` + (game ? `&game=${game}` : '') + (session ? `&session=${session}` : '');
 }
 
 function logo(league, abbr, season, cssClass = 'draft-pick-logo box-logo') {
@@ -32,8 +34,8 @@ function logo(league, abbr, season, cssClass = 'draft-pick-logo box-logo') {
     return pair && pair.dark ? makeLogoImg(pair.dark, pair.light, cssClass) : '';
 }
 
-function sessionLabel(game) {
-    if (game.round) return ROUND_NAMES[game.round] || `Session ${game.round}`;
+function sessionLabel(league, game) {
+    if (game.round) return (league.startsWith('milr') ? MILR_ROUND_NAMES : ROUND_NAMES)[game.round] || `Session ${game.round}`;
     return `Session ${game.session}`;
 }
 
@@ -61,30 +63,64 @@ function gameCard(league, season, game) {
     </a>`;
 }
 
-function gameList(league, season, games) {
-    if (!games.length) return '<p>No box scores for this season.</p>';
+// Games grouped by session, in session order: Map of session number -> games.
+function bySession(games) {
     const sessions = new Map();
     for (const g of games) {
         if (!sessions.has(g.session)) sessions.set(g.session, []);
         sessions.get(g.session).push(g);
     }
-    return [...sessions.values()].map(list => `
-        <h3 class="box-session">${sessionLabel(list[0])}</h3>
-        <div class="box-card-grid">${list.map(g => gameCard(league, season, g)).join('')}</div>
-    `).join('');
+    return new Map([...sessions].sort((a, b) => a[0] - b[0]));
 }
 
-// Previous / next buttons through one team's games this season (games are already in session order).
-function teamNav(league, season, games, game, abbr) {
-    const own = games.filter(g => g.away.team === abbr || g.home.team === abbr);
+function gameList(league, season, list) {
+    if (!list?.length) return '<p>No scores for this season.</p>';
+    return `<div class="box-card-grid">${list.map(g => gameCard(league, season, g)).join('')}</div>`;
+}
+
+// A team's identity across seasons: franchises keep one key while MLR abbreviations change.
+const teamKey = (league, abbr, season) => league.startsWith('mlr') ? getFranchiseKey(abbr, season) : abbr;
+
+// The team's page in the team stats section, around `inner`. That page takes the season's own abbreviation and finds
+// the franchise itself (passing the franchise key would land on whichever team used that abbreviation that season).
+// Playoff leagues link to the base league's page.
+function teamLink(league, abbr, season, inner) {
+    const base = league.replace('_playoff', '');
+    const lg = base === 'mlr' ? '' : `&league=${base}`;
+    return `<a class="box-team-link" href="#/team-stats?season=${season}&team=${encodeURIComponent(abbr)}${lg}">${inner}</a>`;
+}
+
+const ownGames = (league, season, games, abbr) => {
+    const key = teamKey(league, abbr, season);
+    return games.filter(g => [g.away.team, g.home.team].some(t => teamKey(league, t, season) === key));
+};
+
+// The team's game before (dir -1) or after (dir +1) this one when it is in an adjacent season: walks along
+// `chain` (seasons in the order played) to the first season the team played in. Gives {league, season, game}.
+async function adjacentGame(chain, at, league, season, abbr, dir) {
+    const key = teamKey(league, abbr, season);
+    for (let i = at + dir, tries = 0; chain[i] && tries < 3; i += dir, tries++) {
+        const e = chain[i];
+        const own = (await loadBoxScores(e.league, e.season, e.hash))
+            .filter(g => [g.away.team, g.home.team].some(t => teamKey(e.league, t, e.season) === key));
+        if (own.length) return { league: e.league, season: e.season, game: own[dir < 0 ? own.length - 1 : 0] };
+    }
+    return null;
+}
+
+// Previous / next buttons through one team's games (games are already in session order). At the ends of the
+// season they carry on into the adjacent season, if `links` found a game there.
+function teamNav(league, season, games, game, abbr, links) {
+    const own = ownGames(league, season, games, abbr);
     const at = own.indexOf(game);
-    const button = (g, text, which) => g
-        ? `<a class="box-button" href="${boxHash(league, season, g.id)}" title="${sessionLabel(g)}"
+    const target = (g, link) => g ? { league, season, game: g } : link;
+    const button = (t, text, which) => t
+        ? `<a class="box-button" href="${boxHash(t.league, t.season, t.game.id)}" title="${sessionLabel(t.league, t.game)}"
             aria-label="${which} ${abbr} game">${text}</a>`
         : `<span class="box-button box-disabled">${text}</span>`;
     return `<div class="box-team-nav">
-        ${button(own[at - 1], '&larr; Previous', 'Previous')}
-        ${button(own[at + 1], 'Next &rarr;', 'Next')}
+        ${button(target(own[at - 1], links?.prev), '&larr; Previous', 'Previous')}
+        ${button(target(own[at + 1], links?.next), 'Next &rarr;', 'Next')}
     </div>`;
 }
 
@@ -94,7 +130,7 @@ function lineScore(league, season, game) {
     const innings = game.away.line.length;
     const heads = Array.from({ length: innings }, (_, i) => `<th>${i + 1}</th>`).join('');
     const row = side => `<tr>
-        <td class="box-name">${logo(league, side.team, season)}${side.team}</td>
+        <td class="box-name">${teamLink(league, side.team, season, `${logo(league, side.team, season)}${side.team}`)}</td>
         ${side.line.map(r => `<td>${r === null ? 'X' : r}</td>`).join('')}
         <td class="box-total">${side.r}</td><td class="box-total">${side.h}</td>
     </tr>`;
@@ -109,7 +145,7 @@ function lineScore(league, season, game) {
 // Winning, losing and saving pitchers with their season records; empty until a game has decisions.
 function decisions(game) {
     const pitchers = [...game.away.pitching, ...game.home.pitching];
-    const items = [['W', 'W'], ['L', 'L'], ['SV', 'S']].map(([dec, label]) => {
+    const items = [['W', 'W'], ['L', 'L'], ['SV', 'SV']].map(([dec, label]) => {
         const p = pitchers.find(x => x.dec === dec);
         return p ? `<span><strong>${label}:</strong> ${playerLink(p.id)} (${p.rec})</span>` : '';
     }).join('');
@@ -117,22 +153,29 @@ function decisions(game) {
 }
 
 // Final score, one half per team, with the team's season record after this game.
-function scoreboard(league, season, games, game) {
+function scoreboard(league, season, games, game, links) {
     const winner = winnerOf(game);
     const half = key => {
         const side = game[key];
         const lost = winner && key !== winner;
         return `<div class="box-score-side${lost ? ' box-lost' : ''}">
-            ${logo(league, side.team, season, 'box-big-logo')}
+            ${teamLink(league, side.team, season, logo(league, side.team, season, 'box-big-logo') || `<span class="box-big-name">${side.team}</span>`)}
             <span class="box-score-runs">${side.r}</span>
             ${side.record ? `<span class="box-record">(${side.record})</span>` : ''}
-            ${teamNav(league, season, games, game, side.team)}
+            ${teamNav(league, season, games, game, side.team, links?.[key])}
         </div>`;
     };
     return `<div class="box-scoreboard">${half('away')}${half('home')}</div>`;
 }
 
 const noteLine = (label, text) => `<div><strong>${label}:</strong> ${text}</div>`;
+
+// Notes listing each play as (inning, opponent): "Smith (T3, Jones)", or with several: "Smith 2 (T3, Jones, B5, Brown)".
+function diffs(label, players, plays) {
+    const who = players.filter(p => plays(p)).map(p =>
+        `${playerLink(p.id)}${plays(p).length > 1 ? ` ${plays(p).length}` : ''} (${plays(p).map(([inn, id]) => `${inn}, ${playerLink(id)}`).join(', ')})`);
+    return who.length ? noteLine(label, who.join('; ')) : '';
+}
 
 // The lines under a batting table, in display order. Season notes name who did it in this game, how often if
 // more than once, and the season total: "HR: Smith 2 (14)". The rest cover this game only. SB and CS come last.
@@ -145,19 +188,24 @@ function battingNotes(side) {
         return who.length ? noteLine(label, who.join('; ')) : '';
     };
     const season = stat => players(stat, p => p.n?.[stat]?.[0], p => p.n[stat][1]);
+    const entries = (side.subs || []).map(s => `<div>${s.mark}-${s.kind === 'H' ? 'Pinch hit' : 'Pinch ran'} for ${playerLink(s.for)}${s.inn ? ` in ${s.inn}` : ''}</div>`);
     return `<div class="box-notes">
+        ${entries.length ? `<div class="box-subnotes">${entries.join('')}</div>` : ''}
         ${season('2B')}
         ${season('3B')}
         ${season('HR')}
         ${season('IBB')}
         ${players('TB', p => p.tb)}
         ${season('GIDP')}
+        ${season('GITP')}
         ${season('RBI')}
         ${players('2-out RBI', p => p.rbi2)}
         ${noteLine('Team LOB', side.lob)}
         ${noteLine('With RISP', `${side.risp[0]} for ${side.risp[1]}`)}
         ${season('SB')}
         ${season('CS')}
+        ${diffs('0-Diffs', side.batting, p => p.d0)}
+        ${season('Auto K')}
     </div>`;
 }
 
@@ -167,7 +215,7 @@ function battingTable(side) {
         const cells = BATTING_COLS.map((_, i) => `<td>${p.s ? p.s[i] : ''}</td>`).join('');
         const rates = p.s ? [formatStat('BA', p.ba), formatStat('OPS', p.ops)] : ['', ''];
         return `<tr>
-            <td class="box-name${p.sub ? ' box-sub' : ''}">${playerLink(p.id)} <span class="box-pos"${entered}>${p.pos}</span></td>
+            <td class="box-name${p.sub ? ' box-sub' : ''}">${p.mark ? `${p.mark}-` : ''}${playerLink(p.id)} <span class="box-pos"${entered}>${p.pos}</span></td>
             ${cells}
             ${rates.map(v => `<td class="box-rate">${v}</td>`).join('')}
         </tr>`;
@@ -216,14 +264,19 @@ function pitchingNotes(side) {
         ${list('Groundouts-flyouts', side.pitching, p => p.gofo.join('-'))}
         ${list('Batters faced', side.pitching, p => p.bf)}
         ${list('Inherited runners-scored', side.pitching.filter(p => p.ir), p => p.ir.join('-'))}
+        ${diffs('500-Diffs', side.pitching, p => p.d500)}
+        ${list('Auto BB', side.pitching.filter(p => p.n?.['Auto BB']), p => {
+            const [today, total] = p.n['Auto BB'];
+            return `${today > 1 ? `${today} ` : ''}(${total})`;
+        })}
     </div>`;
 }
 
-function gameView(league, season, games, gameId) {
+function gameView(league, season, games, gameId, links) {
     const game = games.find(g => g.id === gameId);
     if (!game) return `<p>Game not found. <a href="${boxHash(league, season)}">See all games</a></p>`;
     const team = key => `<section class="box-panel-${key}">
-        <h3 class="box-team-name">${getTeamName(league, game[key].team, season)}</h3>
+        <h3 class="box-team-name">${teamLink(league, game[key].team, season, getTeamName(league, game[key].team, season))}</h3>
         ${battingTable(game[key])}
         ${pitchingTable(game[key])}
         ${pitchingNotes(game[key])}
@@ -236,15 +289,15 @@ function gameView(league, season, games, gameId) {
     if (game.ending) {
         const winner = getTeamName(league, game[game.winner].team, season);
         ending = `<p class="box-ending">${game.ending === 'derby'
-            ? `Decided by derby: ${winner} won`
+            ? `Decided by HR Derby: ${winner} won`
             : `Forfeit: ${winner} awarded the win. Score and stats are as logged.`}</p>`;
     }
 
     return `
-        <div class="box-all-games"><a href="${boxHash(league, season)}">All games</a></div>
-        <p class="box-meta">${LEAGUES[league]} ${season} &middot; ${sessionLabel(game)}</p>
+        <div class="box-all-games"><a href="${boxHash(league, season, null, game.session)}">All games</a></div>
+        <p class="box-meta">${LEAGUES[league]} ${season} &middot; ${sessionLabel(league, game)}</p>
         ${ending}
-        ${scoreboard(league, season, games, game)}
+        ${scoreboard(league, season, games, game, links)}
         ${lineScore(league, season, game)}
         ${decisions(game)}
         <div class="box-tabs">${tab('away')}${tab('home')}</div>
@@ -259,7 +312,7 @@ export async function renderBoxScores() {
     const params = new URL('http://x/' + window.location.hash.slice(1)).searchParams;
     container.innerHTML = '<p>Loading...</p>';
 
-    let index, league, seasons, entry, games;
+    let index, league, seasons, entry, games, session;
     try {
         index = await loadBoxScoreIndex();
         const available = Object.keys(LEAGUES).filter(l => index.seasons.some(e => e.league === l && e.games));
@@ -273,8 +326,46 @@ export async function renderBoxScores() {
 
         const option = (value, label, selected) => `<option value="${value}"${selected ? ' selected' : ''}>${label}</option>`;
         const gameId = parseInt(params.get('game'));
+        const sessions = bySession(games);
+        const keys = [...sessions.keys()];
+        const requested = parseInt(params.get('session'));
+        // Past either end of a season the buttons carry on into the adjacent one: its last session going back (the
+        // default), its first going forward. For MLR and MiLR the regular season and its playoffs are one chain,
+        // in the order played, so the buttons hop between them.
+        const base = league.replace('_playoff', '');
+        const chain = index.seasons
+            .filter(e => e.games && (e.league === base || (['mlr', 'milr'].includes(base) && e.league === `${base}_playoff`)))
+            .sort((a, b) => seasonOrder(a.season) - seasonOrder(b.season) || (a.league === base ? 0 : 1) - (b.league === base ? 0 : 1));
+        const chainAt = chain.indexOf(entry);
+        const sessionButton = (target, other, otherSession, text, which) => {
+            const href = target !== undefined ? boxHash(league, entry.season, null, target)
+                : other ? boxHash(other.league, other.season, null, otherSession) : null;
+            return href
+                ? `<a class="box-button" href="${href}" aria-label="${which} session">${text}</a>`
+                : `<span class="box-button box-disabled">${text}</span>`;
+        };
+        session = keys.includes(requested) ? requested
+            : params.get('session') === 'first' ? keys[0] : keys[keys.length - 1]; // the latest by default
+        const at = keys.indexOf(session);
+
+        // team buttons at the ends of the season need the adjacent seasons' games
+        let links;
+        const shown = games.find(g => g.id === gameId);
+        if (shown) {
+            links = {};
+            for (const key of ['away', 'home']) {
+                const abbr = shown[key].team;
+                const own = ownGames(league, entry.season, games, abbr);
+                const here = own.indexOf(shown);
+                links[key] = {
+                    prev: here > 0 ? null : await adjacentGame(chain, chainAt, league, entry.season, abbr, -1),
+                    next: here < own.length - 1 ? null : await adjacentGame(chain, chainAt, league, entry.season, abbr, 1),
+                };
+            }
+        }
+        if (thisRender !== renderCount) return;
         container.innerHTML = `
-            <h2 class="section-title">Box Scores</h2>
+            <h2 class="section-title">Scores</h2>
             <div class="controls">
                 <span class="control-item">
                     <label for="box-league-select">League:</label>
@@ -284,9 +375,15 @@ export async function renderBoxScores() {
                     <label for="box-season-select">Season:</label>
                     <select id="box-season-select">${seasons.map(e => option(e.season, e.season, e === entry)).join('')}</select>
                 </span>
+                ${isNaN(gameId) && keys.length ? `<span class="control-item">
+                    <label for="box-session-select">Session:</label>
+                    ${sessionButton(keys[at - 1], chain[chainAt - 1], null, '&larr; Previous', 'Previous')}
+                    <select id="box-session-select">${keys.map(k => option(k, sessionLabel(league, sessions.get(k)[0]), k === session)).join('')}</select>
+                    ${sessionButton(keys[at + 1], chain[chainAt + 1], 'first', 'Next &rarr;', 'Next')}
+                </span>` : ''}
             </div>
             <div class="box-content">
-                ${isNaN(gameId) ? gameList(league, entry.season, games) : gameView(league, entry.season, games, gameId)}
+                ${isNaN(gameId) ? gameList(league, entry.season, sessions.get(session)) : gameView(league, entry.season, games, gameId, links)}
             </div>`;
     } catch (err) {
         console.error('Failed to load box scores:', err);
@@ -304,9 +401,12 @@ export async function renderBoxScores() {
     }));
 
     container.querySelector('#box-league-select').addEventListener('change', e => {
-        window.location.hash = `#/box-scores?league=${e.target.value}`;
+        window.location.hash = `#/scores?league=${e.target.value}`;
     });
     container.querySelector('#box-season-select').addEventListener('change', e => {
         window.location.hash = boxHash(league, e.target.value);
+    });
+    container.querySelector('#box-session-select')?.addEventListener('change', e => {
+        window.location.hash = boxHash(league, entry.season, null, e.target.value);
     });
 }

@@ -137,7 +137,7 @@ export function updateView() {
         return;
     }
 
-    if (hash.startsWith('#/box-scores')) {
+    if (hash.startsWith('#/scores')) {
         show('boxScores'); // direct link only while the page is in development: no nav tab
         renderBoxScores();
         return;
