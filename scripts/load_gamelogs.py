@@ -74,9 +74,6 @@ def _load_gamelogs(current_season, league, all_seasons = True):
     if gamelog_df.empty:
         return gamelog_df
 
-    # FCB plays by the previous MLR season's rules, so its lineout logic starts one season later (S10, not S9)
-    gamelog_df['Lineout Season'] = 10 if league == 'fcb' else 9
-
     # convert result columns to all caps
     cols = ['Old Result', 'Exact Result', 'Result at Neutral', 'Result All Neutral']
     for col in cols:
@@ -94,7 +91,6 @@ def _load_gamelogs(current_season, league, all_seasons = True):
             continue
     
     gamelog_df = _runner_attribution(gamelog_df)
-    gamelog_df['Lineout Season'] = 10 if league == 'fcb' else 9 # re-set in case runner_attribution added rows
 
     if league in ['mlr', 'mlr_playoff']: # handle franchise tracking in MLR
         with open(r'../docs/data/mlr_team_history.json') as f:
