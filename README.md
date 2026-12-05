@@ -23,6 +23,7 @@ The web application provides several pages to explore the data:
 - **Draft History (`#/draft`):** Season-by-season draft picks for MLR.
 - **Single-Game Records (`#/single-game-records`):** All-time single-game record holders for batting and pitching stats for all leagues.
 - **Streaks (`#/streaks`):** MLR all-time and active streak records for hitting, on-base, scoreless innings, and more.
+- **Scores (`#/scores`):** Box scores, built by `scripts/generate_box_scores.py`. `#/scores?league=mlr&season=S12&session=3` lists one session's games (the latest session if `session` is omitted, or `session=first` for the earliest). `#/scores?league=mlr&season=S12&game=12001` shows a single game. `league` is one of `mlr`, `mlr_playoff`, `milr`, `milr_playoff`, `fcb`, `gib`, `eco`, `npr`, `llr` or `wbc`.
 - **Player Comparison (`#/compare`):** Compare up to 4 players.
 - **Glossary (`#/glossary`):** A reference for advanced stats and terminology used in the application.
 
@@ -44,6 +45,32 @@ The web application provides several pages to explore the data:
 3.  **View the App:**
     Open your web browser and navigate to `http://localhost:8000` (or the address shown in your terminal).
 
+### Lineup Entry App (local only)
+
+A separate local app for entering and checking game lineups (positions, substitution innings and batting-order slots). It is not part of the deployed site. Start it from the root directory and open `http://127.0.0.1:8777` (pass a port number as an argument to change it):
+
+```bash
+python scripts/lineup_entry/server.py
+```
+
+It pre-fills everything it can from `data/raw_gamelogs/` and saves one file per league-season to `data/game_lineups/{league}_S{season}.csv`. Before each save replaces a file, it copies the old version to `data/lineup_backups/{league}_S{season}/` (git-ignored, newest 30 kept). On startup it also refreshes the Reddit game-thread links and the game-played adjustments sheet.
+
+The server only listens on `127.0.0.1`. Its endpoints:
+
+| Method | Path | Parameters | Returns |
+|---|---|---|---|
+| GET | `/` | | The app page (`scripts/lineup_entry/index.html`) |
+| GET | `/api/leagues` | | `{leagues, pos_names}`: the seasons available per league, and the position-code names |
+| GET | `/api/games` | `league`, `season` | One entry per game: `game_id`, `session`, `away`, `home`, `saved`, `status` (`unsaved`, `ok`, `irregular` or `review`), `issues` and `has_thread` |
+| GET | `/api/game` | `league`, `season`, `game_id` | Everything the editor needs for one game: the lineup pre-filled from the log, the saved lineup and the rosters |
+| GET | `/api/sheet_problems` | `league`, `season` | Game-played adjustment rows for that season that match no game in the gamelog |
+| GET | `/api/refresh_links` | | Re-downloads the Reddit links and game-played adjustments sheets. Returns `{error_message}`, empty on success |
+| POST | `/api/check` | JSON game payload | Runs the lineup rule check without saving |
+| POST | `/api/derive` | JSON `{league, season, game_id, side, anchors}` | Re-derives one team's batting slots from the log, given the positions you have confirmed (`anchors`) |
+| POST | `/api/save` | JSON game payload | Validates, then saves. Returns `{ok, errors}`; nothing is written if there are errors |
+
+Any other path returns 404, and a failed request returns `{error}` with status 500.
+
 ### Deploying to GitHub Pages
 
 Since the web application is built with static files (HTML, CSS, JS), it can be easily hosted on GitHub Pages.
@@ -61,6 +88,7 @@ In the repository's settings, under the "Pages" section, the source must be set 
 - **`scripts/create_subrows.py`**: Creates combined season stats for players that played for multiple teams in a single season.
 - **`scripts/determine_pitcher_decisions.py`**: Determines W, L, SV, BS, HLD, GS, GF, CG, and SHO for each game.
 - **`scripts/download_gamelogs.py`**: Downloads gamelogs from Google Sheets.
+- **`scripts/generate_box_scores.py`**: Generates the box score data used by the Scores page.
 - **`scripts/generate_draft_history.py`**: Fetches MLR Draft History from Google Sheets and writes `docs/data/draft_history.json`.
 - **`scripts/generate_playoff_brackets.py`**: Generates the playoff bracket data used on the team stats page.
 - **`scripts/generate_web_data.py`**: Generates the JSON statistic content the site uses. This script runs automatically every night to keep the site up to date.
@@ -70,6 +98,7 @@ In the repository's settings, under the "Pages" section, the source must be set 
 - **`scripts/get_single_game_achievements.py`**: Finds single-game achievements (no-hitters, cycles, triangles, multi-HR games).
 - **`scripts/get_single_game_stats.py`**: Calculates single-game and single-season record stats for batting and pitching.
 - **`scripts/get_streak_records.py`**: Calculates all-time and active streak records for hitting, on-base, scoreless innings, and more.
+- **`scripts/lineup_entry/server.py`**: Local lineup entry app (see above).
 - **`scripts/load_gamelogs.py`**: Loads gamelogs
 - **`scripts/runner_attribution.py`**: Adds Manfred runners and trailing runner stolen bases to the gamelogs for easier stat calculations
 - **`scripts/simulate_inning.py`**: Simulates a gamelog inning.
