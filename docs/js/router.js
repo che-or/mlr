@@ -32,6 +32,7 @@ const tabs = {
     home:        el('home-tab'),
     stats:       el('stats-tab'),
     teamStats:   el('team-stats-tab'),
+    scores:      el('scores-tab'),
     leaderboards: el('leaderboards-tab'),
     glossary:    el('glossary-tab'),
 };
@@ -138,7 +139,7 @@ export function updateView() {
     }
 
     if (hash.startsWith('#/scores')) {
-        show('boxScores'); // direct link only while the page is in development: no nav tab
+        show('boxScores', 'scores');
         renderBoxScores();
         return;
     }

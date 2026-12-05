@@ -3,6 +3,7 @@
     {
       "combined": true,
       "team": "GEO",
+      "game": 6005,
       "opponent": "NEB",
       "location": "Away",
       "season": "S6",
@@ -27,6 +28,7 @@
     {
       "combined": false,
       "team": "NCS",
+      "game": 5016,
       "opponent": "UNC",
       "location": "Home",
       "season": "S5",
@@ -40,6 +42,7 @@
     {
       "combined": false,
       "team": "SLC",
+      "game": 5015,
       "opponent": "NEB",
       "location": "Away",
       "season": "S5",
@@ -53,6 +56,7 @@
     {
       "combined": false,
       "team": "LOU",
+      "game": 5014,
       "opponent": "WSU",
       "location": "Away",
       "season": "S5",
@@ -66,6 +70,7 @@
     {
       "combined": true,
       "team": "LOU",
+      "game": 5005,
       "opponent": "CCU",
       "location": "Away",
       "season": "S5",
@@ -90,6 +95,7 @@
     {
       "combined": false,
       "team": "GT",
+      "game": 4011,
       "opponent": "WSU",
       "location": "Away",
       "season": "S4",
@@ -103,6 +109,7 @@
     {
       "combined": true,
       "team": "NU",
+      "game": 4007,
       "opponent": "UNC",
       "location": "Home",
       "season": "S4",
@@ -133,6 +140,7 @@
     {
       "combined": false,
       "team": "CSUF",
+      "game": 3010,
       "opponent": "RIC",
       "location": "Home",
       "season": "S3",
@@ -146,6 +154,7 @@
     {
       "combined": false,
       "team": "UOM",
+      "game": 3009,
       "opponent": "VT",
       "location": "Home",
       "season": "S3",
@@ -159,6 +168,7 @@
     {
       "combined": true,
       "team": "TCU",
+      "game": 3007,
       "opponent": "WSU",
       "location": "Away",
       "season": "S3",
@@ -183,6 +193,7 @@
     {
       "combined": false,
       "team": "UOM",
+      "game": 3004,
       "opponent": "IND",
       "location": "Away",
       "season": "S3",
@@ -196,6 +207,7 @@
     {
       "combined": false,
       "team": "CSUF",
+      "game": 3001,
       "opponent": "HOF",
       "location": "Home",
       "season": "S3",
@@ -211,6 +223,7 @@
   "triangles": [
     {
       "id": 3408,
+      "game": 13007,
       "team": "UMN",
       "opponent": "DPU",
       "location": "Away",
@@ -223,6 +236,7 @@
     },
     {
       "id": 3256,
+      "game": 12007,
       "team": "FUR",
       "opponent": "SYR",
       "location": "Home",
@@ -235,6 +249,7 @@
     },
     {
       "id": 3107,
+      "game": 11012,
       "team": "ZOO",
       "opponent": "UWU",
       "location": "Away",
@@ -247,6 +262,7 @@
     },
     {
       "id": 3117,
+      "game": 11001,
       "team": "BSU",
       "opponent": "UWU",
       "location": "Away",
@@ -261,6 +277,7 @@
   "multi_hr": [
     {
       "id": 1748,
+      "game": 5023,
       "team": "UNC",
       "opponent": "NCS",
       "location": "Away",

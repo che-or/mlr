@@ -6,6 +6,7 @@
         "holders": [
           {
             "id": 190,
+            "game": 1035,
             "season": "S1",
             "session": 10,
             "team": "JPN",
@@ -14,6 +15,7 @@
           },
           {
             "id": 124,
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "team": "HI",
@@ -22,6 +24,7 @@
           },
           {
             "id": 84,
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "team": "HI",
@@ -30,6 +33,7 @@
           },
           {
             "id": 213,
+            "game": 1001,
             "season": "S1",
             "session": 1,
             "team": "NY",
@@ -43,6 +47,7 @@
         "tie_count": 29,
         "most_recent": {
           "id": 63,
+          "game": 1034,
           "season": "S1",
           "session": 9,
           "team": "NY",
@@ -55,6 +60,7 @@
         "holders": [
           {
             "id": 190,
+            "game": 1028,
             "season": "S1",
             "session": 7,
             "team": "JPN",
@@ -68,6 +74,7 @@
         "tie_count": 9,
         "most_recent": {
           "id": 124,
+          "game": 1035,
           "season": "S1",
           "session": 10,
           "team": "HI",
@@ -80,6 +87,7 @@
         "tie_count": 13,
         "most_recent": {
           "id": 207,
+          "game": 1033,
           "season": "S1",
           "session": 9,
           "team": "WAS",
@@ -92,6 +100,7 @@
         "holders": [
           {
             "id": 351,
+            "game": 1029,
             "season": "S1",
             "session": 8,
             "team": "VEN",
@@ -100,6 +109,7 @@
           },
           {
             "id": 131,
+            "game": 1027,
             "season": "S1",
             "session": 7,
             "team": "SYD",
@@ -108,6 +118,7 @@
           },
           {
             "id": 420,
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "team": "NY",
@@ -116,6 +127,7 @@
           },
           {
             "id": 331,
+            "game": 1021,
             "season": "S1",
             "session": 6,
             "team": "SYD",
@@ -124,6 +136,7 @@
           },
           {
             "id": 73,
+            "game": 1014,
             "season": "S1",
             "session": 4,
             "team": "WAS",
@@ -137,6 +150,7 @@
         "holders": [
           {
             "id": 419,
+            "game": 1035,
             "season": "S1",
             "session": 10,
             "team": "JPN",
@@ -145,6 +159,7 @@
           },
           {
             "id": 145,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "NY",
@@ -153,6 +168,7 @@
           },
           {
             "id": 63,
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "team": "NY",
@@ -161,6 +177,7 @@
           },
           {
             "id": 268,
+            "game": 1009,
             "season": "S1",
             "session": 3,
             "team": "NY",
@@ -174,6 +191,7 @@
         "holders": [
           {
             "id": 386,
+            "game": 1029,
             "season": "S1",
             "session": 8,
             "team": "VEN",
@@ -182,6 +200,7 @@
           },
           {
             "id": 275,
+            "game": 1027,
             "season": "S1",
             "session": 7,
             "team": "SYD",
@@ -190,6 +209,7 @@
           },
           {
             "id": 63,
+            "game": 1015,
             "season": "S1",
             "session": 4,
             "team": "NY",
@@ -198,6 +218,7 @@
           },
           {
             "id": 1952,
+            "game": 1015,
             "season": "S1",
             "session": 4,
             "team": "JPN",
@@ -206,6 +227,7 @@
           },
           {
             "id": 163,
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "team": "WAS",
@@ -219,6 +241,7 @@
         "tie_count": 11,
         "most_recent": {
           "id": 163,
+          "game": 1036,
           "season": "S1",
           "session": 10,
           "team": "WAS",
@@ -231,6 +254,7 @@
         "holders": [
           {
             "id": 80,
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "team": "WAS",
@@ -239,6 +263,7 @@
           },
           {
             "id": 197,
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "team": "HI",
@@ -247,6 +272,7 @@
           },
           {
             "id": 71,
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "team": "SYD",
@@ -255,6 +281,7 @@
           },
           {
             "id": 249,
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "team": "GCA",
@@ -268,6 +295,7 @@
         "tie_count": 15,
         "most_recent": {
           "id": 272,
+          "game": 1034,
           "season": "S1",
           "session": 9,
           "team": "SYD",
@@ -280,6 +308,7 @@
         "tie_count": 23,
         "most_recent": {
           "id": 645,
+          "game": 1032,
           "season": "S1",
           "session": 9,
           "team": "GCA",
@@ -292,6 +321,7 @@
         "holders": [
           {
             "id": 117,
+            "game": 1027,
             "season": "S1",
             "session": 7,
             "team": "SYD",
@@ -300,6 +330,7 @@
           },
           {
             "id": 176,
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "team": "VEN",
@@ -308,6 +339,7 @@
           },
           {
             "id": 198,
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "team": "VEN",
@@ -316,6 +348,7 @@
           },
           {
             "id": 213,
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "team": "NY",
@@ -329,6 +362,7 @@
         "holders": [
           {
             "id": 1,
+            "game": 1032,
             "season": "S1",
             "session": 9,
             "team": "GCA",
@@ -337,6 +371,7 @@
           },
           {
             "id": 145,
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "team": "NY",
@@ -345,6 +380,7 @@
           },
           {
             "id": 392,
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "team": "CAL",
@@ -353,6 +389,7 @@
           },
           {
             "id": 3472,
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "team": "CAL",
@@ -366,6 +403,7 @@
         "holders": [
           {
             "id": 57,
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "team": "WAS",
@@ -379,6 +417,7 @@
         "holders": [
           {
             "id": 392,
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "team": "CAL",
@@ -392,6 +431,7 @@
         "holders": [
           {
             "id": 358,
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "team": "CAL",
@@ -405,6 +445,7 @@
         "holders": [
           {
             "id": 124,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "HI",
@@ -413,6 +454,7 @@
           },
           {
             "id": 84,
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "team": "HI",
@@ -426,6 +468,7 @@
         "tie_count": 6,
         "most_recent": {
           "id": 278,
+          "game": 1032,
           "season": "S1",
           "session": 9,
           "team": "GCA",
@@ -438,6 +481,7 @@
         "tie_count": 11,
         "most_recent": {
           "id": 163,
+          "game": 1036,
           "season": "S1",
           "session": 10,
           "team": "WAS",
@@ -450,6 +494,7 @@
         "holders": [
           {
             "id": 392,
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "team": "CAL",
@@ -463,6 +508,7 @@
         "holders": [
           {
             "id": 46,
+            "game": 1020,
             "season": "S1",
             "session": 5,
             "team": "GCA",
@@ -478,6 +524,7 @@
         "holders": [
           {
             "id": 180,
+            "game": 1035,
             "season": "S1",
             "session": 10,
             "team": "HI",
@@ -491,6 +538,7 @@
         "holders": [
           {
             "id": 390,
+            "game": 1033,
             "season": "S1",
             "session": 9,
             "team": "HI",
@@ -504,6 +552,7 @@
         "holders": [
           {
             "id": 342,
+            "game": 1034,
             "season": "S1",
             "session": 9,
             "team": "SYD",
@@ -512,6 +561,7 @@
           },
           {
             "id": 298,
+            "game": 1030,
             "season": "S1",
             "session": 8,
             "team": "WAS",
@@ -520,6 +570,7 @@
           },
           {
             "id": 250,
+            "game": 1027,
             "season": "S1",
             "session": 7,
             "team": "VEN",
@@ -528,6 +579,7 @@
           },
           {
             "id": 371,
+            "game": 1024,
             "season": "S1",
             "session": 6,
             "team": "VEN",
@@ -536,6 +588,7 @@
           },
           {
             "id": 247,
+            "game": 1009,
             "season": "S1",
             "session": 3,
             "team": "NY",
@@ -549,6 +602,7 @@
         "holders": [
           {
             "id": 211,
+            "game": 1026,
             "season": "S1",
             "session": 7,
             "team": "WAS",
@@ -562,6 +616,7 @@
         "tie_count": 10,
         "most_recent": {
           "id": 363,
+          "game": 1031,
           "season": "S1",
           "session": 8,
           "team": "GCA",
@@ -574,6 +629,7 @@
         "tie_count": 8,
         "most_recent": {
           "id": 2,
+          "game": 1035,
           "season": "S1",
           "session": 10,
           "team": "JPN",
@@ -586,6 +642,7 @@
         "holders": [
           {
             "id": 163,
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "team": "WAS",
@@ -599,6 +656,7 @@
         "holders": [
           {
             "id": 249,
+            "game": 1008,
             "season": "S1",
             "session": 2,
             "team": "GCA",
@@ -612,6 +670,7 @@
         "holders": [
           {
             "id": 180,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "HI",
@@ -620,6 +679,7 @@
           },
           {
             "id": 198,
+            "game": 1019,
             "season": "S1",
             "session": 5,
             "team": "VEN",
@@ -628,6 +688,7 @@
           },
           {
             "id": 207,
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "team": "WAS",
@@ -636,6 +697,7 @@
           },
           {
             "id": 357,
+            "game": 1009,
             "season": "S1",
             "session": 3,
             "team": "CAL",
@@ -644,6 +706,7 @@
           },
           {
             "id": 189,
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "team": "NY",
@@ -657,6 +720,7 @@
         "holders": [
           {
             "id": 163,
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "team": "WAS",
@@ -665,6 +729,7 @@
           },
           {
             "id": 133,
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "team": "VEN",
@@ -678,6 +743,7 @@
         "holders": [
           {
             "id": 163,
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "team": "WAS",
@@ -691,6 +757,7 @@
         "holders": [
           {
             "id": 133,
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "team": "VEN",
@@ -704,6 +771,7 @@
         "holders": [
           {
             "id": 163,
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "team": "WAS",
@@ -717,6 +785,7 @@
         "holders": [
           {
             "id": 247,
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "team": "NY",
@@ -725,6 +794,7 @@
           },
           {
             "id": 416,
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "team": "JPN",
@@ -733,6 +803,7 @@
           },
           {
             "id": 189,
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "team": "NY",
@@ -741,6 +812,7 @@
           },
           {
             "id": 371,
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "team": "VEN",
@@ -754,6 +826,7 @@
         "holders": [
           {
             "id": 275,
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "team": "SYD",
@@ -767,6 +840,7 @@
         "holders": [
           {
             "id": 247,
+            "game": 1030,
             "season": "S1",
             "session": 8,
             "team": "NY",
@@ -775,6 +849,7 @@
           },
           {
             "id": 357,
+            "game": 1009,
             "season": "S1",
             "session": 3,
             "team": "CAL",
@@ -788,6 +863,7 @@
         "holders": [
           {
             "id": 275,
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "team": "SYD",
@@ -801,6 +877,7 @@
         "holders": [
           {
             "id": 326,
+            "game": 1033,
             "season": "S1",
             "session": 9,
             "team": "WAS",
@@ -809,6 +886,7 @@
           },
           {
             "id": 211,
+            "game": 1014,
             "season": "S1",
             "session": 4,
             "team": "WAS",
@@ -817,6 +895,7 @@
           },
           {
             "id": 189,
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "team": "NY",
@@ -830,6 +909,7 @@
         "holders": [
           {
             "id": 133,
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "team": "VEN",
@@ -843,6 +923,7 @@
         "holders": [
           {
             "id": 262,
+            "game": 1030,
             "season": "S1",
             "session": 8,
             "team": "NY",
@@ -851,6 +932,7 @@
           },
           {
             "id": 420,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "NY",
@@ -859,6 +941,7 @@
           },
           {
             "id": 247,
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "team": "NY",
@@ -872,6 +955,7 @@
         "holders": [
           {
             "id": 190,
+            "game": 1032,
             "season": "S1",
             "session": 9,
             "team": "JPN",
@@ -880,6 +964,7 @@
           },
           {
             "id": 2,
+            "game": 1012,
             "season": "S1",
             "session": 3,
             "team": "JPN",
@@ -893,6 +978,7 @@
         "holders": [
           {
             "id": 326,
+            "game": 1033,
             "season": "S1",
             "session": 9,
             "team": "WAS",
@@ -901,6 +987,7 @@
           },
           {
             "id": 189,
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "team": "NY",
@@ -910,14 +997,24 @@
         ]
       },
       "WPA": {
-        "record": 0.5831000000000001,
+        "record": 0.5831,
         "holders": [
           {
             "id": 211,
+            "game": 1014,
             "season": "S1",
             "session": 4,
             "team": "WAS",
             "location": "Home",
+            "opponent": "SYD"
+          },
+          {
+            "id": 189,
+            "game": 1005,
+            "season": "S1",
+            "session": 2,
+            "team": "NY",
+            "location": "Away",
             "opponent": "SYD"
           }
         ]
@@ -931,6 +1028,7 @@
         "holders": [
           {
             "team": "JPN",
+            "game": 1035,
             "season": "S1",
             "session": 10,
             "location": "Away",
@@ -938,6 +1036,7 @@
           },
           {
             "team": "HI",
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -945,6 +1044,7 @@
           },
           {
             "team": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1,
             "location": "Home",
@@ -957,6 +1057,7 @@
         "tie_count": 6,
         "most_recent": {
           "team": "NY",
+          "game": 1034,
           "season": "S1",
           "session": 9,
           "location": "Home",
@@ -968,6 +1069,7 @@
         "holders": [
           {
             "team": "JPN",
+            "game": 1028,
             "season": "S1",
             "session": 7,
             "location": "Home",
@@ -975,6 +1077,7 @@
           },
           {
             "team": "VEN",
+            "game": 1024,
             "season": "S1",
             "session": 6,
             "location": "Home",
@@ -982,6 +1085,7 @@
           },
           {
             "team": "CAL",
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -994,6 +1098,7 @@
         "holders": [
           {
             "team": "WAS",
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -1006,6 +1111,7 @@
         "holders": [
           {
             "team": "SYD",
+            "game": 1031,
             "season": "S1",
             "session": 8,
             "location": "Away",
@@ -1013,6 +1119,7 @@
           },
           {
             "team": "CAL",
+            "game": 1008,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1025,6 +1132,7 @@
         "holders": [
           {
             "team": "NY",
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "location": "Away",
@@ -1032,6 +1140,7 @@
           },
           {
             "team": "SYD",
+            "game": 1021,
             "season": "S1",
             "session": 6,
             "location": "Away",
@@ -1044,6 +1153,7 @@
         "holders": [
           {
             "team": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1056,6 +1166,7 @@
         "holders": [
           {
             "team": "SYD",
+            "game": 1027,
             "season": "S1",
             "session": 7,
             "location": "Away",
@@ -1063,6 +1174,7 @@
           },
           {
             "team": "HI",
+            "game": 1001,
             "season": "S1",
             "session": 1,
             "location": "Away",
@@ -1075,6 +1187,7 @@
         "holders": [
           {
             "team": "NY",
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "location": "Away",
@@ -1082,6 +1195,7 @@
           },
           {
             "team": "JPN",
+            "game": 1012,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -1094,6 +1208,7 @@
         "holders": [
           {
             "team": "WAS",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1101,6 +1216,7 @@
           },
           {
             "team": "HI",
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1108,6 +1224,7 @@
           },
           {
             "team": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1115,6 +1232,7 @@
           },
           {
             "team": "GCA",
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "location": "Away",
@@ -1127,6 +1245,7 @@
         "holders": [
           {
             "team": "WAS",
+            "game": 1030,
             "season": "S1",
             "session": 8,
             "location": "Away",
@@ -1139,6 +1258,7 @@
         "holders": [
           {
             "team": "WAS",
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -1151,6 +1271,7 @@
         "holders": [
           {
             "team": "NY",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1163,6 +1284,7 @@
         "holders": [
           {
             "team": "CAL",
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "location": "Home",
@@ -1175,6 +1297,7 @@
         "holders": [
           {
             "team": "CAL",
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "location": "Home",
@@ -1187,6 +1310,7 @@
         "holders": [
           {
             "team": "CAL",
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "location": "Home",
@@ -1199,6 +1323,7 @@
         "holders": [
           {
             "team": "CAL",
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "location": "Home",
@@ -1211,6 +1336,7 @@
         "holders": [
           {
             "team": "WAS",
+            "game": 1030,
             "season": "S1",
             "session": 8,
             "location": "Away",
@@ -1218,6 +1344,7 @@
           },
           {
             "team": "HI",
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "location": "Home",
@@ -1225,6 +1352,7 @@
           },
           {
             "team": "HI",
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -1232,6 +1360,7 @@
           },
           {
             "team": "WAS",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1239,6 +1368,7 @@
           },
           {
             "team": "HI",
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1251,6 +1381,7 @@
         "holders": [
           {
             "team": "HI",
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1263,6 +1394,7 @@
         "holders": [
           {
             "team": "SYD",
+            "game": 1027,
             "season": "S1",
             "session": 7,
             "location": "Away",
@@ -1275,6 +1407,7 @@
         "holders": [
           {
             "team": "CAL",
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "location": "Home",
@@ -1287,6 +1420,7 @@
         "holders": [
           {
             "team": "HI",
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1301,6 +1435,7 @@
         "holders": [
           {
             "team": "HI",
+            "game": 1035,
             "season": "S1",
             "session": 10,
             "location": "Home",
@@ -1308,6 +1443,7 @@
           },
           {
             "team": "CAL",
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1315,6 +1451,7 @@
           },
           {
             "team": "HI",
+            "game": 1001,
             "season": "S1",
             "session": 1,
             "location": "Away",
@@ -1327,6 +1464,7 @@
         "holders": [
           {
             "team": "HI",
+            "game": 1001,
             "season": "S1",
             "session": 1,
             "location": "Away",
@@ -1339,6 +1477,7 @@
         "tie_count": 6,
         "most_recent": {
           "team": "SYD",
+          "game": 1034,
           "season": "S1",
           "session": 9,
           "location": "Away",
@@ -1350,6 +1489,7 @@
         "holders": [
           {
             "team": "WAS",
+            "game": 1026,
             "season": "S1",
             "session": 7,
             "location": "Home",
@@ -1362,6 +1502,7 @@
         "tie_count": 10,
         "most_recent": {
           "team": "GCA",
+          "game": 1031,
           "season": "S1",
           "session": 8,
           "location": "Home",
@@ -1373,6 +1514,7 @@
         "holders": [
           {
             "team": "HI",
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -1385,6 +1527,7 @@
         "holders": [
           {
             "team": "HI",
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -1397,6 +1540,7 @@
         "holders": [
           {
             "team": "GCA",
+            "game": 1031,
             "season": "S1",
             "session": 8,
             "location": "Home",
@@ -1404,6 +1548,7 @@
           },
           {
             "team": "GCA",
+            "game": 1008,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1416,6 +1561,7 @@
         "holders": [
           {
             "team": "NY",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1428,6 +1574,7 @@
         "holders": [
           {
             "team": "HI",
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -1440,6 +1587,7 @@
         "holders": [
           {
             "team": "WAS",
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "location": "Home",
@@ -1447,6 +1595,7 @@
           },
           {
             "team": "JPN",
+            "game": 1021,
             "season": "S1",
             "session": 6,
             "location": "Home",
@@ -1459,6 +1608,7 @@
         "holders": [
           {
             "team": "VEN",
+            "game": 1027,
             "season": "S1",
             "session": 7,
             "location": "Home",
@@ -1466,6 +1616,7 @@
           },
           {
             "team": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1,
             "location": "Home",
@@ -1478,6 +1629,7 @@
         "holders": [
           {
             "team": "WAS",
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "location": "Home",
@@ -1485,6 +1637,7 @@
           },
           {
             "team": "GCA",
+            "game": 1012,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -1497,6 +1650,7 @@
         "holders": [
           {
             "team": "NY",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -1504,6 +1658,7 @@
           },
           {
             "team": "JPN",
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1511,6 +1666,7 @@
           },
           {
             "team": "NY",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1518,6 +1674,7 @@
           },
           {
             "team": "VEN",
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "location": "Home",
@@ -1530,6 +1687,7 @@
         "holders": [
           {
             "team": "NY",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1537,6 +1695,7 @@
           },
           {
             "team": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1544,6 +1703,7 @@
           },
           {
             "team": "WAS",
+            "game": 1003,
             "season": "S1",
             "session": 1,
             "location": "Home",
@@ -1556,6 +1716,7 @@
         "holders": [
           {
             "team": "NY",
+            "game": 1030,
             "season": "S1",
             "session": 8,
             "location": "Home",
@@ -1568,6 +1729,7 @@
         "holders": [
           {
             "team": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1580,6 +1742,7 @@
         "holders": [
           {
             "team": "NY",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1587,6 +1750,7 @@
           },
           {
             "team": "WAS",
+            "game": 1003,
             "season": "S1",
             "session": 1,
             "location": "Home",
@@ -1599,6 +1763,7 @@
         "holders": [
           {
             "team": "VEN",
+            "game": 1013,
             "season": "S1",
             "session": 4,
             "location": "Away",
@@ -1611,6 +1776,7 @@
         "holders": [
           {
             "team": "NY",
+            "game": 1030,
             "season": "S1",
             "session": 8,
             "location": "Home",
@@ -1618,6 +1784,7 @@
           },
           {
             "team": "NY",
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "location": "Away",
@@ -1625,6 +1792,7 @@
           },
           {
             "team": "CAL",
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1632,6 +1800,7 @@
           },
           {
             "team": "NY",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -1639,6 +1808,7 @@
           },
           {
             "team": "JPN",
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1651,6 +1821,7 @@
         "holders": [
           {
             "team": "JPN",
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1663,6 +1834,7 @@
         "holders": [
           {
             "team": "WAS",
+            "game": 1003,
             "season": "S1",
             "session": 1,
             "location": "Home",
@@ -1671,10 +1843,11 @@
         ]
       },
       "WPA": {
-        "record": 0.8396999999999999,
+        "record": 0.8397,
         "holders": [
           {
             "team": "NY",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1692,6 +1865,7 @@
           {
             "away": "JPN",
             "home": "HI",
+            "game": 1035,
             "season": "S1",
             "session": 10
           }
@@ -1703,12 +1877,14 @@
           {
             "away": "SYD",
             "home": "NY",
+            "game": 1034,
             "season": "S1",
             "session": 9
           },
           {
             "away": "WAS",
             "home": "NY",
+            "game": 1030,
             "season": "S1",
             "session": 8
           }
@@ -1720,12 +1896,14 @@
           {
             "away": "GCA",
             "home": "JPN",
+            "game": 1028,
             "season": "S1",
             "session": 7
           },
           {
             "away": "GCA",
             "home": "VEN",
+            "game": 1024,
             "season": "S1",
             "session": 6
           }
@@ -1737,12 +1915,14 @@
           {
             "away": "GCA",
             "home": "JPN",
+            "game": 1028,
             "season": "S1",
             "session": 7
           },
           {
             "away": "WAS",
             "home": "HI",
+            "game": 1010,
             "season": "S1",
             "session": 3
           }
@@ -1754,12 +1934,14 @@
           {
             "away": "SYD",
             "home": "GCA",
+            "game": 1031,
             "season": "S1",
             "session": 8
           },
           {
             "away": "CAL",
             "home": "GCA",
+            "game": 1008,
             "season": "S1",
             "session": 2
           }
@@ -1771,6 +1953,7 @@
           {
             "away": "NY",
             "home": "WAS",
+            "game": 1022,
             "season": "S1",
             "session": 6
           }
@@ -1782,6 +1965,7 @@
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -1793,6 +1977,7 @@
           {
             "away": "HI",
             "home": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1
           }
@@ -1804,12 +1989,14 @@
           {
             "away": "NY",
             "home": "WAS",
+            "game": 1022,
             "season": "S1",
             "session": 6
           },
           {
             "away": "JPN",
             "home": "GCA",
+            "game": 1012,
             "season": "S1",
             "session": 3
           }
@@ -1821,24 +2008,28 @@
           {
             "away": "WAS",
             "home": "NY",
+            "game": 1017,
             "season": "S1",
             "session": 5
           },
           {
             "away": "HI",
             "home": "JPN",
+            "game": 1006,
             "season": "S1",
             "session": 2
           },
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           },
           {
             "away": "GCA",
             "home": "VEN",
+            "game": 1004,
             "season": "S1",
             "session": 1
           }
@@ -1850,6 +2041,7 @@
           {
             "away": "WAS",
             "home": "NY",
+            "game": 1030,
             "season": "S1",
             "session": 8
           }
@@ -1861,6 +2053,7 @@
           {
             "away": "HI",
             "home": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1
           }
@@ -1872,12 +2065,14 @@
           {
             "away": "VEN",
             "home": "SYD",
+            "game": 1011,
             "season": "S1",
             "session": 3
           },
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -1889,18 +2084,21 @@
           {
             "away": "NY",
             "home": "WAS",
+            "game": 1022,
             "season": "S1",
             "session": 6
           },
           {
             "away": "VEN",
             "home": "CAL",
+            "game": 1013,
             "season": "S1",
             "session": 4
           },
           {
             "away": "HI",
             "home": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1
           }
@@ -1912,12 +2110,14 @@
           {
             "away": "NY",
             "home": "WAS",
+            "game": 1022,
             "season": "S1",
             "session": 6
           },
           {
             "away": "HI",
             "home": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1
           }
@@ -1929,6 +2129,7 @@
           {
             "away": "VEN",
             "home": "CAL",
+            "game": 1013,
             "season": "S1",
             "session": 4
           }
@@ -1940,12 +2141,14 @@
           {
             "away": "WAS",
             "home": "NY",
+            "game": 1017,
             "season": "S1",
             "session": 5
           },
           {
             "away": "HI",
             "home": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1
           }
@@ -1957,6 +2160,7 @@
         "most_recent": {
           "away": "SYD",
           "home": "NY",
+          "game": 1034,
           "season": "S1",
           "session": 9
         }
@@ -1967,6 +2171,7 @@
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -1978,6 +2183,7 @@
           {
             "away": "NY",
             "home": "WAS",
+            "game": 1022,
             "season": "S1",
             "session": 6
           }
@@ -1989,6 +2195,7 @@
           {
             "away": "VEN",
             "home": "CAL",
+            "game": 1013,
             "season": "S1",
             "session": 4
           }
@@ -2000,6 +2207,7 @@
           {
             "away": "HI",
             "home": "JPN",
+            "game": 1006,
             "season": "S1",
             "session": 2
           }
@@ -2013,6 +2221,7 @@
           {
             "away": "JPN",
             "home": "HI",
+            "game": 1035,
             "season": "S1",
             "session": 10
           }
@@ -2024,6 +2233,7 @@
           {
             "away": "HI",
             "home": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1
           }
@@ -2035,12 +2245,14 @@
           {
             "away": "SYD",
             "home": "NY",
+            "game": 1034,
             "season": "S1",
             "session": 9
           },
           {
             "away": "WAS",
             "home": "NY",
+            "game": 1030,
             "season": "S1",
             "session": 8
           }
@@ -2052,12 +2264,14 @@
           {
             "away": "CAL",
             "home": "WAS",
+            "game": 1026,
             "season": "S1",
             "session": 7
           },
           {
             "away": "NY",
             "home": "CAL",
+            "game": 1009,
             "season": "S1",
             "session": 3
           }
@@ -2069,6 +2283,7 @@
         "most_recent": {
           "away": "SYD",
           "home": "GCA",
+          "game": 1031,
           "season": "S1",
           "session": 8
         }
@@ -2079,12 +2294,14 @@
           {
             "away": "GCA",
             "home": "JPN",
+            "game": 1028,
             "season": "S1",
             "session": 7
           },
           {
             "away": "WAS",
             "home": "HI",
+            "game": 1010,
             "season": "S1",
             "session": 3
           }
@@ -2096,6 +2313,7 @@
           {
             "away": "HI",
             "home": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1
           }
@@ -2107,12 +2325,14 @@
           {
             "away": "SYD",
             "home": "GCA",
+            "game": 1031,
             "season": "S1",
             "session": 8
           },
           {
             "away": "CAL",
             "home": "GCA",
+            "game": 1008,
             "season": "S1",
             "session": 2
           }
@@ -2124,6 +2344,7 @@
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -2135,12 +2356,14 @@
           {
             "away": "NY",
             "home": "WAS",
+            "game": 1022,
             "season": "S1",
             "session": 6
           },
           {
             "away": "HI",
             "home": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1
           }
@@ -2152,6 +2375,7 @@
           {
             "away": "NY",
             "home": "WAS",
+            "game": 1022,
             "season": "S1",
             "session": 6
           }
@@ -2163,6 +2387,7 @@
           {
             "away": "HI",
             "home": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1
           }
@@ -2174,12 +2399,14 @@
           {
             "away": "NY",
             "home": "WAS",
+            "game": 1022,
             "season": "S1",
             "session": 6
           },
           {
             "away": "JPN",
             "home": "GCA",
+            "game": 1012,
             "season": "S1",
             "session": 3
           }
@@ -2191,24 +2418,28 @@
           {
             "away": "WAS",
             "home": "NY",
+            "game": 1017,
             "season": "S1",
             "session": 5
           },
           {
             "away": "HI",
             "home": "JPN",
+            "game": 1006,
             "season": "S1",
             "session": 2
           },
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           },
           {
             "away": "GCA",
             "home": "VEN",
+            "game": 1004,
             "season": "S1",
             "session": 1
           }
@@ -2220,6 +2451,7 @@
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -2231,6 +2463,7 @@
           {
             "away": "WAS",
             "home": "NY",
+            "game": 1030,
             "season": "S1",
             "session": 8
           }
@@ -2242,12 +2475,14 @@
           {
             "away": "VEN",
             "home": "SYD",
+            "game": 1011,
             "season": "S1",
             "session": 3
           },
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -2259,6 +2494,7 @@
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -2270,12 +2506,14 @@
           {
             "away": "WAS",
             "home": "NY",
+            "game": 1017,
             "season": "S1",
             "session": 5
           },
           {
             "away": "HI",
             "home": "NY",
+            "game": 1001,
             "season": "S1",
             "session": 1
           }
@@ -2287,6 +2525,7 @@
         "most_recent": {
           "away": "SYD",
           "home": "NY",
+          "game": 1034,
           "season": "S1",
           "session": 9
         }
@@ -2297,6 +2536,7 @@
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -2308,6 +2548,7 @@
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -2319,6 +2560,7 @@
           {
             "away": "NY",
             "home": "SYD",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }

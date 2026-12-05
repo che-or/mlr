@@ -208,6 +208,26 @@ export function loadBoxScoreIndex() {
     return state.boxScoreIndex;
 }
 
+// { games: [{ id, s, a, h, ar, hr, w? }] } - one season's schedule with final scores, or no games if none was built
+export function loadSchedule(league, season) {
+    const key = `${league}_${season}`;
+    if (!state.schedules[key]) {
+        state.schedules[key] = fetch(`${GENERATED}/schedules/${key}.json`)
+            .then(r => r.ok ? r.json() : { games: [] })
+            .then(d => d.games)
+            .catch(() => { delete state.schedules[key]; return []; });
+    }
+    return state.schedules[key];
+}
+
+// { player ID: [league, season, session, team, opponent, 'H'|'A', game ID] } - each player's first MLR game
+export async function loadMlrDebuts() {
+    if (!state.mlrDebuts) {
+        state.mlrDebuts = await fetch(`${GENERATED}/mlr_debuts.json`).then(r => r.json());
+    }
+    return state.mlrDebuts;
+}
+
 // All games of one league season. The index hash in the URL stops browsers serving a stale file.
 export function loadBoxScores(league, season, hash) {
     const key = `${league}_${season}`;

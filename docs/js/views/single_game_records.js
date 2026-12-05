@@ -1,4 +1,4 @@
-import { loadSingleGameRecords, loadAchievements } from '../data.js';
+import { loadSingleGameRecords, loadAchievements, loadBoxScoreIndex } from '../data.js';
 import { formatStat, getMlrTeamName, getMlrTeamAbbr, getTeamName, getLogoPair, playerLink } from '../utils.js';
 import { state } from '../state.js';
 import { LEAGUES_WITH_PLAYOFFS, LEAGUE_LABELS } from '../constants.js';
@@ -52,6 +52,13 @@ function teamLink(franchise, season) {
     return `<a href="#/team-stats?season=${season}&team=${encodeURIComponent(franchise)}${lgParam}">${name}</a>`;
 }
 
+// The text of a game as a link to its box score. `scope` is the league key of the column the game is in
+// ('mlr' or 'mlr_playoff'). Links are checked against the box score index once the table is drawn.
+function boxLink(text, scope, h) {
+    if (!h.game) return text;
+    return `<a class="sgr-box-link" href="#/scores?league=${scope}&season=${h.season}&game=${h.game}" data-league="${scope}" data-season="${h.season}" data-game="${h.game}">${text}</a>`;
+}
+
 function gameStr(h) {
     const prefix = h.location === 'Home' ? 'vs' : '@';
     return `${h.season}.${h.session} ${prefix} ${getMlrTeamAbbr(h.opponent, h.season)}`;
@@ -61,9 +68,9 @@ function line(content) {
     return `<span style="display:block;margin-bottom:5px">${content}</span>`;
 }
 
-function holderLines(rec, nameFn) {
+function holderLines(rec, nameFn, scope) {
     function fmt(h) {
-        return `${logoHtml(h.team, h.season)}${nameFn(h)} (${gameStr(h)})`;
+        return `${logoHtml(h.team, h.season)}${nameFn(h)} (${boxLink(gameStr(h), scope, h)})`;
     }
     if ('holders' in rec) {
         return rec.holders.map(h => line(fmt(h))).join('');
@@ -72,9 +79,9 @@ function holderLines(rec, nameFn) {
     return `${rec.tie_count} tied, most recent: ${fmt(h)}`;
 }
 
-function combinedHolderLines(rec) {
+function combinedHolderLines(rec, scope) {
     function fmt(h) {
-        return `${logoHtml(h.away, h.season)}${teamLink(h.away, h.season)} @ ${logoHtml(h.home, h.season)}${teamLink(h.home, h.season)} (${h.season}.${h.session})`;
+        return `${logoHtml(h.away, h.season)}${teamLink(h.away, h.season)} @ ${logoHtml(h.home, h.season)}${teamLink(h.home, h.season)} (${boxLink(`${h.season}.${h.session}`, scope, h)})`;
     }
     if ('holders' in rec) {
         return rec.holders.map(h => line(fmt(h))).join('');
@@ -98,7 +105,7 @@ function achDetail(h, key) {
     return `${h.hr} HR`;
 }
 
-function achCells(h, key) {
+function achCells(h, key, scope) {
     if (!h) return '<td></td><td></td><td></td>';
     let who;
     if (key === 'no_hitters' && h.combined) {
@@ -107,7 +114,7 @@ function achCells(h, key) {
     } else {
         who = `${logoHtml(h.team, h.season)}${playerLink(h.id)}`;
     }
-    return `<td style="font-weight:normal">${who}</td><td style="text-align:left">${achGameStr(h)}</td><td>${achDetail(h, key)}</td>`;
+    return `<td style="font-weight:normal">${who}</td><td style="text-align:left">${boxLink(achGameStr(h), scope, h)}</td><td>${achDetail(h, key)}</td>`;
 }
 
 function buildAchievementsTable(columns, key) {
@@ -125,7 +132,7 @@ function buildAchievementsTable(columns, key) {
         desktopBody = `<tr><td colspan="${totalCols}" style="color:var(--subtle-text-color);font-weight:normal;font-style:italic;text-align:center">None</td></tr>`;
     } else {
         for (let i = 0; i < len; i++) {
-            const rowCells = columns.map(c => (i === 0 && c.list.length === 0) ? none : achCells(c.list[i], key));
+            const rowCells = columns.map(c => (i === 0 && c.list.length === 0) ? none : achCells(c.list[i], key, c.scope));
             desktopBody += `<tr>${rowCells.join(sep)}</tr>`;
         }
     }
@@ -140,16 +147,16 @@ function buildAchievementsTable(columns, key) {
         <tr>${headRow1}</tr><tr>${headRow2}</tr>
     </thead><tbody>${desktopBody}</tbody></table>`;
 
-    function mobileAchBody(list) {
+    function mobileAchBody(list, scope) {
         if (list.length === 0) return `<tr><td colspan="3" style="color:var(--subtle-text-color);font-weight:normal;font-style:italic;text-align:center">None</td></tr>`;
-        return list.map(h => `<tr>${achCells(h, key)}</tr>`).join('');
+        return list.map(h => `<tr>${achCells(h, key, scope)}</tr>`).join('');
     }
 
     const mobileTable = columns.map((c, i) => `
         <p class="sgr-section-label"${i > 0 ? ' style="margin-top:1em"' : ''}>${c.label}</p>
         <table class="stats-table" style="font-size:0.9em;width:100%"><thead>
             <tr><th>${nameHeader}</th><th style="text-align:left">Game</th><th>${detailHeader}</th></tr>
-        </thead><tbody>${mobileAchBody(c.list)}</tbody></table>`).join('');
+        </thead><tbody>${mobileAchBody(c.list, c.scope)}</tbody></table>`).join('');
 
     return `<div class="sgr-desktop">${desktopTable}</div><div class="sgr-mobile">${mobileTable}</div>`;
 }
@@ -166,7 +173,7 @@ function buildTable(columns, opt) {
         ? (h => playerLink(h.id))
         : (h => teamLink(h.team, h.season));
 
-    const holdersFor = rec => isCombined ? combinedHolderLines(rec) : holderLines(rec, nameFn);
+    const holdersFor = (rec, scope) => isCombined ? combinedHolderLines(rec, scope) : holderLines(rec, nameFn, scope);
 
     let desktopBody = '';
     const mobileBodies = columns.map(() => '');
@@ -176,7 +183,7 @@ function buildTable(columns, opt) {
         columns.forEach((c, i) => {
             const rec = c.records[stat];
             const val = formatStat(stat, rec.record);
-            const holders = holdersFor(rec);
+            const holders = holdersFor(rec, c.scope);
             rowCells += `<td><strong>${val}</strong></td><td style="text-align:left">${holders}</td>`;
             mobileBodies[i] += `<tr><td>${stat}</td><td><strong>${val}</strong></td><td style="text-align:left">${holders}</td></tr>`;
         });
@@ -217,8 +224,8 @@ export async function renderSingleGameRecords() {
             ]);
             data = {
                 columns: [
-                    { label: LEAGUE_LABELS[league] || league.toUpperCase(), records: main, ach: mainAch },
-                    { label: 'Playoffs', records: po, ach: poAch },
+                    { label: LEAGUE_LABELS[league] || league.toUpperCase(), scope: league, records: main, ach: mainAch },
+                    { label: 'Playoffs', scope: `${league}_playoff`, records: po, ach: poAch },
                 ],
             };
         } else {
@@ -228,7 +235,7 @@ export async function renderSingleGameRecords() {
             ]);
             data = {
                 columns: [
-                    { label: LEAGUE_LABELS[league] || league.toUpperCase(), records: main, ach: mainAch },
+                    { label: LEAGUE_LABELS[league] || league.toUpperCase(), scope: league, records: main, ach: mainAch },
                 ],
             };
         }
@@ -283,6 +290,20 @@ export async function renderSingleGameRecords() {
         });
     }
 
+    // Only games with a box score stay links; the rest go back to plain text.
+    async function resolveBoxLinks() {
+        const links = [...tableContainer.querySelectorAll('.sgr-box-link')];
+        if (!links.length) return;
+        let index;
+        try { index = await loadBoxScoreIndex(); } catch { index = null; }
+        const have = new Map((index?.seasons || []).map(e => [`${e.league}_${e.season}`, e.ids ? new Set(e.ids) : null]));
+        for (const a of links) {
+            const ids = have.get(`${a.dataset.league}_${a.dataset.season}`);
+            if (ids && ids.has(parseInt(a.dataset.game))) continue;
+            a.replaceWith(...a.childNodes);
+        }
+    }
+
     function hashFor(recordValue) {
         const lgParam = league !== 'mlr' ? `&league=${league}` : '';
         return `#/single-game-records?record=${encodeURIComponent(recordValue)}${lgParam}`;
@@ -293,14 +314,15 @@ export async function renderSingleGameRecords() {
         if (!opt) return;
         if (opt.type === 'achievement') {
             const applyFilter = list => opt.filter ? list.filter(opt.filter) : list;
-            const columns = data.columns.map(c => ({ label: c.label, list: applyFilter(c.ach[opt.key] || []) }));
+            const columns = data.columns.map(c => ({ label: c.label, scope: c.scope, list: applyFilter(c.ach[opt.key] || []) }));
             tableContainer.innerHTML = buildAchievementsTable(columns, opt.key);
             wirePlayerLinks();
         } else {
-            const columns = data.columns.map(c => ({ label: c.label, records: c.records[opt.type][opt.side] }));
+            const columns = data.columns.map(c => ({ label: c.label, scope: c.scope, records: c.records[opt.type][opt.side] }));
             tableContainer.innerHTML = buildTable(columns, opt);
             if (opt.type === 'player') wirePlayerLinks();
         }
+        resolveBoxLinks();
     }
 
     sel.addEventListener('change', () => {

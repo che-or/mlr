@@ -6,6 +6,7 @@
         "holders": [
           {
             "id": 262,
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "team": "JMC",
@@ -19,6 +20,7 @@
         "holders": [
           {
             "id": 2,
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "team": "BRB",
@@ -32,6 +34,7 @@
         "holders": [
           {
             "id": 702,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "VC",
@@ -45,6 +48,7 @@
         "tie_count": 13,
         "most_recent": {
           "id": 488,
+          "game": 1023,
           "season": "S1",
           "session": 6,
           "team": "SM",
@@ -57,6 +61,7 @@
         "tie_count": 12,
         "most_recent": {
           "id": 132,
+          "game": 1026,
           "season": "S1",
           "session": 7,
           "team": "GRE",
@@ -69,6 +74,7 @@
         "holders": [
           {
             "id": 703,
+            "game": 1024,
             "season": "S1",
             "session": 6,
             "team": "JMC",
@@ -77,6 +83,7 @@
           },
           {
             "id": 63,
+            "game": 1020,
             "season": "S1",
             "session": 5,
             "team": "SM",
@@ -85,6 +92,7 @@
           },
           {
             "id": 488,
+            "game": 1016,
             "season": "S1",
             "session": 4,
             "team": "SM",
@@ -98,6 +106,7 @@
         "tie_count": 50,
         "most_recent": {
           "id": 59,
+          "game": 1027,
           "season": "S1",
           "session": 8,
           "team": "SCO",
@@ -110,6 +119,7 @@
         "holders": [
           {
             "id": 180,
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "team": "SWZ",
@@ -123,6 +133,7 @@
         "holders": [
           {
             "id": 73,
+            "game": 1021,
             "season": "S1",
             "session": 6,
             "team": "SWZ",
@@ -131,6 +142,7 @@
           },
           {
             "id": 419,
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "team": "BRB",
@@ -139,6 +151,7 @@
           },
           {
             "id": 351,
+            "game": 1002,
             "season": "S1",
             "session": 1,
             "team": "SCO",
@@ -152,6 +165,7 @@
         "tie_count": 10,
         "most_recent": {
           "id": 357,
+          "game": 1022,
           "season": "S1",
           "session": 6,
           "team": "BRB",
@@ -164,6 +178,7 @@
         "tie_count": 14,
         "most_recent": {
           "id": 131,
+          "game": 1027,
           "season": "S1",
           "session": 8,
           "team": "SM",
@@ -176,6 +191,7 @@
         "tie_count": 33,
         "most_recent": {
           "id": 488,
+          "game": 1023,
           "season": "S1",
           "session": 6,
           "team": "SM",
@@ -188,6 +204,7 @@
         "holders": [
           {
             "id": 703,
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "team": "JMC",
@@ -196,6 +213,7 @@
           },
           {
             "id": 583,
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "team": "SM",
@@ -204,6 +222,7 @@
           },
           {
             "id": 2,
+            "game": 1002,
             "season": "S1",
             "session": 1,
             "team": "BRB",
@@ -217,6 +236,7 @@
         "tie_count": 20,
         "most_recent": {
           "id": 131,
+          "game": 1025,
           "season": "S1",
           "session": 7,
           "team": "SM",
@@ -229,6 +249,7 @@
         "holders": [
           {
             "id": 131,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "SM",
@@ -237,6 +258,7 @@
           },
           {
             "id": 262,
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "team": "JMC",
@@ -245,6 +267,7 @@
           },
           {
             "id": 351,
+            "game": 1002,
             "season": "S1",
             "session": 1,
             "team": "SCO",
@@ -258,6 +281,7 @@
         "holders": [
           {
             "id": 131,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "SM",
@@ -271,6 +295,7 @@
         "holders": [
           {
             "id": 63,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "SM",
@@ -284,6 +309,7 @@
         "holders": [
           {
             "id": 270,
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "team": "SCO",
@@ -297,6 +323,7 @@
         "holders": [
           {
             "id": 488,
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "team": "SM",
@@ -310,6 +337,7 @@
         "holders": [
           {
             "id": 73,
+            "game": 1021,
             "season": "S1",
             "session": 6,
             "team": "SWZ",
@@ -318,6 +346,7 @@
           },
           {
             "id": 351,
+            "game": 1002,
             "season": "S1",
             "session": 1,
             "team": "SCO",
@@ -331,6 +360,7 @@
         "holders": [
           {
             "id": 131,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "SM",
@@ -344,6 +374,7 @@
         "holders": [
           {
             "id": 351,
+            "game": 1002,
             "season": "S1",
             "session": 1,
             "team": "SCO",
@@ -359,6 +390,7 @@
         "holders": [
           {
             "id": 529,
+            "game": 1008,
             "season": "S1",
             "session": 2,
             "team": "JMC",
@@ -372,6 +404,7 @@
         "holders": [
           {
             "id": 258,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "VC",
@@ -380,6 +413,7 @@
           },
           {
             "id": 275,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "SM",
@@ -388,6 +422,7 @@
           },
           {
             "id": 32,
+            "game": 1014,
             "season": "S1",
             "session": 4,
             "team": "SCO",
@@ -396,6 +431,7 @@
           },
           {
             "id": 258,
+            "game": 1014,
             "season": "S1",
             "session": 4,
             "team": "VC",
@@ -409,6 +445,7 @@
         "holders": [
           {
             "id": 46,
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "team": "BRB",
@@ -417,6 +454,7 @@
           },
           {
             "id": 149,
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "team": "BRB",
@@ -425,6 +463,7 @@
           },
           {
             "id": 478,
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "team": "BH",
@@ -438,6 +477,7 @@
         "holders": [
           {
             "id": 258,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "VC",
@@ -446,6 +486,7 @@
           },
           {
             "id": 149,
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "team": "BRB",
@@ -454,6 +495,7 @@
           },
           {
             "id": 163,
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "team": "SWZ",
@@ -462,6 +504,7 @@
           },
           {
             "id": 331,
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "team": "BH",
@@ -475,6 +518,7 @@
         "tie_count": 8,
         "most_recent": {
           "id": 275,
+          "game": 1027,
           "season": "S1",
           "session": 8,
           "team": "SM",
@@ -487,6 +531,7 @@
         "holders": [
           {
             "id": 477,
+            "game": 1019,
             "season": "S1",
             "session": 5,
             "team": "GRE",
@@ -495,6 +540,7 @@
           },
           {
             "id": 46,
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "team": "BRB",
@@ -508,6 +554,7 @@
         "holders": [
           {
             "id": 32,
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "team": "SCO",
@@ -516,6 +563,7 @@
           },
           {
             "id": 478,
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "team": "BH",
@@ -529,6 +577,7 @@
         "holders": [
           {
             "id": 46,
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "team": "BRB",
@@ -537,6 +586,7 @@
           },
           {
             "id": 195,
+            "game": 1016,
             "season": "S1",
             "session": 4,
             "team": "GRE",
@@ -550,6 +600,7 @@
         "tie_count": 10,
         "most_recent": {
           "id": 258,
+          "game": 1025,
           "season": "S1",
           "session": 7,
           "team": "VC",
@@ -562,6 +613,7 @@
         "holders": [
           {
             "id": 529,
+            "game": 1008,
             "season": "S1",
             "session": 2,
             "team": "JMC",
@@ -575,6 +627,7 @@
         "holders": [
           {
             "id": 195,
+            "game": 1024,
             "season": "S1",
             "session": 6,
             "team": "GRE",
@@ -588,6 +641,7 @@
         "holders": [
           {
             "id": 108,
+            "game": 1016,
             "season": "S1",
             "session": 4,
             "team": "GRE",
@@ -601,6 +655,7 @@
         "holders": [
           {
             "id": 646,
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "team": "BH",
@@ -614,6 +669,7 @@
         "holders": [
           {
             "id": 529,
+            "game": 1008,
             "season": "S1",
             "session": 2,
             "team": "JMC",
@@ -627,6 +683,7 @@
         "holders": [
           {
             "id": 275,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "SM",
@@ -640,6 +697,7 @@
         "holders": [
           {
             "id": 163,
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "team": "SWZ",
@@ -653,6 +711,7 @@
         "holders": [
           {
             "id": 478,
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "team": "BH",
@@ -666,6 +725,7 @@
         "holders": [
           {
             "id": 275,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "SM",
@@ -679,6 +739,7 @@
         "holders": [
           {
             "id": 258,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "VC",
@@ -687,6 +748,7 @@
           },
           {
             "id": 149,
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "team": "BRB",
@@ -700,6 +762,7 @@
         "holders": [
           {
             "id": 32,
+            "game": 1026,
             "season": "S1",
             "session": 7,
             "team": "SCO",
@@ -708,6 +771,7 @@
           },
           {
             "id": 331,
+            "game": 1019,
             "season": "S1",
             "session": 5,
             "team": "BH",
@@ -721,6 +785,7 @@
         "holders": [
           {
             "id": 275,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "SM",
@@ -734,6 +799,7 @@
         "holders": [
           {
             "id": 275,
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "team": "SM",
@@ -747,6 +813,7 @@
         "holders": [
           {
             "id": 163,
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "team": "SWZ",
@@ -764,6 +831,7 @@
         "holders": [
           {
             "team": "BRB",
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -771,6 +839,7 @@
           },
           {
             "team": "JMC",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -778,6 +847,7 @@
           },
           {
             "team": "SM",
+            "game": 1008,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -785,6 +855,7 @@
           },
           {
             "team": "SCO",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -797,6 +868,7 @@
         "holders": [
           {
             "team": "SCO",
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "location": "Home",
@@ -804,6 +876,7 @@
           },
           {
             "team": "JMC",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -811,6 +884,7 @@
           },
           {
             "team": "BRB",
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -818,6 +892,7 @@
           },
           {
             "team": "SWZ",
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -825,6 +900,7 @@
           },
           {
             "team": "SM",
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "location": "Away",
@@ -837,6 +913,7 @@
         "holders": [
           {
             "team": "VC",
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "location": "Away",
@@ -844,6 +921,7 @@
           },
           {
             "team": "BRB",
+            "game": 1006,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -856,6 +934,7 @@
         "holders": [
           {
             "team": "BH",
+            "game": 1019,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -863,6 +942,7 @@
           },
           {
             "team": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -870,6 +950,7 @@
           },
           {
             "team": "BH",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -882,6 +963,7 @@
         "holders": [
           {
             "team": "SCO",
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "location": "Home",
@@ -889,6 +971,7 @@
           },
           {
             "team": "SM",
+            "game": 1016,
             "season": "S1",
             "session": 4,
             "location": "Home",
@@ -901,6 +984,7 @@
         "holders": [
           {
             "team": "JMC",
+            "game": 1024,
             "season": "S1",
             "session": 6,
             "location": "Away",
@@ -913,6 +997,7 @@
         "holders": [
           {
             "team": "BH",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -925,6 +1010,7 @@
         "holders": [
           {
             "team": "JMC",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -937,6 +1023,7 @@
         "holders": [
           {
             "team": "VC",
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -944,6 +1031,7 @@
           },
           {
             "team": "SM",
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "location": "Away",
@@ -956,6 +1044,7 @@
         "holders": [
           {
             "team": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -963,6 +1052,7 @@
           },
           {
             "team": "SM",
+            "game": 1008,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -975,6 +1065,7 @@
         "holders": [
           {
             "team": "GRE",
+            "game": 1012,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -987,6 +1078,7 @@
         "holders": [
           {
             "team": "SWZ",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -999,6 +1091,7 @@
         "holders": [
           {
             "team": "JMC",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -1011,6 +1104,7 @@
         "holders": [
           {
             "team": "SM",
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "location": "Away",
@@ -1023,6 +1117,7 @@
         "holders": [
           {
             "team": "SM",
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "location": "Away",
@@ -1035,6 +1130,7 @@
         "holders": [
           {
             "team": "SM",
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "location": "Away",
@@ -1047,6 +1143,7 @@
         "holders": [
           {
             "team": "SWZ",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1059,6 +1156,7 @@
         "holders": [
           {
             "team": "GRE",
+            "game": 1026,
             "season": "S1",
             "session": 7,
             "location": "Away",
@@ -1066,6 +1164,7 @@
           },
           {
             "team": "GRE",
+            "game": 1019,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1073,6 +1172,7 @@
           },
           {
             "team": "SCO",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1080,6 +1180,7 @@
           },
           {
             "team": "SWZ",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1092,6 +1193,7 @@
         "holders": [
           {
             "team": "VC",
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "location": "Away",
@@ -1104,6 +1206,7 @@
         "holders": [
           {
             "team": "JMC",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -1116,6 +1219,7 @@
         "holders": [
           {
             "team": "SM",
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "location": "Away",
@@ -1128,6 +1232,7 @@
         "holders": [
           {
             "team": "BRB",
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -1142,6 +1247,7 @@
         "holders": [
           {
             "team": "VC",
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1149,6 +1255,7 @@
           },
           {
             "team": "BH",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -1156,6 +1263,7 @@
           },
           {
             "team": "JMC",
+            "game": 1008,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1163,6 +1271,7 @@
           },
           {
             "team": "SWZ",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1175,6 +1284,7 @@
         "holders": [
           {
             "team": "SM",
+            "game": 1023,
             "season": "S1",
             "session": 6,
             "location": "Home",
@@ -1182,6 +1292,7 @@
           },
           {
             "team": "SM",
+            "game": 1016,
             "season": "S1",
             "session": 4,
             "location": "Home",
@@ -1189,6 +1300,7 @@
           },
           {
             "team": "SCO",
+            "game": 1014,
             "season": "S1",
             "session": 4,
             "location": "Away",
@@ -1201,6 +1313,7 @@
         "holders": [
           {
             "team": "BRB",
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "location": "Away",
@@ -1208,6 +1321,7 @@
           },
           {
             "team": "BH",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -1215,6 +1329,7 @@
           },
           {
             "team": "BRB",
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -1222,6 +1337,7 @@
           },
           {
             "team": "SWZ",
+            "game": 1010,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -1229,6 +1345,7 @@
           },
           {
             "team": "BH",
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "location": "Home",
@@ -1241,6 +1358,7 @@
         "holders": [
           {
             "team": "SM",
+            "game": 1023,
             "season": "S1",
             "session": 6,
             "location": "Home",
@@ -1248,6 +1366,7 @@
           },
           {
             "team": "SCO",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1260,6 +1379,7 @@
         "tie_count": 8,
         "most_recent": {
           "team": "SM",
+          "game": 1027,
           "season": "S1",
           "session": 8,
           "location": "Home",
@@ -1271,6 +1391,7 @@
         "holders": [
           {
             "team": "GRE",
+            "game": 1019,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1278,6 +1399,7 @@
           },
           {
             "team": "SCO",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1285,6 +1407,7 @@
           },
           {
             "team": "JMC",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -1297,6 +1420,7 @@
         "holders": [
           {
             "team": "SCO",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1309,6 +1433,7 @@
         "holders": [
           {
             "team": "BRB",
+            "game": 1022,
             "season": "S1",
             "session": 6,
             "location": "Away",
@@ -1316,6 +1441,7 @@
           },
           {
             "team": "GRE",
+            "game": 1016,
             "season": "S1",
             "session": 4,
             "location": "Away",
@@ -1328,6 +1454,7 @@
         "holders": [
           {
             "team": "JMC",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -1340,6 +1467,7 @@
         "holders": [
           {
             "team": "BH",
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "location": "Home",
@@ -1352,6 +1480,7 @@
         "holders": [
           {
             "team": "GRE",
+            "game": 1024,
             "season": "S1",
             "session": 6,
             "location": "Home",
@@ -1364,6 +1493,7 @@
         "holders": [
           {
             "team": "BH",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -1376,6 +1506,7 @@
         "holders": [
           {
             "team": "BRB",
+            "game": 1018,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -1383,6 +1514,7 @@
           },
           {
             "team": "BH",
+            "game": 1004,
             "season": "S1",
             "session": 1,
             "location": "Home",
@@ -1395,6 +1527,7 @@
         "holders": [
           {
             "team": "SCO",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1402,6 +1535,7 @@
           },
           {
             "team": "JMC",
+            "game": 1008,
             "season": "S1",
             "session": 2,
             "location": "Away",
@@ -1414,6 +1548,7 @@
         "holders": [
           {
             "team": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -1426,6 +1561,7 @@
         "holders": [
           {
             "team": "SM",
+            "game": 1012,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -1438,6 +1574,7 @@
         "holders": [
           {
             "team": "BH",
+            "game": 1011,
             "season": "S1",
             "session": 3,
             "location": "Home",
@@ -1450,6 +1587,7 @@
         "holders": [
           {
             "team": "SM",
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "location": "Home",
@@ -1457,6 +1595,7 @@
           },
           {
             "team": "VC",
+            "game": 1009,
             "season": "S1",
             "session": 3,
             "location": "Away",
@@ -1464,6 +1603,7 @@
           },
           {
             "team": "SM",
+            "game": 1008,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1476,6 +1616,7 @@
         "holders": [
           {
             "team": "SCO",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1488,6 +1629,7 @@
         "holders": [
           {
             "team": "SCO",
+            "game": 1026,
             "season": "S1",
             "session": 7,
             "location": "Home",
@@ -1495,6 +1637,7 @@
           },
           {
             "team": "BH",
+            "game": 1019,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -1502,6 +1645,7 @@
           },
           {
             "team": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5,
             "location": "Home",
@@ -1509,6 +1653,7 @@
           },
           {
             "team": "SCO",
+            "game": 1005,
             "season": "S1",
             "session": 2,
             "location": "Home",
@@ -1521,6 +1666,7 @@
         "holders": [
           {
             "team": "SM",
+            "game": 1025,
             "season": "S1",
             "session": 7,
             "location": "Home",
@@ -1533,6 +1679,7 @@
         "holders": [
           {
             "team": "SM",
+            "game": 1020,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1545,6 +1692,7 @@
         "holders": [
           {
             "team": "SM",
+            "game": 1020,
             "season": "S1",
             "session": 5,
             "location": "Away",
@@ -1562,6 +1710,7 @@
           {
             "away": "JMC",
             "home": "SM",
+            "game": 1008,
             "season": "S1",
             "session": 2
           }
@@ -1573,6 +1722,7 @@
           {
             "away": "BRB",
             "home": "SWZ",
+            "game": 1010,
             "season": "S1",
             "session": 3
           }
@@ -1584,24 +1734,28 @@
           {
             "away": "VC",
             "home": "SM",
+            "game": 1025,
             "season": "S1",
             "session": 7
           },
           {
             "away": "BRB",
             "home": "SWZ",
+            "game": 1010,
             "season": "S1",
             "session": 3
           },
           {
             "away": "BH",
             "home": "GRE",
+            "game": 1007,
             "season": "S1",
             "session": 2
           },
           {
             "away": "BRB",
             "home": "VC",
+            "game": 1006,
             "season": "S1",
             "session": 2
           }
@@ -1613,12 +1767,14 @@
           {
             "away": "GRE",
             "home": "BH",
+            "game": 1019,
             "season": "S1",
             "session": 5
           },
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -1630,12 +1786,14 @@
           {
             "away": "BRB",
             "home": "SCO",
+            "game": 1022,
             "season": "S1",
             "session": 6
           },
           {
             "away": "GRE",
             "home": "SM",
+            "game": 1016,
             "season": "S1",
             "session": 4
           }
@@ -1647,12 +1805,14 @@
           {
             "away": "JMC",
             "home": "GRE",
+            "game": 1024,
             "season": "S1",
             "session": 6
           },
           {
             "away": "SWZ",
             "home": "SCO",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -1664,6 +1824,7 @@
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -1675,6 +1836,7 @@
           {
             "away": "SWZ",
             "home": "SCO",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -1686,6 +1848,7 @@
           {
             "away": "VC",
             "home": "BRB",
+            "game": 1018,
             "season": "S1",
             "session": 5
           }
@@ -1697,6 +1860,7 @@
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -1708,12 +1872,14 @@
           {
             "away": "SCO",
             "home": "VC",
+            "game": 1014,
             "season": "S1",
             "session": 4
           },
           {
             "away": "JMC",
             "home": "SM",
+            "game": 1008,
             "season": "S1",
             "session": 2
           }
@@ -1725,6 +1891,7 @@
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -1736,6 +1903,7 @@
           {
             "away": "BH",
             "home": "GRE",
+            "game": 1007,
             "season": "S1",
             "session": 2
           }
@@ -1747,6 +1915,7 @@
           {
             "away": "SM",
             "home": "BH",
+            "game": 1004,
             "season": "S1",
             "session": 1
           }
@@ -1758,6 +1927,7 @@
           {
             "away": "SM",
             "home": "BH",
+            "game": 1004,
             "season": "S1",
             "session": 1
           }
@@ -1769,6 +1939,7 @@
           {
             "away": "SM",
             "home": "BH",
+            "game": 1004,
             "season": "S1",
             "session": 1
           }
@@ -1780,6 +1951,7 @@
           {
             "away": "SWZ",
             "home": "SCO",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -1791,6 +1963,7 @@
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -1802,6 +1975,7 @@
           {
             "away": "SCO",
             "home": "BRB",
+            "game": 1002,
             "season": "S1",
             "session": 1
           }
@@ -1813,6 +1987,7 @@
           {
             "away": "VC",
             "home": "BRB",
+            "game": 1018,
             "season": "S1",
             "session": 5
           }
@@ -1824,17 +1999,19 @@
           {
             "away": "SM",
             "home": "BH",
+            "game": 1004,
             "season": "S1",
             "session": 1
           }
         ]
       },
       "WPA": {
-        "record": 0.9437999999999999,
+        "record": 0.9438,
         "holders": [
           {
             "away": "VC",
             "home": "BRB",
+            "game": 1018,
             "season": "S1",
             "session": 5
           }
@@ -1848,6 +2025,7 @@
           {
             "away": "JMC",
             "home": "SM",
+            "game": 1008,
             "season": "S1",
             "session": 2
           }
@@ -1859,6 +2037,7 @@
           {
             "away": "SCO",
             "home": "VC",
+            "game": 1014,
             "season": "S1",
             "session": 4
           }
@@ -1870,6 +2049,7 @@
           {
             "away": "BRB",
             "home": "SWZ",
+            "game": 1010,
             "season": "S1",
             "session": 3
           }
@@ -1881,12 +2061,14 @@
           {
             "away": "BH",
             "home": "SM",
+            "game": 1023,
             "season": "S1",
             "session": 6
           },
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -1898,6 +2080,7 @@
         "most_recent": {
           "away": "SCO",
           "home": "SM",
+          "game": 1027,
           "season": "S1",
           "session": 8
         }
@@ -1908,12 +2091,14 @@
           {
             "away": "GRE",
             "home": "BH",
+            "game": 1019,
             "season": "S1",
             "session": 5
           },
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -1925,6 +2110,7 @@
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -1936,12 +2122,14 @@
           {
             "away": "BRB",
             "home": "SCO",
+            "game": 1022,
             "season": "S1",
             "session": 6
           },
           {
             "away": "GRE",
             "home": "SM",
+            "game": 1016,
             "season": "S1",
             "session": 4
           }
@@ -1953,6 +2141,7 @@
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -1964,6 +2153,7 @@
           {
             "away": "SM",
             "home": "BH",
+            "game": 1004,
             "season": "S1",
             "session": 1
           }
@@ -1975,12 +2165,14 @@
           {
             "away": "JMC",
             "home": "GRE",
+            "game": 1024,
             "season": "S1",
             "session": 6
           },
           {
             "away": "SWZ",
             "home": "SCO",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -1992,6 +2184,7 @@
           {
             "away": "SWZ",
             "home": "SCO",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -2003,6 +2196,7 @@
           {
             "away": "VC",
             "home": "BRB",
+            "game": 1018,
             "season": "S1",
             "session": 5
           }
@@ -2014,6 +2208,7 @@
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -2025,6 +2220,7 @@
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -2036,12 +2232,14 @@
           {
             "away": "SCO",
             "home": "VC",
+            "game": 1014,
             "season": "S1",
             "session": 4
           },
           {
             "away": "JMC",
             "home": "SM",
+            "game": 1008,
             "season": "S1",
             "session": 2
           }
@@ -2053,6 +2251,7 @@
           {
             "away": "BH",
             "home": "GRE",
+            "game": 1007,
             "season": "S1",
             "session": 2
           }
@@ -2064,6 +2263,7 @@
           {
             "away": "SM",
             "home": "JMC",
+            "game": 1020,
             "season": "S1",
             "session": 5
           }
@@ -2075,6 +2275,7 @@
           {
             "away": "SWZ",
             "home": "SCO",
+            "game": 1005,
             "season": "S1",
             "session": 2
           }
@@ -2086,6 +2287,7 @@
           {
             "away": "SCO",
             "home": "SWZ",
+            "game": 1017,
             "season": "S1",
             "session": 5
           }
@@ -2097,6 +2299,7 @@
           {
             "away": "SCO",
             "home": "BRB",
+            "game": 1002,
             "season": "S1",
             "session": 1
           }
@@ -2108,17 +2311,19 @@
           {
             "away": "SM",
             "home": "JMC",
+            "game": 1020,
             "season": "S1",
             "session": 5
           }
         ]
       },
       "WPA": {
-        "record": 0.9667999999999999,
+        "record": 0.9668,
         "holders": [
           {
             "away": "SM",
             "home": "JMC",
+            "game": 1020,
             "season": "S1",
             "session": 5
           }

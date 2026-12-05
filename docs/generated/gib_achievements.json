@@ -3,6 +3,7 @@
     {
       "combined": false,
       "team": "GIB",
+      "game": 3005,
       "opponent": "WBK",
       "location": "Home",
       "season": "S3",
@@ -16,6 +17,7 @@
     {
       "combined": false,
       "team": "GIB",
+      "game": 3002,
       "opponent": "VIP",
       "location": "Home",
       "season": "S3",
@@ -29,6 +31,7 @@
     {
       "combined": false,
       "team": "SYC",
+      "game": 2030,
       "opponent": "WBK",
       "location": "Home",
       "season": "S2",

@@ -34,6 +34,7 @@ def get_no_hitters(pitching_game_stats, is_playoff=False):
         entry = {
             'combined': bool(is_combined),
             'team': row['Franchise'],
+            'game': int(row['Game ID']),
             'opponent': row['Opponent'],
             'location': row['Location'],
             'season': row['Display_Season'],
@@ -74,6 +75,7 @@ def get_cycles(hitting_game_stats, is_playoff=False):
         sess = _round(row['Display Season'], row['Session']) if is_playoff else int(row['Session'])
         results.append({
             'id': int(row['ID']),
+            'game': int(row['Game ID']),
             'team': row['Franchise'],
             'opponent': row['Opponent'],
             'location': row['Location'],
@@ -104,6 +106,7 @@ def get_triangles(hitting_game_stats, is_playoff=False):
         sess = _round(row['Display Season'], row['Session']) if is_playoff else int(row['Session'])
         results.append({
             'id': int(row['ID']),
+            'game': int(row['Game ID']),
             'team': row['Franchise'],
             'opponent': row['Opponent'],
             'location': row['Location'],
@@ -130,6 +133,7 @@ def get_multi_hr_games(hitting_game_stats, min_hr=3, is_playoff=False):
         sess = _round(row['Display Season'], row['Session']) if is_playoff else int(row['Session'])
         results.append({
             'id': int(row['ID']),
+            'game': int(row['Game ID']),
             'team': row['Franchise'],
             'opponent': row['Opponent'],
             'location': row['Location'],

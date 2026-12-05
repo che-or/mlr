@@ -33,7 +33,8 @@ export async function renderHome() {
             <p>Here you can find:</p>
             <ul>
                 <li><a href="#/stats"><strong>Player Stats:</strong></a> Detailed batting and pitching statistics for every player in MLR history. Players can be searched by name (including former names) or player ID.</li>
-                <li><a href="#/team-stats"><strong>Team Stats:</strong></a> Season-by-season standings and team statistics.</li>
+                <li><a href="#/team-stats"><strong>Standings:</strong></a> Season-by-season standings. Click a team for its schedule and team stats.</li>
+                <li><a href="#/scores"><strong>Scores:</strong></a> Box scores for every game, session by session.</li>
                 <li><a href="#/leaderboards"><strong>Leaderboards:</strong></a> All-time and single-season leaderboards for a variety of stats.</li>
                 ${awardsLink}
                 ${hofLink}

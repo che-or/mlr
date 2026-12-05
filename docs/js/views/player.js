@@ -1,5 +1,5 @@
 import { state } from '../state.js';
-import { loadStats, searchPlayers, getPlayerById, displayName } from '../data.js';
+import { loadStats, searchPlayers, getPlayerById, displayName, loadDraftHistory, loadMlrDebuts, loadBoxScoreIndex } from '../data.js';
 import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrLogo, getMlrLogoPair, getMilrTeamName, getMilrLogoPair, getFcbTeamName, getHistoricalLogoPair, setStickyColumnOffsets, recordFranchiseKey, makeLogoImg, getLogoPair, getPlayerDefaultLogoOverride } from '../utils.js';
 import { STAT_DEFINITIONS, STAT_DESCRIPTIONS, VS_TEAM_STAT_DEFINITIONS, LEAGUES_WITH_CAREER, COUNTING_STATS } from '../constants.js';
 import { getPlayerAwards } from './awards.js';
@@ -118,7 +118,11 @@ export async function displayPlayerPage(playerId) {
                 }
             }
         }
+        // the draft and debut lines are extras: the page still loads without them
+        fetches.push(loadDraftHistory().catch(() => null), loadMlrDebuts().catch(() => null));
+        const boxIndexLoad = loadBoxScoreIndex().catch(() => null);
         await Promise.all(fetches);
+        const boxIndex = await boxIndexLoad;
 
         const player = getPlayerById(playerId);
         if (!player) { display.innerHTML = '<p>Player not found.</p>'; return; }
@@ -150,7 +154,8 @@ export async function displayPlayerPage(playerId) {
             [...filterPlayer(state.stats['wbc_hitting']  || [], playerId),
              ...filterPlayer(state.stats['wbc_pitching'] || [], playerId)],
             [...filterPlayer(state.stats['milr_hitting']  || [], playerId),
-             ...filterPlayer(state.stats['milr_pitching'] || [], playerId)]);
+             ...filterPlayer(state.stats['milr_pitching'] || [], playerId)],
+            boxIndex);
 
         // League tabs: MLR first, then other leagues in order
         const leagues = [];
@@ -196,7 +201,7 @@ export async function displayPlayerPage(playerId) {
 
 // ── Header ────────────────────────────────────────────────────────────────────
 
-function buildHeader(player, playerId, mlrH, mlrP, fcbH, nprH, wbcH, milrH) {
+function buildHeader(player, playerId, mlrH, mlrP, fcbH, nprH, wbcH, milrH, boxIndex) {
     const logo = resolvePlayerLogo(playerId, mlrH, mlrP, fcbH, nprH, wbcH, milrH);
 
     let html = `<h2 class="section-title">`;
@@ -252,9 +257,47 @@ function buildHeader(player, playerId, mlrH, mlrP, fcbH, nprH, wbcH, milrH) {
     if ((isPitcher || isPinchHitter) && pitType && pitType !== 'POS' && td.pitching?.[pitType]) {
         infoHtml += `<p><strong>Pitching:</strong> ${td.pitching[pitType]}</p>`;
     }
+    const draft = draftLine(playerId);
+    const debut = debutLine(playerId, boxIndex);
+    if (draft || debut) {
+        infoHtml += '<div class="player-info-extra">';
+        if (draft) infoHtml += `<p><strong>Draft:</strong> ${draft}</p>`;
+        if (debut) infoHtml += `<p><strong>MLR Debut:</strong> ${debut}</p>`;
+        infoHtml += '</div>';
+    }
     if (infoHtml) html += `<div class="player-info">${infoHtml}</div>`;
 
     return html;
+}
+
+// Every time the player was drafted (some were drafted more than once), oldest first: "S3 Round 2, Pick 5 (PHI)".
+function draftLine(playerId) {
+    const history = state.draftHistory;
+    if (!history) return '';
+    const picks = [];
+    for (const season of Object.keys(history).map(Number).sort((a, b) => a - b)) {
+        for (const round of Object.keys(history[season]).map(Number).sort((a, b) => a - b)) {
+            history[season][round].forEach((pick, i) => {
+                if (pick.id === playerId) {
+                    picks.push(`<a href="#/draft?season=${season}">S${season} Round ${round}, Pick ${i + 1} (${pick.team})</a>`);
+                }
+            });
+        }
+    }
+    return picks.join('; ');
+}
+
+const PLAYOFF_ROUND_NAMES = { WC: 'Wild Card', DS: 'Division Series', CS: 'Championship Series', PC: 'Paper Cup' };
+
+// The player's first MLR game, linked to its box score where there is one: "S5.3 vs LAA".
+function debutLine(playerId, boxIndex) {
+    const debut = state.mlrDebuts?.[playerId];
+    if (!debut) return '';
+    const [league, season, session, , opponent, side, game] = debut;
+    const when = league === 'mlr_playoff' ? `${season} ${PLAYOFF_ROUND_NAMES[session] || 'Playoffs'}` : `${season}.${session}`;
+    const label = `${when} ${side === 'H' ? 'vs' : '@'} ${opponent}`;
+    const hasBox = boxIndex?.seasons?.some(e => e.league === league && e.season === season && e.ids?.includes(game));
+    return hasBox ? `<a href="#/scores?league=${league}&season=${season}&game=${game}">${label}</a>` : label;
 }
 
 

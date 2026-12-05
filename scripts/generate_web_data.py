@@ -26,6 +26,8 @@ from get_single_game_stats import (
 from get_single_game_achievements import get_no_hitters, get_cycles, get_triangles, get_multi_hr_games
 from get_streak_records import get_streak_records, _load_streak_cache
 from generate_box_scores import generate_box_scores
+from generate_schedules import generate_schedules
+from generate_mlr_debuts import generate_mlr_debuts
 
 # "Standard" stat columns for the vs-team breakdown, mirroring STAT_DEFINITIONS.batting['Standard Batting']
 # and pitching['Standard Pitching'] in docs/js/constants.js (minus Display Season/Team/Type columns,
@@ -503,6 +505,21 @@ def main():
     except Exception:
         traceback.print_exc()
         failed_leagues.append('box scores')
+
+    # Finished seasons are built once; each league's active season is rebuilt every run.
+    print('Generating schedules...')
+    try:
+        generate_schedules()
+    except Exception:
+        traceback.print_exc()
+        failed_leagues.append('schedules')
+
+    print('Generating MLR debuts...')
+    try:
+        generate_mlr_debuts()
+    except Exception:
+        traceback.print_exc()
+        failed_leagues.append('MLR debuts')
 
     if failed_leagues:
         print(f'\nFAILED: {len(failed_leagues)} step(s) failed (active league with no gamelog data, or a failed build): '
