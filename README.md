@@ -89,7 +89,7 @@ Any other path returns 404, and a failed request returns `{error}` with status 5
 | `is_resign`, `after_retirement` | `free_agent` rows: signing again with the team just left, or coming out of retirement. |
 | `asset` | Text of a `trade_asset` (a draft pick, considerations or PTBNL changing hands, with `from_team` and `to_team`) or a `trade_note`. A linked player is written `[[player_id|Name]]`. |
 
-A `trade_note` starting "Fulfills the ... from the ..." makes its trade read as "A sends X to B to complete ...". Regenerate the page data after editing with `python scripts/generate_transactions.py`.
+A `trade_note` starting "Fulfilled the ... from the ..." makes its trade read as "A sent X to B to complete ...". Regenerate the page data after editing with `python scripts/generate_transactions.py`.
 
 ### Deploying to GitHub Pages
 

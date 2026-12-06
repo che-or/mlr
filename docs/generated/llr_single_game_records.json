@@ -997,7 +997,7 @@
         ]
       },
       "WPA": {
-        "record": 0.5831,
+        "record": 0.5831000000000001,
         "holders": [
           {
             "id": 211,
@@ -1006,15 +1006,6 @@
             "session": 4,
             "team": "WAS",
             "location": "Home",
-            "opponent": "SYD"
-          },
-          {
-            "id": 189,
-            "game": 1005,
-            "season": "S1",
-            "session": 2,
-            "team": "NY",
-            "location": "Away",
             "opponent": "SYD"
           }
         ]
@@ -1843,7 +1834,7 @@
         ]
       },
       "WPA": {
-        "record": 0.8397,
+        "record": 0.8396999999999999,
         "holders": [
           {
             "team": "NY",
