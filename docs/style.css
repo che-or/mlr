@@ -2439,3 +2439,18 @@ a.schedule-box:hover { border-color: var(--accent-color); }
 .schedule-score { white-space: nowrap; font-weight: bold; }
 .schedule-W .schedule-score { color: #3fa34d; }
 .schedule-L .schedule-score { color: #d9534f; }
+
+/* ── Transactions ─────────────────────────────────────────────────────────── */
+.tx-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.tx-line { padding: 5px 2px; border-bottom: 1px solid var(--secondary-color); }
+.tx-detail { color: var(--text-muted, #888); font-size: 0.85em; margin-left: 4px; }
+.tx-team { white-space: nowrap; }
+.tx-trade-title { margin-bottom: 4px; }
+.tx-trade-teams { font-weight: 600; margin-bottom: 2px; }
+.tx-trade-grid { display: grid; gap: 4px 24px; }
+.tx-trade-col > div { padding: 1px 0; }
+.tx-asset { font-style: italic; }
+.player-transactions { margin-top: 24px; }
+.tx-when { margin: 0 6px 0 0; text-decoration: none; }
+.player-transactions .tx-when { color: inherit; font: inherit; }
+#stats-content-display[data-active-league]:not([data-active-league="mlr"]) .player-transactions { display: none; }

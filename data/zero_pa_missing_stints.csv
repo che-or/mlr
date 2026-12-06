@@ -1,0 +1,46 @@
+src,pid,season,session,team,franchise,note,name
+game_played,2163,1,3,MIN,MIN (S1-2),Pitcher,Pablo Sanchez
+game_played,389,2,3,TB,TBR,Fielding Replacement,Peter Peckershine
+game_played,2181,2,6,SDP,SDP,Pinch hit for in B1,Spaghetti Hitchens
+game_played,133,2,13,ARI,ARI,Fielding Replacement,Bud Tuggli
+game_played,2115,2,13,HOU,HOU,player has no stints,
+game_played,287,3,8,PHI,PHI,Fielding Replacement,KC Bats
+game_played,728,3,8,PHI,PHI,Pinch hit for in B1,Jeremy Carolina
+game_played,264,3,12,NYY,NYY,Pinch hit for in B2,Skye McDowell
+game_played,293,3,13,PHI,PHI,Fielding Replacement,Charlie Bae Jr.
+game_played,423,3,14,TEX,CLE,Pinch hit for in T2,Spike McBride
+game_played,208,3,15,MIL,MIL,Fielding Replacement,Tommy Testudo
+game_played,385,4,1,TBD,TBR,Pinch hit for in B2,Storm Johnson
+game_played,333,4,2,SDP,SDP,Pinch hit for in B1,Benjamin Baeurkemper
+game_played,505,4,2,SDP,SDP,player has no stints,
+game_played,11,4,2,ARI,ARI,Pinch hit for in T3,James Garfield
+game_played,244,4,13,CIN,CIN,Pinch hit for in T3,Caelan Rooney
+game_played,131,4,14,NYY,NYY,Pitcher,Nori Aru
+game_played,410,4,14,TOR,TOR,Pinch hit for in B2,Victor Justice
+game_played,185,5,2,OAK,OAK,Fielding Replacement,Antonin Periwinkle
+game_played,423,5,6,TEX,CLE,Pinch hit for in T2,Spike McBride
+game_played,21,5,8,BOS,BOS,Pitcher,Silver Edgeworth
+game_played,219,5,8,ATL,ATL,Pitcher,Chris Orosz
+game_played,131,5,12,NYY,NYY,Fielding Replacement,Nori Aru
+game_played,1777,5,12,ARI,ARI,Pitcher,Alexander West
+game_played,226,6,13,PHI,PHI,Pinch hit for in B1,Phil Coulson
+game_played,510,7,1,NYY,NYY,Pinch hit for in T3,Ray Dingerz
+game_played,778,7,2,ARI,ARI,Pinch hit for in B2,Tyler Pylon
+game_played,42,7,2,TEX,TEX,Pinch hit for in B2,Viking Fishbird
+game_played,1813,7,11,ATL,ATL,Pinch hit for in T2,Freddie Huff
+game_played,2230,8,11,CIN,CIN,Fielding Replacement,Garfield Chubbs
+game_played,1839,8,11,SFG,SFG,Pinch hit for in T2,Big Smoke Anderson
+game_played,1715,9,1,CWS,CWS,Pinch hit for in T2,Dinglebop McKringleberry
+game_played,2745,9,2,MIA,FLA,Pinch hit for in B2,Nicholas van leer
+game_played,1839,9,9,SFG,SFG,Pinch hit for in B2,Big Smoke Anderson
+game_played,3065,11,2,ARI,ARI,Pinch hit for in B3,Tori Nori Balimory
+game_played,3095,11,2,ATL,ATL,player has no stints,
+game_played,331,11,2,SDP,SDP,Fielding Replacement,Keyo
+game_played,2910,11,2,SFG,SFG,Pinch hit for in B2,Mustard Fatherson
+game_played,2646,11,5,PHI,PHI,Fielding Replacement,Jason Waterfalls
+game_played,309,12,3,PIT,PIT,Pinch hit for in B1,Emer Bock
+game_played,2816,13,2,ANA,ANA,Pinch hit for in B2,Ferris Wheeler
+game_played,651,5,14,ARI,ARI,"Pitcher, Run Scored",Rusty Nails
+runs,233,5,14,ARI,ARI,New pitcher became ghost runner and scored,Johnny Dickshot
+runs,1813,5,14,SDP,SDP,Fielding replacement became ghost runner and scored,Freddie Huff
+runs,651,6,5,ARI,ARI,New pitcher became ghost runner and scored,Rusty Nails

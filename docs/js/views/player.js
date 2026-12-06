@@ -3,6 +3,7 @@ import { loadStats, searchPlayers, getPlayerById, displayName, loadDraftHistory,
 import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrLogo, getMlrLogoPair, getMilrTeamName, getMilrLogoPair, getFcbTeamName, getHistoricalLogoPair, setStickyColumnOffsets, recordFranchiseKey, makeLogoImg, getLogoPair, getPlayerDefaultLogoOverride } from '../utils.js';
 import { STAT_DEFINITIONS, STAT_DESCRIPTIONS, VS_TEAM_STAT_DEFINITIONS, LEAGUES_WITH_CAREER, COUNTING_STATS } from '../constants.js';
 import { getPlayerAwards } from './awards.js';
+import { playerTransactionsHtml } from './transactions.js';
 import { computeLeagueLeaders } from '../leaders.js';
 
 const LOWER_BETTER_PITCH = new Set(['ERA', 'FIP', 'WHIP', 'H6', 'HR6', 'BB6', 'RE24', 'HR%', 'BB%', 'ERA-', 'FB%']);
@@ -91,6 +92,7 @@ export async function displayPlayerPage(playerId) {
     const display = document.getElementById('stats-content-display');
     state.currentPlayerId = playerId;
     display.innerHTML = '<p>Loading...</p>';
+    delete display.dataset.activeLeague;
     const searchInput = document.getElementById('player-search');
     if (searchInput) searchInput.value = '';
 
@@ -189,6 +191,12 @@ export async function displayPlayerPage(playerId) {
         if (leagues.length > 0) {
             buildLeagueTabGrid(display, leagues, primaryRole);
         }
+
+        // the player's transactions: an extra, so the page still loads without them
+        try {
+            const tx = await playerTransactionsHtml(playerId);
+            if (tx && state.currentPlayerId === playerId) display.insertAdjacentHTML('beforeend', `<div class="player-transactions">${tx}</div>`);
+        } catch (_) { /* no transactions file */ }
 
         wireTeamLinks(display);
         display.querySelectorAll('.stats-table').forEach(makeTableSortable);
@@ -779,7 +787,7 @@ function buildLeagueTabGrid(container, leagues, primaryRole) {
             regBtn.style.gridColumn = `${colStart}`;
             regBtn.style.gridRow = '2';
             grid.appendChild(regBtn);
-            allCells.push({ btn: regBtn, contentDiv: regContent, header });
+            allCells.push({ btn: regBtn, contentDiv: regContent, header, league: lg.key });
 
             const poContent = document.createElement('div');
             renderLeagueStats(poContent, null, lg.poH, lg.poP, primaryRole, lg.poLeague);
@@ -791,7 +799,7 @@ function buildLeagueTabGrid(container, leagues, primaryRole) {
             poBtn.style.gridColumn = `${colStart + 1}`;
             poBtn.style.gridRow = '2';
             grid.appendChild(poBtn);
-            allCells.push({ btn: poBtn, contentDiv: poContent, header });
+            allCells.push({ btn: poBtn, contentDiv: poContent, header, league: lg.key });
         } else {
             const content = document.createElement('div');
             renderLeagueStats(content, null,
@@ -808,11 +816,13 @@ function buildLeagueTabGrid(container, leagues, primaryRole) {
             btn.style.gridColumn = `${colStart}`;
             btn.style.gridRow = '1 / span 2';
             grid.appendChild(btn);
-            allCells.push({ btn, contentDiv: content, header: null });
+            allCells.push({ btn, contentDiv: content, header: null, league: lg.key });
         }
     });
 
     const activate = (idx) => {
+        // the transactions section shows only under MLR, unless the player has no MLR tab (then it always shows)
+        if (leagues.some(l => l.key === 'mlr')) container.dataset.activeLeague = allCells[idx]?.league || '';
         allCells.forEach((cell, i) => {
             cell.btn.classList.toggle('active', i === idx);
             cell.contentDiv.style.display = i === idx ? '' : 'none';

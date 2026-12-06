@@ -39,6 +39,7 @@ export async function renderHome() {
                 ${awardsLink}
                 ${hofLink}
                 <li><a href="#/draft"><strong>Draft History:</strong></a> Season-by-season draft picks for MLR.</li>
+                <li><a href="#/transactions"><strong>Transactions:</strong></a> Every draft pick, signing, trade, release and retirement, by season and session.</li>
                 <li><a href="#/single-game-records"><strong>Single-Game Records:</strong></a> All-time single-game record holders for batting and pitching stats for all leagues.</li>
                 <li><a href="#/streaks"><strong>Streaks:</strong></a> MLR all-time and active streak records for hitting, on-base, scoreless innings, and more.</li>
                 <li><a href="#/compare"><strong>Player Comparison:</strong></a> Compare up to four players side-by-side across any league and season.</li>

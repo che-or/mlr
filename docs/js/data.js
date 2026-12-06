@@ -197,6 +197,17 @@ export async function loadSingleGameRecords(league) {
     }
 }
 
+// { seasons: { '12': [transaction rows in order] } } - the chronological transaction log (scripts/generate_transactions.py)
+export function loadTransactions() {
+    if (!state.transactions) {
+        state.transactions = fetch(`${GENERATED}/transactions.json`, { cache: 'no-cache' }).then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.json();
+        }).then(d => d.seasons).catch(err => { state.transactions = null; throw err; });
+    }
+    return state.transactions;
+}
+
 // { seasons: [{ league, season, games, hash }] } - which box score files exist
 export function loadBoxScoreIndex() {
     if (!state.boxScoreIndex) {

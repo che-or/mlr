@@ -1,0 +1,3 @@
+source,transaction_type,season,team,old_id,new_id,player_name,reason
+draft,draft,5,SFG,216,1758,Pete Jones,"216 is Petetholomew Preller (former name Pete Jones) who played OAK/MTL/ATL S2-S5 and never for SFG; 1758 is the current Pete Jones"
+mid_rel,release,5,SFG,216,1758,Pete Jones,"same: release from SFG belongs to the S5 draftee (1758), not 216 who was on ATL"

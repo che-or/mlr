@@ -1,0 +1,46 @@
+pid,name,team,join,leave,prev,nxt
+3281,Obi-Wan Canoli,TBR,trade S2 preseason (trade),(none found),ARI -> retired S2 preseason,
+2136,Garrett Ipnov,HOU,claim S2.16 (mid_rel),release S2 offseason (off_rel),TBR -> released S2.16,
+452,Grigury Polinko,ATL,trade S5.13 (trade),release S5 offseason (off_rel),BOS -> released S3.8,
+452,Grigury Polinko,LAD,fa_sign S4 offseason FA (off_fa),trade S5.13 (trade) -> atl,BOS -> released S3.8,
+425,Brohei Brohtani,DET,fa_sign S2.3 (mid_fa),trade S2.5 (trade) -> cin,,CIN trade S2.5
+425,Brohei Brohtani,HIA,trade S3.10 (s3),(none found),CIN -> retired S3.10,KCR free_agent S5.9
+236,Logan Anderson,NYM,trade S3.13 (trade),release S3 offseason (off_rel),MIL -> trade S3.13,NYM free_agent S5.6
+436,Dog Man,MIL,claim S3.11 (mid_rel),release S3.13 (mid_rel),OAK -> released S3.11,
+436,Dog Man,TOR,claim S3.13 (mid_rel),release S3.13 (mid_rel),OAK -> released S3.11,
+1979,Ambiorix Madhavapeddy,SEA (S2),claim S2.15 (mid_rel),release S2.16 (mid_rel),SFG -> released S2.15,
+251,Seik Golden,ARI,claim S4.10 (mid_rel),release S4.12 (mid_rel),CWS -> released S4.10,SEA draft S7 draft
+35,Jeffrey Nolan,UNDRAFTED,draft S6 draft (draft),(none found),STL -> draft_entry S6 draft,MIN free_agent S6.5
+1803,JT Longbottoms,BOS,trade S5.6 (trade),release S5.7 (mid_rel),NYY -> trade S5.6,
+134,Dart Ragusa,NYM,fa_sign S3 offseason FA (off_fa),(none found),KCR -> free_agency S3 offseason,SFG draft S5 draft
+700,Edward Freeman,BAL,fa_sign S6.10 (mid_fa),release S6.12 (mid_rel),SDP -> released S6.10,
+2249,Ananias Thomson,ATL,fa_sign S9.4 (mid_fa),retire S9.4 (retire),PIT -> retired S8 preseason,CWS free_agent S9 offseason
+2774,Bill Aural Jr. III,BOS,trade S12.1 (trade),release S12.2 (mid_rel),ATL -> retired S12 preseason,
+1954,Matt Murphy,BOS,fa_sign S8.12 (mid_fa),release S8 offseason (off_rel),PIT -> released S6.2,
+2213,Max Jarquavius Jr.,UNDRAFTED,draft S6 draft (draft),(none found),ATL -> draft_entry S6 draft,TEX free_agent S6.2
+2241,Johnny Omar,OAK,fa_sign S6 offseason FA (off_fa),(none found),HOU -> free_agency S6 offseason,
+2241,Johnny Omar,HOU,fa_sign S7.7 (mid_fa),retire S7.7 (retire),HOU -> free_agency S6 offseason,
+761,Balow Average,SDP,fa_sign S4.11 (mid_fa),release S4.13 (mid_rel),,TEX waiver_claim S4.13
+572,Johnny Johnson,CLE,claim S4.13 (mid_rel),(none found),ATL -> released S4.13,
+706,Charles Martel,OAK,fa_sign S3.7 (mid_fa),release S3.8 (mid_rel),,NYY free_agent S3 offseason
+689,Nick Dudley,CHC,fa_sign S3 offseason FA (off_fa),release S4.1 (mid_rel),,TEX free_agent S4 offseason
+689,Nick Dudley,BAL,fa_sign S5 offseason FA (off_fa),retire S6.3 (retire),TEX -> released S5 offseason,
+439,Karl Jernigan,PHI,claim S3.8 (mid_rel),release S3.9 (mid_rel),NYM -> released S3.8,TBR free_agent S4.10
+2156,Jarace Walker,CIN,fa_sign S2.13 (mid_fa),release S2 offseason (off_rel),SEA (S2) -> released S2.12,
+39,Whitt Bass,TBR,ext_gm S2 preseason (ext_gm),(none found),HOU -> external_gm S2 preseason,STL free_agent S2.11
+2931,Jeff Newman,,draft S13 draft (draft),(none found),BOS -> draft_entry S12 offseason,
+209,Gianni,HOU,fa_sign S2.10 (mid_fa),release S2.12 (mid_rel),,MIL draft S3 draft
+2578,Levi Walker,SDP,claim S7.3 (mid_rel),(none found),DET -> released S7.3,
+3086,Pepe Silvia,HOU,draft S3 draft (draft),(none found),,SDP draft S11 draft
+154,Mac Aves,NYY,claim S4.13 (mid_rel),release S4.13 (mid_rel),TEX -> released S4.13,
+2365,Memento Mori,SEA,fa_sign S6.2 (mid_fa),release S6.5 (mid_rel),,OAK free_agent S6.6
+417,Duke McCracken,ARI,claim S6.7 (mid_rel),release S6.8 (mid_rel),CLE -> released S6.7,
+417,Duke McCracken,SEA,claim S6.8 (mid_rel),release S6.14 (mid_rel),CLE -> released S6.7,
+2274,Macho Man,UNDRAFTED,draft S6 draft (draft),(none found),CWS -> draft_entry S6 draft,MIN free_agent S6.2
+433,AJ McMann,TEX,claim S3.3 (mid_rel),release S3.4 (mid_rel),FLA -> released S3.3,
+433,AJ McMann,CLE,trade S3.3 (s3),release S3.4 (s3),FLA -> released S3.3,
+454,Jake Wilson,OAK,trade S3.7 (s3),(none found),PHI -> retired S3.7,
+2637,Mo Cheeks,,draft S9 draft (draft),(none found),ANA -> draft_entry S9 draft,TBR free_agent S9.2
+462,Baby Goat,HIATUS,trade S3.13 (s3),(none found),MIL -> retired S3.13,
+2181,Spaghetti Hitchens,DET,ext_gm S2.10 (ext_gm),retire S2.12 (retire),MIL -> external_gm S2.10,
+2591,Hunter D. Parker,,draft S13 draft (draft),(none found),NYY -> draft_entry S12 offseason,

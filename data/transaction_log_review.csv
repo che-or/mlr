@@ -1,0 +1,83 @@
+source,reason,row
+off_rel,missing player_id,1|Wei-Chen Rodriguez|
+off_fa,no new team and not marked FA,4|H.E. Pennypacker|577|from PHI
+off_fa,no new team and not marked FA,4|Charlie Yeager|283|from BAL
+off_fa,no new team and not marked FA,4|Doob Tuber|240|from BAL
+off_fa,no new team and not marked FA,4|Gonzo Alonzo|486|from MIN
+off_fa,no new team and not marked FA,4|D'Lo Brown|617|from MIN
+off_fa,no new team and not marked FA,4|Eadwyn Mustafa|584|from MIN
+off_fa,no new team and not marked FA,4|Tony McGooch|7|from MIN
+off_fa,no new team and not marked FA,4|Blose Blerblanblez|483|from MTL
+off_fa,no new team and not marked FA,4|Junior Biggins|313|from PIT
+off_fa,no new team and not marked FA,4|Joe King|676|from COL
+team,non-team value blanked,#REF!
+off_fa,no new team and not marked FA,4|Buckeye Logan II|311|from PIT
+off_fa,no new team and not marked FA,5|Jack Yakker|527|from DET
+off_fa,no new team and not marked FA,5|Jethro Jethreson|1952|from CLE
+off_fa,missing player_id,1|Deezy Matthews|
+off_fa,missing player_id,1|equalizer249|
+off_fa,missing player_id,1|The Truck|
+off_fa,missing player_id,1|the_cashew|
+mid_rel,missing player_id,1|Samuel_the_first|
+mid_rel,missing player_id,1|Sean Bastian|
+mid_rel,missing player_id,2|Deezy|
+mid_rel,missing player_id,1|Larry Moses|
+mid_rel,missing player_id,2|Peter Otagonist|
+mid_fa,missing player_id,1|Sean Bastian|
+mid_fa,missing player_id,1|Larry Moses|
+mid_fa,missing player_id,2|Luminous|
+mid_fa,missing player_id,2|Adam Ferkerian|
+mid_fa,missing player_id,2|W1cked_Revolution|
+mid_fa,missing player_id,2|Alex Verdago|
+mid_fa,missing player_id,2|Elver Galarga|
+retire,missing player_id,9|Radcow|
+retire,missing season,Michael Ikenberry|63
+retire,missing player_id,9|Belligol|
+team,non-team value blanked,???
+retire,missing player_id,4|Homage2A|
+retire,missing player_id,5|Charles Martell|
+retire,missing player_id,5|Barry McCockiner|
+retire,missing player_id,6|Horsey McRiderson|
+retire,missing player_id,6|Horsey McRiderson|
+retire,missing player_id,2|Elver Galarga|
+retire,missing player_id,"2|""The Big"" E. Lindros|"
+ext_gm,paired-move columns not interpreted,9.14|Jimmy Payne|old GM Peter Hoomanawanui; paired player id 2504; FA flag x; new team oak
+ext_gm,paired-move columns not interpreted,8.13|Fatts Richard|old GM Hannibal Bligh; paired player id 1724; FA flag x; new team ana
+ext_gm,paired-move columns not interpreted,3.3|Pete Jones|old GM Nate Lewis; paired player id 24; FA flag x; new team bos
+ext_gm,paired-move columns not interpreted,4.7|Tara Dactyl|old GM Carlos Brownson; paired player id 132; FA flag x; new team kcr
+team,non-team value blanked,X
+team,non-team value blanked,X
+team,non-team value blanked,X
+team,non-team value blanked,X
+team,non-team value blanked,X
+team,non-team value blanked,X
+team,non-team value blanked,X
+team,non-team value blanked,X
+team,non-team value blanked,N/A
+team,non-team value blanked,N/A
+team,non-team value blanked,N/A
+team,non-team value blanked,UNDRAFTED
+team,non-team value blanked,UNDRAFTED
+team,non-team value blanked,UNDRAFTED
+s3,0 IDBE matches,0|Jeffrey LeVert
+s3,0 IDBE matches,1|Melvin Dingers
+s3,missing player_id,3|Melvin Dingers|
+s3,0 IDBE matches,1|Emile B. Beezebowl
+s3,missing player_id,3|Emile B. Beezebowl|
+team,non-team value blanked,HIATUS
+s3,2 IDBE matches,3|Pete Jones
+team,non-team value blanked,HIATUS
+team,non-team value blanked,HIATUS
+s3,0 IDBE matches,7|Rext Kiddo
+s3,0 IDBE matches,7|Chaz Gorbachuk
+team,non-team value blanked,HIATUS
+team,non-team value blanked,HIATUS
+team,non-team value blanked,HIATUS
+team,non-team value blanked,HIA
+s3,2 IDBE matches,10|Ovaltine Jenkins
+s3,0 IDBE matches,"ASB|Benjamin ""Benji"" Bjorn"
+s3,0 IDBE matches,13|Gwendolyn Amelia Black
+s3,missing player_id,3|Gwendolyn Amelia Black|
+team,non-team value blanked,HIATUS
+s3,0 IDBE matches,15|Haraldo MacKenzie
+team,non-team value blanked,RET

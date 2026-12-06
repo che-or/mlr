@@ -1,0 +1,79 @@
+player_id,player_name,franchise,first_season,join_reason,join_detail,leave_reason,leave_detail,note,insert,force
+465,,TOR,3,trade,Trade #30015 (S3.6; with a round-3 pick),,,"user: sheet lists him as ""Robert Calahan"" with no player ID; no games",,
+505,Poopio Cartez,SDP,4,free_agent,Signed S4 (S3 offseason),released,Released S4.2,no gamelog PA; game-played adjustment S4.2 SDP; transaction tabs,,
+2115,Deezy White,HOU,2,free_agent,Signed S2.12,released,Released S2.16,"game-played adjustment S2.13 HOU (fielding replacement / pinch hit, no gamelog PA); mid_fa lists a second signing at S2.16, which user says is not a separate stint; release per user",,
+3095,Tommy Tripleton,ATL,11,free_agent,Signed S11 (S10 offseason),released,Released S11.3,no gamelog PA; game-played adjustment S11.2 ATL; transaction tabs,,
+244,Caelan Rooney,CIN,4,waiver_claim,"Claimed S4.10 (released by MIL, claimed by CIN)",released,Released S4 offseason,game-played adjustment S4.13 CIN; transaction tabs,,
+728,Jeremy Carolina,PHI,3,free_agent,Signed S3.7,released,Released S3.8,game-played adjustment S3.8 PHI; transaction tabs,,
+2157,Joshua Samson Jr,SDP,2,free_agent,Signed S2.4,released,Released S2.9,game-played adjustment S2.6 SDP (sheet row listed 2181 by mistake; user: it is 2157); transaction tabs; no release recorded,,
+2193,Peter R. Otagonist,LAD,2,free_agent,Signed S2.2,released,Released S2.8,no games anywhere; sheet mid_fa 2.2 LAD row still lists ID 2181 but is Otagonist (user split 2193 from 2181); mid_rel 2.8 LAD lists him by name only,,
+2024,Blaine Bridgestone,ARI,2,free_agent,Signed S2.4,retired,Retired S2.4,no games; transaction tabs mid_fa 2.4; retirement per user,,
+2094,Bo Roldon,MIL,2,free_agent,Signed S2.4,released,Released S2.6,no MLR games (will have ECO/MiLR stats after ID split from 2188); transaction tabs mid_fa 2.4; release per user,,
+2154,Jonathan Hadley,CIN,2,free_agent,Signed S2.5,retired,Retired S2.5,no games; transaction tabs mid_fa 2.5; retirement per user,,
+763,Camusiark,NYY,4,free_agent,Signed S4.11,retired,Retired S4.12,"no games; transaction tabs mid_fa 4.11, retire 4.12",,
+3196,Brock Twinkletoes,BOS,11,free_agent,Signed S11.6,released,Released S11.7,"no games; transaction tabs mid_fa 11.6, mid_rel 11.7; the retire tab also lists him at 11.7 (retired from the free-agent pool)",,
+3272,Ben McBain,PHI,12,free_agent,Signed S12.8,released,Released S12.9,"no games; transaction tabs mid_fa 12.8, mid_rel 12.9",,
+376,Wade Wilson,TBR,2,free_agent,Signed S2.3,trade,Trade #20012 (S2.3; to BOS),no games; sheet mid_fa 2.3 TBR and trade 20012 tbr->bos S2.3,first,
+2078,Brent Royal,OAK,1,external_gm,From x,gm_stepdown,Joined ari,GM stint first (ext_gm rows 59 then 58); re-placed before his ARI stint,first,
+211,G.H. Morello,CLE,2,trade,Trade #20031 (S2.5; from DET),trade,Trade #20037 (S2.6; to DET),user: Morello chain rebuilt from sheet trade rows 20030/20031/20037/20039 and the S2 gamelogs; no games,after_stint:1,yes
+3281,Obi-Wan Canoli,TBR,2,trade,Trade #20002 (S2 preseason from phi),,,no games; sheet trade rows (missing from the ALL PLAYERS tab); user-approved,,yes
+2136,Garrett Ipnov,HOU,2,waiver_claim,Claimed S2.16 (released by tbr),released,Released S2 offseason,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+452,Grigury Polinko,ATL,5,trade,Trade #50028a (S5.13 from lad),released,Released S5 offseason,no games; sheet trade rows (missing from the ALL PLAYERS tab); user-approved,,yes
+452,Grigury Polinko,LAD,5,free_agent,Signed S4 offseason (FA),trade,Trade #50028a (S5.13 to atl),no games; sheet off_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+425,Brohei Brohtani,DET,2,free_agent,Signed S2.3,trade,Trade #20030 (S2.5 to cin),no games; sheet mid_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+236,Logan Anderson,NYM,3,trade,Trade #30040 (S3.13 from mil),released,Released S3 offseason,no games; sheet trade rows (missing from the ALL PLAYERS tab); user-approved,,yes
+436,Dog Man,MIL,3,waiver_claim,Claimed S3.11 (released by oak),released,Released S3.13,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+436,Dog Man,TOR,3,waiver_claim,Claimed S3.13 (released by mil),released,Released S3.13,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+1979,Ambiorix Madhavapeddy,SEA (S2),2,waiver_claim,Claimed S2.15 (released by sfg),released,Released S2.16,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+251,Seik Golden,ARI,4,waiver_claim,Claimed S4.10 (released by cws),released,Released S4.12,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+1803,JT Longbottoms,BOS,5,trade,Trade #50025 (S5.6 from nyy),released,Released S5.7,no games; sheet trade rows (missing from the ALL PLAYERS tab); user-approved,,yes
+134,Dart Ragusa,NYM,4,free_agent,Signed S3 offseason (FA),,,no games; sheet off_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+700,Edward Freeman,BAL,6,free_agent,Signed S6.10,released,Released S6.12,no games; sheet mid_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+2249,Ananias Thomson,ATL,9,free_agent,Signed S9.4,retired,Retired S9.4,no games; sheet mid_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+2774,Bill Aural Jr. III,BOS,12,trade,Trade #120002 (S12.1 from atl),released,Released S12.2,no games; sheet trade rows (missing from the ALL PLAYERS tab); user-approved,,yes
+1954,Matt Murphy,BOS,8,free_agent,Signed S8.12,released,Released S8 offseason,no games; sheet mid_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+2241,Johnny Omar,OAK,7,free_agent,Signed S6 offseason (FA),,,no games; sheet off_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+2241,Johnny Omar,HOU,7,free_agent,Signed S7.7,retired,Retired S7.7,no games; sheet mid_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+761,Balow Average,SDP,4,free_agent,Signed S4.11,released,Released S4.13,no games; sheet mid_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+572,Johnny Johnson,ANA,4,waiver_claim,Claimed S4.13 (released by atl),,,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+706,Charles Martel,OAK,3,free_agent,Signed S3.7,released,Released S3.8,no games; sheet mid_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+689,Nick Dudley,CHC,4,free_agent,Signed S3 offseason (FA),released,Released S4.1,no games; sheet off_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+689,Nick Dudley,BAL,6,free_agent,Signed S5 offseason (FA),retired,Retired S6.3,no games; sheet off_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+439,Karl Jernigan,PHI,3,waiver_claim,Claimed S3.8 (released by nym),released,Released S3.9,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+2156,Jarace Walker,CIN,2,free_agent,Signed S2.13,released,Released S2 offseason,no games; sheet mid_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+39,Whitt Bass,TBR,2,external_gm,External GM S2 preseason,,,no games; sheet ext_gm rows (missing from the ALL PLAYERS tab); user-approved,,yes
+209,Gianni,HOU,2,free_agent,Signed S2.10,released,Released S2.12,no games; sheet mid_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+2578,Levi Walker,SDP,7,waiver_claim,Claimed S7.3 (released by det),,,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+154,Mac Aves,NYY,4,waiver_claim,Claimed S4.13 (released by tex),released,Released S4.13,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+2365,Memento Mori,SEA,6,free_agent,Signed S6.2,released,Released S6.5,no games; sheet mid_fa rows (missing from the ALL PLAYERS tab); user-approved,,yes
+417,Duke McCracken,ARI,6,waiver_claim,Claimed S6.7 (released by cle),released,Released S6.8,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+417,Duke McCracken,SEA,6,waiver_claim,Claimed S6.8 (released by ari),released,Released S6.14,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+433,AJ McMann,CLE,3,waiver_claim,Claimed S3.3 (released by fla),released,Released S3.4,no games; sheet mid_rel rows (missing from the ALL PLAYERS tab); user-approved,,yes
+454,Jake Wilson,OAK,3,trade,Trade (S3.7 from PHI),,,no games; sheet s3 rows (missing from the ALL PLAYERS tab); user-approved,,yes
+2181,Spaghetti Hitchens,DET,2,external_gm,From MIL (S2.10),retired,Retired S2.12,no games; sheet ext_gm row 2.10 and retire row 2.12; user-approved,,yes
+750,Zion Williamson,ANA,4,free_agent,Signed S4.9,retired,Retired (S4.11),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+751,Frankie Francisco,ANA,4,free_agent,Signed S4.9,retired,Retired (S4.11),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+764,Benjamin Dover,CLE,4,free_agent,Signed S4.12,released,Released (S4.13),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+1694,Steven Wilson,NYY,5,free_agent,Signed S4 offseason (FA),released,Released (S5.5),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+1822,Joey Semenhands,BOS,5,free_agent,Signed S4 offseason (FA),,,no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+2158,Kawabunga Joe,STL,2,free_agent,Signed S2.2,released,Released (S2.4),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+2170,Nick Knuckles,HOU,2,free_agent,Signed S2.3,,,no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+2268,Blackbird Lane,CLE,5,free_agent,Signed S5.12,released,Released (S5.13),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+2343,Fredrick Pabst,SEA,6,free_agent,Signed S5 offseason (FA),trade,Trade (S6 preseason to ATL),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+2343,Fredrick Pabst,ATL,6,trade,Trade (S6 preseason from SEA),released,Released (S6.2),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+2470,Darius Fuller,CHC,6,free_agent,Signed S6.4,retired,Retired (S7 preseason),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+2497,Kivik,MIN,6,free_agent,Signed S6.15,released,Released (S6 offseason),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+2647,Teddy Bear,SEA,7,free_agent,Signed S7.10,,,no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+2653,Tole Do,SEA,7,free_agent,Signed S7.12,released,Released (S7.14),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+3296,Blastsoul,TBR,3,free_agent,Signed S2 offseason (FA),retired,Retired (S3.2),no games; sheet transaction tabs only (player not in any gamelog/draft/ALL PLAYERS tab); user-approved,,yes
+2130,JaMarcus Speed,TBR,2,trade,Trade #273 (S2.12 from OAK),released,"Released S2.16 (retired as a free agent, S3 preseason)",no games; sheet trade 273 and mid_rel row 336; user-approved,after_stint:2,yes
+2057,Pi Bacon,PHI,2,trade,"Trade #137 (S2.4 from SFG, with Hunter Tuzero)",released,Released S2.4,no games; sheet trade 137; release per user; user-approved,after_stint:3,yes
+3279,Justin Virga,OAK,1,trade,Trade #10006 (S1.3 from PHI),released,Released S2.12,no games; other players in the same trade confirm it happened; user-approved,,yes
+2167,Methuselah Saltalamacchia,HOU,2,trade,Trade #20045 (S2.7 from TBR),retired,Retired S3 preseason,no games; other players in the same trade confirm it happened; user-approved,,yes
+2135,Baron Samedi,STL,2,trade,Trade #20056 (S2.10 from SEA),retired,Retired S3 preseason,no games; other players in the same trade confirm it happened; user-approved,,yes
+2140,S.M. Brody,BOS,2,trade,Trade #20086 (S2.15 from SEA),retired,Retired S3 preseason,no games; other players in the same trade confirm it happened; user-approved,,yes
+2244,Revant Avenir,ATL,6,trade,Trade #60016 (S6.3 from CWS),retired,Retired S6.4,no games; other players in the same trade confirm it happened; user-approved,,yes
+150,Pickle Rick Vaughan,CWS,6,trade,Trade #60029 (S6.11 from SDP),released,"Released S6 offseason (retired as a free agent, S7 preseason)",no games; sheet trade 60029 and off_rel row 248; user-confirmed the trade happened,,yes
+216,Pete Jones,SDP,5,trade,Trade #50014 (S5 preseason from ATL),trade,Trade #50014a (S5 preseason to ATL),no games; sheet trades 50014/50014a; user-confirmed it happened,,yes
+2039,Conor McRedgor,TBR,2,free_agent,Signed S2.6,released,Released S2.9,no games; re-signed by TBR after the CIN release; user-approved,,yes
+2762,Billy Beane,SDP,8,waiver_claim,Claimed S8.8 (released by ARI),retired,Retired S9 preseason,no games; SDP claimed him back from ARI; user-approved,,yes

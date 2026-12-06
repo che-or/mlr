@@ -1,0 +1,1309 @@
+Season,Round,Pick,OvrPick,SznRdPickTm,Team,Player,PlayerID
+1,1,1,1,1.1.1 / MIN,MIN,Twinkie Power,2128
+1,1,2,2,1.1.2 / TOR,TOR,S.A.R. Dinka,395
+1,1,3,3,1.1.3 / HOU,HOU,Jasper Orbit,1983
+1,1,4,4,1.1.4 / BAL,BAL,Sam Smith,158
+1,1,5,5,1.1.5 / NYM,NYM,Mongster Mash,344
+1,1,6,6,1.1.6 / DET,DET,Valentino Rollin,2089
+1,1,7,7,1.1.7 / ARI,ARI,Bud Tuggli,133
+1,1,8,8,1.1.8 / OAK,OAK,Caleb VanVacter,2103
+1,1,9,9,1.1.9 / PIT,PIT,Garitek,307
+1,1,10,10,1.1.10 / PHI,PHI,Kyle Mack,2011
+1,1,11,11,1.1.11 / ATL,ATL,Charles Lindberg,242
+1,1,12,12,1.1.12 / WAS,WAS,Artanis Jones,37
+1,2,1,13,1.2.1 / WAS,WAS,Jay Bedia,2151
+1,2,2,14,1.2.2 / ATL,ATL,Y.E. Wally,5
+1,2,3,15,1.2.3 / PHI,PHI,Cy Hadd,3295
+1,2,4,16,1.2.4 / PIT,PIT,Darth Vader,336
+1,2,5,17,1.2.5 / OAK,OAK,Graham Othrie,2139
+1,2,6,18,1.2.6 / ARI,ARI,Rico Veringhipster,2014
+1,2,7,19,1.2.7 / DET,DET,Big Tuna,2091
+1,2,8,20,1.2.8 / OAK,OAK,Blue Moon Barthelemy,2025
+1,2,9,21,1.2.9 / BAL,BAL,Clipper Charge,171
+1,2,10,22,1.2.10 / HOU,HOU,Buck Cheeks,457
+1,2,11,23,1.2.11 / TOR,TOR,Stella Adams,397
+1,2,12,24,1.2.12 / MIN,MIN,Hashcoin Shitstorm,3277
+1,3,1,25,1.3.1 / MIN,MIN,JP Panik,267
+1,3,2,26,1.3.2 / TOR,TOR,Lane Drew,190
+1,3,3,27,1.3.3 / HOU,HOU,Triston Uzumaki,125
+1,3,4,28,1.3.4 / BAL,BAL,Bernie Petrol,1972
+1,3,5,29,1.3.5 / OAK,OAK,Art Zyz,1982
+1,3,6,30,1.3.6 / DET,DET,B.B. Bambino Jr.,115
+1,3,7,31,1.3.7 / ARI,ARI,Rich Poorman,274
+1,3,8,32,1.3.8 / NYM,NYM,Atlas Quin,58
+1,3,9,33,1.3.9 / PIT,PIT,Jameson Poe,310
+1,3,10,34,1.3.10 / NYM,NYM,Tree Fiddy,93
+1,3,11,35,1.3.11 / ATL,ATL,Gil Metz,206
+1,3,12,36,1.3.12 / WAS,WAS,Bo Kinsella,2051
+1,4,1,37,1.4.1 / WAS,WAS,Jason Girth,2143
+1,4,2,38,1.4.2 / ATL,ATL,Phil Coulson,226
+1,4,3,39,1.4.3 / PHI,PHI,Rory Nipponsteer,1992
+1,4,4,40,1.4.4 / PIT,PIT,Johnny Hopkins,2070
+1,4,5,41,1.4.5 / NYM,NYM,Boaty McBoatface,2095
+1,4,6,42,1.4.6 / ARI,ARI,Trey Rangers,224
+1,4,7,43,1.4.7 / DET,DET,Otis Nixon Sr.,107
+1,4,8,44,1.4.8 / NYM,NYM,Trey Paste,2037
+1,4,9,45,1.4.9 / BAL,BAL,Aaron Range,3290
+1,4,10,46,1.4.10 / HOU,HOU,Jimbo Fishy,1984
+1,4,11,47,1.4.11 / TOR,TOR,Graham Grams,400
+1,4,12,48,1.4.12 / MIN,MIN,Miguel Snow Jr,290
+1,5,1,49,1.5.1 / MIN,MIN,Sonny Streaker,2065
+1,5,2,50,1.5.2 / TOR,TOR,Mike Honcho,445
+1,5,3,51,1.5.3 / HOU,HOU,Lemmy Fraser,2166
+1,5,4,52,1.5.4 / BAL,BAL,Randy Nummer,2066
+1,5,5,53,1.5.5 / OAK,OAK,Rick Gymnast,3283
+1,5,6,54,1.5.6 / DET,DET,Casey Nine,101
+1,5,7,55,1.5.7 / ARI,ARI,Assassin Panda,15
+1,5,8,56,1.5.8 / NYM,NYM,Red Trapper,453
+1,5,9,57,1.5.9 / PIT,PIT,Splash Nelson,312
+1,5,10,58,1.5.10 / PHI,PHI,Jay Lupp,3278
+1,5,11,59,1.5.11 / ATL,ATL,Junks Tandem,3276
+1,5,12,60,1.5.12 / WAS,WAS,Catfish Champ,2055
+1,6,1,61,1.6.1 / WAS,WAS,Mylo Grams,396
+1,6,2,62,1.6.2 / ATL,ATL,Cal Tiberius Jr.,199
+1,6,3,63,1.6.3 / PHI,PHI,Hunter Tuzero,346
+1,6,4,64,1.6.4 / PIT,PIT,Cook Froster,2033
+1,6,5,65,1.6.5 / NYM,NYM,Chocolate Smegma,2107
+1,6,6,66,1.6.6 / ARI,ARI,Gray Goose McGillicuddy,1961
+1,6,7,67,1.6.7 / DET,DET,Morris Deratt,104
+1,6,8,68,1.6.8 / NYM,NYM,Conrad Love,300
+1,6,9,69,1.6.9 / BAL,BAL,Rob Pancakes,1966
+1,6,10,70,1.6.10 / HOU,HOU,Smooth Tyl,3478
+1,6,11,71,1.6.11 / TOR,TOR,Vinny Frumdibronks,3370
+1,6,12,72,1.6.12 / MIN,MIN,Dong Soto,359
+1,7,1,73,1.7.1 / MIN,MIN,Jack Marnette,213
+1,7,2,74,1.7.2 / MIN,MIN,C.W. Mitzel,2127
+1,7,3,75,1.7.3 / MIN,MIN,Victor Justice,410
+1,7,4,76,1.7.4 / BAL,BAL,Johnny Dickshot,233
+1,7,5,77,1.7.5 / OAK,OAK,Sal Shark,2147
+1,7,6,78,1.7.6 / DET,DET,Brandon Aconi,2042
+1,7,7,79,1.7.7 / ARI,ARI,Obi-Wan Canoli,3281
+1,7,8,80,1.7.8 / NYM,NYM,Xavier Crowbar,2006
+1,7,9,81,1.7.9 / PIT,PIT,Lance Lummox,314
+1,7,10,82,1.7.10 / PHI,PHI,Pip Squires,2060
+1,7,11,83,1.7.11 / ATL,ATL,H.B. Boink,1988
+1,7,12,84,1.7.12 / WAS,WAS,Steve Hofbardozzi Jr. Jr.,2040
+1,8,1,85,1.8.1 / WAS,WAS,James Earl Pwns,2062
+1,8,2,86,1.8.2 / ATL,ATL,Jake Blee,232
+1,8,3,87,1.8.3 / PHI,PHI,Justin Virga,3279
+1,8,4,88,1.8.4 / PIT,PIT,falcs51,3282
+1,8,5,89,1.8.5 / NYM,NYM,Martin Barnar,2088
+1,8,6,90,1.8.6 / ARI,ARI,S.K. Brettbug,2015
+1,8,7,91,1.8.7 / DET,DET,Merodach Baladan,100
+1,8,8,92,1.8.8 / HOU,HOU,Chester Facto,2032
+1,8,9,93,1.8.9 / BAL,BAL,Indy Sayne,151
+1,8,10,94,1.8.10 / HOU,HOU,Jay Money,241
+1,8,11,95,1.8.11 / TOR,TOR,Ziggy Cedar,56
+1,8,12,96,1.8.12 / TOR,TOR,Daz Reference,2114
+1,9,1,97,1.9.1 / TOR,TOR,Thomas Berry,446
+1,9,2,98,1.9.2 / HOU,HOU,Jacques Blaque,2202
+1,9,3,99,1.9.3 / HOU,HOU,Rupert Apple,3280
+1,9,4,100,1.9.4 / BAL,BAL,Whit Merto,162
+1,9,5,101,1.9.5 / OAK,OAK,Kid Notcher,429
+1,9,6,102,1.9.6 / DET,DET,Sevag Vapor,106
+1,9,7,103,1.9.7 / ARI,ARI,I.M. Organic,2132
+1,9,8,104,1.9.8 / NYM,NYM,Bix Kayne,3287
+1,9,9,105,1.9.9 / PIT,PIT,Lightning Balls,350
+1,9,10,106,1.9.10 / PHI,PHI,Ross Fire,47
+1,9,11,107,1.9.11 / ATL,ATL,Sadler Oriole,231
+1,9,12,108,1.9.12 / WAS,WAS,Humphrey Carter,2201
+1,10,1,109,1.10.1 / WAS,WAS,Mazy Loron,2345
+1,10,2,110,1.10.2 / ATL,ATL,Forrest Gleeson,51
+1,10,3,111,1.10.3 / PHI,PHI,Lefty Schweez,2186
+1,10,4,112,1.10.4 / MIN,MIN,Mike Cal,2126
+1,10,5,113,1.10.5 / NYM,NYM,John C. Johnson,3284
+1,10,6,114,1.10.6 / ARI,ARI,Will Power,8
+1,10,7,115,1.10.7 / NYM,NYM,Cold Honkey,3479
+1,10,8,116,1.10.8 / NYM,NYM,Art Inova,3286
+1,10,9,117,1.10.9 / BAL,BAL,Clark Web,3285
+1,10,10,118,1.10.10 / DET,DET,Baxter Payne,2021
+1,10,11,119,1.10.11 / TOR,TOR,Luis Flemus,3275
+1,10,12,120,1.10.12 / DET,DET,Mason Spurs,103
+1,11,1,121,1.11.1 / HOU,HOU,Chris Keebler,2108
+1,11,2,122,1.11.2 / TOR,TOR,Augie Neintinowan,2017
+1,11,3,123,1.11.3 / HOU,HOU,Fake Love,3480
+1,11,4,124,1.11.4 / BAL,BAL,E.C. Sluver,3481
+1,11,5,125,1.11.5 / OAK,OAK,Bobson Dugnutt,2096
+1,11,6,126,1.11.6 / DET,DET,Achme Ineye,3477
+1,11,7,127,1.11.7 / ARI,ARI,Muppet Pastor,3482
+1,11,8,128,1.11.8 / NYM,NYM,Hyper Scoops,3288
+1,11,9,129,1.11.9 / PIT,PIT,Mike Anderson,2073
+1,11,10,130,1.11.10 / PHI,PHI,J. Mendelson,3483
+1,11,11,131,1.11.11 / ATL,ATL,M. Newman,3484
+1,11,12,132,1.11.12 / WAS,WAS,A.M. Cereal,3485
+1,12,1,133,1.12.1 / WAS,WAS,Larry Wayne,2053
+1,12,2,134,1.12.2 / ATL,ATL,Len Monz,3486
+1,12,3,135,1.12.3 / PHI,PHI,Unknown Nasty,3487
+1,12,4,136,1.12.4 / OAK,OAK,Ceasar 76,3488
+1,12,5,137,1.12.5 / MIN,MIN,Bighuge Squirtle,3489
+1,12,6,138,1.12.6 / ARI,ARI,Villar Porn,2184
+1,12,7,139,1.12.7 / OAK,OAK,I.M. Robbot,3291
+1,12,8,140,1.12.8 / OAK,OAK,Nostradamus Racco,3490
+1,12,9,141,1.12.9 / BAL,BAL,Ludd Van Shark,1968
+1,12,10,142,1.12.10 / MIN,MIN,Shiny Tenson,2124
+1,12,11,143,1.12.11 / TOR,TOR,Master Disaster,3491
+1,12,12,144,1.12.12 / MIN,MIN,Chad Barrett,2030
+2,1,1,1,2.1.1 / COL,COL,Garrett Evans,75
+2,1,2,2,2.1.2 / TB,TB,Juan Diego De Las Rosas,82
+2,1,3,3,2.1.3 / BOS,BOS,Jordan Peppers,18
+2,1,4,4,2.1.4 / STL,STL,George Ewell,2046
+2,1,5,5,2.1.5 / PHI,PHI,Johnny Dickshot,233
+2,1,6,6,2.1.6 / CLE,CLE,B.B. Bambino Jr.,115
+2,1,7,7,2.1.7 / BAL,BAL,Earl Leicester,2067
+2,1,8,8,2.1.8 / SDP,SDP,Rambo McFly,1993
+2,1,9,9,2.1.9 / SEA,SEA,Baron Samedi,2135
+2,1,10,10,2.1.10 / WSH,WSH,Mince Pelling,2054
+2,1,11,11,2.1.11 / HOU,HOU,Con Copper,2035
+2,1,12,12,2.1.12 / LAD,LAD,Aych Imtiyaz,170
+2,2,1,13,2.2.1 / TB,TB,Dominus Nominus,278
+2,2,2,14,2.2.2 / LAD,LAD,Scotty Smalls,179
+2,2,3,15,2.2.3 / ARI,ARI,Charles Magnus,220
+2,2,4,16,2.2.4 / PHI,PHI,Willie Dustice,288
+2,2,5,17,2.2.5 / CLE,CLE,Cardith Buxton,2081
+2,2,6,18,2.2.6 / SDP,SDP,Cannonball Dickerson,1990
+2,2,7,19,2.2.7 / STL,STL,Jimbob Cooter,2049
+2,2,8,20,2.2.8 / SDP,SDP,Lim Tincecum,1997
+2,2,9,21,2.2.9 / BAL,BAL,Nikki Falke,155
+2,2,10,22,2.2.10 / OAK,OAK,Sloppy Dock,215
+2,2,11,23,2.2.11 / SFG,SFG,Q Kimbrel,20
+2,2,12,24,2.2.12 / PIT,PIT,Diligent Moose,2072
+2,3,1,25,2.3.1 / WSH,WSH,Henrik Omega,84
+2,3,2,26,2.3.2 / TB,TB,Ed Turner,373
+2,3,3,27,2.3.3 / BOS,BOS,Basebally McBaseballface,304
+2,3,4,28,2.3.4 / COL,COL,Jack Alpha,73
+2,3,5,29,2.3.5 / ARI,ARI,Michael Voorhees,23
+2,3,6,30,2.3.6 / CLE,CLE,Norwood McKenzie,2113
+2,3,7,31,2.3.7 / MIN,MIN,Jaco Banaco,2133
+2,3,8,32,2.3.8 / PHI,PHI,Fly Spaceman,245
+2,3,9,33,2.3.9 / SDP,SDP,Midoriya Izuku,1996
+2,3,10,34,2.3.10 / SEA,SEA,Poo Diego,2142
+2,3,11,35,2.3.11 / TEX,TEX,JaMarcus Speed,2130
+2,3,12,36,2.3.12 / PIT,PIT,Emer Bock,309
+2,3,13,37,2.3.13 / DET,DET,Ravittsu Suramubāto,2087
+2,4,1,38,2.4.1 / LAD,LAD,Cameron Brate,2002
+2,4,2,39,2.4.2 / WSH,WSH,Moritz Stiefel,2056
+2,4,3,40,2.4.3 / SFG,SFG,Owen Uridge,2058
+2,4,4,41,2.4.4 / COL,COL,Ronnie Voss,2027
+2,4,5,42,2.4.5 / CLE,CLE,G.H. Morello,211
+2,4,6,43,2.4.6 / BOS,BOS,Superbone Threefinger,413
+2,4,7,44,2.4.7 / LAD,LAD,Holden Ryder,2001
+2,4,8,45,2.4.8 / SEA,SEA,Lee Allen Ripley,771
+2,4,9,46,2.4.9 / ARI,ARI,Jay Embee,2069
+2,4,10,47,2.4.10 / STL,STL,Kegs Mabry,223
+2,4,11,48,2.4.11 / MTL,MTL,Jack Kasutori,458
+2,5,1,49,2.5.1 / COL,COL,Rusty Kuntz,2026
+2,5,2,50,2.5.2 / HOU,HOU,Forrest Saathoff,62
+2,5,3,51,2.5.3 / BOS,BOS,T.R. Guthrie,2077
+2,5,4,52,2.5.4 / LAD,LAD,Ted James III,174
+2,5,5,53,2.5.5 / BOS,BOS,Rusty Shackleford,25
+2,5,6,54,2.5.6 / CLE,CLE,Tommy Foxconn,253
+2,5,7,55,2.5.7 / PHI,PHI,Jackson Takegi,302
+2,5,8,56,2.5.8 / ARI,ARI,Becky McBadbat,277
+2,5,9,57,2.5.9 / TEX,TEX,Barney Summers,414
+2,5,10,58,2.5.10 / ARI,ARI,Dom Stakes,384
+2,6,1,59,2.6.1 / SDP,SDP,Dwendle Van Hammersmith,294
+2,6,2,60,2.6.2 / STL,STL,Dougal McGoogol,2043
+2,6,3,61,2.6.3 / COL,COL,Jumbo Dick,79
+2,6,4,62,2.6.4 / SFG,SFG,Harry Cox,2016
+2,6,5,63,2.6.5 / CLE,CLE,Jim Boeheim,2083
+2,6,6,64,2.6.6 / BOS,BOS,Yoren Snow,3493
+2,6,7,65,2.6.7 / DET,DET,Tony Provtree,2090
+2,6,8,66,2.6.8 / PIT,PIT,Ashton Westenburg,316
+2,6,9,67,2.6.9 / TB,TB,Isaac Saffron,377
+2,6,10,68,2.6.10 / STL,STL,Sleve McDichael,2047
+2,7,1,69,2.7.1 / STL,STL,Justin Paglia,2041
+2,7,2,70,2.7.2 / SDP,SDP,Kent Griffey III,1995
+2,7,3,71,2.7.3 / BOS,BOS,Ripken Al-Halliday,2079
+2,7,4,72,2.7.4 / SFG,SFG,Andrew Peters,337
+2,7,5,73,2.7.5 / SFG,SFG,Kentho Birne,349
+2,7,6,74,2.7.6 / CLE,CLE,"Clive ""Pudge"" Peters",3494
+2,7,7,75,2.7.7 / SDP,SDP,C.J. Yantzi,323
+2,7,8,76,2.7.8 / SEA,SEA,Dixie Wrecked,422
+2,7,9,77,2.7.9 / SEA,SEA,Brandon Moore,3495
+2,7,10,78,2.7.10 / SEA,SEA,Shotgun McGee,2465
+2,8,1,79,2.8.1 / SEA,SEA,Rob Atkins,2175
+2,8,2,80,2.8.2 / SDP,SDP,Kyle Grimes Jr.,2031
+2,8,3,81,2.8.3 / TEX,TEX,Booker Schultz,2098
+2,8,4,82,2.8.4 / TEX,TEX,Duke McCracken,417
+2,8,5,83,2.8.5 / CLE,CLE,Filthy Frank,2085
+2,8,6,84,2.8.6 / SFG,SFG,Herman Hernandez,3496
+2,8,7,85,2.8.7 / LAD,LAD,Billy Cutgrass,2000
+2,8,8,86,2.8.8 / BOS,BOS,Harvey Bargeparge,2075
+2,8,9,87,2.8.9 / TB,TB,Jamison Wells,2038
+2,8,10,88,2.8.10 / LAD,LAD,Salami Joe,1998
+2,9,1,89,2.9.1 / STL,STL,Flag Amuffin,2092
+2,9,2,90,2.9.2 / MIL,MIL,Scottish Tweegy,292
+2,9,3,91,2.9.3 / BOS,BOS,Vincent Adultman,3492
+2,9,4,92,2.9.4 / SFG,SFG,Supreme Asslord,363
+2,9,5,93,2.9.5 / SFG,SFG,Crawdaddy,124
+2,9,6,94,2.9.6 / CLE,CLE,Connor Carter,2082
+2,9,7,95,2.9.7 / TB,TB,Red Trapper,453
+2,9,8,96,2.9.8 / SEA,SEA,AJ Fuckmeister,3497
+2,9,9,97,2.9.9 / SDP,SDP,Seth Hansen,1994
+2,9,10,98,2.9.10 / SEA,SEA,James McGee,2144
+2,9,11,99,2.9.11 / HOU,HOU,Gristle McThornbody,2003
+2,9,12,100,2.9.12 / MIL,MIL,Jazzy Jeff,2061
+2,9,13,101,2.9.13 / SEA,SEA,S.M. Brody,2140
+2,9,14,102,2.9.14 / TOR,TOR,Sven Jorgenson,405
+2,10,1,103,2.10.1 / SEA,SEA,Lucas Bradstreet,3498
+2,10,2,104,2.10.2 / SDP,SDP,Joe Watson,194
+2,10,3,105,2.10.3 / TEX,TEX,Drew Cruz,2119
+2,10,4,106,2.10.4 / TEX,TEX,Joe Trundle,421
+2,10,5,107,2.10.5 / CLE,CLE,Andrew Ross,3499
+2,10,6,108,2.10.6 / SFG,SFG,Jimmy John,3500
+2,10,7,109,2.10.7 / COL,COL,Jesse Kilgannon,87
+2,10,8,110,2.10.8 / BOS,BOS,Jebediah MacGuffin,2080
+2,10,9,111,2.10.9 / SDP,SDP,Forehead Jones,328
+2,10,10,112,2.10.10 / STL,STL,Puckun Huckingly,2048
+2,11,1,113,2.11.1 / STL,STL,James Pablano,2044
+2,11,2,114,2.11.2 / SFG,SFG,Mike Hunt,1971
+2,11,3,115,2.11.3 / BOS,BOS,Mike Oxlittle,105
+2,11,4,116,2.11.4 / LAD,LAD,Chad Masters,2068
+2,11,5,117,2.11.5 / TB,TB,Pi Bacon,2057
+2,11,6,118,2.11.6 / CLE,CLE,Pablo Sanchez I,2086
+2,11,7,119,2.11.7 / COL,COL,Haywood Jablome,17
+2,11,8,120,2.11.8 / COL,COL,Ralph Smith,2028
+2,11,9,121,2.11.9 / SEA,SEA,Dill Pickle,2116
+2,11,10,122,2.11.10 / COL,COL,Chad Baret,2029
+2,12,1,123,2.12.1 / COL,COL,Boof Veiz,2097
+2,12,2,124,2.12.2 / SDP,SDP,Catfish O'Acid,406
+2,12,3,125,2.12.3 / STL,STL,Luis Flemus,3275
+2,12,4,126,2.12.4 / TEX,TEX,Rex Snare,2174
+2,12,5,127,2.12.5 / CLE,CLE,El Rapido Jimenez,2121
+2,12,6,128,2.12.6 / SFG,SFG,Mudflap Ricketts,2013
+2,12,7,129,2.12.7 / LAD,LAD,Rich Chigga,2064
+2,12,8,130,2.12.8 / BOS,BOS,Demondre Bradford,317
+2,12,9,131,2.12.9 / TB,TB,Javier Abiscal,364
+2,12,10,132,2.12.10 / STL,STL,Logen Ninefingers,2188
+3,1,1,133,3.1.1 / CHC,CHC,Daniel Dove,66
+3,1,2,134,3.1.2 / NYM,NYM,Charles Magnus,220
+3,1,3,135,3.1.3 / MIA,MIA,Demetrios Ooga,180
+3,1,4,136,3.1.4 / KCR,KCR,Dart Ragusa,134
+3,1,5,137,3.1.5 / NYY,NYY,Grand Slamdalf,265
+3,2,1,138,3.2.1 / OAK,OAK,Queue Jay,272
+3,2,2,139,3.2.2 / CLE,CLE,Jericho Caulfield,36
+3,2,3,140,3.2.3 / KCR,KCR,Slapshot Brady,141
+3,2,4,141,3.2.4 / MIA,MIA,Tara Dactyl,252
+3,2,5,142,3.2.5 / NYM,NYM,Boof Boog,437
+3,2,6,143,3.2.6 / CHC,CHC,Michael Ikenberry,63
+3,2,7,144,3.2.7 / COL,COL,Buttfart McPoopus,77
+3,2,8,145,3.2.8 / SDP,SDP,Filet-Mignon Jackson,320
+3,2,9,146,3.2.9 / HOU,HOU,Mattress,116
+3,2,10,147,3.2.10 / TOR,TOR,Josh Gordon,409
+3,2,11,148,3.2.11 / PHI,PHI,Jocko Jones,295
+3,2,12,149,3.2.12 / CHC,CHC,Erin Pickles,68
+3,2,13,150,3.2.13 / PIT,PIT,Basebally McBaseballface,304
+3,3,1,151,3.3.1 / ARI,ARI,Reimer Gonzalez,13
+3,3,2,152,3.3.2 / NYM,NYM,Q Kimbrel,20
+3,3,3,153,3.3.3 / MIA,MIA,Goldie Jones,360
+3,3,4,154,3.3.4 / KCR,KCR,Carlos,132
+3,3,5,155,3.3.5 / NYY,NYY,Rapid Eagle,263
+3,4,1,156,3.4.1 / NYY,NYY,Mr Peggable,259
+3,4,2,157,3.4.2 / KCR,KCR,Lloyd Gross,135
+3,4,3,158,3.4.3 / MIA,MIA,AJ McMann,433
+3,4,4,159,3.4.4 / NYM,NYM,Ethyn Williams,229
+3,4,5,160,3.4.5 / TBD,TBD,Daoud Mata,372
+3,4,6,161,3.4.6 / SDP,SDP,Caleb Aiken,324
+3,4,7,162,3.4.7 / PHI,PHI,Jeff Dingerhitter,298
+3,4,8,163,3.4.8 / HOU,HOU,Harry Peritestes,117
+3,4,9,164,3.4.9 / SFG,SFG,Pull Ganger,342
+3,4,10,165,3.4.10 / MIL,MIL,Hans Ali,197
+3,5,1,166,3.5.1 / CHC,CHC,Miroslav,71
+3,5,2,167,3.5.2 / NYM,NYM,Johnny Dickshot,233
+3,5,3,168,3.5.3 / MIA,MIA,Antonin Periwinkle,185
+3,5,4,169,3.5.4 / KCR,KCR,Hayden McCloud,129
+3,5,5,170,3.5.5 / NYY,NYY,Seik Golden,251
+3,6,1,171,3.6.1 / NYY,NYY,Artanis Jones,37
+3,6,2,172,3.6.2 / KCR,KCR,Homer Pimpson,144
+3,6,3,173,3.6.3 / MIA,MIA,Erin Theolia,183
+3,6,4,174,3.6.4 / NYM,NYM,Karl Jernigan,439
+3,6,5,175,3.6.5 / DET,DET,Tree Fiddy,93
+3,6,6,176,3.6.6 / LAA,LAA,Pickle Rick Vaughan,150
+3,7,1,177,3.7.1 / ARI,ARI,Lucifer Putts,12
+3,7,2,178,3.7.2 / NYM,NYM,Dirk McGirdle,3501
+3,7,3,179,3.7.3 / MIA,MIA,Jerry Jingles,146
+3,7,4,180,3.7.4 / KCR,KCR,Donnie Draper,138
+3,7,5,181,3.7.5 / NYY,NYY,walnuts labonte,261
+3,7,6,182,3.7.6 / LAA,LAA,Owen Thirlwell,156
+3,8,1,183,3.8.1 / NYY,NYY,S. Jay Cutler,255
+3,8,2,184,3.8.2 / KCR,KCR,Mongy Whumpus,130
+3,8,3,185,3.8.3 / MIA,MIA,Henry Crowell,184
+3,8,4,186,3.8.4 / NYM,NYM,Carly Bae,378
+3,8,5,187,3.8.5 / CHC,CHC,Todd Bonzalez,60
+3,8,6,188,3.8.6 / LAA,LAA,Copenhagen Black,152
+3,8,7,189,3.8.7 / SDP,SDP,Dwayne Stevenson,334
+3,8,8,190,3.8.8 / MIL,MIL,Jack Marnette,213
+3,8,9,191,3.8.9 / HOU,HOU,Luap Renraw,118
+3,8,10,192,3.8.10 / MIL,MIL,Coco Watanabe,204
+3,9,1,193,3.9.1 / CHC,CHC,Ducci Verducci,70
+3,9,2,194,3.9.2 / NYM,NYM,Cujo,381
+3,9,3,195,3.9.3 / MIA,MIA,IBO Bust,186
+3,9,4,196,3.9.4 / KCR,KCR,Jack Meloy,145
+3,9,5,197,3.9.5 / NYY,NYY,Dirtbag Darrell,262
+3,9,6,198,3.9.6 / LAA,LAA,Vigolashi Dongeroso,159
+3,9,7,199,3.9.7 / STL,STL,Jack Jackie Jackson,354
+3,9,8,200,3.9.8 / SDP,SDP,Donked McToad,330
+3,9,9,201,3.9.9 / LAD,LAD,Geno Scaramucci,165
+3,9,10,202,3.9.10 / HOU,HOU,Pauiie Wag,109
+3,9,11,203,3.9.11 / STL,STL,Filib Al'anhar Jr.,352
+3,9,12,204,3.9.12 / BOS,BOS,Barney Turbo,28
+3,10,1,205,3.10.1 / PIT,PIT,Foxx Dashington,306
+3,10,2,206,3.10.2 / KCR,KCR,Mako Bierman,139
+3,10,3,207,3.10.3 / MIA,MIA,Andrew REDACTED Nova,191
+3,10,4,208,3.10.4 / NYM,NYM,Bobby Corwen,2503
+3,10,5,209,3.10.5 / CHC,CHC,Whorpus Whiff,61
+3,10,6,210,3.10.6 / LAA,LAA,Mac Aves,154
+3,10,7,211,3.10.7 / SDP,SDP,Tokai Teio,335
+3,10,8,212,3.10.8 / MIL,MIL,Ryan Vauhn,442
+3,10,9,213,3.10.9 / ARI,ARI,Bert Harris,428
+3,10,10,214,3.10.10 / HOU,HOU,Pablo Sanchez,120
+3,10,11,215,3.10.11 / STL,STL,Niklas Sheely,214
+3,10,12,216,3.10.12 / BOS,BOS,Jeter Ups,29
+3,11,1,217,3.11.1 / CHC,CHC,Chaz McDunnough,121
+3,11,2,218,3.11.2 / NYM,NYM,Teddy Blisblinne,201
+3,11,3,219,3.11.3 / MIA,MIA,Javier Tootblan,192
+3,11,4,220,3.11.4 / KCR,KCR,Rob Patterson,140
+3,11,5,221,3.11.5 / TBD,TBD,Stephen Bear,358
+3,11,6,222,3.11.6 / LAA,LAA,T.J. Valencia,451
+3,11,7,223,3.11.7 / CHC,CHC,Biggie Moonshota,64
+3,11,8,224,3.11.8 / MIL,MIL,Gianni,209
+3,11,9,225,3.11.9 / SDP,SDP,Benjamin Baeurkemper,333
+3,11,10,226,3.11.10 / LAD,LAD,Ronald Eagle Jr.,167
+3,11,11,227,3.11.11 / HOU,HOU,Robert Callahan,465
+3,11,12,228,3.11.12 / ARI,ARI,Odin Luka,9
+3,11,13,229,3.11.13 / TEX,TEX,Takahiro Hirasawa,419
+3,11,14,230,3.11.14 / SFG,SFG,Isaac Snowbender,339
+3,11,15,231,3.11.15 / STL,STL,Grimm Carp,369
+3,11,16,232,3.11.16 / NYY,NYY,Benjamin 'Benji' Bjorn,427
+3,11,17,233,3.11.17 / BOS,BOS,Melvin Dinger,3352
+3,12,1,234,3.12.1 / NYY,NYY,Biff Studd,254
+3,12,2,235,3.12.2 / KCR,KCR,Batter Buckland,137
+3,12,3,236,3.12.3 / MIA,MIA,Tanner Barrios,3343
+3,12,4,237,3.12.4 / NYM,NYM,Dingo Herrera,3351
+3,12,5,238,3.12.5 / DET,DET,Xander MacAnder,424
+3,12,6,239,3.12.6 / LAA,LAA,Girth Brooks,161
+3,12,7,240,3.12.7 / SDP,SDP,Gordon Freemon,455
+3,12,8,241,3.12.8 / TBD,TBD,Mike Broson,374
+3,12,9,242,3.12.9 / DET,DET,Emile B. Beezbowl,3341
+3,12,10,243,3.12.10 / LAD,LAD,Blake Monroe,3326
+3,12,11,244,3.12.11 / ARI,ARI,Y.E. Wally,5
+3,12,12,245,3.12.12 / HOU,HOU,Silver Shore,3328
+3,12,13,246,3.12.13 / COL,COL,Les Dee-Ache,83
+3,12,14,247,3.12.14 / SFG,SFG,Two Fingers Fernhaus,447
+3,12,15,248,3.12.15 / STL,STL,Captain Bryzzo,368
+3,12,16,249,3.12.16 / NYY,NYY,dednuts,448
+3,12,17,250,3.12.17 / BOS,BOS,Overdi Fenz,461
+3,13,1,251,3.13.1 / NYM,NYM,Kimberly Jongun,44
+3,13,2,252,3.13.2 / MIA,MIA,Vorinclex Pabst,3349
+3,13,3,253,3.13.3 / KCR,KCR,Tommy Oldman,143
+3,13,4,254,3.13.4 / LAA,LAA,Iggy Metts,450
+3,13,5,255,3.13.5 / DET,DET,Randy Pinkwood,95
+3,13,6,256,3.13.6 / MIL,MIL,Tommy Testudo,208
+3,13,7,257,3.13.7 / SDP,SDP,Basepath McLean,460
+3,13,8,258,3.13.8 / LAD,LAD,Chad Berry,172
+3,13,9,259,3.13.9 / CHC,CHC,Leonard Boyfriend,67
+3,13,10,260,3.13.10 / HOU,HOU,Niko Banks,430
+3,13,11,261,3.13.11 / COL,COL,Tony McGooch,7
+3,13,12,262,3.13.12 / TEX,TEX,Jered Bentley,420
+3,13,13,263,3.13.13 / SFG,SFG,Chunky Dongmeister,348
+3,13,14,264,3.13.14 / STL,STL,Clip Toller,356
+3,14,1,265,3.14.1 / KCR,KCR,Tyler Gordon,136
+3,14,2,266,3.14.2 / CHC,CHC,iato yalf,463
+3,14,3,267,3.14.3 / LAA,LAA,Rumple Foreskin,432
+3,14,4,268,3.14.4 / SDP,SDP,Marty McSlugger,3327
+3,14,5,269,3.14.5 / MTL,MTL,Ozzie Baez,228
+3,14,6,270,3.14.6 / HOU,HOU,Pepe Silvia,3086
+3,14,7,271,3.14.7 / ARI,ARI,Jack Medof,435
+3,14,8,272,3.14.8 / TEX,TEX,Caleb Miller,412
+3,14,9,273,3.14.9 / SFG,SFG,Jolene Juniper,343
+3,15,1,274,3.15.1 / MTL,MTL,Chris Orosz,219
+4,1,1,275,4.1.1 / SEA,SEA,Cal,227
+4,1,2,276,4.1.2 / BAL,BAL,Juni xGOD - 'SELL THE TEAM ARTE' - Panda,488
+4,1,3,277,4.1.3 / CWS,CWS,Derek Bon Giovanni,583
+4,1,4,278,4.1.4 / CLE,CLE,Francis Swagger,610
+4,1,5,279,4.1.5 / MIN,MIN,Arthur Vandelay,518
+4,1,6,280,4.1.6 / NYM,NYM,Wallace Grommet,492
+4,1,7,281,4.1.7 / NYY,NYY,Alexander Hamilton II,553
+4,1,8,282,4.1.8 / CWS,CWS,Big T,559
+4,1,9,283,4.1.9 / PIT,PIT,Matt Himynamis,361
+4,1,10,284,4.1.10 / MIA,MIA,Rotticus Scott,562
+4,1,11,285,4.1.11 / NYY,NYY,Reuben Sand-Witch,538
+4,1,12,286,4.1.12 / MIN,MIN,Pull Ganger,342
+4,1,13,287,4.1.13 / CIN,CIN,Zelk Antilles,490
+4,1,14,288,4.1.14 / OAK,OAK,Red Arrow,547
+4,1,15,289,4.1.15 / MIL,MIL,Red Lobsterologist,514
+4,1,16,290,4.1.16 / BAL,BAL,Don Chalupa,481
+4,1,17,291,4.1.17 / ARI,ARI,Duke Silver,602
+4,1,18,292,4.1.18 / CHC,CHC,Good Doggo,522
+4,1,19,293,4.1.19 / LAD,LAD,Bobo Bones,478
+4,1,20,294,4.1.20 / SFG,SFG,Tucker Doubt,567
+4,1,21,295,4.1.21 / KCR,KCR,Jobert Maclin,653
+4,1,22,296,4.1.22 / HOU,HOU,Ayden Davis,696
+4,1,23,297,4.1.23 / TOR,TOR,Prince Fuzzdong,630
+4,1,24,298,4.1.24 / DET,DET,Cal Q. Lon,485
+4,1,25,299,4.1.25 / BOS,BOS,Delta Airlines,622
+4,1,26,300,4.1.26 / SEA,SEA,thel,623
+4,1,27,301,4.1.27 / COL,COL,Donkey Kong,535
+4,1,28,302,4.1.28 / MIN,MIN,Exarch Richard Donkus XIV,582
+4,1,29,303,4.1.29 / SDP,SDP,Clarinet Clarinet II,672
+4,1,30,304,4.1.30 / NYM,NYM,Donked McToad,330
+4,1,31,305,4.1.31 / LAD,LAD,Slow Low,640
+4,1,32,306,4.1.32 / TEX,TEX,Julio Escobar,686
+4,1,33,307,4.1.33 / COL,COL,Edward Duncan,620
+4,1,34,308,4.1.34 / BAL,BAL,Poop McGee,596
+4,1,35,309,4.1.35 / CLE,CLE,Starlight,541
+4,1,36,310,4.1.36 / ARI,ARI,G.H. Morello,211
+4,1,37,311,4.1.37 / TBD,TBD,Viking Fishbird,42
+4,1,38,312,4.1.38 / DET,DET,Pingu Finn,657
+4,1,39,313,4.1.39 / MIA,MIA,Suki Tamagotchi,688
+4,1,40,314,4.1.40 / SEA,SEA,Barry McKockiner,612
+4,1,41,315,4.1.41 / CHC,CHC,Sini Alexander,605
+4,1,42,316,4.1.42 / NYM,NYM,Sablo Panchez,638
+4,1,43,317,4.1.43 / BOS,BOS,Kowboy Rivers,471
+4,1,44,318,4.1.44 / HOU,HOU,Crawdaddy,124
+4,1,45,319,4.1.45 / SEA,SEA,Austin Otterson,593
+4,2,1,320,4.2.1 / MIL,MIL,Johnny Hendrix,600
+4,2,2,321,4.2.2 / MTL,MTL,Callie Braden,604
+4,2,3,322,4.2.3 / CWS,CWS,Dingleberry McHotsauce,536
+4,2,4,323,4.2.4 / CLE,CLE,Ichabod Crane Weiner III,587
+4,2,5,324,4.2.5 / MIN,MIN,TJ McConnell,498
+4,2,6,325,4.2.6 / MIN,MIN,Homer Nocker,606
+4,2,7,326,4.2.7 / CLE,CLE,Hefe Rojo,472
+4,2,8,327,4.2.8 / CWS,CWS,Brick Bravely,516
+4,2,9,328,4.2.9 / PIT,PIT,Cole Schmole,654
+4,2,10,329,4.2.10 / SEA,SEA,D'Lo Brown,617
+4,2,11,330,4.2.11 / SDP,SDP,KeyElle,331
+4,2,12,331,4.2.12 / NYM,NYM,Orlando Champagne,500
+4,2,13,332,4.2.13 / ARI,ARI,Nico Bico II,663
+4,2,14,333,4.2.14 / BAL,BAL,Deku Matsui,570
+4,2,15,334,4.2.15 / SDP,SDP,Bill Bisquick,473
+4,2,16,335,4.2.16 / HOU,HOU,Fuzzy Spit,501
+4,2,17,336,4.2.17 / PIT,PIT,Magnus Dongfest,579
+4,2,18,337,4.2.18 / LAD,LAD,Randy Poovey,545
+4,2,19,338,4.2.19 / CHC,CHC,Bill Billiamson,534
+4,2,20,339,4.2.20 / BOS,BOS,Yeety Pete,685
+4,2,21,340,4.2.21 / TOR,TOR,Phoenix Wright,574
+4,2,22,341,4.2.22 / PHI,PHI,Mitch Kramer,669
+4,2,23,342,4.2.23 / PIT,PIT,Abraham Lincoln,477
+4,2,24,343,4.2.24 / KCR,KCR,Harry Paratesstykals,491
+4,2,25,344,4.2.25 / PHI,PHI,Chody,650
+4,2,26,345,4.2.26 / NYM,NYM,Ryan Tyburn,517
+4,2,27,346,4.2.27 / SDP,SDP,Johnnie Twofingers,502
+4,2,28,347,4.2.28 / KCR,KCR,Mutton Happleburth,493
+4,2,29,348,4.2.29 / SFG,SFG,Junior Longuys,345
+4,2,30,349,4.2.30 / TEX,TEX,Arthur Dent,691
+4,2,31,350,4.2.31 / COL,COL,Jon Jay's Booty,521
+4,2,32,351,4.2.32 / SFG,SFG,Luke Admadik,523
+4,2,33,352,4.2.33 / CIN,CIN,Richard Northstar,275
+4,3,1,353,4.3.1 / SEA,SEA,Ty Palmatier,258
+4,3,2,354,4.3.2 / MIN,MIN,Gonzo Alonzo,486
+4,3,3,355,4.3.3 / CWS,CWS,Hunter Tuzero,346
+4,3,4,356,4.3.4 / CLE,CLE,Sir Ebe Rau-Paulsy,645
+4,3,5,357,4.3.5 / BAL,BAL,cocl,487
+4,3,6,358,4.3.6 / BAL,BAL,Jameson Poe,310
+4,3,7,359,4.3.7 / CLE,CLE,Bingo Hammersmith,639
+4,3,8,360,4.3.8 / CWS,CWS,Jasmine Skyla,175
+4,3,9,361,4.3.9 / MIN,MIN,Joey Wheeler,662
+4,3,10,362,4.3.10 / SEA,SEA,Nap Shortsleeve Jr.,560
+4,3,11,363,4.3.11 / SDP,SDP,Dick Inhand,551
+4,3,12,364,4.3.12 / NYM,NYM,Deej Gambino,594
+4,3,13,365,4.3.13 / SFG,SFG,Revan Skywalker,479
+4,3,14,366,4.3.14 / CIN,CIN,Monty Johnson,557
+4,3,15,367,4.3.15 / ARI,ARI,Speedo Meter,675
+4,3,16,368,4.3.16 / CHC,CHC,Dmitri Petrovich,188
+4,3,17,369,4.3.17 / LAD,LAD,Anthony Stark,573
+4,3,18,370,4.3.18 / MTL,MTL,Swing N. Miss,195
+4,3,19,371,4.3.19 / OAK,OAK,Cal Otter,546
+4,3,20,372,4.3.20 / TOR,TOR,Qwerty Jenkins,658
+4,3,21,373,4.3.21 / BOS,BOS,Charpasm Chim,597
+4,3,21,374,4.3.21 / MIA,MIA,Bench Warmer,665
+4,3,22,374,4.3.22 / NYM,NYM,Threepointsix Roentgen,544
+4,3,23,375,4.3.23 / NYY,NYY,Devaunte Rider,531
+4,3,24,376,4.3.24 / SFG,SFG,Rage Cagemeister,475
+4,3,25,377,4.3.25 / TEX,TEX,P'quilla Porgsby,599
+4,3,26,378,4.3.26 / COL,COL,Buttington Plugsworth,590
+4,3,27,379,4.3.27 / ATL,ATL,Moomoo Cow,484
+4,3,28,380,4.3.28 / LAA,LAA,Zoey Dalin,474
+4,4,1,381,4.4.1 / SEA,SEA,Joe King,676
+4,4,2,382,4.4.2 / BAL,BAL,Tank Tucker,670
+4,4,3,383,4.4.3 / CWS,CWS,Johnny Hustle,513
+4,4,4,384,4.4.4 / CLE,CLE,Andrew Reed,687
+4,4,5,385,4.4.5 / MIN,MIN,Oral Nanny,495
+4,4,6,386,4.4.6 / BAL,BAL,J.J. Romero,629
+4,4,7,387,4.4.7 / CLE,CLE,Derek Tombides,580
+4,4,8,388,4.4.8 / CWS,CWS,Nate Kondylis,564
+4,4,9,389,4.4.9 / MIN,MIN,Ping Pong,530
+4,4,10,390,4.4.10 / SEA,SEA,Lincoln Lincoln,661
+4,4,11,391,4.4.11 / STL,STL,Dooper McPooperscooper,680
+4,4,12,392,4.4.12 / NYM,NYM,Star Burns,558
+4,4,13,393,4.4.13 / ARI,ARI,Rusty Nails,651
+4,4,14,394,4.4.14 / STL,STL,Dick Cockman,469
+4,4,15,395,4.4.15 / LAD,LAD,Tony Ragebringer,571
+4,4,16,396,4.4.16 / CHC,CHC,Broc Li,603
+4,4,17,397,4.4.17 / NYM,NYM,Mike Dexter,552
+4,4,18,398,4.4.18 / TOR,TOR,Scherbie Fully-Loaded,679
+4,4,19,399,4.4.19 / OAK,OAK,Eli Sasak,607
+4,4,20,400,4.4.20 / MTL,MTL,Eddie Swingstyle,476
+4,4,21,401,4.4.21 / STL,STL,Cockus Mclong,540
+4,4,22,402,4.4.22 / TEX,TEX,Wheeler Walker Jr II,529
+4,4,23,403,4.4.23 / LAA,LAA,Carson McSchellenturd,279
+4,5,1,404,4.5.1 / SEA,SEA,Oil Can Titcomb,482
+4,5,2,405,4.5.2 / CWS,CWS,Carlos Keller,660
+4,5,3,406,4.5.3 / CLE,CLE,Oswald Thatendswald,631
+4,5,4,407,4.5.4 / MIN,MIN,Terry Jerry-Larry,555
+4,5,5,408,4.5.5 / MIN,MIN,Eadwyn Mustafa,584
+4,5,6,409,4.5.6 / CLE,CLE,Randy Townsend,648
+4,5,7,410,4.5.7 / CWS,CWS,Theodora DiBiaserunner,497
+4,5,8,411,4.5.8 / BAL,BAL,Nelson Van Halen,649
+4,5,9,412,4.5.9 / SEA,SEA,Elwood Blues,515
+4,5,10,413,4.5.10 / SDP,SDP,Cam'ron Simmons,525
+4,5,11,414,4.5.11 / CIN,CIN,Xavier Lopez,196
+4,5,12,415,4.5.12 / ARI,ARI,Geoff Swrd,624
+4,5,13,416,4.5.13 / CHC,CHC,Miles Huh,511
+4,5,14,417,4.5.14 / MTL,MTL,Chicken Joe of Sheboygan,693
+4,5,15,418,4.5.15 / ARI,ARI,Stubby Footman,539
+4,5,16,419,4.5.16 / TOR,TOR,Captain Harry C Legs,480
+4,5,17,420,4.5.17 / BOS,BOS,Thatisno Pinettar,585
+4,5,18,421,4.5.18 / MTL,MTL,Rhys Wilson,644
+4,6,1,422,4.6.1 / SEA,SEA,Paddy O'Connor,549
+4,6,2,423,4.6.2 / CLE,CLE,Lawless Gomez,524
+4,6,3,424,4.6.3 / MIN,MIN,Roy Hobbs,609
+4,6,4,425,4.6.4 / LAA,LAA,Dr. Tuna Altuna,533
+4,6,5,426,4.6.5 / SEA,SEA,Kris Kringle,683
+4,6,6,427,4.6.6 / CHC,CHC,Ducci Verducci,70
+4,6,7,428,4.6.7 / MIN,MIN,Heechul Kim,671
+5,1,1,429,5.1.1 / PIT,PIT,Hoshimi Miyabi,1705
+5,1,2,430,5.1.2 / TOR,TOR,Doc Crudelly,1811
+5,1,3,431,5.1.3 / TEX,TEX,Trevor Rosé,1725
+5,1,4,432,5.1.4 / MTL,MTL,Hannibal Bligh,1724
+5,1,5,433,5.1.5 / COL,COL,Jason Varitek,1810
+5,1,6,434,5.1.6 / HOU,HOU,Streetlamp LeMoose,1734
+5,1,7,435,5.1.7 / NYY,NYY,Tommy Tightpants,1778
+5,1,8,436,5.1.8 / NYM,NYM,cocl,487
+5,1,9,437,5.1.9 / LAA,LAA,Calvin Guerensk,1729
+5,1,10,438,5.1.10 / SEA,SEA,Thomas Nova,1
+5,1,11,439,5.1.11 / OAK,OAK,Pork Torkleton,1699
+5,1,12,440,5.1.12 / ATL,ATL,Shogun Of Harlem,1762
+5,1,13,441,5.1.13 / MIL,MIL,Guidooooo,1830
+5,1,14,442,5.1.14 / STL,STL,Dick Nutter VI,1784
+5,1,15,443,5.1.15 / CIN,CIN,Tristan,1692
+5,1,16,444,5.1.16 / BAL,BAL,Steven Seagal,1687
+5,1,17,445,5.1.17 / MIN,MIN,Tabasco Greensauce,1818
+5,1,18,446,5.1.18 / CWS,CWS,Monica M. Clinton,1774
+5,1,19,447,5.1.19 / MIA,MIA,Beeg Yoshi,1718
+5,1,20,448,5.1.20 / CIN,CIN,Late Train Dave Vein,1691
+5,1,21,449,5.1.21 / SEA,SEA,Gang Weed,1732
+5,1,22,450,5.1.22 / MIA,MIA,Orange Cassidy,1721
+5,1,23,451,5.1.23 / COL,COL,Kirby Birch,1800
+5,1,24,452,5.1.24 / DET,DET,Alexander Hamilton II,553
+5,1,25,453,5.1.25 / TBR,TBR,Ross Ewage,1764
+5,1,26,454,5.1.26 / SFG,SFG,Dermot Mulveiny,1763
+5,1,27,455,5.1.27 / BOS,BOS,Haloick Oasis,1842
+5,1,28,456,5.1.28 / TBR,TBR,Elmo Seabreeze,1785
+5,1,29,457,5.1.29 / KCR,KCR,Nicholas Fouss,1776
+5,1,30,458,5.1.30 / HOU,HOU,Simba,1792
+5,1,31,459,5.1.31 / ATL,ATL,Babraham Thincoln,1817
+5,1,32,460,5.1.32 / CLE,CLE,Leroy Hawk,1738
+5,1,33,461,5.1.33 / BAL,BAL,Harry McPotterson,1703
+5,1,34,462,5.1.34 / PHI,PHI,Cagney O'Verpaid,1743
+5,1,35,463,5.1.35 / ATL,ATL,Brian Taylor,1838
+5,1,36,464,5.1.36 / ARI,ARI,Jacky Wacky,702
+5,2,1,465,5.2.1 / TOR,TOR,Gregory Taint,1712
+5,2,2,466,5.2.2 / MIL,MIL,Ferret McGivins,1706
+5,2,3,467,5.2.3 / HOU,HOU,Patty Ice,1746
+5,2,4,468,5.2.4 / COL,COL,Grand Slamdalf,265
+5,2,5,469,5.2.5 / ATL,ATL,Starlight,541
+5,2,6,470,5.2.6 / MIL,MIL,Henryk Szydlowski,1720
+5,2,7,471,5.2.7 / OAK,OAK,Cilantro Onataco,1834
+5,2,8,472,5.2.8 / SDP,SDP,Alt Site,1799
+5,2,9,473,5.2.9 / BAL,BAL,Cam Caminiti,1768
+5,2,10,474,5.2.10 / CWS,CWS,Miguel Camino,1715
+5,2,11,475,5.2.11 / SEA,SEA,Truck Month,1794
+5,2,12,476,5.2.12 / TBR,TBR,Crimson Chin,78
+5,2,13,477,5.2.13 / SFG,SFG,Dart Ragusa,134
+5,2,14,478,5.2.14 / CLE,CLE,Sweet Bobby Dangles Jr,1748
+5,2,15,479,5.2.15 / DET,DET,Mason Troy Adams,786
+5,2,16,480,5.2.16 / MIA,MIA,Zachary Hommes,1821
+5,2,17,481,5.2.17 / MIN,MIN,Jin Yang,1695
+5,2,18,482,5.2.18 / CWS,CWS,im sleve,1786
+5,2,19,483,5.2.19 / CLE,CLE,Jimmy Haase,1826
+5,2,20,484,5.2.20 / BOS,BOS,Cap,1808
+5,2,21,485,5.2.21 / CIN,CIN,Nate Savage,1819
+5,2,22,486,5.2.22 / CLE,CLE,Mantis Toboggan,1802
+5,2,23,487,5.2.23 / PIT,PIT,Joe Whomper,1755
+5,2,24,488,5.2.24 / CHC,CHC,Hamish McSmashithard,1793
+5,2,25,489,5.2.25 / DET,DET,Ax Finesse,1824
+5,2,26,490,5.2.26 / COL,COL,Maximus Os,1814
+5,2,27,491,5.2.27 / CHC,CHC,Etsuko Rune,812
+5,2,28,492,5.2.28 / MTL,MTL,KlentakPay TheFuckingTax,1700
+5,2,29,493,5.2.29 / KCR,KCR,Dick Shitfart,1772
+5,2,30,494,5.2.30 / CHC,CHC,Doc Dockgoose,1801
+5,3,1,495,5.3.1 / BOS,BOS,Ioe Torrent,1844
+5,3,2,496,5.3.2 / TOR,TOR,Ryan Hinds,1726
+5,3,3,497,5.3.3 / ARI,ARI,James Jameson LXIX,1722
+5,3,4,498,5.3.4 / SFG,SFG,Skippy Gustafsson,1773
+5,3,5,499,5.3.5 / COL,COL,David Roidtiz,1742
+5,3,6,500,5.3.6 / PIT,PIT,Jonny Mac,1698
+5,3,7,501,5.3.7 / STL,STL,Jayson Burdwell,282
+5,3,8,502,5.3.8 / MIL,MIL,Tex Hershey,1809
+5,3,9,503,5.3.9 / DET,DET,Chase Hillinger,1710
+5,3,10,504,5.3.10 / MIN,MIN,Moby Dick,1719
+5,3,11,505,5.3.11 / STL,STL,Bob Dobby,1736
+5,3,12,506,5.3.12 / BOS,BOS,Oliver Flame,1689
+5,3,13,507,5.3.13 / ARI,ARI,Louie Scoville,1812
+5,3,14,508,5.3.14 / SFG,SFG,Bud Tuggli,133
+5,3,15,509,5.3.15 / NYM,NYM,Hero Brine,1942
+5,3,16,510,5.3.16 / NYY,NYY,Saitoo Syde,814
+5,3,17,511,5.3.17 / KCR,KCR,Ulysses Rove,1820
+5,4,1,512,5.4.1 / TOR,TOR,Almondo Albuterol,1790
+5,4,2,513,5.4.2 / MIL,MIL,Jeremy Nakamoto,1787
+5,4,3,514,5.4.3 / COL,COL,Pedro Cerrano-Spaz,1798
+5,4,4,515,5.4.4 / ATL,ATL,Brian Talapia,1752
+5,4,5,516,5.4.5 / ARI,ARI,Alexander West,1777
+5,4,6,517,5.4.6 / DET,DET,Skye Comet,198
+5,4,7,518,5.4.7 / CLE,CLE,Ace Sputley,1767
+5,4,8,519,5.4.8 / CWS,CWS,Oxleohl Driver,1943
+5,4,9,520,5.4.9 / CLE,CLE,Brodie Knickerbocker,1686
+5,4,10,521,5.4.10 / BOS,BOS,Jerry Ricecake,1825
+5,4,11,522,5.4.11 / SFG,SFG,Husky Pawson,1770
+5,4,12,523,5.4.12 / NYY,NYY,BEANS Leschnewski,1781
+5,4,13,524,5.4.13 / CLE,CLE,Speedy Claxton,1756
+5,5,1,525,5.5.1 / MIL,MIL,Horatio Lancaster,1828
+5,5,2,526,5.5.2 / TOR,TOR,Herderber Derperger III,1779
+5,5,3,527,5.5.3 / SDP,SDP,Freddie Eggman Huff,1813
+5,5,4,528,5.5.4 / DET,DET,Mike Unt,1797
+5,5,5,529,5.5.5 / SDP,SDP,Ray Saint Pete,1816
+5,5,6,530,5.5.6 / BOS,BOS,Apple Watch,1788
+5,5,7,531,5.5.7 / CLE,CLE,Anita Shower,1760
+5,5,8,532,5.5.8 / SFG,SFG,Pete Jones,216
+5,6,1,533,5.6.1 / MIL,MIL,Hubert Farnsworth,1815
+5,6,2,534,5.6.2 / BOS,BOS,Videl Valor,1832
+5,6,3,535,5.6.3 / NYM,NYM,That's Amore,1823
+5,6,4,536,5.6.4 / NYY,NYY,Che Or,1759
+6,1,1,537,6.1.1 / DET,DET,Dirk Digglet,2206
+6,1,2,538,6.1.2 / PHI,PHI,Obama But White,2372
+6,1,3,539,6.1.3 / SFG,SFG,Roidy Magoo,2354
+6,1,4,540,6.1.4 / CWS,CWS,Richard Northstar,275
+6,1,5,541,6.1.5 / CWS,CWS,brianna rose sabor,149
+6,1,6,542,6.1.6 / TBR,TBR,Mazy Loron,2345
+6,1,7,543,6.1.7 / MIN,MIN,Grand Slamdalf,265
+6,1,8,544,6.1.8 / SEA,SEA,Clem N. Tine,2341
+6,1,9,545,6.1.9 / MIA,MIA,Kuuma Kivi,2397
+6,1,10,546,6.1.10 / LAA,LAA,Reimer Gonzalez,13
+6,1,11,547,6.1.11 / SFG,SFG,Big Smoke Anderson,1839
+6,1,12,548,6.1.12 / NYY,NYY,Nori Aru,131
+6,1,13,549,6.1.13 / CLE,CLE,Tyburnsays Morecleveland,2329
+6,1,14,550,6.1.14 / SEA,SEA,Perry Platypus,2332
+6,1,15,551,6.1.15 / CIN,CIN,Guthlac son of Romund,2340
+6,1,16,552,6.1.16 / MIL,MIL,Dick Sledge,2367
+6,1,17,553,6.1.17 / SEA,SEA,Pope Coswi,2327
+6,1,18,554,6.1.18 / CHC,CHC,Mark Spoon,2377
+6,1,19,555,6.1.19 / ARI,ARI,Blaise Bailey Finnegan III,127
+6,1,20,556,6.1.20 / SDP,SDP,Mike Fruitstand,772
+6,1,21,557,6.1.21 / NYM,NYM,Large Attractive,2452
+6,1,22,558,6.1.22 / CHC,CHC,Bob Dobby,1736
+6,1,23,559,6.1.23 / COL,COL,Lee Allen Ripley,771
+6,1,24,560,6.1.24 / BOS,BOS,LaCarpetron Dukemarriot,775
+6,1,25,561,6.1.25 / HOU,HOU,Josh Psylord,2285
+6,1,26,562,6.1.26 / PIT,PIT,Herb Sessions,2245
+6,1,27,563,6.1.27 / MTL,MTL,Bad Mulligan,2350
+6,1,28,564,6.1.28 / PHI,PHI,Injury Meltz,2335
+6,1,29,565,6.1.29 / TBR,TBR,Foxx Dashington,306
+6,1,30,566,6.1.30 / SDP,SDP,Arm N. Hammer,326
+6,1,31,567,6.1.31 / SEA,SEA,Randy Scrub,2385
+6,1,32,568,6.1.32 / MIL,MIL,Betardo Carrero,2394
+6,2,1,569,6.2.1 / DET,DET,Leonard Boyfriend,67
+6,2,2,570,6.2.2 / BAL,BAL,Anthony Burland,2379
+6,2,3,571,6.2.3 / STL,STL,Cybeast Falzar,2344
+6,2,4,572,6.2.4 / LAD,LAD,Edge Rocks,2281
+6,2,5,573,6.2.5 / LAD,LAD,Jerry Jingles,146
+6,2,6,574,6.2.6 / KCR,KCR,Bames Nond,2339
+6,2,7,575,6.2.7 / CIN,CIN,Hugh Jass,2357
+6,2,8,576,6.2.8 / TEX,TEX,Buck Maverick,2334
+6,2,9,577,6.2.9 / LAD,LAD,Hornet Hives,1946
+6,2,10,578,6.2.10 / ATL,ATL,Briek Vermeesch,2366
+6,2,11,579,6.2.11 / CIN,CIN,Richard Avery,2291
+6,2,12,580,6.2.12 / KCR,KCR,Egor Kucherov,2342
+6,2,13,581,6.2.13 / CHC,CHC,Frederick Thunderpants,2371
+6,2,14,582,6.2.14 / TOR,TOR,Troy Pressing,2282
+6,2,15,583,6.2.15 / TEX,TEX,Adam Page,2386
+6,2,16,584,6.2.16 / BOS,BOS,Owen Doar,2351
+6,2,17,585,6.2.17 / CHC,CHC,Terry Gaskins,2349
+6,2,18,586,6.2.18 / BAL,BAL,Kyl Saltzer,2384
+6,2,19,587,6.2.19 / TEX,TEX,Michael Scarn,746
+6,2,20,588,6.2.20 / MIL,MIL,Gerald McCoy,2389
+6,2,21,589,6.2.21 / NYM,NYM,Iama Human,520
+6,2,22,590,6.2.22 / PIT,PIT,Theo Rodder,2353
+6,2,23,591,6.2.23 / COL,COL,Tanguy Chan,2393
+6,2,24,592,6.2.24 / BOS,BOS,Robben Banks,2380
+6,2,25,593,6.2.25 / HOU,HOU,Wazz Up,2328
+6,2,26,594,6.2.26 / ATL,ATL,Juran Riley,2333
+6,2,27,595,6.2.27 / MTL,MTL,Evil Corn Barn,2337
+6,2,28,596,6.2.28 / SDP,SDP,Speven McDinkims,2364
+6,3,1,597,6.3.1 / MIL,MIL,Warren Peace,2352
+6,3,2,598,6.3.2 / CLE,CLE,God Carew,1827
+6,3,3,599,6.3.3 / MIL,MIL,Theodore Charmsek,2368
+6,3,4,600,6.3.4 / ARI,ARI,Richard Thumpus,2375
+6,3,5,601,6.3.5 / STL,STL,Skye Comet,198
+6,3,6,602,6.3.6 / CWS,CWS,JC Nicholson,2221
+6,3,7,603,6.3.7 / TOR,TOR,Kilometers Man,2363
+6,3,8,604,6.3.8 / CLE,CLE,Bryant Gronkiewicz,2395
+6,3,9,605,6.3.9 / LAA,LAA,Lou Bronco,2381
+6,3,10,606,6.3.10 / MIN,MIN,Boots Malarkey,2383
+6,3,11,607,6.3.11 / NYM,NYM,Randy Pole,714
+6,3,12,608,6.3.12 / CWS,CWS,Tremendous Masters,2359
+6,3,13,609,6.3.13 / COL,COL,Max Wasson,273
+6,3,14,610,6.3.14 / CWS,CWS,Michael Pizza,2388
+6,4,1,611,6.4.1 / CWS,CWS,Chromosomatic Turbine,2391
+6,4,2,612,6.4.2 / CWS,CWS,Tristan Philip-guide,2356
+6,4,3,613,6.4.3 / LAA,LAA,Mason Troy Adams,786
+7,1,1,614,7.1.1 / LAA,LAA,Big Cheech,2509
+7,1,2,615,7.1.2 / SFG,SFG,Allie Olsen,2528
+7,1,3,616,7.1.3 / ATL,ATL,Ovaltine,2542
+7,1,4,617,7.1.4 / TBR,TBR,Helen Hywater,2552
+7,1,5,618,7.1.5 / MIA,MIA,Mark Schihne,2544
+7,1,6,619,7.1.6 / NYM,NYM,Munki Oshu,2568
+7,1,7,620,7.1.7 / ARI,ARI,Mars Bars,2498
+7,1,8,621,7.1.8 / OAK,OAK,Stumpy Malone,2517
+7,1,9,622,7.1.9 / HOU,HOU,Rollie Dingers,2520
+7,1,10,623,7.1.10 / BOS,BOS,Noooooot,2555
+7,1,11,624,7.1.11 / CHC,CHC,WoodCutter Jones,2524
+7,1,12,625,7.1.12 / TOR,TOR,Brit Kennedy,2607
+7,1,13,626,7.1.13 / KCR,KCR,Medium Goose,2569
+7,1,14,627,7.1.14 / CLE,CLE,Yuspen Askon,2582
+7,1,15,628,7.1.15 / MIL,MIL,Cameron gall,2547
+7,1,16,629,7.1.16 / CLE,CLE,Kilometers Straw,2624
+7,1,17,630,7.1.17 / MTL,MTL,Martin Ducksworth,2523
+7,1,18,631,7.1.18 / CIN,CIN,Tobias Fünke,2601
+7,1,19,632,7.1.19 / NYY,NYY,Rick Role,2513
+7,1,20,633,7.1.20 / CLE,CLE,Steve Rogers,2560
+7,1,21,634,7.1.21 / NYY,NYY,Peter Hadley,2616
+7,1,22,635,7.1.22 / MIN,MIN,New Age Ms Frizzle,2545
+7,1,23,636,7.1.23 / BAL,BAL,Zenzizenzizenzic Xystarch,2505
+7,1,24,637,7.1.24 / COL,COL,Don Sturgeon,2593
+7,1,25,638,7.1.25 / NYY,NYY,Mike Truk,2621
+7,1,26,639,7.1.26 / DET,DET,Matt Longballo,2557
+7,1,27,640,7.1.27 / ARI,ARI,Dart Ragusa,134
+7,1,28,641,7.1.28 / SEA,SEA,Ryan PINGU,2511
+7,1,29,642,7.1.29 / BOS,BOS,Helmut Dreyer,2586
+7,1,30,643,7.1.30 / MIA,MIA,Fatts Richard,2508
+7,1,31,644,7.1.31 / TEX,TEX,Kenny Powers,2627
+7,1,32,645,7.1.32 / MIA,MIA,Hakuna Moncada,2501
+7,2,1,646,7.2.1 / LAA,LAA,Hunter West,2594
+7,2,2,647,7.2.2 / STL,STL,Boom Bam,2570
+7,2,3,648,7.2.3 / NYM,NYM,Robbie Tightpants,2584
+7,2,4,649,7.2.4 / COL,COL,Rabe Booth,2609
+7,2,5,650,7.2.5 / SEA,SEA,Peter Hoomanawanui,2504
+7,2,6,651,7.2.6 / BOS,BOS,Teddie Teeman,2604
+7,2,7,652,7.2.7 / TOR,TOR,Randy Pole,714
+7,2,8,653,7.2.8 / MIL,MIL,Crimson Chin,78
+7,2,9,654,7.2.9 / BOS,BOS,Dog Water,2583
+7,2,10,655,7.2.10 / HOU,HOU,Jimmy Kalkowski,2546
+7,2,11,656,7.2.11 / SEA,SEA,Copenhagen Black,152
+7,2,12,657,7.2.12 / CHC,CHC,Iosef Mere,2530
+7,2,13,658,7.2.13 / MIL,MIL,CJ Ayer,2611
+7,2,14,659,7.2.14 / MIL,MIL,Rocky Li,2585
+7,2,15,660,7.2.15 / PIT,PIT,Herb Bumbleflower,2532
+7,2,16,661,7.2.16 / KCR,KCR,Jacob deGem,2540
+7,2,17,662,7.2.17 / STL,STL,Rod deBod,2561
+7,2,18,663,7.2.18 / TEX,TEX,George Pinetar,2510
+7,2,19,664,7.2.19 / LAD,LAD,Hans Freii,2622
+7,2,20,665,7.2.20 / MIN,MIN,Bill Stokes,2539
+7,2,21,666,7.2.21 / LAA,LAA,Zippee Sluggoroni,2551
+7,2,22,667,7.2.22 / BAL,BAL,Juice McRoids,2550
+7,2,23,668,7.2.23 / KCR,KCR,Mattie Christewson,2598
+7,2,24,669,7.2.24 / COL,COL,Joe Jam,2519
+7,2,25,670,7.2.25 / DET,DET,Mason Spurs,103
+7,2,26,671,7.2.26 / SEA,SEA,Injury Meltz,2335
+7,2,27,672,7.2.27 / STL,STL,Carlos,132
+7,3,1,673,7.3.1 / SEA,SEA,Seik Golden,251
+7,3,2,674,7.3.2 / CLE,CLE,toronto mans,2587
+7,3,3,675,7.3.3 / NYM,NYM,Oliver Raymond,2626
+7,3,4,676,7.3.4 / NYY,NYY,Hunter D. Parker,2591
+7,3,5,677,7.3.5 / HOU,HOU,Numbers Spector,2543
+7,3,6,678,7.3.6 / MIL,MIL,Derek Rasmussen,2588
+7,3,7,679,7.3.7 / MTL,MTL,Randy Riceandsandy,2612
+7,3,8,680,7.3.8 / TOR,TOR,Cash Considerations,2499
+7,3,9,681,7.3.9 / PIT,PIT,Sam Hicks,2516
+7,3,10,682,7.3.10 / MIL,MIL,Pingu Finn,657
+7,3,11,683,7.3.11 / TEX,TEX,Miles McLean,2628
+7,3,12,684,7.3.12 / MTL,MTL,Chipper James,2527
+7,3,13,685,7.3.13 / LAD,LAD,Dutch Boggs,2625
+7,3,14,686,7.3.14 / LAD,LAD,Molded Cheese,2554
+7,3,15,687,7.3.15 / COL,COL,Brayden Ennis,2537
+7,3,16,688,7.3.16 / BAL,BAL,Lil Lilith Lillian,2589
+7,3,17,689,7.3.17 / DET,DET,Billy Wurtz,2531
+7,4,1,690,7.4.1 / BOS,BOS,Threefinger Jansen lll,256
+7,4,2,691,7.4.2 / DET,DET,Hank Braun,2507
+7,4,3,692,7.4.3 / DET,DET,Sammy Scully,2518
+7,4,4,693,7.4.4 / SEA,SEA,Giles Sweeney,2573
+7,4,5,694,7.4.5 / MIN,MIN,Jake Kim,2535
+7,4,6,695,7.4.6 / BAL,BAL,Milk Man Dan,2581
+7,4,7,696,7.4.7 / SDP,SDP,Grover Grimes,2558
+7,4,8,697,7.4.8 / DET,DET,Howie DeWitt,2563
+7,5,1,698,7.5.1 / SFG,SFG,Bobby Corwen,2503
+7,5,2,699,7.5.2 / DET,DET,Levi Walker,2578
+7,6,1,700,7.6.1 / ARI,ARI,Kim Wexler,2606
+8,1,1,701,8.1.1 / PIT,PIT,Einhardt Lenoire,2795
+8,1,2,702,8.1.2 / SEA,SEA,Calvin Ball,2805
+8,1,3,703,8.1.3 / COL,COL,Tucker Doubt,567
+8,1,4,704,8.1.4 / OAK,OAK,Teddy Bigstick,2722
+8,1,5,705,8.1.5 / DET,DET,Sterling Turlington,2710
+8,1,6,706,8.1.6 / BAL,BAL,Troy-Anthony Parker,2744
+8,1,7,707,8.1.7 / CLE,CLE,Saul Pewald,2708
+8,1,8,708,8.1.8 / HOU,HOU,King Raj,2715
+8,1,9,709,8.1.9 / TEX,TEX,Passed Ball Siakam,2702
+8,1,10,710,8.1.10 / NYM,NYM,Kevin James,2659
+8,1,11,711,8.1.11 / BOS,BOS,Toky Oto,2773
+8,1,12,712,8.1.12 / MTL,MTL,Kiwi Cleveland,2679
+8,1,13,713,8.1.13 / MIA,MIA,Roosevelt Sandoval,2789
+8,1,14,714,8.1.14 / LAA,LAA,Frankie Gusts,2691
+8,1,15,715,8.1.15 / NYY,NYY,Pete Morris,2743
+8,1,16,716,8.1.16 / MTL,MTL,Jim Johnman,2681
+8,1,17,717,8.1.17 / MIL,MIL,Good Juju,2770
+8,1,18,718,8.1.18 / CIN,CIN,Pete Harper,2791
+8,1,19,719,8.1.19 / LAD,LAD,Palfo Salvy,2674
+8,1,20,720,8.1.20 / TEX,TEX,James Jameson CDXX,2736
+8,1,21,721,8.1.21 / SDP,SDP,Noah Diamond,2673
+8,1,22,722,8.1.22 / SEA,SEA,Brent Chillwater,2689
+8,1,23,723,8.1.23 / KCR,KCR,Han Soto,2670
+8,1,24,724,8.1.24 / TBR,TBR,Alex Lancer,2678
+8,1,25,725,8.1.25 / SFG,SFG,Sonar McDeuceski II,2810
+8,1,26,726,8.1.26 / CHC,CHC,Mike LaViva,2761
+8,1,27,727,8.1.27 / TOR,TOR,Dirk Diggler,2704
+8,1,28,728,8.1.28 / STL,STL,Trey Henderson,2672
+8,1,29,729,8.1.29 / NYM,NYM,Shorty McDougall,2760
+8,1,30,730,8.1.30 / MIN,MIN,Eijun Sawamura,2782
+8,1,31,731,8.1.31 / SEA,SEA,Bryce Parker,2692
+8,1,32,732,8.1.32 / TBR,TBR,Timotheus Fortuin,2755
+8,1,33,733,8.1.33 / DET,DET,Chuck Bol,2694
+8,1,34,734,8.1.34 / ARI,ARI,Basil,2785
+8,2,1,735,8.2.1 / SEA,SEA,Stevey Swinger,2661
+8,2,2,736,8.2.2 / LAD,LAD,Jimmy Payne,2780
+8,2,3,737,8.2.3 / COL,COL,Taro Tsujimoto,2690
+8,2,4,738,8.2.4 / MIA,MIA,Elvis Carmichael,2778
+8,2,5,739,8.2.5 / NYM,NYM,Franklin Poffenberger,2747
+8,2,6,740,8.2.6 / DET,DET,Justin P. L. Griffin,2740
+8,2,7,741,8.2.7 / ATL,ATL,Paulie Auto,2776
+8,2,8,742,8.2.8 / MIA,MIA,Captain Trash,2696
+8,2,9,743,8.2.9 / MTL,MTL,Biff Sexy Hotbod,2668
+8,2,10,744,8.2.10 / BOS,BOS,Max Potato,2781
+8,2,11,745,8.2.11 / SEA,SEA,Goose Gordon,2675
+8,2,12,746,8.2.12 / SEA,SEA,Buster Worthington,2787
+8,2,13,747,8.2.13 / HOU,HOU,Joel Justice,2738
+8,2,14,748,8.2.14 / MIL,MIL,Brutus Devlin,2676
+8,2,15,749,8.2.15 / LAA,LAA,Enrique Rosales,2734
+8,2,16,750,8.2.16 / NYY,NYY,Rich Driver,2671
+8,2,17,751,8.2.17 / CIN,CIN,Brendan Donahue,2727
+8,2,18,752,8.2.18 / CWS,CWS,Cameron Trinidad,2706
+8,2,19,753,8.2.19 / MIL,MIL,Lee Luda,2720
+8,2,20,754,8.2.20 / SEA,SEA,Jerome S. Monroe,2792
+8,2,21,755,8.2.21 / KCR,KCR,Henry Thibodeau,2752
+8,2,22,756,8.2.22 / TBR,TBR,Sheesh McBauls,2742
+8,2,23,757,8.2.23 / SFG,SFG,Abel Greene,2802
+8,2,24,758,8.2.24 / CHC,CHC,Jacques François,2754
+8,2,25,759,8.2.25 / TOR,TOR,Matias Thagod,2723
+8,2,26,760,8.2.26 / STL,STL,Buzz Carlton,2800
+8,2,27,761,8.2.27 / NYM,NYM,Huell Babineaux,2683
+8,2,28,762,8.2.28 / MIN,MIN,Nobes Savage,2729
+8,3,1,763,8.3.1 / SEA,SEA,Buster McColligan,2662
+8,3,2,764,8.3.2 / COL,COL,Ghee Buttersnaps,2718
+8,3,3,765,8.3.3 / LAD,LAD,Dill Doe,2735
+8,3,4,766,8.3.4 / DET,DET,Derry Murbles,2713
+8,3,5,767,8.3.5 / BAL,BAL,Connor Derksen,2808
+8,3,6,768,8.3.6 / MIA,MIA,Jiggy Wiggy,2707
+8,3,7,769,8.3.7 / TEX,TEX,Cole Freeman,2788
+8,3,8,770,8.3.8 / NYM,NYM,Billy TheKid,2804
+8,3,9,771,8.3.9 / BOS,BOS,Pinch Panchley,2716
+8,3,10,772,8.3.10 / LAD,LAD,Robert Glasses,2664
+8,3,11,773,8.3.11 / MIA,MIA,Satoshi Okamoto,2732
+8,3,12,774,8.3.12 / LAD,LAD,Deebo Rodriguez,2733
+8,3,13,775,8.3.13 / BAL,BAL,jon jon,2590
+8,3,14,776,8.3.14 / CWS,CWS,Neddy Edgewise,2712
+8,3,15,777,8.3.15 / CLE,CLE,Herbie Bucket,2667
+8,3,16,778,8.3.16 / SDP,SDP,Bill Aural Jr. III,2774
+8,3,17,779,8.3.17 / MIN,MIN,Pepè Dingler,2783
+8,3,18,780,8.3.18 / SFG,SFG,Ronnie Pickering,2660
+8,3,19,781,8.3.19 / STL,STL,Spencer Hart,2768
+8,3,20,782,8.3.20 / NYM,NYM,Toastman,2663
+8,3,21,783,8.3.21 / SEA,SEA,BJ Surhoff III,2763
+8,4,1,784,8.4.1 / SEA,SEA,Jeb Barnes,2811
+8,4,2,785,8.4.2 / MIA,MIA,Nicholas van leer,2745
+8,4,3,786,8.4.3 / ARI,ARI,Aro Skreka,2714
+8,4,4,787,8.4.4 / ARI,ARI,Thomas Sharp,2669
+8,4,5,788,8.4.5 / MIL,MIL,Bubba Sanders,2698
+8,4,6,789,8.4.6 / SDP,SDP,Billy Beane,2762
+8,4,7,790,8.4.7 / PHI,PHI,Balthazar Moss,2799
+8,5,1,791,8.5.1 / MIA,MIA,Jay Martell,2726
+8,5,2,792,8.5.2 / ARI,ARI,James Jonathan Jr. III,2724
+8,5,3,793,8.5.3 / MIL,MIL,Laars Nootbaar jr,2730
+8,6,1,794,8.6.1 / MIA,MIA,Maple Boxcutter Jones,2686
+8,6,2,795,8.6.2 / ARI,ARI,Huascal Bandito,2786
+8,6,3,796,8.6.3 / MIN,MIN,Jaquezz Thompson,2746
+9,1,1,797,9.1.1 / STL,STL,Dayman Nightman,2833
+9,1,2,798,9.1.2 / TBR,TBR,Stupido Einsteiny,2866
+9,1,3,799,9.1.3 / PHI,PHI,Nana Choc,2897
+9,1,4,800,9.1.4 / MIL,MIL,Jab Jabich,2875
+9,1,5,801,9.1.5 / PIT,PIT,16-bit Griffey,2858
+9,1,6,802,9.1.6 / ANA,ANA,TWs Frozen Head,2868
+9,1,7,803,9.1.7 / BAL,BAL,Goaticus Von Boaticus,2878
+9,1,8,804,9.1.8 / CWS,CWS,Axkoa Griffin,2848
+9,1,9,805,9.1.9 / MIN,MIN,Corbin Christmas Carol,2827
+9,1,10,806,9.1.10 / BOS,BOS,Boomer Fisher,2933
+9,1,11,807,9.1.11 / SFG,SFG,C. T. Bailiff,2877
+9,1,12,808,9.1.12 / NYM,NYM,Salsa Steve,2835
+9,1,13,809,9.1.13 / PHI,PHI,DeAaron Taylor,2824
+9,1,14,810,9.1.14 / COL,COL,Tleyber Alfredo Cruz Fernandez III,2942
+9,1,15,811,9.1.15 / CIN,CIN,Seth Kablamo,2932
+9,1,16,812,9.1.16 / TEX,TEX,Mack Quackerson,2834
+9,1,17,813,9.1.17 / ATL,ATL,Jose Can-Fake-O,2905
+9,1,18,814,9.1.18 / TEX,TEX,Twatt Barton,2949
+9,1,19,815,9.1.19 / CLE,CLE,Strawberry Jones,2916
+9,1,20,816,9.1.20 / TEX,TEX,Sean Carrcrash,1709
+9,1,21,817,9.1.21 / TOR,TOR,T-Rav,2908
+9,1,22,818,9.1.22 / TEX,TEX,MILKBOY,2914
+9,1,23,819,9.1.23 / NYY,NYY,Mama Luigi,2947
+9,1,24,820,9.1.24 / SEA,SEA,Bobert Hideyoshi,2944
+9,1,25,821,9.1.25 / HOU,HOU,Chester Einhorn,2390
+9,1,26,822,9.1.26 / NYM,NYM,Wheezy Whifflesworth,2840
+9,1,27,823,9.1.27 / MIA,MIA,Just A. Girl,2888
+9,1,28,824,9.1.28 / CLE,CLE,Jimothy Jhompson,2887
+9,1,29,825,9.1.29 / MTL,MTL,Hans Zahn,2915
+9,1,30,826,9.1.30 / LAD,LAD,Friday,2826
+9,1,31,827,9.1.31 / ARI,ARI,Tubby Wubby,2853
+9,1,32,828,9.1.32 / CHC,CHC,Pablo The Hip Kawasaki,2890
+9,1,33,829,9.1.33 / OAK,OAK,Kries Von Kriestalhauser,2959
+9,1,34,830,9.1.34 / MIA,MIA,Casper Greenwell,2825
+9,2,1,831,9.2.1 / ANA,ANA,Tueballs Wunbatt,2946
+9,2,2,832,9.2.2 / STL,STL,Guillermo Griffey III,2829
+9,2,3,833,9.2.3 / CHC,CHC,Karl Havoc,2911
+9,2,4,834,9.2.4 / BOS,BOS,William T. Striker,2867
+9,2,5,835,9.2.5 / BAL,BAL,"One Beer, Please",2850
+9,2,6,836,9.2.6 / ANA,ANA,Ryan McBryan,2880
+9,2,7,837,9.2.7 / PIT,PIT,Charlie Buntman,2869
+9,2,8,838,9.2.8 / MIL,MIL,Mîke Ock,2882
+9,2,9,839,9.2.9 / COL,COL,Johnmaine Chupri,2849
+9,2,10,840,9.2.10 / OAK,OAK,Hitgood McChunky,2893
+9,2,11,841,9.2.11 / DET,DET,Tequila Sunrise,249
+9,2,12,842,9.2.12 / SFG,SFG,Verde Jack,2854
+9,2,13,843,9.2.13 / BOS,BOS,Justin Time,2886
+9,2,14,844,9.2.14 / MIN,MIN,Smokey Zygowski,2945
+9,2,15,845,9.2.15 / BAL,BAL,Katerina Aston,2952
+9,2,16,846,9.2.16 / ATL,ATL,Jamal Jackson,2815
+9,2,17,847,9.2.17 / CIN,CIN,Nicaragua del Toro,2904
+9,2,18,848,9.2.18 / PHI,PHI,River James,2857
+9,2,19,849,9.2.19 / CLE,CLE,Brandon Rice III,2951
+9,2,20,850,9.2.20 / HOU,HOU,Ace Ventura,2874
+9,2,21,851,9.2.21 / ARI,ARI,Chad Isotope,2891
+9,2,22,852,9.2.22 / SDP,SDP,Alt Site,1799
+9,2,23,853,9.2.23 / HOU,HOU,Ringo Swingo,2838
+9,2,24,854,9.2.24 / CLE,CLE,Zeke Euselachii,2930
+9,2,25,855,9.2.25 / MIA,MIA,Anthony Esposito III,2950
+9,2,26,856,9.2.26 / ANA,ANA,Kyle Lew,2851
+9,2,27,857,9.2.27 / LAD,LAD,Jorbel Boykins,2847
+9,3,1,858,9.3.1 / CHC,CHC,Jake Lazer,2884
+9,3,2,859,9.3.2 / OAK,OAK,Javi D. Modelo,2898
+9,3,3,860,9.3.3 / OAK,OAK,Willie Gardner,2856
+9,3,4,861,9.3.4 / MIL,MIL,Johnny Appleseed,2929
+9,3,5,862,9.3.5 / PIT,PIT,Peanuts Lee,2923
+9,3,6,863,9.3.6 / ATL,ATL,Jeff Newman,2931
+9,3,7,864,9.3.7 / BAL,BAL,Randy Mann,2922
+9,3,8,865,9.3.8 / MTL,MTL,Butts Carlton,2845
+9,3,9,866,9.3.9 / MIN,MIN,Tony Pizza,2844
+9,3,10,867,9.3.10 / BOS,BOS,Hippo Jars,2902
+9,3,11,868,9.3.11 / SFG,SFG,Mustard Fatherson,2910
+9,3,12,869,9.3.12 / DET,DET,Penguino,2960
+9,3,13,870,9.3.13 / MTL,MTL,Rordan Jomano,2830
+9,3,14,871,9.3.14 / COL,COL,Dante Dagostino,2846
+9,3,15,872,9.3.15 / CIN,CIN,Winston Pepperwood,2957
+9,3,16,873,9.3.16 / ATL,ATL,Triscuit McBiskit,2855
+9,3,17,874,9.3.17 / MTL,MTL,Scoot Heller,2913
+9,3,18,875,9.3.18 / ARI,ARI,Epto Bismol,2939
+9,3,19,876,9.3.19 / SDP,SDP,Scorkle McCorkle,2864
+9,3,20,877,9.3.20 / OAK,OAK,Dwayne Swanson,2935
+9,3,21,878,9.3.21 / MIL,MIL,Lincoln Pickett,2870
+9,3,22,879,9.3.22 / MIA,MIA,Demarquavis Unberskelaeton,2861
+9,3,23,880,9.3.23 / OAK,OAK,Jihmih Tyranus,2873
+9,3,24,881,9.3.24 / LAD,LAD,Hickey Renderson,2879
+9,4,1,882,9.4.1 / OAK,OAK,Pontos Napoleon,2934
+9,4,2,883,9.4.2 / CWS,CWS,Mr. Beevan,616
+9,4,3,884,9.4.3 / BAL,BAL,Ratryox,2953
+9,4,4,885,9.4.4 / OAK,OAK,Stummy B. Hurting,2843
+9,4,5,886,9.4.5 / MIL,MIL,Grunt Manly,2948
+9,4,6,887,9.4.6 / PHI,PHI,Carlos Narvaez Jr.,2962
+9,4,7,888,9.4.7 / DET,DET,Mo Bonzalez,2943
+9,4,8,889,9.4.8 / MIN,MIN,Bart Bishop,2900
+9,4,9,890,9.4.9 / OAK,OAK,James St Louis,2955
+9,4,10,891,9.4.10 / CIN,CIN,Horatio Lancaster,1828
+9,4,11,892,9.4.11 / SEA,SEA,Soggy Arm,2839
+9,4,12,893,9.4.12 / SDP,SDP,Sloppy Dock,215
+9,4,13,894,9.4.13 / DET,DET,Dusty Jabroni,2852
+9,4,14,895,9.4.14 / MIA,MIA,Kyle Brambley,2212
+9,5,1,896,9.5.1 / TBR,TBR,Tark Tarkington Jr,2892
+9,5,2,897,9.5.2 / ARI,ARI,Moon Malarkey,2842
+9,6,1,898,9.6.1 / TBR,TBR,Fernando Macias,2938
+10,1,1,899,10.1.1 / OAK,OAK,Total Dial,3013
+10,1,2,900,10.1.2 / MIA,MIA,Cole Slaw,3040
+10,1,3,901,10.1.3 / TOR,TOR,CJ,3009
+10,1,4,902,10.1.4 / STL,STL,DV DOOM,3029
+10,1,5,903,10.1.5 / TBR,TBR,Copernicus Hel,3016
+10,1,6,904,10.1.6 / HOU,HOU,Sid Hugo V,3032
+10,1,7,905,10.1.7 / SDP,SDP,Corva Johnson,2978
+10,1,8,906,10.1.8 / KCR,KCR,Shag McBenny,3002
+10,1,9,907,10.1.9 / TEX,TEX,Joan Wilkes Booth,3008
+10,1,10,908,10.1.10 / ANA,ANA,Gavrilo Principle,2994
+10,1,11,909,10.1.11 / NYM,NYM,Junior Antonius,2976
+10,1,12,910,10.1.12 / LAD,LAD,Rex McStrange,2999
+10,1,13,911,10.1.13 / STL,STL,Alexis Texas Ranger,3057
+10,1,14,912,10.1.14 / CHC,CHC,Erling De La Cruz,3012
+10,1,15,913,10.1.15 / SEA,SEA,Dark Brother,3060
+10,1,16,914,10.1.16 / PIT,PIT,Arxy Winkler,3052
+10,1,17,915,10.1.17 / MIL,MIL,Otto Von Eirsmark,3004
+10,1,18,916,10.1.18 / SFG,SFG,Liru Wolf,2983
+10,1,19,917,10.1.19 / CWS,CWS,Ichiro Rose,2997
+10,1,20,918,10.1.20 / PHI,PHI,Pope Coswi,2327
+10,1,21,919,10.1.21 / ATL,ATL,Jason Sensation,3021
+10,1,22,920,10.1.22 / HOU,HOU,Buzz Schwinghammer,367
+10,1,23,921,10.1.23 / DET,DET,Matty Jay,3025
+10,1,24,922,10.1.24 / ARI,ARI,Cared Jarrabis,3030
+10,1,25,923,10.1.25 / CIN,CIN,Stealing Seconds,3038
+10,1,26,924,10.1.26 / MTL,MTL,Fin 'Shark' Maddox,3018
+10,1,27,925,10.1.27 / MIN,MIN,Butch Sterling,2992
+10,1,28,926,10.1.28 / COL,COL,Keith Bourgignon,3045
+10,1,29,927,10.1.29 / BAL,BAL,Slick Grifter,3061
+10,1,30,928,10.1.30 / LAD,LAD,Serengeti Fingers,2989
+10,1,31,929,10.1.31 / LAD,LAD,John Applebees,3026
+10,2,1,930,10.2.1 / ATL,ATL,Jed I. Knight,3051
+10,2,2,931,10.2.2 / ARI,ARI,Tori Nori Balimory,3065
+10,2,3,932,10.2.3 / MIA,MIA,Cliff Griffin,3048
+10,2,4,933,10.2.4 / CWS,CWS,Jerk McGurkin,3058
+10,2,5,934,10.2.5 / MIL,MIL,Tacitus Kilgore,3003
+10,2,6,935,10.2.6 / ATL,ATL,Coco Mohawk,3064
+10,2,7,936,10.2.7 / MIL,MIL,Norm Niner,3046
+10,2,8,937,10.2.8 / HOU,HOU,Marlboro Jesus,3011
+10,2,9,938,10.2.9 / MIL,MIL,Greg Keller,3047
+10,2,10,939,10.2.10 / ARI,ARI,Dickle Fingerford,2995
+10,2,11,940,10.2.11 / SEA,SEA,Speed Shark,3039
+10,2,12,941,10.2.12 / ARI,ARI,Raymond Philippe,3041
+10,2,13,942,10.2.13 / NYY,NYY,Cornbread House,3000
+10,2,14,943,10.2.14 / ANA,ANA,Don Sturgeon,2593
+10,2,15,944,10.2.15 / SFG,SFG,Not Gaca,3006
+10,2,16,945,10.2.16 / ATL,ATL,Mack MacMack,2651
+10,2,17,946,10.2.17 / PHI,PHI,Charles Magnus,220
+10,2,18,947,10.2.18 / CWS,CWS,Finnegan Craigellachie,2990
+10,2,19,948,10.2.19 / SDP,SDP,Mars Bars,2498
+10,2,20,949,10.2.20 / DET,DET,Cat ToeBeans,3044
+10,2,21,950,10.2.21 / DET,DET,Rip Dingers,2988
+10,2,22,951,10.2.22 / TBR,TBR,Beans Returns,3034
+10,2,23,952,10.2.23 / COL,COL,Chungus McApplebees Horchata Torx,3001
+10,2,24,953,10.2.24 / ANA,ANA,Albino Albono,3063
+10,3,1,954,10.3.1 / TBR,TBR,Murphy Brisslefields,3005
+10,3,2,955,10.3.2 / NYY,NYY,Archie Henderson,3042
+10,3,3,956,10.3.3 / SDP,SDP,Maverick Madera,2981
+10,3,4,957,10.3.4 / MIL,MIL,Steve Holt!,3031
+10,3,5,958,10.3.5 / DET,DET,Chico Pappas,2996
+10,3,6,959,10.3.6 / NYM,NYM,Tanzig Nordic,2991
+10,3,7,960,10.3.7 / ATL,ATL,TheGreatBambi,3056
+10,3,8,961,10.3.8 / CWS,CWS,Big Bad Evil Slime,2998
+10,3,9,962,10.3.9 / DET,DET,Matt Pudds,3037
+10,3,1,963,10.3.1 / CWS,CWS,Duke Houston,3023
+10,3,2,964,10.3.2 / SDP,SDP,Zyrok Young,2216
+10,3,3,965,10.3.3 / KCR,KCR,Homer Pimpson II,3020
+10,3,4,966,10.3.4 / CHC,CHC,Kyogo Jota,2987
+10,4,1,967,10.4.1 / CWS,CWS,Carmelo Anthony,3007
+10,4,2,968,10.4.2 / KCR,KCR,Jimbo Wellington III,2954
+11,1,1,969,11.1.1 / CHC,CHC,Cormac Karona,3108
+11,1,2,970,11.1.2 / COL,COL,Flame-Test Fleming,3144
+11,1,3,971,11.1.3 / CIN,CIN,Bucky Sabre,3124
+11,1,4,972,11.1.4 / MTL,MTL,Elijah Walker,3107
+11,1,5,973,11.1.5 / SDP,SDP,Pepe Silvia,3086
+11,1,6,974,11.1.6 / NYY,NYY,PickYrSpot n'Swing,3085
+11,1,7,975,11.1.7 / KCR,KCR,Tater Tots,3127
+11,1,8,976,11.1.8 / LAD,LAD,Tomothy Toledo,3106
+11,1,9,977,11.1.9 / HOU,HOU,Jarek Park,3148
+11,1,10,978,11.1.10 / CLE,CLE,Ferdinand Fritzwilliam,3143
+11,1,11,979,11.1.11 / DET,DET,Domino Calzone,3118
+11,1,12,980,11.1.12 / BAL,BAL,Katelyn 'River' Hoshino,3110
+11,1,13,981,11.1.13 / SEA,SEA,Osha Wott,3068
+11,1,14,982,11.1.14 / ARI,ARI,Astrid Gorgonzola,3158
+11,1,15,983,11.1.15 / TEX,TEX,Ahab Ceeley,3172
+11,1,16,984,11.1.16 / PIT,PIT,Jason Damiani,3075
+11,1,17,985,11.1.17 / NYM,NYM,Ray 'Cole Train' Cole,3081
+11,1,18,986,11.1.18 / MIN,MIN,Lou Zrectum,3094
+11,1,19,987,11.1.19 / BOS,BOS,LeCheesestick Turtle,3079
+11,1,20,988,11.1.20 / STL,STL,Thick Mints,3082
+11,1,21,989,11.1.21 / FLA,FLA,Tom E. Jahns,3115
+11,1,22,990,11.1.22 / OAK,OAK,Jean-Paul Georges-et-Ringeaux,3128
+11,1,23,991,11.1.23 / COL,COL,Cash Thrower,3101
+11,1,24,992,11.1.24 / MIL,MIL,Salami,3163
+11,1,25,993,11.1.25 / SFG,SFG,Ethan Stooks,3168
+11,1,26,994,11.1.26 / CHC,CHC,Ivy Nurple,3099
+11,1,27,995,11.1.27 / ATL,ATL,Antonio Bubonetti,3151
+11,1,28,996,11.1.28 / PHI,PHI,TheAverageUnit,3129
+11,1,29,997,11.1.29 / TBR,TBR,Sam Stayman,3155
+11,1,30,998,11.1.30 / KCR,KCR,Slammin Sammy Sofa,3141
+11,2,1,999,11.2.1 / CWS,CWS,Boby Chadwick,3161
+11,2,2,1000,11.2.2 / MTL,MTL,Jasper de Bever,391
+11,2,3,1001,11.2.3 / COL,COL,Nathaniel Pewterson,3102
+11,2,4,1002,11.2.4 / DET,DET,Psykokwak,3103
+11,2,5,1003,11.2.5 / HOU,HOU,Brody Page,3135
+11,2,6,1004,11.2.6 / CLE,CLE,Brad Hatley,3088
+11,2,7,1005,11.2.7 / DET,DET,Alvin and the Chipmunks Chipwrecked,355
+11,2,8,1006,11.2.8 / KCR,KCR,Bill Billiamson,534
+11,2,9,1007,11.2.9 / ANA,ANA,Benny Barslinger,3117
+11,2,10,1008,11.2.10 / PIT,PIT,Toots 'Fat Belly' Jones,3112
+11,2,11,1009,11.2.11 / TEX,TEX,Bubson Dugnutt,3097
+11,2,12,1010,11.2.12 / NYM,NYM,Ty Taenus,3134
+11,2,13,1011,11.2.13 / BOS,BOS,Uncle Crush,3072
+11,2,14,1012,11.2.14 / MIN,MIN,Philip Berkenshire,3137
+11,2,15,1013,11.2.15 / FLA,FLA,Desiree Path,3164
+11,2,16,1014,11.2.16 / STL,STL,Shmitty Von Flabbergasted,3092
+11,2,17,1015,11.2.17 / OAK,OAK,Archie 'Clumsy' Sybil,3093
+11,2,18,1016,11.2.18 / CWS,CWS,Dingerz McLongball,3096
+11,2,19,1017,11.2.19 / SFG,SFG,Andre Pope,3035
+11,2,20,1018,11.2.20 / MIL,MIL,Jacob Thomas,3105
+11,2,21,1019,11.2.21 / BAL,BAL,Natasha Kanyon,3160
+11,2,22,1020,11.2.22 / PHI,PHI,Matias Thagod,2723
+11,2,23,1021,11.2.23 / TBR,TBR,Sleve McDichael,3126
+11,3,1,1022,11.3.1 / MTL,MTL,Hoshimi Miyabi,1705
+11,3,2,1023,11.3.2 / KCR,KCR,Base Bol,3171
+11,3,3,1024,11.3.3 / CWS,CWS,3PieceMcNuggets,3121
+11,3,4,1025,11.3.4 / HOU,HOU,Richard Nixon,3132
+11,3,5,1026,11.3.5 / CLE,CLE,Kordz Sonata,3167
+11,3,6,1027,11.3.6 / BOS,BOS,Sisyphus McGinnys,3154
+11,3,7,1028,11.3.7 / SDP,SDP,Myriad Profiteroles,3157
+11,3,8,1029,11.3.8 / OAK,OAK,Cracker McJack,3078
+11,3,9,1030,11.3.9 / CWS,CWS,Matty Eight,3138
+11,3,10,1031,11.3.10 / MIL,MIL,Juan Manuel Navarrete,3139
+11,3,11,1032,11.3.11 / BAL,BAL,Danté Martín Vega,3169
+11,4,1,1033,11.4.1 / ANA,ANA,Gellybelly,3175
+11,4,2,1034,11.4.2 / BOS,BOS,Otis Stubbs,3104
+11,5,1,1035,11.5.1 / ANA,ANA,Anita Takeshita,3111
+11,5,2,1036,11.5.2 / BOS,BOS,Wheezy Wiggleborn,3087
+12,1,1,1037,12.1.1 / PIT,PIT,Cat with a Bat,3204
+12,1,2,1038,12.1.2 / BAL,BAL,Alph Overdale,3255
+12,1,3,1039,12.1.3 / TEX,TEX,Henry McCade,3213
+12,1,4,1040,12.1.4 / MIN,MIN,Jiggs Kingman,3249
+12,1,5,1041,12.1.5 / OAK,OAK,Camden Yardsy,3227
+12,1,6,1042,12.1.6 / ANA,ANA,Jay Kwellon,3228
+12,1,7,1043,12.1.7 / MTL,MTL,Ant man,3229
+12,1,8,1044,12.1.8 / TOR,TOR,Hiram Birnbaum,3206
+12,1,9,1045,12.1.9 / CHC,CHC,Gal Soso,3223
+12,1,10,1046,12.1.10 / MIL,MIL,Cher Noble,3273
+12,1,11,1047,12.1.11 / LAD,LAD,Booby Cancun,3233
+12,1,12,1048,12.1.12 / NYM,NYM,Arthur Bullpendragon,3246
+12,1,13,1049,12.1.13 / ARI,ARI,Dusk Jackson,3242
+12,1,14,1050,12.1.14 / CLE,CLE,Skip Bellew,3225
+12,1,15,1051,12.1.15 / ATL,ATL,Weehaddababy Itzaboi,3254
+12,1,16,1052,12.1.16 / HOU,HOU,Ezra Wind,3226
+12,1,17,1053,12.1.17 / CIN,CIN,Gary Appalachia,3235
+12,1,18,1054,12.1.18 / MTL,MTL,Napoleon Swingsalot,3214
+12,1,19,1055,12.1.19 / KCR,KCR,Jaime Villafuerte,3243
+12,1,20,1056,12.1.20 / FLA,FLA,Alex Blockman,3202
+12,1,21,1057,12.1.21 / ATL,ATL,Chilidog Clayton,3261
+12,1,22,1058,12.1.22 / NYY,NYY,Jack Hoffman,3250
+12,1,23,1059,12.1.23 / BOS,BOS,Angry Lizard,3256
+12,1,24,1060,12.1.24 / MIL,MIL,Hard Candy,3263
+12,1,25,1061,12.1.25 / ANA,ANA,Greggy Gabagool,3237
+12,1,26,1062,12.1.26 / TBR,TBR,Joseph Randome,3257
+12,1,27,1063,12.1.27 / BAL,BAL,Peter Nautilus,3203
+12,1,28,1064,12.1.28 / DET,DET,Pike Trout,3216
+12,1,29,1065,12.1.29 / MIN,MIN,Joan Andreu Rosà,3234
+12,2,1,1066,12.2.1 / PIT,PIT,Lillian Fields,3208
+12,2,2,1067,12.2.2 / TOR,TOR,Captain Hate,3253
+12,2,3,1068,12.2.3 / MIN,MIN,Hyzer Flip,3258
+12,2,4,1069,12.2.4 / ANA,ANA,jorjor wel,3217
+12,2,5,1070,12.2.5 / BAL,BAL,Dave Bartholomew,3268
+12,2,6,1071,12.2.6 / OAK,OAK,Dude Duderson,3231
+12,2,7,1072,12.2.7 / CWS,CWS,Robert Sitkowski,3265
+12,2,8,1073,12.2.8 / LAD,LAD,LeeLoo Dallas Multi-Guess,3244
+12,2,9,1074,12.2.9 / ANA,ANA,Ferris Wheeler,2816
+12,2,10,1075,12.2.10 / ARI,ARI,OilCanFloydTheBarber,3270
+12,2,11,1076,12.2.11 / ARI,ARI,Mario Goretti,3215
+12,2,12,1077,12.2.12 / HOU,HOU,Justin Carlson,3239
+12,2,13,1078,12.2.13 / FLA,FLA,Jodie Baller,3247
+12,2,14,1079,12.2.14 / KCR,KCR,Okie,3238
+12,2,15,1080,12.2.15 / SDP,SDP,faron hylia,3205
+12,2,16,1081,12.2.16 / TBR,TBR,Buck Futter,3269
+12,3,1,1082,12.3.1 / TEX,TEX,Steven Scola,3222
+12,3,2,1083,12.3.2 / CWS,CWS,Murray,3267
+12,4,1,1084,12.4.1 / CWS,CWS,Howie Feltersnatch,230
+12,5,1,1085,12.5.1 / CWS,CWS,Jimmy Sticks,3221
+12,6,1,1086,12.6.1 / CWS,CWS,Erik Hamilton,3251
+13,1,1,1087,13.1.1 / PHI,PHI,Arlon Gemini,3390
+13,1,2,1088,13.1.2 / PIT,PIT,Nathan Explosion,3432
+13,1,3,1089,13.1.3 / KCR,KCR,George Hankinson,3426
+13,1,4,1090,13.1.4 / CIN,CIN,Trevor Paultis,3416
+13,1,5,1091,13.1.5 / CLE,CLE,Ada Rutabaga,3457
+13,1,6,1092,13.1.6 / NYM,NYM,Krbmeister,3430
+13,1,7,1093,13.1.7 / COL,COL,Gracie Cwej-Mlodzianowski,3380
+13,1,8,1094,13.1.8 / MTL,MTL,Scooter Funkypants,3423
+13,1,9,1095,13.1.9 / TEX,TEX,Amelia Hart,3417
+13,1,10,1096,13.1.10 / STL,STL,Chooch Suzuka,3435
+13,1,11,1097,13.1.11 / SDP,SDP,Matilda No-Balls,3420
+13,1,12,1098,13.1.12 / CLE,CLE,Carter Kendall,3382
+13,1,13,1099,13.1.13 / LAD,LAD,KC Martinez,3379
+13,1,14,1100,13.1.14 / HOU,HOU,Socks Maybe,3381
+13,1,15,1101,13.1.15 / NYY,NYY,Curtis Dingleberry,3436
+13,1,16,1102,13.1.16 / TOR,TOR,Bloop Squibber,3393
+13,1,17,1103,13.1.17 / LAD,LAD,Harry Palms,3376
+13,1,18,1104,13.1.18 / ANA,ANA,Fausto Herrera,3428
+13,1,19,1105,13.1.19 / TBR,TBR,Vyncent Wyattoss III,3397
+13,1,20,1106,13.1.20 / OAK,OAK,Benny Schwa,3388
+13,1,21,1107,13.1.21 / HOU,HOU,Harto Thekhards,3415
+13,1,22,1108,13.1.22 / SFG,SFG,Mariam Bear,3453
+13,1,23,1109,13.1.23 / MIL,MIL,Mordecai Davis,3409
+13,1,24,1110,13.1.24 / PHI,PHI,Ethan Lee,3410
+13,1,25,1111,13.1.25 / TEX,TEX,Yang Min-Ki,3411
+13,1,26,1112,13.1.26 / CWS,CWS,Felipe Coyne,3374
+13,1,27,1113,13.1.27 / MIN,MIN,Cucamonga Seattle,3377
+13,1,28,1114,13.1.28 / BAL,BAL,Tanya Degurechaff,3405
+13,1,29,1115,13.1.29 / CHC,CHC,Marcelo Soares,3402
+13,1,30,1116,13.1.30 / DET,DET,Heliotrope Selenifuge Jr.,3401
+13,1,31,1117,13.1.31 / BAL,BAL,Mikko LePico,3375
+13,2,1,1118,13.2.1 / TEX,TEX,Jeter Ups,29
+13,2,2,1119,13.2.2 / TEX,TEX,Rabs Roland,3444
+13,2,3,1120,13.2.3 / ARI,ARI,Tobé Bryant,3389
+13,2,4,1121,13.2.4 / BOS,BOS,Beatrice D. Goldn'witch,3442
+13,2,5,1122,13.2.5 / TEX,TEX,Knight Newton,3448
+13,2,6,1123,13.2.6 / COL,COL,Max Muncy,3470
+13,2,7,1124,13.2.7 / CIN,CIN,Allidois Nguyen,3414
+13,2,8,1125,13.2.8 / MTL,MTL,Kim Wexler,2606
+13,2,9,1126,13.2.9 / ANA,ANA,Bartholomew Simpson,3454
+13,2,10,1127,13.2.10 / SDP,SDP,Tank Sharksy,3395
+13,2,11,1128,13.2.11 / NYM,NYM,Willie Ruth,3464
+13,2,12,1129,13.2.12 / TOR,TOR,Kenji Matsumoto,3378
+13,2,13,1130,13.2.13 / HOU,HOU,Fred Fredericks,3441
+13,2,14,1131,13.2.14 / NYY,NYY,Loki,3384
+13,2,15,1132,13.2.15 / TEX,TEX,Chance Mercury,3403
+13,2,16,1133,13.2.16 / MIL,MIL,Lil Broski,3471
+13,2,17,1134,13.2.17 / ANA,ANA,BeefCake Willy,3412
+13,2,18,1135,13.2.18 / TOR,TOR,Scoochie Virtue,3404
+13,2,19,1136,13.2.19 / OAK,OAK,Lilcranberry,3419
+13,2,20,1137,13.2.20 / ARI,ARI,Steak Dynasty,3406
+13,2,21,1138,13.2.21 / CWS,CWS,Fermin Rype,3449
+13,2,22,1139,13.2.22 / MIL,MIL,Nora Selbmar,3399
+13,2,23,1140,13.2.23 / MIN,MIN,Mack 'The Knife' Darin,3434
+13,2,24,1141,13.2.24 / BAL,BAL,Dan Candoit,3028
+13,2,25,1142,13.2.25 / DET,DET,Jah Muis,3387
+13,3,1,1143,13.3.1 / TEX,TEX,Alan,3383
+13,3,2,1144,13.3.2 / PHI,PHI,Hawaiian Hammah,3461
+13,3,3,1145,13.3.3 / PIT,PIT,Googly Moogly,3396
+13,3,4,1146,13.3.4 / MTL,MTL,Alexa Quick,3467
+13,3,5,1147,13.3.5 / NYY,NYY,Rodney Turnpike,3429
+13,3,6,1148,13.3.6 / BOS,BOS,Tomba,3220
+13,3,7,1149,13.3.7 / TOR,TOR,Donut Mahoney,3465
+13,3,8,1150,13.3.8 / LAD,LAD,Naz Reid,3391
+13,3,9,1151,13.3.9 / CWS,CWS,Munki Oshu,2568
+13,3,10,1152,13.3.10 / MIL,MIL,Bea Friday,3445
+13,3,11,1153,13.3.11 / FLA,FLA,Auspicious Infinity,3469
+13,4,1,1154,13.4.1 / ATL,ATL,Lefty Cobb,3392
+13,4,2,1155,13.4.2 / CWS,CWS,Malsted,3456
+13,5,1,1156,13.5.1 / ATL,ATL,John Cally,3385
+13,6,1,1157,13.6.1 / ATL,ATL,Shawn Michaels,3455
+13,Undrafted,Undrafted,Undrafted,Undrafted,N/A,Jeff Newman,2931
+13,Undrafted,Undrafted,Undrafted,Undrafted,N/A,Hunter D. Parker,2591
+9,Undrafted,Undrafted,Undrafted,Undrafted,N/A,Mo Cheeks,2637
+6,Undrafted,Undrafted,Undrafted,Undrafted,Undrafted,Jeffrey Nolan,35
+6,Undrafted,Undrafted,Undrafted,Undrafted,Undrafted,Max Jarquavius Jr.,2213
+6,Undrafted,Undrafted,Undrafted,Undrafted,Undrafted,Macho Man,2274

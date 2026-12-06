@@ -1,0 +1,21 @@
+player_id,player_name,fix,row,change,problems_before,problems_after
+1,Thomas Nova,void,trade SFG>ARI [trade],void trade to ARI,2,1
+149,Daniel Collins,void,trade CIN>CLE [s3],"void trade to CLE (whole trade, 2 rows)",2,1
+150,Pickle Rick Vaughan,retime,trade ATL>SDP [trade],"4.650 -> 5.025 (whole trade, 1 players)",1,0
+194,Joe Watson,void,trade NYM>FLA [s3],"void trade to FLA (whole trade, 2 rows)",5,1
+194,Joe Watson,retime,trade NYM>FLA [trade],"3.135 -> 3.115 (whole trade, 2 players)",1,0
+199,Cal Tiberius Jr.,void,trade NYM>MIL [s3],"void trade to MIL (whole trade, 2 rows)",3,0
+2061,Jazzy Jeff,retime,release MIL> [mid_rel],2.035 -> 2.165,3,0
+2133,Jaco Banaco,retime,release MIN (S1-2)> [mid_rel],2.075 -> 2.085,1,0
+2144,James McGee,fix_from,retirement BOS> [retire],from_team SEA (S2) -> BOS,2,1
+2184,Villar Porn,retime,release ARI> [mid_rel],1.005 -> 1.025,1,0
+2376,Nate Park,retime,release TEX> [mid_rel],6.095 -> 6.000,4,0
+245,Fly Spaceman,void,trade PHI>NYM [s3],"void trade to NYM (whole trade, 2 rows)",5,0
+2554,Molded Cheese,retime,release LAD> [mid_rel],7.005 -> 7.095,6,0
+360,Goldie Jones,void,trade FLA>STL [s3],void trade to STL,5,1
+360,Goldie Jones,retime,trade FLA>STL [trade],"3.135 -> 3.125 (whole trade, 1 players)",1,0
+381,Cue Anon,void,trade NYM>TBR [s3],void trade to TBR,5,1
+381,Cue Anon,retime,trade NYM>TBR [trade],"3.135 -> 3.125 (whole trade, 1 players)",1,0
+531,Devaunte Rider,retime,release NYM> [mid_rel],4.005 -> 4.065,2,0
+84,Henrik Omega,retime,free_agent WSH (S1-2)>TBR [mid_fa],2.000 -> 2.115,11,2
+84,Henrik Omega,retime,release WSH (S1-2)> [mid_rel],2.125 -> 2.115,2,1

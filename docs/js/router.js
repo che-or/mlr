@@ -10,6 +10,7 @@ import { displayPlayerPage } from './views/player.js';
 import { renderSingleGameRecords } from './views/single_game_records.js';
 import { renderStreaks } from './views/streaks.js';
 import { renderBoxScores } from './views/box_scores.js';
+import { renderTransactions } from './views/transactions.js';
 
 const el = id => document.getElementById(id);
 
@@ -26,6 +27,7 @@ const views = {
     singleGameRecords: el('single-game-records-view'),
     streaks:           el('streaks-view'),
     boxScores:         el('box-scores-view'),
+    transactions:      el('transactions-view'),
 };
 
 const tabs = {
@@ -141,6 +143,12 @@ export function updateView() {
     if (hash.startsWith('#/scores')) {
         show('boxScores', 'scores');
         renderBoxScores();
+        return;
+    }
+
+    if (hash.startsWith('#/transactions')) {
+        show('transactions');
+        renderTransactions();
         return;
     }
 

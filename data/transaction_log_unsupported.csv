@@ -1,0 +1,11 @@
+kind,player_id,player_name,timeline,move,source,trade_id,summary_tab_mentions_trade,summary_tab_has_stint,evidence
+trade not in summary tab,3278,Jay Lupp,1.075,ATL > LAD,trade,10022,NO,,
+trade not in summary tab,2017,Augie Neintinowan,1.65,TOR > CLE,trade,20004,NO,,
+trade not in summary tab,216,Pete Jones,4.65,ATL > SDP,trade,50014,NO,,
+trade not in summary tab,216,Pete Jones,4.65,SDP > ATL,trade,50014a,NO,,
+trade not in summary tab,644,Rhys Wilson,5.125,SFG > MTL,trade,50020a,NO,,
+trade not in summary tab,452,Grigury Polinko,5.135,LAD > ATL,trade,50028a,NO,,
+trade not in summary tab,150,Pickle Rick Vaughan,6.115,SDP > CWS,trade,60029,NO,,
+unsupported external_gm,2078,Brent Royal,0.65,- > OAK,ext_gm,,,yes,4 games before next change; teams: S1 ARI x4
+unsupported free_agent,84,Henrik Omega,2.115,WSH (S1-2) > TBR,mid_fa,,,yes,1 games before next change; teams: S2 PHI x1
+unsupported trade,1978,Allen Kennedy,2.11,HOU > WSH (S1-2),trade,20055,yes,yes,1 games before next change; teams: S2 HOU x1
