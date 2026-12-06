@@ -388,6 +388,7 @@ def get_single_game_records(hitting_game_stats, pitching_game_stats, player_name
         sess = _round(row['Display Season'], row['Session']) if is_playoff else int(row['Session'])
         return {
             'id': int(row['ID']),
+            'game': int(row['Game ID']),
             'season': row['Display Season'],
             'session': sess,
             'team': row['Franchise'],
@@ -424,6 +425,7 @@ def get_team_game_records(team_hitting, team_pitching, is_playoff=False):
         sess = _round(row['Display Season'], row['Session']) if is_playoff else int(row['Session'])
         return {
             'team': row['Team'],
+            'game': int(row['Game ID']),
             'season': row['Display Season'],
             'session': sess,
             'location': row['Location'],
@@ -462,6 +464,7 @@ def get_combined_game_records(combined_hitting, combined_pitching, is_playoff=Fa
         return {
             'away': away,
             'home': home,
+            'game': int(row['Game ID']),
             'season': row['Display Season'],
             'session': sess,
         }

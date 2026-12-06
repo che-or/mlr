@@ -22,7 +22,7 @@ from get_single_game_stats import _hitting_pivot_stats, _pitching_pivot_stats, m
 from determine_pitcher_decisions import get_game_level_decisions, get_active_session
 from game_played_adjustments import _parse_season, _game_key
 from runs_scored_adjustments import load_adjustments, _normalize
-from season_to_date import season_to_date, team_records
+from season_to_date import season_to_date, team_records, _batting_by_game
 from simulate_runners import _simulate_runners
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
@@ -31,10 +31,10 @@ _LINEUP_DIR = _DATA / 'game_lineups'
 _OUT_DIR = _SCRIPT_DIR.parent / 'docs' / 'generated' / 'box_scores'
 
 sys.path.append(str(_SCRIPT_DIR / 'lineup_entry'))
-from lineup_rules import POS_NAMES, norm_code  # noqa: E402
+from lineup_rules import POS_NAMES, norm_code, half_key  # noqa: E402
 
 # Bump when the output format or the stat logic changes, to force every season to rebuild.
-FORMAT_VERSION = 8
+FORMAT_VERSION = 11
 
 # Column order of the stat arrays in the output (mirrored in docs/js/views/box_scores.js).
 BATTING_COLS = ['AB', 'R', 'H', 'RBI', 'BB', 'K']
@@ -59,6 +59,29 @@ def _lineup_files(league=None, season=None):
     return sorted(found, key=lambda t: (t[0], int(re.sub(r'\D', '', t[1])), t[1]))
 
 
+def _reddit_links(league, display_season):
+    '''
+    {game ID: [Reddit game thread URLs]} for one season, from the links sheet the lineup entry app downloads. A game
+    split across threads has the later ones as links in the Notes column.
+    '''
+    try:
+        sheet = pd.read_csv(_DATA / 'reddit_game_links.csv', dtype=str)
+    except FileNotFoundError:
+        return {}
+    sheet = sheet[(sheet['League'].str.lower() == league) & (sheet['Season'].str.upper() == display_season[1:])
+                  & sheet['Reddit Link'].notna()]
+    season_value, base, is_b = _parse_season(display_season[1:])
+    return {_game_key(base, g, is_b): [link.strip(), *re.findall(r'https?://[^\s,;]+', str(note))]
+            for g, link, note in zip(sheet['Game ID'], sheet['Reddit Link'], sheet['Notes'])}
+
+
+def _active_seasons():
+    '''{(league, display season)} of the gamelogs still being played, from gamelog_links.csv.'''
+    links = pd.read_csv(_DATA / 'gamelog_links.csv', encoding='utf-8-sig')
+    live = links[links['Active'].astype(str).str.upper() == 'TRUE']
+    return {(str(lg).lower(), f'S{season}') for lg, season in zip(live['League'], live['Season'])}
+
+
 def _decision_adjustments(league):
     '''Rows of the pitcher decision sheet for a league. Its Game IDs are already canonical (season*1000 + raw).'''
     try:
@@ -80,6 +103,8 @@ def _input_hash(league, display_season, lineup_path):
     runs = runs[runs['League'].astype(str).str.lower() == league]
     h.update(runs.to_csv(index=False, lineterminator='\n').encode())
     h.update(_decision_adjustments(league).to_csv(index=False, lineterminator='\n').encode())
+
+    h.update(json.dumps(sorted(_reddit_links(league, display_season).items())).encode())
 
     links = pd.read_csv(_DATA / 'gamelog_links.csv')
     active = links[(links['League'].astype(str).str.lower() == league) & links['Active']]
@@ -120,24 +145,29 @@ def _batting_lines(df):
     return {(int(g), t, int(p)): row for (g, t, p), row in zip(s.index, s.to_dict('records'))}
 
 
-def _game_only_lines(df):
-    '''
-    The batting notes that cover only the game itself.
-
-    Output:
-        players - {(game ID, team, player ID): {'tb', 'rbi2', 'd0'}}, total bases, two-out RBI, and each 0-Diff as [inning, pitcher ID]
-        risp - {(game ID, team): [hits, at bats]} with a runner on second and/or third
-    '''
+def _player_game_only(df):
+    '''{(game ID, team, player ID): {'tb', 'rbi2', 'd0'}}: total bases, two-out RBI, and each 0-Diff as [inning, pitcher ID]'''
     cols = ['Game ID', 'Batter Team', 'Hitter ID']
     total_bases = _hitting_pivot_stats(df, cols)['TB']
     two_out = df[df['Outs'] == 2].groupby(cols)['RBI'].sum().reindex(total_bases.index, fill_value=0)
     players = {(int(g), t, int(p)): {'tb': int(tb), 'rbi2': int(rbi)}
                for (g, t, p), tb, rbi in zip(total_bases.index, total_bases, two_out)}
-    # each 0-Diff as [inning, pitcher ID]
     zero = df[(df['Diff'] == 0) & df['Hitter ID'].notna() & df['Pitcher ID'].notna()]
     for r in zero.to_dict('records'):
         players[(int(r['Game ID']), r['Batter Team'], int(r['Hitter ID']))].setdefault('d0', []).append(
             [r['Inning'], int(r['Pitcher ID'])])
+    return players
+
+
+def _game_only_lines(df):
+    '''
+    The batting notes that cover only the game itself.
+
+    Output:
+        players - see _player_game_only
+        risp - {(game ID, team): [hits, at bats]} with a runner on second and/or third
+    '''
+    players = _player_game_only(df)
 
     # same definition of an at bat with RISP as BARISP in get_hitting_stats.py
     cols = ['Game ID', 'Batter Team']
@@ -149,6 +179,69 @@ def _game_only_lines(df):
     at_bats = s['PA'] - s['BB'] - sac.groupby(cols).size().reindex(s.index, fill_value=0)
     risp = {(int(g), t): [int(h), int(ab)] for (g, t), h, ab in zip(s.index, s['H'], at_bats)}
     return players, risp
+
+
+_PA_TYPES = {1, 2, 3, 8, 9, 10, 31}  # same as the lineup entry app: rows that are a plate appearance
+_LINEUP_SIZE = 9
+
+
+def _row_start(row):
+    '''(inning, half) a lineup row's first position began; (0, 0) for the game start.'''
+    tokens = row['Innings'].split()
+    return half_key(tokens[0]) if tokens and half_key(tokens[0]) else (0, 0)
+
+
+def _split_assignments(game, lineup):
+    '''
+    For players on more than one lineup row of a game (one slot twice, two slots, or both teams), which row each
+    of their gamelog rows belongs to. Plate appearances go by batting slot (the PA sequence index mod 9) and, when
+    a player holds one slot twice, by the half-inning each row began. Rows without a PA (steals) follow the
+    player's previous row.
+
+    Output: ({(player ID): [lineup row labels]}, {gamelog row label: lineup row label}), labels from lineup.index
+    '''
+    counts = lineup['Player ID'].value_counts()
+    multi = set(counts[counts > 1].index)
+    assigned, warnings = {}, []
+    for team, rows in lineup.groupby('Team'):
+        team_log = game[game['Batter Team'] == team]
+        slot_of, n = {}, 0
+        for label, play in team_log.iterrows():
+            if play['PA Type'] in _PA_TYPES and pd.notna(play['Hitter ID']):
+                slot_of[label] = n % _LINEUP_SIZE + 1
+                n += 1
+        last = {}
+        for label, play in team_log.iterrows():
+            if pd.isna(play['Hitter ID']) or int(play['Hitter ID']) not in multi:
+                continue
+            pid = int(play['Hitter ID'])
+            mine = rows[rows['Player ID'] == pid]
+            if mine.empty:
+                continue
+            at = half_key(play['Inning'])
+            choice = None
+            if len(mine) == 1:
+                choice = mine.index[0]
+            elif label in slot_of:
+                slot_rows = rows[rows['Batting Slot'] == slot_of[label]].sort_values('Slot Order')
+                started = [i for i, r in slot_rows.iterrows() if _row_start(r) <= at]
+                occupant = started[-1] if started else None
+                if occupant in mine.index:
+                    choice = occupant
+                else:
+                    pool = mine[mine['Batting Slot'] == slot_of[label]]
+                    pool = pool if len(pool) else mine
+                    started = [i for i, r in pool.iterrows() if _row_start(r) <= at]
+                    choice = (started or list(pool.index))[-1]
+                    warnings.append(f'{team} player {pid} at {play["Inning"]}: lineup does not match the batting order')
+            elif (team, pid) in last:
+                choice = last[(team, pid)]
+            else:
+                started = [i for i, r in mine.iterrows() if _row_start(r) <= at]
+                choice = (started or list(mine.index))[-1]
+            last[(team, pid)] = choice
+            assigned[label] = choice
+    return multi, assigned, warnings
 
 
 def _left_on_base(game):
@@ -368,6 +461,12 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
         pitchers=pitched)
     records = team_records(season_log, decisions, finished={int(g) for g in wls.index})
 
+    reddit = _reddit_links(league, display_season)
+    # leagues with fielding errors (LLR) log them as PA types 31 (batter reached), 32 (error on its own) and 33
+    # (caught stealing on an error); each is charged to the fielding team, which is the pitcher's team
+    error_rows = df[df['PA Type'].isin([31, 32, 33])]
+    has_errors = bool(error_rows.size)
+    errors = error_rows.groupby(['Game ID', 'Pitcher Team']).size()
     games = []
     lineup_groups = dict(tuple(lineups.groupby('GameKey')))
     for game_id, game in df.groupby('Game ID'):
@@ -382,6 +481,19 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
         if unlisted:
             warn(f'game {game_id}: logged batter(s) missing from the lineup: {sorted(unlisted)}')
 
+        # a player on several lineup rows (two slots, one slot twice, or both teams) has his line split by row
+        split_ids, assigned, split_warnings = _split_assignments(game, lineup)
+        for msg in split_warnings:
+            warn(f'game {game_id}: {msg}')
+        row_lines = {}
+        for label in sorted(set(assigned.values())):
+            part = game[[assigned.get(i) == label for i in game.index]]
+            team, pid = lineup.at[label, 'Team'], int(lineup.at[label, 'Player ID'])
+            row_lines[label] = {
+                'line': _batting_lines(part).get((game_id, team, pid)),
+                'only': _player_game_only(part).get((game_id, team, pid), {}),
+                'n': _batting_by_game(part).get(game_id, {}).get(pid, {})}
+
         left = _left_on_base(game)
         teams = []
         for team, runs, half in ((away, away_runs, 'T'), (home, home_runs, 'B')):
@@ -390,7 +502,7 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
                 warn(f'game {game_id}: no lineup rows for {team}')
 
             bat, seen, subs, in_slot = [], {}, [], {}
-            for r in rows.to_dict('records'):
+            for label, r in zip(rows.index, rows.to_dict('records')):
                 pid = int(r['Player ID'])
                 replaced = in_slot.get(r['Batting Slot'])
                 in_slot[r['Batting Slot']] = pid
@@ -398,18 +510,27 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
                          'pos': _pos_label(r['Pos'])}
                 if r['Innings']:
                     entry['inn'] = r['Innings']
-                if pid in seen:
-                    entry['s'] = None  # re-entry: the stats are already on the player's first row
+                split = pid in split_ids
+                if split:
+                    # each row gets only its own plate appearances; the rates and season totals are the player's
+                    part = row_lines.get(label, {})
+                    line = part.get('line')
+                    entry['s'] = [line[c] if line else 0 for c in BATTING_COLS]
+                    entry.update(to_date_bat.get((game_id, pid), {}))
+                    entry['n'] = {k: [part.get('n', {}).get(k, 0), v[1]] for k, v in entry.get('n', {}).items()
+                                  if part.get('n', {}).get(k)}
+                    entry.update({k: v for k, v in part.get('only', {}).items() if v})
                 else:
                     line = batting.get((game_id, team, pid))
                     entry['s'] = [line[c] if line else 0 for c in BATTING_COLS]
                     entry.update(to_date_bat.get((game_id, pid), {}))
-                    if not entry.get('n'):
-                        entry.pop('n', None)
                     entry.update({k: v for k, v in game_only.get((game_id, team, pid), {}).items() if v})
-                    seen[pid] = entry
-                    if r['Pos'][:1] in ('H', 'R') and replaced is not None:
-                        subs.append((entry, r['Pos'][0], replaced, (r['Innings'].split() or [''])[0]))
+                if not entry.get('n'):
+                    entry.pop('n', None)
+                if pid not in seen:
+                    seen[pid] = entry  # runs-scored adjustments land on a player's first row
+                if r['Pos'][:1] in ('H', 'R') and replaced is not None:
+                    subs.append((entry, r['Pos'][0], replaced, (r['Innings'].split() or [''])[0]))
                 bat.append(entry)
 
             # pinch hitters (a, b, ...) and pinch runners (1, 2, ...) are marked in the order they entered
@@ -428,6 +549,8 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
             teams.append({'team': team, 'line': runs, 'r': sum(x for x in runs if x is not None), 'h': hits,
                           'batting': bat, 'pitching': pit, 'subs': notes,
                           'risp': risp.get((game_id, team), [0, 0]), 'lob': left.get(team, 0), '_seen': seen})
+            if has_errors:
+                teams[-1]['e'] = int(errors.get((game_id, team), 0))
             if teams[-1]['lob'] < 0:
                 warn(f'game {game_id}: {team} has a negative left on base count')
 
@@ -486,6 +609,8 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
                     warn(f'game {game_id}: pitcher {p["id"]} has more ER than R')
 
         record = {'id': game_id, 'session': session}
+        if game_id in reddit:
+            record['reddit'] = reddit[game_id]
         if round_label:
             record['round'] = round_label(display_season, session)
         ending = _special_ending(adj)
@@ -533,13 +658,16 @@ def generate_box_scores(force=False, league=None, season=None):
                                   lambda msg: print(f'  WARNING: {lg} {display_season}: {msg}'))
 
         out.write_text(json.dumps({'games': games}, separators=(',', ':')) + '\n', newline='\n')
-        index[(lg, display_season)] = {'league': lg, 'season': display_season, 'games': len(games), 'hash': digest}
+        index[(lg, display_season)] = {'league': lg, 'season': display_season, 'games': len(games), 'hash': digest,
+                                      'ids': [g['id'] for g in games]}
         built += 1
         games_built += len(games)
 
     # forget seasons whose lineup file no longer exists
     present = {(lg, s) for lg, s, _ in _lineup_files()}
-    entries = [index[k] for k in sorted(index, key=lambda k: (k[0], int(re.sub(r'\D', '', k[1])), k[1]))
+    active = _active_seasons()  # always current, whether or not the season was rebuilt
+    entries = [{**index[k], 'active': k in active}
+               for k in sorted(index, key=lambda k: (k[0], int(re.sub(r'\D', '', k[1])), k[1]))
                if k in present]
     index_path.write_text(json.dumps({'seasons': entries}, indent=2) + '\n', newline='\n')
     print(f'Box scores: rebuilt {built} season(s), {games_built} game(s); '

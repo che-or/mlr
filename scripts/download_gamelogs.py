@@ -137,3 +137,18 @@ def _download_gamelogs():
     with open (rf'../data/runs_scored_adjustments.csv', 'wb') as f:
         f.write(content)
  
+
+    # Download the Reddit game thread links (shown on the box scores). Nothing else depends on them, so a failed
+    # download keeps the last copy instead of stopping the nightly update.
+    doc_id = '1AkveuEwMjYSwbkHYhgC2K1NvsBz7arT8AfzuWlJzQ-g'
+    gid = 1059927154
+
+    url = f'https://docs.google.com/spreadsheets/d/{doc_id}/export?format=csv&gid={gid}'
+    try:
+        content = _fetch_csv(url, 'Reddit game links')
+        if not content.startswith(b'League,'):
+            raise RuntimeError('Reddit game links sheet does not start with the expected header')
+        with open (rf'../data/reddit_game_links.csv', 'wb') as f:
+            f.write(content)
+    except RuntimeError as e:
+        print(f'WARNING: keeping the existing Reddit game links: {e}')

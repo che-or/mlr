@@ -3,6 +3,7 @@
     {
       "combined": false,
       "team": "CCD",
+      "game": 8038,
       "opponent": "MKW",
       "location": "Away",
       "season": "S8A",
@@ -16,6 +17,7 @@
     {
       "combined": false,
       "team": "MMA",
+      "game": 7112,
       "opponent": "WSW",
       "location": "Home",
       "season": "S7",
@@ -29,6 +31,7 @@
     {
       "combined": false,
       "team": "CPR",
+      "game": 7089,
       "opponent": "WSW",
       "location": "Away",
       "season": "S7",
@@ -42,6 +45,7 @@
     {
       "combined": true,
       "team": "BAC",
+      "game": 7065,
       "opponent": "PBA",
       "location": "Home",
       "season": "S7",
@@ -72,6 +76,7 @@
     {
       "combined": false,
       "team": "CPR",
+      "game": 7048,
       "opponent": "KNX",
       "location": "Home",
       "season": "S7",
@@ -85,6 +90,7 @@
     {
       "combined": false,
       "team": "SAS",
+      "game": 6187,
       "opponent": "CWJ",
       "location": "Home",
       "season": "S6",
@@ -98,6 +104,7 @@
     {
       "combined": false,
       "team": "PUK",
+      "game": 6143,
       "opponent": "SGP",
       "location": "Home",
       "season": "S6",
@@ -111,6 +118,7 @@
     {
       "combined": false,
       "team": "SAS",
+      "game": 6142,
       "opponent": "CBC",
       "location": "Away",
       "season": "S6",
@@ -124,6 +132,7 @@
     {
       "combined": false,
       "team": "TTT",
+      "game": 6079,
       "opponent": "MVS",
       "location": "Away",
       "season": "S6",
@@ -137,6 +146,7 @@
     {
       "combined": false,
       "team": "PBA",
+      "game": 6078,
       "opponent": "CIM",
       "location": "Away",
       "season": "S6",
@@ -150,6 +160,7 @@
     {
       "combined": false,
       "team": "POR",
+      "game": 6035,
       "opponent": "CIM",
       "location": "Away",
       "season": "S6",
@@ -163,6 +174,7 @@
     {
       "combined": false,
       "team": "GBC",
+      "game": 5149,
       "opponent": "GTY",
       "location": "Away",
       "season": "S5",
@@ -176,6 +188,7 @@
     {
       "combined": false,
       "team": "TAC",
+      "game": 5131,
       "opponent": "KTY",
       "location": "Away",
       "season": "S5",
@@ -189,6 +202,7 @@
     {
       "combined": false,
       "team": "PHB",
+      "game": 5019,
       "opponent": "TAI",
       "location": "Away",
       "season": "S5",
@@ -202,6 +216,7 @@
     {
       "combined": false,
       "team": "LAN",
+      "game": 3037,
       "opponent": "SCB",
       "location": "Away",
       "season": "S3",
@@ -217,6 +232,7 @@
   "triangles": [
     {
       "id": 2258,
+      "game": 8528,
       "team": "NUT",
       "opponent": "SCU",
       "location": "Home",
@@ -229,6 +245,7 @@
     },
     {
       "id": 213,
+      "game": 7081,
       "team": "KNX",
       "opponent": "BBC",
       "location": "Away",
@@ -241,6 +258,7 @@
     },
     {
       "id": 308,
+      "game": 5099,
       "team": "GTY",
       "opponent": "CHI",
       "location": "Away",
@@ -253,6 +271,7 @@
     },
     {
       "id": 1776,
+      "game": 5087,
       "team": "TSA",
       "opponent": "WSH",
       "location": "Home",
@@ -265,6 +284,7 @@
     },
     {
       "id": 2218,
+      "game": 5044,
       "team": "LMN",
       "opponent": "MVM",
       "location": "Home",
@@ -277,6 +297,7 @@
     },
     {
       "id": 72,
+      "game": 3047,
       "team": "CCF",
       "opponent": "TZS",
       "location": "Home",
@@ -289,6 +310,7 @@
     },
     {
       "id": 51,
+      "game": 3029,
       "team": "CIN",
       "opponent": "LAN",
       "location": "Home",
@@ -301,6 +323,7 @@
     },
     {
       "id": 383,
+      "game": 3028,
       "team": "LAN",
       "opponent": "TZS",
       "location": "Away",
@@ -313,6 +336,7 @@
     },
     {
       "id": 346,
+      "game": 3019,
       "team": "BAY",
       "opponent": "SCB",
       "location": "Home",
@@ -327,6 +351,7 @@
   "multi_hr": [
     {
       "id": 2887,
+      "game": 9032,
       "team": "FLB",
       "opponent": "KGB",
       "location": "Away",
@@ -336,6 +361,7 @@
     },
     {
       "id": 2730,
+      "game": 8020,
       "team": "CCD",
       "opponent": "BIS",
       "location": "Away",
@@ -345,6 +371,7 @@
     },
     {
       "id": 2367,
+      "game": 6087,
       "team": "WWC",
       "opponent": "JEF",
       "location": "Away",
@@ -354,6 +381,7 @@
     },
     {
       "id": 207,
+      "game": 5110,
       "team": "WWC",
       "opponent": "RKT",
       "location": "Away",
@@ -363,6 +391,7 @@
     },
     {
       "id": 290,
+      "game": 5073,
       "team": "WSH",
       "opponent": "GTY",
       "location": "Home",
@@ -372,6 +401,7 @@
     },
     {
       "id": 739,
+      "game": 5019,
       "team": "PHB",
       "opponent": "TAI",
       "location": "Away",

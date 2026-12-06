@@ -3,6 +3,7 @@
     {
       "combined": false,
       "team": "PHI",
+      "game": 10007,
       "opponent": "MIL",
       "location": "Away",
       "season": "S10",
@@ -17,6 +18,7 @@
   "cycles": [
     {
       "id": 2715,
+      "game": 9001,
       "team": "PHI",
       "opponent": "CHC",
       "location": "Away",
@@ -31,6 +33,7 @@
   "triangles": [
     {
       "id": 2715,
+      "game": 9001,
       "team": "PHI",
       "opponent": "CHC",
       "location": "Away",

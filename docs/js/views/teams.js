@@ -1,8 +1,8 @@
 import { state } from '../state.js';
-import { loadStats, loadTeamStats, loadPlayoffBrackets, displayName } from '../data.js';
+import { loadStats, loadTeamStats, loadPlayoffBrackets, displayName, loadSchedule, loadBoxScoreIndex } from '../data.js';
 import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrTeamEntry, getMlrLogo, getMlrTeamName,
          getMilrTeamName, getMilrLogoPair, getFcbTeamName, getFcbLogo, getHistoricalTeamName, getHistoricalLogoPair,
-         getDivisionsForSeason, getMlrLogoPair, getFcbLogoPair, makeLogoImg } from '../utils.js';
+         getDivisionsForSeason, getMlrLogoPair, getFcbLogoPair, makeLogoImg, getTeamName, getLogoPair } from '../utils.js';
 import { STAT_DEFINITIONS, STAT_DESCRIPTIONS } from '../constants.js';
 
 // ── Team list / Standings ─────────────────────────────────────────────────────
@@ -461,6 +461,8 @@ export async function displayTeamStatsPage(teamAbbr, season, league = 'mlr') {
             </div>
         </div>`;
 
+        html += await buildSchedule(league, displaySeason, actualAbbr);
+
         if (hitting.length)  html += createTeamRosterTable('Batting Stats',  hitting,  false, teamHit);
         if (pitching.length) html += createTeamRosterTable('Pitching Stats', pitching, true,  teamPit);
 
@@ -472,6 +474,61 @@ export async function displayTeamStatsPage(teamAbbr, season, league = 'mlr') {
         console.error(err);
         container.innerHTML = '<p>Failed to load team data.</p>';
     }
+}
+
+// ── Schedule ─────────────────────────────────────────────────────────────────
+
+const ROUND_NAMES = { WC: 'Wild Card', DS: 'Division Series', CS: 'Championship Series', PC: 'Paper Cup' };
+const MILR_ROUND_NAMES = { ...ROUND_NAMES, PC: 'Styrofoam Cup' };
+
+// One team's games in a season, regular season or playoffs depending on the league being viewed: opponent and final score. The score is
+// a link to the box score where there is one. Returns '' when no games were built for the season.
+async function buildSchedule(league, season, abbr) {
+    const base = league.replace('_playoff', '');
+    // the regular season and the playoffs are separate views, like the rest of the team page
+    const isPlayoffs = league.endsWith('_playoff');
+    const [regular, playoffs, index] = await Promise.all([
+        isPlayoffs ? [] : loadSchedule(base, season),
+        isPlayoffs ? loadSchedule(league, season) : [],
+        loadBoxScoreIndex().catch(() => null),
+    ]);
+    const boxIds = new Map((index?.seasons || []).map(e => [`${e.league}_${e.season}`, new Set(e.ids || [])]));
+    const roundNames = base === 'milr' ? MILR_ROUND_NAMES : ROUND_NAMES;
+    const lgParam = base !== 'mlr' ? `&league=${base}` : '';
+    const isMlr = base === 'mlr';
+
+    const boxFor = (g, scope, label) => {
+        const away = g.a === abbr;
+        if (!away && g.h !== abbr) return null;
+        const own = away ? g.ar : g.hr, other = away ? g.hr : g.ar;
+        const opp = away ? g.h : g.a;
+        const result = g.w ? (g.w === (away ? 'a' : 'h') ? 'W' : 'L') : own > other ? 'W' : own < other ? 'L' : 'T';
+
+        const pair = getLogoPair(scope, isMlr ? getFranchiseKey(opp, season) : opp, season);
+        const logo = pair?.dark ? makeLogoImg(pair.dark, pair.light, 'schedule-logo', opp) : `<span class="schedule-abbr">${opp}</span>`;
+        const text = `${result} ${own}-${other}${g.w && own === other ? '*' : ''}`;
+        const title = `${label}: ${away ? '@' : 'vs'} ${getTeamName(scope, opp, season)}`;
+        const inner = `<span class="schedule-opp">${away ? '@' : ''}${logo}</span><span class="schedule-score">${text}</span>`;
+        const classes = `schedule-box schedule-${result}`;
+        const html = boxIds.get(`${scope}_${season}`)?.has(g.id)
+            ? `<a class="${classes}" title="${title}" href="#/scores?league=${scope}&season=${season}&game=${g.id}">${inner}</a>`
+            : `<span class="${classes}" title="${title}">${inner}</span>`;
+        return { result, html };
+    };
+
+    const regularBoxes = regular.map(g => boxFor(g, base, `Session ${g.s}`)).filter(Boolean);
+    const playoffBoxes = playoffs.map(g => boxFor(g, `${base}_playoff`, roundNames[g.s] || g.s)).filter(Boolean);
+    if (!regularBoxes.length && !playoffBoxes.length) return '';
+
+    const record = { W: 0, L: 0, T: 0 };
+    (isPlayoffs ? playoffBoxes : regularBoxes).forEach(r => record[r.result]++);
+    const recordText = `${record.W}-${record.L}${record.T ? `-${record.T}` : ''}`;
+    return `<div class="team-schedule">
+        <div class="team-schedule-title">${isPlayoffs ? 'Playoff Schedule' : 'Schedule'} <span class="team-schedule-record">(${recordText})</span></div>
+        <div class="team-schedule-boxes">
+            ${[...regularBoxes, ...playoffBoxes].map(r => r.html).join('')}
+        </div>
+    </div>`;
 }
 
 function buildTeamSeasons(franchiseKey, league, isMLR, isMiLR) {

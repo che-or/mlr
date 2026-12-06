@@ -1,5 +1,44 @@
 # MLR Reference Changelog
 
+### 2.7 - December 6, 2026
+- Add lineups and box scores
+- Add transactions
+- Change Team Stats to Standings
+- Split players 2050 and 2189
+- Split players 2075 and 2170
+- Split players 2094 and 2188
+- Split players 2157, 2181, and 2193
+
+#### 2.6.1 - October 25, 2026
+- Add missing NPR logos
+
+### 2.6 - October 19, 2026
+- Add MLR logo mode
+
+#### 2.5.2 - October 6, 2026
+- Add LLR names
+- Update draft history
+
+#### 2.5.1 - October 4, 2026
+- Add batting games played for pitchers without PAs who appear in the lineup
+
+### 2.5 - September 21, 2026
+- Add LLR
+- Fix glossary encoding issues
+
+#### 2.4.4 - September 20, 2026
+- Add quality starts
+
+### 2.4.3 - September 15, 2026
+- Add permanent endpoints for player stats
+- Add MiLR All Star teams
+
+#### 2.4.2 - September 14, 2026
+- Add Matt Himynamis to Hall of Fame
+
+#### 2.4.1 - September 8, 2026
+- Set teams and divisions for S13
+
 ### 2.4 - September 5, 2026
 - Update draft history with IDs of players with newly assigned IDs
 - Add "Enthusiasts" to S9 MiLR Montclair team name

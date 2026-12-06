@@ -129,17 +129,25 @@ function teamNav(league, season, games, game, abbr, links) {
 function lineScore(league, season, game) {
     const innings = game.away.line.length;
     const heads = Array.from({ length: innings }, (_, i) => `<th>${i + 1}</th>`).join('');
+    const hasErrors = game.away.e !== undefined && game.home.e !== undefined;  // only leagues that log errors
     const row = side => `<tr>
         <td class="box-name">${teamLink(league, side.team, season, `${logo(league, side.team, season)}${side.team}`)}</td>
         ${side.line.map(r => `<td>${r === null ? 'X' : r}</td>`).join('')}
-        <td class="box-total">${side.r}</td><td class="box-total">${side.h}</td>
+        <td class="box-total box-total-start">${side.r}</td><td class="box-total">${side.h}</td>${hasErrors ? `<td class="box-total">${side.e}</td>` : ''}
     </tr>`;
     return `<div class="stats-table-container">
         <table class="stats-table box-line">
-            <thead><tr><th class="box-name"></th>${heads}<th class="box-total">R</th><th class="box-total">H</th></tr></thead>
+            <thead><tr><th class="box-name"></th>${heads}<th class="box-total box-total-start">R</th><th class="box-total">H</th>${hasErrors ? '<th class="box-total">E</th>' : ''}</tr></thead>
             <tbody>${row(game.away)}${row(game.home)}</tbody>
         </table>
     </div>`;
+}
+
+// The game thread link(s), each opening in a new tab; a game split across threads gets one link per part.
+function redditLinks(urls) {
+    if (!urls?.length) return '';
+    const link = (url, i) => `<a href="${url}" target="_blank" rel="noopener">View on Reddit${urls.length > 1 ? ` (Part ${i + 1})` : ''}</a>`;
+    return urls.map((url, i) => ` &middot; ${link(url, i)}`).join('');
 }
 
 // Winning, losing and saving pitchers with their season records; empty until a game has decisions.
@@ -168,6 +176,23 @@ function scoreboard(league, season, games, game, links) {
     return `<div class="box-scoreboard">${half('away')}${half('home')}</div>`;
 }
 
+// A player on several lineup rows (two slots, a slot twice, or both teams) is listed once in the notes,
+// with this game's counts added together; the season totals are the same on every row.
+function mergeRows(batting) {
+    const byId = new Map();
+    for (const p of batting) {
+        const have = byId.get(p.id);
+        if (!have) { byId.set(p.id, structuredClone(p)); continue; }
+        for (const k of ['tb', 'rbi2']) if (p[k]) have[k] = (have[k] || 0) + p[k];
+        if (p.d0) have.d0 = [...(have.d0 || []), ...p.d0];
+        for (const [stat, [today, total]] of Object.entries(p.n || {})) {
+            have.n = have.n || {};
+            have.n[stat] = [(have.n[stat]?.[0] || 0) + today, total];
+        }
+    }
+    return [...byId.values()];
+}
+
 const noteLine = (label, text) => `<div><strong>${label}:</strong> ${text}</div>`;
 
 // Notes listing each play as (inning, opponent): "Smith (T3, Jones)", or with several: "Smith 2 (T3, Jones, B5, Brown)".
@@ -180,8 +205,9 @@ function diffs(label, players, plays) {
 // The lines under a batting table, in display order. Season notes name who did it in this game, how often if
 // more than once, and the season total: "HR: Smith 2 (14)". The rest cover this game only. SB and CS come last.
 function battingNotes(side) {
+    const batters = mergeRows(side.batting);
     const players = (label, count, total) => {
-        const who = side.batting.filter(p => count(p)).map(p => {
+        const who = batters.filter(p => count(p)).map(p => {
             const n = count(p);
             return `${playerLink(p.id)}${n > 1 ? ` ${n}` : ''}${total ? ` (${total(p)})` : ''}`;
         });
@@ -204,7 +230,7 @@ function battingNotes(side) {
         ${noteLine('With RISP', `${side.risp[0]} for ${side.risp[1]}`)}
         ${season('SB')}
         ${season('CS')}
-        ${diffs('0-Diffs', side.batting, p => p.d0)}
+        ${diffs('0-Diffs', batters, p => p.d0)}
         ${season('Auto K')}
     </div>`;
 }
@@ -295,7 +321,7 @@ function gameView(league, season, games, gameId, links) {
 
     return `
         <div class="box-all-games"><a href="${boxHash(league, season, null, game.session)}">All games</a></div>
-        <p class="box-meta">${LEAGUES[league]} ${season} &middot; ${sessionLabel(league, game)}</p>
+        <p class="box-meta">${LEAGUES[league]} ${season} &middot; ${sessionLabel(league, game)}${redditLinks(game.reddit)}</p>
         ${ending}
         ${scoreboard(league, season, games, game, links)}
         ${lineScore(league, season, game)}
@@ -312,7 +338,7 @@ export async function renderBoxScores() {
     const params = new URL('http://x/' + window.location.hash.slice(1)).searchParams;
     container.innerHTML = '<p>Loading...</p>';
 
-    let index, league, seasons, entry, games, session;
+    let index, league, seasons, entry, games, session, gameId;
     try {
         index = await loadBoxScoreIndex();
         const available = Object.keys(LEAGUES).filter(l => index.seasons.some(e => e.league === l && e.games));
@@ -325,7 +351,7 @@ export async function renderBoxScores() {
         if (thisRender !== renderCount) return;
 
         const option = (value, label, selected) => `<option value="${value}"${selected ? ' selected' : ''}>${label}</option>`;
-        const gameId = parseInt(params.get('game'));
+        gameId = parseInt(params.get('game'));
         const sessions = bySession(games);
         const keys = [...sessions.keys()];
         const requested = parseInt(params.get('session'));
@@ -375,7 +401,7 @@ export async function renderBoxScores() {
                     <label for="box-season-select">Season:</label>
                     <select id="box-season-select">${seasons.map(e => option(e.season, e.season, e === entry)).join('')}</select>
                 </span>
-                ${isNaN(gameId) && keys.length ? `<span class="control-item">
+                ${isNaN(gameId) && keys.length ? `<span class="control-item box-session-control">
                     <label for="box-session-select">Session:</label>
                     ${sessionButton(keys[at - 1], chain[chainAt - 1], null, '&larr; Previous', 'Previous')}
                     <select id="box-session-select">${keys.map(k => option(k, sessionLabel(league, sessions.get(k)[0]), k === session)).join('')}</select>
@@ -400,11 +426,28 @@ export async function renderBoxScores() {
         });
     }));
 
-    container.querySelector('#box-league-select').addEventListener('change', e => {
-        window.location.hash = `#/scores?league=${e.target.value}`;
+    // Another league keeps the season being viewed, and the session too when that league has it. (Playoff sessions
+    // are not the same thing as regular season ones, so they are not carried across.) Otherwise it opens at its
+    // newest season, as before.
+    container.querySelector('#box-league-select').addEventListener('change', async e => {
+        const target = e.target.value;
+        const same = index.seasons.find(s => s.league === target && s.games && s.season === entry.season);
+        if (!same) {
+            window.location.hash = `#/scores?league=${target}`;
+            return;
+        }
+        let keep = null;
+        if (isNaN(gameId) && target.endsWith('_playoff') === league.endsWith('_playoff')) {
+            try {
+                if ((await loadBoxScores(target, same.season, same.hash)).some(g => g.session === session)) keep = session;
+            } catch (err) { /* not loadable: fall back to the season's default session */ }
+        }
+        window.location.hash = boxHash(target, same.season, null, keep ?? (same.active ? null : 'first'));
     });
+    // A finished season opens at its first session; the one being played opens at the latest (the default)
     container.querySelector('#box-season-select').addEventListener('change', e => {
-        window.location.hash = boxHash(league, e.target.value);
+        const chosen = seasons.find(s => s.season === e.target.value);
+        window.location.hash = boxHash(league, e.target.value, null, chosen?.active ? null : 'first');
     });
     container.querySelector('#box-session-select')?.addEventListener('change', e => {
         window.location.hash = boxHash(league, entry.season, null, e.target.value);

@@ -321,6 +321,7 @@ Player ID,Name,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary Posi
 2021,Baxter Payne,BN,,,Right,RF
 2022,Benny Rodriguez,BN,,,Right,2B
 2023,Bingo Bongo,BC,,,Right,1B
+2024,Blaine Bridgestone,BP,BF,B,Left,P
 2025,Blue Moon Barthelemy,BC,,,Left,LF
 2026,Rusty Kuntz,BN,,,Right,SS
 2027,Ronnie Voss,BC,,,Right,C
@@ -438,8 +439,10 @@ Player ID,Name,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary Posi
 2151,Jay Bedia,BC,BF,B,Left,P
 2152,Jay Schwizzle,BC,BF,B,Right,P
 2153,"Jim ""Slim"" Levis",BC,,,Left,SS
+2154,Jonathan Hadley,BP,,,Right,CF
 2155,Joshua Mador,BP,BS,B,Right,P
 2156,Jarace Walker,BP,BS,B,Right,P
+2157,Joshua Samson Jr,BP,,,Right,LF
 2160,Kent F. Corey III,BC,BF,B,Left,P
 2161,Kolko V. Knight,BN,,,Right,C
 2162,Lee De Leon,BP,,,Left,C

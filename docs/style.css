@@ -1086,6 +1086,10 @@ a:hover {
     margin-bottom: 10px; /* Adjust as needed */
 }
 
+.player-info-extra {
+    margin-top: 10px; /* sets Draft / MLR Debut apart from the position and type lines */
+}
+
 .disabled-input {
     color: #888; /* Gray text */
     cursor: not-allowed;
@@ -2317,6 +2321,14 @@ p.box-ending { text-align: center; font-size: 1em; font-weight: bold; }
     white-space: nowrap;
 }
 a.box-button:hover { border-color: var(--accent-color); }
+/* phones: Previous / Next drop below the session picker, side by side, instead of stretching the row */
+@media (max-width: 600px) {
+    .box-session-control { display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px 6px; width: 100%; align-items: center; }
+    .box-session-control > :nth-child(1) { grid-area: 1 / 1; }
+    .box-session-control > :nth-child(3) { grid-area: 1 / 2 / 2 / 4; min-width: 0; width: 100%; }
+    .box-session-control > :nth-child(2) { grid-area: 2 / 2; text-align: center; }
+    .box-session-control > :nth-child(4) { grid-area: 2 / 3; text-align: center; }
+}
 /* team names, logos and abbreviations link to the team's page without changing how they look */
 .box-team-link { color: inherit; text-decoration: none; }
 .box-team-link:hover { text-decoration: underline; }
@@ -2354,6 +2366,7 @@ a.box-button:hover { border-color: var(--accent-color); }
 }
 .box-tab.active { border-bottom-color: var(--accent-color); background-color: var(--secondary-color); color: var(--text-color); }
 .box-meta { text-align: center; color: var(--subtle-text-color); margin-top: 20px; }
+.box-meta a { color: var(--accent-color); }
 .box-line { width: auto; margin: 0 auto; }
 .box-line th, .box-line td { min-width: 18px; }
 @media (min-width: 901px) {
@@ -2361,6 +2374,8 @@ a.box-button:hover { border-color: var(--accent-color); }
     .box-line .box-logo { width: 24px; height: 24px; }
 }
 .box-total { font-weight: bold; }
+/* the run / hit / error totals are set apart from the innings by a rule where they start */
+.stats-table.box-line th.box-total-start, .stats-table.box-line td.box-total-start { border-left: 2px solid var(--secondary-color); }
 .box-decisions { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
 /* phones: the whole line score has to fit without scrolling, extra innings included */
 @media (max-width: 600px) {
@@ -2405,3 +2420,37 @@ a.box-button:hover { border-color: var(--accent-color); }
     .box-panels[data-show="away"] > .box-panel-home,
     .box-panels[data-show="home"] > .box-panel-away { display: none; }
 }
+
+/* Team schedule: one small box per game, opponent logo over the final score */
+.team-schedule { margin: 0 0 16px; }
+.team-schedule-title { font-weight: bold; margin-bottom: 6px; color: var(--header-color); }
+.team-schedule-record { font-weight: normal; font-size: 0.85em; color: var(--subtle-text-color); }
+.team-schedule-boxes { display: flex; flex-wrap: wrap; gap: 4px; align-items: stretch; }
+.schedule-box {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    width: 60px; padding: 4px 2px; box-sizing: border-box;
+    border: 1px solid var(--border-color); border-radius: 4px;
+    font-size: 0.85em; line-height: 1.2; text-decoration: none; color: var(--text-color);
+}
+a.schedule-box:hover { border-color: var(--accent-color); }
+.schedule-opp { display: flex; align-items: center; gap: 1px; height: 26px; }
+.schedule-logo { height: 24px; width: 24px; object-fit: contain; }
+.schedule-abbr { font-weight: bold; }
+.schedule-score { white-space: nowrap; font-weight: bold; }
+.schedule-W .schedule-score { color: #3fa34d; }
+.schedule-L .schedule-score { color: #d9534f; }
+
+/* ── Transactions ─────────────────────────────────────────────────────────── */
+.tx-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.tx-line { padding: 5px 2px; border-bottom: 1px solid var(--secondary-color); }
+.tx-detail { color: var(--text-muted, #888); font-size: 0.85em; margin-left: 4px; }
+.tx-team { white-space: nowrap; }
+.tx-trade-title { margin-bottom: 4px; }
+.tx-trade-teams { font-weight: 600; margin-bottom: 2px; }
+.tx-trade-grid { display: grid; gap: 4px 24px; }
+.tx-trade-col > div { padding: 1px 0; }
+.tx-asset { font-style: italic; }
+.player-transactions { margin-top: 24px; }
+.tx-when { margin: 0 6px 0 0; text-decoration: none; }
+.player-transactions .tx-when { color: inherit; font: inherit; }
+#stats-content-display[data-active-league]:not([data-active-league="mlr"]) .player-transactions { display: none; }

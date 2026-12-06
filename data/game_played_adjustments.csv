@@ -791,7 +791,7 @@ ID,Name,League,Season,Session,Game ID,Team,Notes
 2075,,MLR,2,4,43,BOS,Pitcher
 2156,,MLR,2,5,47,SEA,Pitcher
 2135,,MLR,2,5,47,SEA,Pitcher
-2181,,MLR,2,6,62,SDP,Pinch hit for in B1
+2157,,MLR,2,6,62,SDP,Pinch hit for in B1
 2056,,MLR,2,6,65,ARI,Pitcher
 720,,MLR,2,6,65,PHI,Pinch hit for in T2
 2108,,MLR,2,7,67,HOU,Fielding Replacement
@@ -1543,3 +1543,14 @@ ID,Name,League,Season,Session,Game ID,Team,Notes
 777,,MLR,6,5,63,ARI,"Pitcher, Run Scored"
 371,,MLR,7,16,236,SEA,DH removed due to losing DH before first plate appearance
 1772,,MLR,8,4,52,KCR,DH removed due to losing DH before first plate appearance
+3155,,MiLR,13,5,22,SPD,"Pitcher, Also C"
+2853,,MiLR,13,5,23,MMS,Pitcher
+1776,,MiLR,13,6,29,LOO,Pitcher
+3461,,MiLR,13,6,30,OBO,Pinch hit for in T3
+563,,MLR,13,2,17,FLA,Pinch hit for in T2
+2785,,MLR,13,4,59,TBR,Replaced in T2
+3148,,MLR,13,5,61,HOU,Fielding Replacement
+563,,MLR,13,5,67,FLA,Pinch hit for in B3
+620,,MLR,13,6,76,COL,Pinch hit for in T3
+3138,,MLR,13,6,81,CWS,Fielding Replacement
+3032,,MLR,13,6,89,STL,Fielding Replacement
