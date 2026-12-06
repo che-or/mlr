@@ -41,6 +41,20 @@ function teamHtml(franchise, abbr, season, withLogo = true) {
 
 const ordinal = n => { const v = n % 100; return n + (['th', 'st', 'nd', 'rd'][(v - 20) % 10] || ['th', 'st', 'nd', 'rd'][v] || 'th'); };
 
+// '[[2088|Moritz Stiefel]]' in a note's text becomes a link to that player.
+const linkNames = text => text.replace(/\[\[(\d+)\|([^\]]*)\]\]/g, (m, id) => playerLink(parseInt(id)));
+
+// A trade that only completes an earlier PTBNL / considerations deal: the tail of its note, e.g. 'S2.12 trade (Moritz Stiefel)'.
+const fulfilTail = rows => {
+    const note = (rows || []).find(x => x.nt && /^(Fulfills|Completes)/.test(x.n));
+    const m = note && note.n.match(/ from the (.*)$/);
+    return m ? linkNames(m[1]) : null;
+};
+const itemList = list => {
+    const parts = list.map(x => x.asset ? `<span class="tx-asset">${linkNames(x.n)}</span>` : playerLink(x.pid));
+    return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0];
+};
+
 // One move as a sentence.
 function sentence(r, season, plain = false, group = null) {
     const tm = (f, a) => teamHtml(f, a, season, !plain);
@@ -62,11 +76,13 @@ function sentence(r, season, plain = false, group = null) {
         case 'trade': {
             // on a player's page, the rest of the trade: who went with him, and what came back
             const names = list => {
-                const parts = list.map(x => x.asset ? `<span class="tx-asset">${x.n}</span>` : playerLink(x.pid));
+                const parts = list.map(x => x.asset ? `<span class="tx-asset">${linkNames(x.n)}</span>` : playerLink(x.pid));
                 return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts[0];
             };
             const rest = (group || []).filter(x => x !== r && !x.nt);
             const along = rest.filter(x => x.ft === r.ft && x.tt === r.tt), back = rest.filter(x => x.ft === r.tt && x.tt === r.ft);
+            const tail = fulfilTail(group);
+            if (tail) return `${who} is sent from ${from} to ${to} to complete the ${tail}`;
             return `${who} is traded from ${from} to ${to}${along.length ? ` along with ${names(along)}` : ''}${back.length ? ` for ${names(back)}` : ''}`;
         }
         default: return `${who} (${r.t})`;
@@ -79,6 +95,11 @@ function row(r, season) {
 
 // One entry per trade: a column for each team, listing what that team receives.
 function tradeRow(rows, season) {
+    const tail = fulfilTail(rows);
+    const parts = rows.filter(x => !x.nt);
+    if (tail && parts.length && parts.every(x => x.ft === parts[0].ft && x.tt === parts[0].tt)) {
+        return `<li class="tx-line">${teamHtml(parts[0].ft, parts[0].fa, season)} sends ${itemList(parts)} to ${teamHtml(parts[0].tt, parts[0].ta, season)} to complete the ${tail}</li>`;
+    }
     const teams = [];
     for (const r of rows) for (const [f, a] of [[r.tt, r.ta], [r.ft, r.fa]]) if (f && !teams.some(t => t[0] === f)) teams.push([f, a]);
     const multi = teams.length > 2;
@@ -86,12 +107,12 @@ function tradeRow(rows, season) {
         const got = rows.filter(r => r.tt === franchise && !r.nt);
         return `<div class="tx-trade-col">
             <div class="tx-trade-teams">${teamHtml(franchise, abbr, season)} <span class="tx-detail">receive${got.length ? '' : 's nothing recorded'}</span></div>
-            ${got.map(r => `<div>${r.asset ? `<span class="tx-asset">${r.n}</span>` : playerLink(r.pid)}${multi && r.fa ? ` <span class="tx-detail">from ${r.fa}</span>` : ''}</div>`).join('')}
+            ${got.map(r => `<div>${r.asset ? `<span class="tx-asset">${linkNames(r.n)}</span>` : playerLink(r.pid)}${multi && r.fa ? ` <span class="tx-detail">from ${r.fa}</span>` : ''}</div>`).join('')}
         </div>`;
     };
     return `<li class="tx-line tx-trade-card">
         <div class="tx-trade-title">${teams.map(t => teamHtml(t[0], t[1], season)).join(' and ')} make a trade</div>
-        <div class="tx-trade-grid" style="grid-template-columns: repeat(${teams.length}, minmax(0, 1fr));">${teams.map(column).join('')}</div>${rows.filter(r => r.nt).map(r => `<div class="tx-detail">${r.n}</div>`).join('')}
+        <div class="tx-trade-grid" style="grid-template-columns: repeat(${teams.length}, minmax(0, 1fr));">${teams.map(column).join('')}</div>${rows.filter(r => r.nt).map(r => `<div class="tx-detail">${linkNames(r.n)}</div>`).join('')}
     </li>`;
 }
 

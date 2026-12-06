@@ -1,9 +1,0 @@
-source,match,player_id,transaction_type,to_team,timeline,reason
-trade,trade 60004,,,,,Homer Nocker (606) played for MIN S4-S13 per gamelogs (never CIN); sheet's ALL PLAYERS tab lists one MIN stint. Trade did not take effect.
-off_fa,,10,free_agent,TBR,4.51,Holden Summers: gamelog shows BAL in S5 (not TBR) and the ALL PLAYERS tab has no TBR stint until S7.
-off_fa,,111,free_agent,SEA,7.51,Thomas Beowulf Jr.: played for HOU S3-S9 per gamelogs; ALL PLAYERS tab lists only HOU S3-S10.
-off_fa,,583,free_agent,FLA,9.51,Paulie Wag / Help Im Being Repressed: played for HOU S8-S12 per gamelogs; ALL PLAYERS tab has no FLA stint.
-s3,,431,free_agent,CLE,3.0,Mr. Irresistible: signed TEX franchise (off_fa 2.51) and played LAA(=TEX) in S3; ALL PLAYERS tab has TEX S3 only. S3-tab CLE row conflicts.
-s3,,155,free_agent,CLE,3.01,Nikki Falke: on TEX franchise S2-S3 per draft/gamelogs/ALL PLAYERS tab; S3-tab CLE signing conflicts.
-trade,trade 20063,1979,,,,Ambiorix Madhavapeddy was removed from trade #20063 (user); he stayed with SFG until released S2.15.
-trade,trade 20064,1979,,,,Ambiorix Madhavapeddy was removed from trade #20064 (user); he stayed with SFG until released S2.15.
