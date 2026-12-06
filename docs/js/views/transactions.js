@@ -1,18 +1,13 @@
 // Chronological transaction log.
 //   #/transactions?season=12&session=3&type=trade   session=offseason|draft|preseason|1..N (omitted = whole season);
 //                                                   type filters the kinds of move (see TYPE_FILTERS)
-// Data comes from scripts/generate_transactions.py (data/transaction_log_final.csv). A season holds the moves that lead
+// Data comes from scripts/generate_transactions.py (data/transaction_log.csv). A season holds the moves that lead
 // into it: the offseason after S(N-1), the S(N) draft, the S(N) preseason, then its in-season sessions in order.
 import { loadTransactions, displayName } from '../data.js';
 import { getTeamName, getLogoPair, makeLogoImg, playerLink } from '../utils.js';
 
 let renderCount = 0;
 
-const TYPE_LABEL = {
-    draft: 'Drafted', free_agent: 'Signed', trade: 'Trade', claim: 'Claimed', external_gm: 'External GM',
-    release: 'Released', retirement: 'Retired', free_agency: 'Free agency', draft_entry: 'Entered draft',
-    gm_stepdown: 'GM step-down', memorial_roster: 'Memorial roster',
-};
 const TYPE_FILTERS = {
     draft: ['Draft picks', ['draft']],
     signing: ['Signings', ['free_agent', 'claim']],

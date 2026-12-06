@@ -21,6 +21,7 @@ The web application provides several pages to explore the data:
 - **Awards (`#/awards`):** A page to view season-by-season award winners.
 - **Hall of Fame (`#/hof`):** View the members of the Hall of Fame.
 - **Draft History (`#/draft`):** Season-by-season draft picks for MLR.
+- **Transactions (`#/transactions`):** Every draft pick, signing, trade, release, retirement and more, in chronological order, built from `data/transaction_log.csv`. `#/transactions?season=12&session=3&type=trade` shows one season, session (`offseason`, `draft`, `preseason` or `1`-`N`) and move type (`draft`, `signing`, `trade`, `release`, `retirement`, `free_agency`, `draft_entry`, `gm`, `memorial`); every part is optional. The same moves also appear at the bottom of a player's MLR stats page.
 - **Single-Game Records (`#/single-game-records`):** All-time single-game record holders for batting and pitching stats for all leagues.
 - **Streaks (`#/streaks`):** MLR all-time and active streak records for hitting, on-base, scoreless innings, and more.
 - **Scores (`#/scores`):** Box scores, built by `scripts/generate_box_scores.py`. `#/scores?league=mlr&season=S12&session=3` lists one session's games (the latest session if `session` is omitted, or `session=first` for the earliest). `#/scores?league=mlr&season=S12&game=12001` shows a single game. `league` is one of `mlr`, `mlr_playoff`, `milr`, `milr_playoff`, `fcb`, `gib`, `eco`, `npr`, `llr` or `wbc`.
@@ -71,6 +72,25 @@ The server only listens on `127.0.0.1`. Its endpoints:
 
 Any other path returns 404, and a failed request returns `{error}` with status 500.
 
+### Transaction Log
+
+`data/transaction_log.csv` is the source of truth for MLR transactions. It is edited by hand; no script rebuilds it. `scripts/generate_transactions.py` (run by `generate_web_data.py`) turns it into `docs/generated/transactions.json` for the Transactions page and the player pages. One row is one move, in chronological order:
+
+| Column | Meaning |
+|---|---|
+| `transaction_id` | 1 to N in order. Renumber when inserting rows. |
+| `season`, `period`, `session_num`, `window` | When the move belongs. `season` is the season the move leads into (the offseason after S5 is season 6, and the S6 draft and preseason are season 6). `period` is `regular`, `offseason`, `draft` or `preseason`. `window` is `pre-FA`, `declaration` or `free agency` for offseason rows. |
+| `when_label`, `timeline` | Display label (`S2.9`, `S5 offseason` = after S5, `S6 draft`) and a numeric sort key. |
+| `transaction_type` | `draft`, `free_agent`, `claim`, `trade`, `external_gm`, `release`, `retirement`, `free_agency`, `draft_entry`, `gm_stepdown`, `memorial_roster`, `trade_asset` or `trade_note`. |
+| `player_id`, `player_name` | The player. Blank on `trade_asset` and `trade_note` rows. |
+| `from_team`, `to_team`, `from_abbr`, `to_abbr` | Franchise keys from `docs/data/mlr_team_history.json`, and the abbreviation in use that season. |
+| `trade_id` | One trade is every `trade`, `trade_asset` and `trade_note` row sharing an id (`T1`, `T2`, ...). `legacy_trade_id` is the old sheet number. |
+| `draft_season`, `draft_round`, `draft_pick`, `overall_pick` | Draft rows. |
+| `is_resign`, `after_retirement` | `free_agent` rows: signing again with the team just left, or coming out of retirement. |
+| `asset` | Text of a `trade_asset` (a draft pick, considerations or PTBNL changing hands, with `from_team` and `to_team`) or a `trade_note`. A linked player is written `[[player_id|Name]]`. |
+
+A `trade_note` starting "Fulfills the ... from the ..." makes its trade read as "A sends X to B to complete ...". Regenerate the page data after editing with `python scripts/generate_transactions.py`.
+
 ### Deploying to GitHub Pages
 
 Since the web application is built with static files (HTML, CSS, JS), it can be easily hosted on GitHub Pages.
@@ -91,6 +111,7 @@ In the repository's settings, under the "Pages" section, the source must be set 
 - **`scripts/generate_box_scores.py`**: Generates the box score data used by the Scores page.
 - **`scripts/generate_draft_history.py`**: Fetches MLR Draft History from Google Sheets and writes `docs/data/draft_history.json`.
 - **`scripts/generate_playoff_brackets.py`**: Generates the playoff bracket data used on the team stats page.
+- **`scripts/generate_transactions.py`**: Generates `docs/generated/transactions.json` from `data/transaction_log.csv` for the Transactions page.
 - **`scripts/generate_web_data.py`**: Generates the JSON statistic content the site uses. This script runs automatically every night to keep the site up to date.
 - **`scripts/get_hitting_stats.py`**: Calculates hitting stats.
 - **`scripts/get_pitching_stats.py`**: Calculates pitching stats.

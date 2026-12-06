@@ -1,4 +1,4 @@
-"""Writes docs/generated/transactions.json for the #/transactions view, from data/transaction_log_final.csv.
+"""Writes docs/generated/transactions.json for the #/transactions view, from data/transaction_log.csv.
 That CSV is the source of truth: records are added to it directly (nothing rebuilds it).
 
 Row types in the log: draft, free_agent, claim, trade, external_gm, release, retirement, free_agency, draft_entry,
@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def generate_transactions():
-    d = pd.read_csv(ROOT / "data/transaction_log_final.csv", dtype=str).fillna("")
+    d = pd.read_csv(ROOT / "data/transaction_log.csv", dtype=str).fillna("")
     seasons = {}
     for r in d.itertuples():
         asset = r.transaction_type in ("trade_asset", "trade_note")
