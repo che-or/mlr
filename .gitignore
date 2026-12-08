@@ -6,5 +6,4 @@ scripts/.ipynb_checkpoints/
 # Lineup entry
 data/lineup_backups*/
 data/game_lineups*.csv
-data/reddit_game_links.csv
 scripts/lineup_entry/p.out

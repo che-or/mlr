@@ -1,6 +1,6 @@
 import pandas as pd
 import numpy as np
-from determine_pitcher_decisions import get_pitcher_decisions
+from determine_pitcher_decisions import get_pitcher_decisions, get_game_level_decisions, get_active_session
 from calculate_fip_constant import _get_fip_constants
 from calculate_pitching_neutrals import _calculate_pitching_neutrals
 from get_hitting_stats import _weighted_average, _create_agg_dict
@@ -18,7 +18,8 @@ def get_pitching_stats(df, players, league, against = False):
         pitching_stats - df of pitching stats
     '''
 
-    wls = get_pitcher_decisions(df, league, against) # determine pitcher decisions from gamelogs
+    game_decisions = get_game_level_decisions(df, *get_active_session(df, league)) # decisions for each game
+    wls = get_pitcher_decisions(df, league, against, game_decisions) # count them by pitcher
     neutrals = _calculate_pitching_neutrals(df, league, against) # determine neutral ER and neutral IP for each pitcher
     fip_constants = _get_fip_constants(league) # retrieve FIP constants for the league
 
@@ -28,7 +29,7 @@ def get_pitching_stats(df, players, league, against = False):
 
     pitching_stats = _calculate_era_minus(pitching_stats) # calculate ERA-
 
-    pitching_stats = _apply_pitcher_decision_adjustments(pitching_stats, league, against)
+    pitching_stats = _apply_pitcher_decision_adjustments(pitching_stats, league, against, game_decisions)
 
     return pitching_stats
 
@@ -244,12 +245,16 @@ def _calculate_era_minus(df):
     return df
 
 
-def _apply_pitcher_decision_adjustments(pitching_stats, league, against = False):
+def _apply_pitcher_decision_adjustments(pitching_stats, league, against = False, game_decisions = None):
     '''
     Function for adjusting pitcher Wins and Losses. This is necessary for games that end in a home run derby, as they show as ties in the gamelogs. This is also necessary do to WSH forfeiting S2.11 and DET winning S1.1 due to earlier runner advancement rules.
         pitching_stats - dataframe of pitching stats prior to adjustments being applied
         league - fake baseball league
         against - if True, attribute each adjustment to the opponent team (the other team on the same adjustment row) instead of the pitcher's own team
+        game_decisions - per-game decisions computed from the gamelogs. A sheet entry that the gamelog already
+            agrees with (a Win+ for the pitcher who already has the win, e.g. an HRD whose deciding run was logged,
+            or a Win- for a pitcher who does not have it) is skipped, so it is not counted twice. The box scores and
+            schedules apply the sheet the same way, so their records match these.
 
     Output:
         pitching_stats - df with adjustments applied
@@ -257,7 +262,10 @@ def _apply_pitcher_decision_adjustments(pitching_stats, league, against = False)
 
     pda = pd.read_csv('../data/pitcher_decision_adjustments.csv') # read decision adjustments file
 
-    league_pda = pda[pda['League'].str.lower() == league] # filter to league
+    league_pda = pda[pda['League'].str.lower() == league].copy() # filter to league
+
+    if game_decisions is not None and len(league_pda):
+        league_pda = _drop_redundant_adjustments(league_pda, game_decisions, league)
 
     # each row pairs a Win+/Loss+ (or Win-/Loss-) team together from the same game, so the
     # opponent for one side is simply the team recorded for the other side of the same row
@@ -296,6 +304,38 @@ def _apply_pitcher_decision_adjustments(pitching_stats, league, against = False)
         pitching_stats['W-L%'] = pitching_stats['W'] / (pitching_stats['W'] + pitching_stats['L'])
 
     return pitching_stats
+
+
+def _drop_redundant_adjustments(league_pda, game_decisions, league):
+    '''
+    Blank out the parts of decision sheet rows that would not change the computed decision for their game.
+        league_pda - the sheet's rows for one league
+        game_decisions - per-game decisions (Season, Game ID, W, L) computed from the gamelogs
+
+    Output:
+        league_pda - the rows with redundant Win+/Win-/Loss+/Loss- entries (and their teams) blanked
+    '''
+    computed = {(float(s), int(g)): (w, l) for s, g, w, l in
+                zip(game_decisions['Season'], game_decisions['Game ID'], game_decisions['W'], game_decisions['L'])}
+    for i, row in league_pda.iterrows():
+        season = str(row['Season']).strip()
+        season = int(season[:-1]) + (0.1 if season[-1] == 'A' else 0.2) if season[-1:] in ('A', 'B') else float(season)
+        key = (season, int(row['Game ID']))
+        if key not in computed:
+            continue  # e.g. a forfeit with no gamelog: the sheet is the only source
+        for name, has in zip(('Win', 'Loss'), computed[key]):
+            has = None if has is None or pd.isna(has) else int(has)
+            plus, minus = row[f'{name}+'], row[f'{name}-']
+            if pd.notna(plus) and int(plus) == has and pd.isna(minus):
+                league_pda.loc[i, [f'{name}+', f'{name}+Team']] = np.nan
+            elif pd.notna(plus) and has is not None and (pd.isna(minus) or int(minus) != has):
+                print(f'WARNING: {league} game {key[1]}: decision sheet gives the {name} to {int(plus)} but {has} '
+                      f'already has it and is not removed, so the game counts two {name}s')
+            if pd.notna(minus) and int(minus) != has:
+                print(f'WARNING: {league} game {key[1]}: decision sheet removes a {name} from {int(minus)}, '
+                      f'who does not have it; ignoring')
+                league_pda.loc[i, [f'{name}-', f'{name}-Team']] = np.nan
+    return league_pda
 
 
 def _aggregate_stats(stats_df, counting_stats, constants, sets, group):

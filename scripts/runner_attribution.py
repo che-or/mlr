@@ -262,3 +262,44 @@ def _runner_attribution(gamelog_df):
         gamelog_df = pd.concat(updated_games, ignore_index = True)
 
     return gamelog_df
+
+def _credit_missed_walkoff_runs(gamelog_df):
+    '''
+    Credit runs the gamelog shows on a walk-off play but the runner simulation does not score. MLR S1.1 (game 1006)
+    ended on a single that scored the Manfred Runner from 2nd under that season's advancement rules; the current
+    simulation holds him at 3rd, so the game would show as a 1-1 tie. A missed run is given to the lead runner(s)
+    the simulation leaves on base, on the row where they reached (for a Manfred Runner, an unearned run charged to
+    the pitcher who started the inning, like any other scoring Manfred Runner).
+
+    Only the last play of a game, in a bottom half, whose logged score before the play plus its RBI puts the home
+    team ahead where the simulated runs do not, is changed.
+    '''
+    order = gamelog_df.sort_values(['Season', 'Game ID', 'Inning ID', 'PA of Inning'])
+    last = order.groupby(['Season', 'Game ID']).tail(1)
+    last = last[last['Inning'].astype(str).str.startswith('B')]
+    home_runs = order[order['Inning'].astype(str).str.startswith('B')].groupby(['Season', 'Game ID'])['Run'].sum()
+
+    for idx, play in last.iterrows():
+        key = (play['Season'], play['Game ID'])
+        logged = pd.to_numeric(play['Home Score'], errors = 'coerce') + pd.to_numeric(play['RBI'], errors = 'coerce')
+        away = pd.to_numeric(play['Away Score'], errors = 'coerce')
+        simulated = home_runs.get(key, 0)
+        if pd.isna(logged) or pd.isna(away) or logged <= simulated or simulated > away or logged <= away:
+            continue
+
+        inning = order[(order['Season'] == key[0]) & (order['Game ID'] == key[1]) & (order['Inning'] == play['Inning'])]
+        runners = [None, None, None]
+        for _, row in inning.iterrows():
+            runners = _simulate_runners(runners, row['Outs'], row['Exact Result'], row['Diff'], row['Season'],
+                                        row['PA Type'], row['Hitter ID'], row['Lineout Season'])['runners']
+
+        missed = int(logged - simulated)
+        for runner in [r for r in reversed(runners) if r is not None][:missed]:
+            reached = inning[(inning['Hitter ID'] == runner) & (inning['Run'] == 0)]
+            if len(reached):
+                gamelog_df.loc[reached.index[-1], 'Run'] = 1
+                missed -= 1
+        if missed:
+            print(f'WARNING: game {key[1]} (S{key[0]}): could not credit {missed} walk-off run(s) the gamelog shows')
+
+    return gamelog_df
