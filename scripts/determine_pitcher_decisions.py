@@ -469,12 +469,13 @@ def get_active_session(df, league):
     return active_season, active_session
 
 
-def get_pitcher_decisions(df, league, against = False):
+def get_pitcher_decisions(df, league, against = False, decisions = None):
     '''
     Function for getting a dataframe of pitcher decisions, formatted in the same way as stat tables for easy merging.
         df - gamelog dataframe for a season or league
         league - league name. Options mlr, mlr_playoff, milr, fcb, gib, eco, wbc
         against - if True, key each decision to the opponent's team instead of the pitcher's own team
+        decisions - per-game decisions from get_game_level_decisions, if already computed
 
     Outputs:
         player_decisions - dataframe of pitcher decisions
@@ -485,9 +486,9 @@ def get_pitcher_decisions(df, league, against = False):
     home_team_col = 'AwayTeam' if against else 'HomeTeam'
     away_team_col = 'HomeTeam' if against else 'AwayTeam'
 
-    active_season, active_session = get_active_session(df, league)
-
-    decisions = _wls(df, active_season, active_session) # get decisions for each game
+    if decisions is None:
+        active_season, active_session = get_active_session(df, league)
+        decisions = _wls(df, active_season, active_session) # get decisions for each game
 
     # count decisions and reformat
     wins = pd.pivot_table(decisions, index = ['W', 'Season', win_team_col], aggfunc = 'size', fill_value = 0).reset_index()

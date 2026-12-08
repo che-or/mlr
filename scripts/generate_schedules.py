@@ -8,8 +8,8 @@ left alone, so run with --force after correcting an old gamelog. Run from the sc
     python generate_schedules.py [--force] [--league mlr] [--season 12]
 
 Each file is {'games': [{'id', 's', 'a', 'h', 'ar', 'hr'}]}: game ID, session (or round label in the playoffs),
-away and home team, and their runs. Games decided away from the score (home run derbies, forfeits) also carry
-'w', the winning side ('a' or 'h'), from the pitcher decision sheet.
+away and home team, and their runs. Games the pitcher decision sheet awards a win in (home run derbies, forfeits,
+games decided under other rules) also carry 'w', the winning side ('a' or 'h').
 '''
 import argparse
 import json
@@ -28,7 +28,11 @@ _OUT_DIR = _SCRIPT_DIR.parent / 'docs' / 'generated' / 'schedules'
 
 
 def _decided_elsewhere(league):
-    '''{game ID: winning team} for games the decision sheet marks as a home run derby or a forfeit.'''
+    '''
+    {game ID: winning team} for games the decision sheet awards a win in: home run derbies, forfeits, and games
+    like MLR S1.1 that were decided under different rules than the log shows. The pitching stats (and so the
+    standings) count these wins, so the schedule has to as well.
+    '''
     try:
         sheet = pd.read_csv(_DATA / 'pitcher_decision_adjustments.csv')
     except FileNotFoundError:
@@ -36,8 +40,7 @@ def _decided_elsewhere(league):
     sheet = sheet[sheet['League'].astype(str).str.lower() == league]
     winners = {}
     for row in sheet.to_dict('records'):
-        note = str(row['Notes']).strip()
-        if (note.upper() == 'HRD' or 'forfeit' in note.lower()) and pd.notna(row['Win+Team']):
+        if pd.notna(row['Win+Team']):
             winners[int(row['Game ID'])] = str(row['Win+Team'])
     return winners
 

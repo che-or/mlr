@@ -481,8 +481,8 @@ export async function displayTeamStatsPage(teamAbbr, season, league = 'mlr') {
 const ROUND_NAMES = { WC: 'Wild Card', DS: 'Division Series', CS: 'Championship Series', PC: 'Paper Cup' };
 const MILR_ROUND_NAMES = { ...ROUND_NAMES, PC: 'Styrofoam Cup' };
 
-// One team's games in a season, regular season or playoffs depending on the league being viewed: opponent and final score. The score is
-// a link to the box score where there is one. Returns '' when no games were built for the season.
+// One team's finished games in a season, regular season or playoffs depending on the league being viewed: opponent and final score,
+// linking to the box score. Only games with a box score are shown. Returns '' when no games were built for the season.
 async function buildSchedule(league, season, abbr) {
     const base = league.replace('_playoff', '');
     // the regular season and the playoffs are separate views, like the rest of the team page
@@ -500,6 +500,10 @@ async function buildSchedule(league, season, abbr) {
     const boxFor = (g, scope, label) => {
         const away = g.a === abbr;
         if (!away && g.h !== abbr) return null;
+        // a game without a box score is still in progress (or not finished being logged): leave it out of the
+        // schedule and the record. If the index failed to load, show every game rather than none.
+        const hasBox = boxIds.get(`${scope}_${season}`)?.has(g.id);
+        if (index && !hasBox) return null;
         const own = away ? g.ar : g.hr, other = away ? g.hr : g.ar;
         const opp = away ? g.h : g.a;
         const result = g.w ? (g.w === (away ? 'a' : 'h') ? 'W' : 'L') : own > other ? 'W' : own < other ? 'L' : 'T';
@@ -510,8 +514,8 @@ async function buildSchedule(league, season, abbr) {
         const title = `${label}: ${away ? '@' : 'vs'} ${getTeamName(scope, opp, season)}`;
         const inner = `<span class="schedule-opp">${away ? '@' : ''}${logo}</span><span class="schedule-score">${text}</span>`;
         const classes = `schedule-box schedule-${result}`;
-        const html = boxIds.get(`${scope}_${season}`)?.has(g.id)
-            ? `<a class="${classes}" title="${title}" href="#/scores?league=${scope}&season=${season}&game=${g.id}">${inner}</a>`
+        const html = hasBox
+            ?`<a class="${classes}" title="${title}" href="#/scores?league=${scope}&season=${season}&game=${g.id}">${inner}</a>`
             : `<span class="${classes}" title="${title}">${inner}</span>`;
         return { result, html };
     };

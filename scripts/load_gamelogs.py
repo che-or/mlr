@@ -1,7 +1,7 @@
 import pandas as pd
 import json
 from pathlib import Path
-from runner_attribution import _runner_attribution
+from runner_attribution import _runner_attribution, _credit_missed_walkoff_runs
 
 def _load_gamelogs(current_season, league, all_seasons = True):
     '''
@@ -94,6 +94,7 @@ def _load_gamelogs(current_season, league, all_seasons = True):
             continue
     
     gamelog_df = _runner_attribution(gamelog_df)
+    gamelog_df = _credit_missed_walkoff_runs(gamelog_df)
     gamelog_df['Lineout Season'] = 10 if league == 'fcb' else 9 # re-set in case runner_attribution added rows
 
     if league in ['mlr', 'mlr_playoff']: # handle franchise tracking in MLR
