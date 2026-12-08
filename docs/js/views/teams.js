@@ -2,7 +2,8 @@ import { state } from '../state.js';
 import { loadStats, loadTeamStats, loadPlayoffBrackets, displayName, loadSchedule, loadBoxScoreIndex } from '../data.js';
 import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrTeamEntry, getMlrLogo, getMlrTeamName,
          getMilrTeamName, getMilrLogoPair, getFcbTeamName, getFcbLogo, getHistoricalTeamName, getHistoricalLogoPair,
-         getDivisionsForSeason, getMlrLogoPair, getFcbLogoPair, makeLogoImg, getTeamName, getLogoPair } from '../utils.js';
+         getDivisionsForSeason, getMlrLogoPair, getFcbLogoPair, makeLogoImg, getTeamName, getLogoPair,
+         getSessionAlias, getGameLogoPair } from '../utils.js';
 import { STAT_DEFINITIONS, STAT_DESCRIPTIONS } from '../constants.js';
 
 // ── Team list / Standings ─────────────────────────────────────────────────────
@@ -495,7 +496,6 @@ async function buildSchedule(league, season, abbr) {
     const boxIds = new Map((index?.seasons || []).map(e => [`${e.league}_${e.season}`, new Set(e.ids || [])]));
     const roundNames = base === 'milr' ? MILR_ROUND_NAMES : ROUND_NAMES;
     const lgParam = base !== 'mlr' ? `&league=${base}` : '';
-    const isMlr = base === 'mlr';
 
     const boxFor = (g, scope, label) => {
         const away = g.a === abbr;
@@ -508,10 +508,13 @@ async function buildSchedule(league, season, abbr) {
         const opp = away ? g.h : g.a;
         const result = g.w ? (g.w === (away ? 'a' : 'h') ? 'W' : 'L') : own > other ? 'W' : own < other ? 'L' : 'T';
 
-        const pair = getLogoPair(scope, isMlr ? getFranchiseKey(opp, season) : opp, season);
-        const logo = pair?.dark ? makeLogoImg(pair.dark, pair.light, 'schedule-logo', opp) : `<span class="schedule-abbr">${opp}</span>`;
+        // an opponent that played this session under another name shows as it was then
+        const alias = getSessionAlias(scope, season, g.s, opp);
+        const oppAbbr = alias?.abbr ?? opp;
+        const pair = getGameLogoPair(scope, opp, season, g.s);
+        const logo = pair?.dark ? makeLogoImg(pair.dark, pair.light, 'schedule-logo', oppAbbr) : `<span class="schedule-abbr">${oppAbbr}</span>`;
         const text = `${result} ${own}-${other}${g.w && own === other ? '*' : ''}`;
-        const title = `${label}: ${away ? '@' : 'vs'} ${getTeamName(scope, opp, season)}`;
+        const title = `${label}: ${away ? '@' : 'vs'} ${alias?.name ?? getTeamName(scope, opp, season)}`;
         const inner = `<span class="schedule-opp">${away ? '@' : ''}${logo}</span><span class="schedule-score">${text}</span>`;
         const classes = `schedule-box schedule-${result}`;
         const html = hasBox

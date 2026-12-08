@@ -5,7 +5,7 @@
 // Data comes from scripts/generate_box_scores.py; the order of the stat arrays matches
 // BATTING_COLS / PITCHING_COLS there (pitching IP is stored as outs).
 import { loadBoxScoreIndex, loadBoxScores } from '../data.js';
-import { getTeamName, getLogoPair, getFranchiseKey, makeLogoImg, playerLink, formatStat } from '../utils.js';
+import { getTeamName, getFranchiseKey, getSessionAlias, getGameLogoPair, makeLogoImg, playerLink, formatStat } from '../utils.js';
 
 const LEAGUES = {
     mlr: 'MLR', mlr_playoff: 'MLR Playoffs', milr: 'MiLR', milr_playoff: 'MiLR Playoffs',
@@ -28,9 +28,13 @@ function boxHash(league, season, game, session) {
     return `#/scores?league=${league}&season=${season}` + (game ? `&game=${game}` : '') + (session ? `&session=${session}` : '');
 }
 
-function logo(league, abbr, season, cssClass = 'draft-pick-logo box-logo') {
-    const isMlr = league === 'mlr' || league === 'mlr_playoff';
-    const pair = getLogoPair(league, isMlr ? getFranchiseKey(abbr, season) : abbr, season);
+// The abbreviation and full name to show for a team in this game (some teams played early sessions under another name).
+const shownAbbr = (league, season, game, abbr) => getSessionAlias(league, season, game.session, abbr)?.abbr ?? abbr;
+const shownName = (league, season, game, abbr) =>
+    getSessionAlias(league, season, game.session, abbr)?.name ?? getTeamName(league, abbr, season);
+
+function logo(league, abbr, season, game, cssClass = 'draft-pick-logo box-logo') {
+    const pair = getGameLogoPair(league, abbr, season, game.session);
     return pair && pair.dark ? makeLogoImg(pair.dark, pair.light, cssClass) : '';
 }
 
@@ -53,7 +57,7 @@ function gameCard(league, season, game) {
     const line = (side, key) => {
         const won = key === winner;
         return `<span class="box-card-team${won ? ' box-winner' : ''}">
-            <span>${logo(league, side.team, season)}${getTeamName(league, side.team, season)}</span>
+            <span>${logo(league, side.team, season, game)}${shownName(league, season, game, side.team)}</span>
             <span>${side.r}</span>
         </span>`;
     };
@@ -116,7 +120,7 @@ function teamNav(league, season, games, game, abbr, links) {
     const target = (g, link) => g ? { league, season, game: g } : link;
     const button = (t, text, which) => t
         ? `<a class="box-button" href="${boxHash(t.league, t.season, t.game.id)}" title="${sessionLabel(t.league, t.game)}"
-            aria-label="${which} ${abbr} game">${text}</a>`
+            aria-label="${which} ${shownAbbr(league, season, game, abbr)} game">${text}</a>`
         : `<span class="box-button box-disabled">${text}</span>`;
     return `<div class="box-team-nav">
         ${button(target(own[at - 1], links?.prev), '&larr; Previous', 'Previous')}
@@ -131,7 +135,7 @@ function lineScore(league, season, game) {
     const heads = Array.from({ length: innings }, (_, i) => `<th>${i + 1}</th>`).join('');
     const hasErrors = game.away.e !== undefined && game.home.e !== undefined;  // only leagues that log errors
     const row = side => `<tr>
-        <td class="box-name">${teamLink(league, side.team, season, `${logo(league, side.team, season)}${side.team}`)}</td>
+        <td class="box-name">${teamLink(league, side.team, season, `${logo(league, side.team, season, game)}${shownAbbr(league, season, game, side.team)}`)}</td>
         ${side.line.map(r => `<td>${r === null ? 'X' : r}</td>`).join('')}
         <td class="box-total box-total-start">${side.r}</td><td class="box-total">${side.h}</td>${hasErrors ? `<td class="box-total">${side.e}</td>` : ''}
     </tr>`;
@@ -167,7 +171,7 @@ function scoreboard(league, season, games, game, links) {
         const side = game[key];
         const lost = winner && key !== winner;
         return `<div class="box-score-side${lost ? ' box-lost' : ''}">
-            ${teamLink(league, side.team, season, logo(league, side.team, season, 'box-big-logo') || `<span class="box-big-name">${side.team}</span>`)}
+            ${teamLink(league, side.team, season, logo(league, side.team, season, game, 'box-big-logo') || `<span class="box-big-name">${shownAbbr(league, season, game, side.team)}</span>`)}
             <span class="box-score-runs">${side.r}</span>
             ${side.record ? `<span class="box-record">(${side.record})</span>` : ''}
             ${teamNav(league, season, games, game, side.team, links?.[key])}
@@ -302,18 +306,18 @@ function gameView(league, season, games, gameId, links) {
     const game = games.find(g => g.id === gameId);
     if (!game) return `<p>Game not found. <a href="${boxHash(league, season)}">See all games</a></p>`;
     const team = key => `<section class="box-panel-${key}">
-        <h3 class="box-team-name">${teamLink(league, game[key].team, season, getTeamName(league, game[key].team, season))}</h3>
+        <h3 class="box-team-name">${teamLink(league, game[key].team, season, shownName(league, season, game, game[key].team))}</h3>
         ${battingTable(game[key])}
         ${pitchingTable(game[key])}
         ${pitchingNotes(game[key])}
     </section>`;
     // shown only on narrow screens, where one team's tables are visible at a time
     const tab = key => `<button type="button" class="box-tab${key === 'away' ? ' active' : ''}" data-side="${key}"
-        aria-pressed="${key === 'away'}">${game[key].team}</button>`;
+        aria-pressed="${key === 'away'}">${shownAbbr(league, season, game, game[key].team)}</button>`;
 
     let ending = '';
     if (game.ending) {
-        const winner = getTeamName(league, game[game.winner].team, season);
+        const winner = shownName(league, season, game, game[game.winner].team);
         ending = `<p class="box-ending">${game.ending === 'derby'
             ? `Decided by HR Derby: ${winner} won`
             : `Forfeit: ${winner} awarded the win. Score and stats are as logged.`}</p>`;
