@@ -1,10 +1,12 @@
 // Chronological transaction log.
-//   #/transactions?season=12&session=3&type=trade   session=offseason|draft|preseason|1..N (omitted = whole season);
-//                                                   type filters the kinds of move (see TYPE_FILTERS)
+//   #/transactions?season=12&session=3&type=trade&team=TEX   session=offseason|draft|preseason|1..N (omitted = whole
+//                                                   season); type filters the kinds of move (see TYPE_FILTERS); team is
+//                                                   a franchise key (mlr_team_history.json), following it through renames
 // Data comes from scripts/generate_transactions.py (data/transaction_log.csv). A season holds the moves that lead
 // into it: the offseason after S(N-1), the S(N) draft, the S(N) preseason, then its in-season sessions in order.
+import { state } from '../state.js';
 import { loadTransactions, displayName } from '../data.js';
-import { getMlrTeamEntry, getLogoPair, makeLogoImg, playerLink } from '../utils.js';
+import { getMlrTeamEntry, getLogoPair, getSessionAlias, getGameLogoPair, makeLogoImg, playerLink } from '../utils.js';
 
 let renderCount = 0;
 
@@ -26,14 +28,25 @@ const sessionLabel = (key, season) => key === 'offseason' ? `S${season - 1}-${se
     : key === 'draft' ? 'Draft' : key === 'preseason' ? 'Preseason' : `Session ${key}`;
 const sectionOrder = key => isNaN(key) ? PERIOD_ORDER[key] : 3 + parseInt(key);
 
-function teamHtml(franchise, abbr, season, withLogo = true) {
+// The session a move counts as for session aliases: the draft and preseason come before session 1.
+const moveSession = r => r && r.p === 'regular' ? r.s : 0;
+
+// A team as it was known at one move: some teams played early sessions under another name (S1 OAK was KCR
+// through S1.3), so the name and logo follow that; the link keeps the season's team page.
+const aliasAt = (abbr, season, r) => getSessionAlias('mlr', `S${season}`, moveSession(r), abbr);
+
+function teamHtml(franchise, abbr, season, withLogo = true, r = null) {
     if (!franchise) return '';
     // name and abbreviation come from the franchise as it was in this row's season (TBD became TBR in S5, say),
     // not from the abbreviation the player last used
     const entry = getMlrTeamEntry(franchise, `S${season}`);
-    const pair = withLogo ? getLogoPair('mlr', franchise, `S${season}`) : null;
+    const alias = aliasAt(entry ? entry.abbr : abbr, season, r);
+    const pair = !withLogo ? null
+        : alias ? getGameLogoPair('mlr', entry ? entry.abbr : abbr, `S${season}`, moveSession(r))
+        : getLogoPair('mlr', franchise, `S${season}`);
     const logo = pair && pair.dark ? makeLogoImg(pair.dark, pair.light, 'draft-pick-logo box-logo') : '';
-    return `<a class="tx-team" href="#/team-stats?season=S${season}&team=${encodeURIComponent(entry ? entry.abbr : abbr)}">${logo}${entry ? entry.name : abbr}</a>`;
+    const name = alias ? alias.name : entry ? entry.name : abbr;
+    return `<a class="tx-team" href="#/team-stats?season=S${season}&team=${encodeURIComponent(entry ? entry.abbr : abbr)}">${logo}${name}</a>`;
 }
 
 const ordinal = n => { const v = n % 100; return n + (['th', 'st', 'nd', 'rd'][(v - 20) % 10] || ['th', 'st', 'nd', 'rd'][v] || 'th'); };
@@ -54,7 +67,7 @@ const itemList = list => {
 
 // One move as a sentence.
 function sentence(r, season, plain = false, group = null) {
-    const tm = (f, a) => teamHtml(f, a, season, !plain);
+    const tm = (f, a) => teamHtml(f, a, season, !plain, r);
     const from = r.ft ? tm(r.ft, r.fa) : '', to = r.tt ? tm(r.tt, r.ta) : '';
     const who = plain ? displayName(r.pid, r.n) : playerLink(r.pid);
     if (plain) {          // on the player's own page his name is not repeated
@@ -106,7 +119,7 @@ function tradeRow(rows, season) {
     const tail = fulfilTail(rows);
     const parts = rows.filter(x => !x.nt);
     if (tail && parts.length && parts.every(x => x.ft === parts[0].ft && x.tt === parts[0].tt)) {
-        return `<li class="tx-line">${teamHtml(parts[0].ft, parts[0].fa, season)} sent ${itemList(parts)} to ${teamHtml(parts[0].tt, parts[0].ta, season)} to complete the ${tail}</li>`;
+        return `<li class="tx-line">${teamHtml(parts[0].ft, parts[0].fa, season, true, rows[0])} sent ${itemList(parts)} to ${teamHtml(parts[0].tt, parts[0].ta, season, true, rows[0])} to complete the ${tail}</li>`;
     }
     const teams = [];
     for (const r of rows) for (const [f, a] of [[r.tt, r.ta], [r.ft, r.fa]]) if (f && !teams.some(t => t[0] === f)) teams.push([f, a]);
@@ -114,12 +127,12 @@ function tradeRow(rows, season) {
     const column = ([franchise, abbr]) => {
         const got = rows.filter(r => r.tt === franchise && !r.nt);
         return `<div class="tx-trade-col">
-            <div class="tx-trade-teams">${teamHtml(franchise, abbr, season)} <span class="tx-detail">received${got.length ? '' : ' nothing recorded'}</span></div>
-            ${got.map(r => `<div>${r.asset ? `<span class="tx-asset">${linkNames(r.n)}</span>` : playerLink(r.pid)}${multi && r.fa ? ` <span class="tx-detail">from ${r.fa}</span>` : ''}</div>`).join('')}
+            <div class="tx-trade-teams">${teamHtml(franchise, abbr, season, true, rows[0])} <span class="tx-detail">received${got.length ? '' : ' nothing recorded'}</span></div>
+            ${got.map(r => `<div>${r.asset ? `<span class="tx-asset">${linkNames(r.n)}</span>` : playerLink(r.pid)}${multi && r.fa ? ` <span class="tx-detail">from ${aliasAt(r.fa, season, r)?.abbr ?? r.fa}</span>` : ''}</div>`).join('')}
         </div>`;
     };
     return `<li class="tx-line tx-trade-card">
-        <div class="tx-trade-title">${teams.map(t => teamHtml(t[0], t[1], season)).join(' and ')} made a trade</div>
+        <div class="tx-trade-title">${teams.map(t => teamHtml(t[0], t[1], season, true, rows[0])).join(' and ')} made a trade</div>
         <div class="tx-trade-grid" style="grid-template-columns: repeat(${teams.length}, minmax(0, 1fr));">${teams.map(column).join('')}</div>${rows.filter(r => r.nt).map(r => `<div class="tx-detail">${linkNames(r.n)}</div>`).join('')}
     </li>`;
 }
@@ -156,7 +169,13 @@ export async function renderTransactions() {
     const season = seasons.includes(parseInt(params.get('season'))) ? parseInt(params.get('season')) : seasons[0];
     const type = TYPE_FILTERS[params.get('type')] ? params.get('type') : '';
     const allowed = type ? new Set(TYPE_FILTERS[type][1]) : null;
-    const keep = r => !allowed || allowed.has(r.t);
+    const franchises = Object.keys(state.teamHistory.mlr).sort();
+    const team = franchises.includes(params.get('team')) ? params.get('team') : '';
+    // a trade stays whole when one of its teams is the one chosen, so a three-team deal shows every side
+    const teamTrades = new Set();
+    if (team) for (const rs of Object.values(data)) for (const r of rs) if (r.tr && (r.ft === team || r.tt === team)) teamTrades.add(r.tr);
+    const keep = r => (!allowed || allowed.has(r.t))
+        && (!team || r.ft === team || r.tt === team || (r.tr && teamTrades.has(r.tr)));
     const rows = data[String(season)].filter(keep);
 
     // Every (season, session) that has a matching move, oldest first: the Prev / Next buttons walk this list.
@@ -173,7 +192,8 @@ export async function renderTransactions() {
     const session = keys.includes(params.get('session')) ? params.get('session') : '';
     const shown = session ? keys.filter(k => k === session) : keys;
     const option = (value, label, selected) => `<option value="${value}"${selected ? ' selected' : ''}>${label}</option>`;
-    const href = (s, ses, t = type) => `#/transactions?season=${s}${ses ? `&session=${ses}` : ''}${t ? `&type=${t}` : ''}`;
+    const href = (s, ses, t = type, tm = team) =>
+        `#/transactions?season=${s}${ses ? `&session=${ses}` : ''}${t ? `&type=${t}` : ''}${tm ? `&team=${encodeURIComponent(tm)}` : ''}`;
 
     // with a session chosen the buttons step through sessions; on "All" they step through seasons
     const at = session ? sequence.findIndex(([s, k]) => s === season && k === session) : -1;
@@ -200,14 +220,19 @@ export async function renderTransactions() {
                 <label for="tx-type-select">Type:</label>
                 <select id="tx-type-select">${option('', 'All', !type)}${Object.entries(TYPE_FILTERS).map(([k, v]) => option(k, v[0], k === type)).join('')}</select>
             </span>
+            <span class="control-item">
+                <label for="tx-team-select">Team:</label>
+                <select id="tx-team-select">${option('', 'All', !team)}${franchises.map(k => option(k, k, k === team)).join('')}</select>
+            </span>
             <span class="control-item">${nav(prev, '&lt; Prev')}${nav(next, 'Next &gt;')}</span>
         </div>
         ${shown.length ? shown.map(k => section(rows.filter(r => sessionKey(r) === k), k, season)).join('') : '<p>No matching moves this season.</p>'}`;
 
-    const go = (s, ses, t) => { window.location.hash = href(s, ses, t); };
+    const go = (s, ses, t, tm = team) => { window.location.hash = href(s, ses, t, tm); };
     container.querySelector('#tx-season-select').addEventListener('change', e => go(e.target.value, '', type));
     container.querySelector('#tx-session-select').addEventListener('change', e => go(season, e.target.value, type));
     container.querySelector('#tx-type-select').addEventListener('change', e => go(season, session, e.target.value));
+    container.querySelector('#tx-team-select').addEventListener('change', e => go(season, session, type, e.target.value));
 }
 
 // 'S5 offseason' (after S5) -> 'S5-6 Offseason'; 'S6 draft' -> 'S6 Draft'; 'S2.4' stays.
