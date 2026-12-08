@@ -304,6 +304,30 @@ export function getLogoPair(league, franchise, displaySeason) {
     }
 }
 
+// Teams that played part of a season under another identity before taking the name the gamelog uses for the whole
+// season. Applies only where single games are shown (box scores, team schedules); season-level pages, links and records
+// keep the logged abbreviation, since it is the same franchise.
+// league -> season -> logged abbreviation -> { through: last session under the old identity, abbr, name, logo:
+// [franchise key, season] whose logos to show (none: no logo) }.
+const SESSION_ALIASES = {
+    mlr: { S1: { OAK: { through: 3, abbr: 'KCR', name: 'Kansas City Royals', logo: ['KCR', 'S3'] } } },
+    eco: { S1: { NHR: { through: 1, abbr: 'MON', name: 'Montgomery Biscuits' } } },
+};
+
+// The identity a team played under in one session, or null if it is the usual one. Playoff rounds never match.
+export function getSessionAlias(league, displaySeason, session, abbr) {
+    const alias = SESSION_ALIASES[league]?.[displaySeason]?.[abbr];
+    return alias && typeof session === 'number' && session <= alias.through ? alias : null;
+}
+
+// Logo pair for a team in one game of a session, following getSessionAlias.
+export function getGameLogoPair(league, abbr, displaySeason, session) {
+    const alias = getSessionAlias(league, displaySeason, session, abbr);
+    if (alias) return alias.logo ? getLogoPair(league, ...alias.logo) : null;
+    const isMlr = league === 'mlr' || league === 'mlr_playoff';
+    return getLogoPair(league, isMlr ? getFranchiseKey(abbr, displaySeason) : abbr, displaySeason);
+}
+
 // Renders an <img> that carries both logo paths as data attributes so
 // refreshLogos() can swap src without a re-render on theme toggle.
 export function makeLogoImg(dark, light, cssClass, alt = '') {
