@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { loadDraftHistory, displayName } from '../data.js';
-import { getFranchiseKey, getMlrLogoPair, makeLogoImg } from '../utils.js';
+import { getFranchiseKey, getMlrLogoPair, getSessionAlias, getGameLogoPair, makeLogoImg } from '../utils.js';
 
 export async function renderDraftHistory() {
     const container = document.getElementById('draft-view');
@@ -51,11 +51,15 @@ export async function renderDraftHistory() {
             <h4>Round ${round}</h4>`;
         picks.forEach((pick, i) => {
             const pickNum = i + 1;
-            const fk = getFranchiseKey(pick.team, displaySeason);
-            const logoPair = getMlrLogoPair(fk, displaySeason);
-            const logoHtml = logoPair
-                ? makeLogoImg(logoPair.dark, logoPair.light, 'draft-pick-logo', pick.team)
-                : `<span class="draft-pick-team-abbr">${pick.team}</span>`;
+            // the draft comes before session 1, so a team that opened the season under another name (S1 OAK was
+            // KCR through S1.3) drafted under that name
+            const alias = getSessionAlias('mlr', displaySeason, 0, pick.team);
+            const shown = alias ? alias.abbr : pick.team;
+            const logoPair = alias ? getGameLogoPair('mlr', pick.team, displaySeason, 0)
+                : getMlrLogoPair(getFranchiseKey(pick.team, displaySeason), displaySeason);
+            const logoHtml = logoPair && logoPair.dark
+                ? makeLogoImg(logoPair.dark, logoPair.light, 'draft-pick-logo', shown)
+                : `<span class="draft-pick-team-abbr">${shown}</span>`;
 
             let nameHtml;
             if (typeof pick.id === 'number') {

@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { loadStats, searchPlayers, getPlayerById, displayName, loadDraftHistory, loadMlrDebuts, loadBoxScoreIndex } from '../data.js';
-import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrLogo, getMlrLogoPair, getMilrTeamName, getMilrLogoPair, getFcbTeamName, getHistoricalLogoPair, setStickyColumnOffsets, recordFranchiseKey, makeLogoImg, getLogoPair, getPlayerDefaultLogoOverride } from '../utils.js';
+import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrLogo, getMlrLogoPair, getMilrTeamName, getMilrLogoPair, getFcbTeamName, getHistoricalLogoPair, setStickyColumnOffsets, recordFranchiseKey, makeLogoImg, getLogoPair, getPlayerDefaultLogoOverride, getSessionAlias } from '../utils.js';
 import { STAT_DEFINITIONS, STAT_DESCRIPTIONS, VS_TEAM_STAT_DEFINITIONS, LEAGUES_WITH_CAREER, COUNTING_STATS } from '../constants.js';
 import { getPlayerAwards } from './awards.js';
 import { playerTransactionsHtml } from './transactions.js';
@@ -287,7 +287,7 @@ function draftLine(playerId) {
         for (const round of Object.keys(history[season]).map(Number).sort((a, b) => a - b)) {
             history[season][round].forEach((pick, i) => {
                 if (pick.id === playerId) {
-                    picks.push(`<a href="#/draft?season=${season}">S${season} Round ${round}, Pick ${i + 1} (${pick.team})</a>`);
+                    picks.push(`<a href="#/draft?season=${season}">S${season} Round ${round}, Pick ${i + 1} (${getSessionAlias('mlr', `S${season}`, 0, pick.team)?.abbr ?? pick.team})</a>`);
                 }
             });
         }
