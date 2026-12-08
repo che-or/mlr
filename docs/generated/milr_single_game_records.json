@@ -42,15 +42,15 @@
       },
       "BB": {
         "record": 3,
-        "tie_count": 31,
+        "tie_count": 32,
         "most_recent": {
-          "id": 117,
-          "game": 13025,
+          "id": 3039,
+          "game": 13034,
           "season": "S13",
-          "session": 5,
-          "team": "CYI",
-          "location": "Away",
-          "opponent": "DUM"
+          "session": 7,
+          "team": "MMS",
+          "location": "Home",
+          "opponent": "GGS"
         }
       },
       "CS": {
@@ -257,15 +257,15 @@
       },
       "R": {
         "record": 4,
-        "tie_count": 6,
+        "tie_count": 7,
         "most_recent": {
-          "id": 2833,
-          "game": 11027,
-          "season": "S11",
-          "session": 5,
-          "team": "ROY",
+          "id": 3393,
+          "game": 13035,
+          "season": "S13",
+          "session": 7,
+          "team": "SPD",
           "location": "Away",
-          "opponent": "OKT"
+          "opponent": "OBO"
         }
       },
       "RBI": {
