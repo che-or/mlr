@@ -312,6 +312,7 @@ export function getLogoPair(league, franchise, displaySeason) {
 const SESSION_ALIASES = {
     mlr: { S1: { OAK: { through: 3, abbr: 'KCR', name: 'Kansas City Royals', logo: ['KCR', 'S3'] } } },
     eco: { S1: { NHR: { through: 1, abbr: 'MON', name: 'Montgomery Biscuits' } } },
+    milr: { S3: { CIN: { through: 6, abbr: 'CIN', name: 'Cincinnati Blues' } } },
 };
 
 // The identity a team played under in one session, or null if it is the usual one. Playoff rounds never match.
