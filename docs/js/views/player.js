@@ -361,7 +361,8 @@ function resolvePlayerLogo(playerId, mlrH, mlrP, fcbH, nprH, wbcH, milrH) {
     // MiLR
     const lastMiLR = lastSeason(milrH);
     if (lastMiLR) {
-        const pair = getMilrLogoPair(lastMiLR.Team, lastMiLR['Display Season']);
+        // a multi-team season row has Team = "2TM"; this resolves it to the last team played for
+        const pair = getMilrLogoPair(recordFranchiseKey(lastMiLR), lastMiLR['Display Season']);
         if (pair) return pair;
     }
 
