@@ -190,7 +190,7 @@ export async function renderTransactions() {
     for (const r of rows) present.set(sessionKey(r), (present.get(sessionKey(r)) || 0) + 1);
     const keys = [...present.keys()].sort((a, b) => sectionOrder(a) - sectionOrder(b));
     const session = keys.includes(params.get('session')) ? params.get('session') : '';
-    const shown = session ? keys.filter(k => k === session) : keys;
+    const shown = session ? keys.filter(k => k === session) : [...keys].reverse();     // most recent session first
     const option = (value, label, selected) => `<option value="${value}"${selected ? ' selected' : ''}>${label}</option>`;
     const href = (s, ses, t = type, tm = team) =>
         `#/transactions?season=${s}${ses ? `&session=${ses}` : ''}${t ? `&type=${t}` : ''}${tm ? `&team=${encodeURIComponent(tm)}` : ''}`;
