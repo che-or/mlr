@@ -86,6 +86,17 @@ def _hitting_pivot_stats(df, cols):
     return s
 
 
+def _charged_runs(df, cols, value_col):
+    '''
+    Sum of a run column by the pitcher responsible for each run rather than the one on the row (they differ after a
+    fielder's choice). cols must include 'Pitcher ID', and its other columns must be the same for every pitcher of a
+    half inning. Returns a Series indexed like df.groupby(cols).
+    '''
+    charged = df.assign(**{'Pitcher ID': df['Charged Pitcher ID']})
+    full_index = df.groupby(cols).size().index
+    return charged.groupby(cols)[value_col].sum().reindex(full_index, fill_value=0)
+
+
 def _pitching_pivot_stats(df, cols):
     '''
     Core pitching stat computation given a groupby key (cols).
@@ -155,7 +166,7 @@ def _pitching_pivot_stats(df, cols):
                + bunt_go + 2 * bunt_dp + cs_for_ip) / 3
 
     er_col = 'Earned Run' if 'Earned Run' in df.columns else 'Run' # LLR provides a real earned/unearned distinction; other leagues treat every run as earned
-    s['ER'] = df.groupby(cols)[er_col].sum()
+    s['ER'] = _charged_runs(df, cols, er_col)
     s['RE24'] = df.groupby(cols)['RE24'].sum()
     s['WAR'] = df.groupby(cols)['Pitcher WAR'].sum()
     s['WPA'] = df.groupby(cols)['Pitcher WPA'].sum()

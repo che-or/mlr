@@ -31,7 +31,7 @@ def _get_pitcher_df(game_df):
 
         # determine how many earned runs the pitcher allowed
         er_col = 'Earned Run' if 'Earned Run' in pitcher_df.columns else 'Run' # LLR provides a real earned/unearned distinction; other leagues treat every run as earned
-        er = pitcher_df[er_col].sum()
+        er = game_df.loc[game_df['Charged Pitcher ID'] == pitcher, er_col].sum() # runs the pitcher is responsible for
 
         if pitcher == pitchers[0]:
             if outs < 10 and len(pitchers) > 1: # starter is only elgible for the win if they pitch 3.1+ innings
@@ -119,10 +119,10 @@ def _determine_loss(game_df):
     go_ahead = game_df.loc[go_ahead_idx]
 
     # assign the loss to the pitcher responsible for the runner
-    loss = go_ahead['Pitcher ID']
+    loss = go_ahead['Charged Pitcher ID']
 
-    if not loss: # handle the case where a Manfred runner scores the winning run. The pitcher that starts the Manfred inning is credited with the loss
-        loss = game_df[(game_df.index > go_ahead.name) & (game_df['Pitcher ID'].notna())]['Pitcher ID'].iloc[0]
+    if pd.isna(loss): # handle the case where a Manfred runner scores the winning run. The pitcher that starts the Manfred inning is credited with the loss
+        loss = game_df[(game_df['Inning'] == go_ahead['Inning']) & (game_df['Pitcher ID'].notna())]['Pitcher ID'].iloc[0]
 
     return loss, go_ahead
 
