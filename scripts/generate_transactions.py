@@ -17,6 +17,13 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def generate_transactions():
     d = pd.read_csv(ROOT / "data/transaction_log.csv", dtype=str).fillna("")
+    # Ties in the log fall back to player id, but draft picks belong in pick order: reorder each draft's rows by
+    # overall pick, in the slots those rows already occupy (a pick with no overall number stays after the numbered ones).
+    for _, idx in d[d.transaction_type == "draft"].groupby(["season", "period", "session_num"]).groups.items():
+        idx = list(idx)
+        picks = d.loc[idx].assign(_o=lambda g: pd.to_numeric(g.overall_pick, errors="coerce").fillna(10**9))
+        order = picks.sort_values("_o", kind="stable").index
+        d.loc[idx] = d.loc[order].values
     seasons = {}
     for r in d.itertuples():
         asset = r.transaction_type in ("trade_asset", "trade_note")
