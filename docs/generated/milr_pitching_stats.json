@@ -221,7 +221,7 @@
     "Team":"SAR",
     "Franchise":"SAR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAR",
     "Last Session":5,
     "Batting Type":"WC",
@@ -254,7 +254,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":176.5555555556,
-    "ERA-":216.4745598214,
+    "ERA-":216.6516006196,
     "QS":0.0
   },
   {
@@ -307,7 +307,7 @@
     "Team":"SAS",
     "Franchise":"SAS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAS",
     "Last Session":10,
     "Batting Type":"BP",
@@ -995,7 +995,7 @@
     "Team":"PUK",
     "Franchise":"PUK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PUK",
     "Last Session":1,
     "Batting Type":"1B",
@@ -1028,7 +1028,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":167.0,
-    "ERA-":274.2416474142,
+    "ERA-":274.4659322456,
     "QS":0.0
   },
   {
@@ -1941,7 +1941,7 @@
     "Team":"LID",
     "Franchise":"LID",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LID",
     "Last Session":1,
     "Batting Type":"TT",
@@ -1974,7 +1974,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":275.0555555556,
-    "ERA-":42.1910226791,
+    "ERA-":42.2255280378,
     "QS":0.0
   },
   {
@@ -2285,7 +2285,7 @@
     "Team":"MPD",
     "Franchise":"MPD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MPD",
     "Last Session":8,
     "Batting Type":"BC",
@@ -2318,7 +2318,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":254.4090909091,
-    "ERA-":86.5851194096,
+    "ERA-":86.6559318813,
     "QS":1.0
   },
   {
@@ -2801,7 +2801,7 @@
     "Team":"TTT",
     "Franchise":"TTT",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":13,
     "Batting Type":"TT",
@@ -2834,7 +2834,7 @@
     "W-L%":0.8,
     "SV%":1.0,
     "Avg Diff":301.8333333333,
-    "ERA-":27.5669256254,
+    "ERA-":27.5894708636,
     "QS":1.0
   },
   {
@@ -2887,7 +2887,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":14,
     "Batting Type":"TT",
@@ -2920,7 +2920,7 @@
     "W-L%":0.8,
     "SV%":1.0,
     "Avg Diff":291.6862745098,
-    "ERA-":47.3043041379,
+    "ERA-":47.3429913248,
     "QS":null
   },
   {
@@ -2973,7 +2973,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":14,
     "Batting Type":"TT",
@@ -3006,7 +3006,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":129.3333333333,
-    "ERA-":955.2237157125,
+    "ERA-":956.004932541,
     "QS":0.0
   },
   {
@@ -4349,7 +4349,7 @@
     "Team":"PUK",
     "Franchise":"PUK",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":3,
     "Batting Type":"S",
@@ -4435,7 +4435,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":6,
     "Batting Type":"S",
@@ -4521,7 +4521,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":6,
     "Batting Type":"S",
@@ -4865,7 +4865,7 @@
     "Team":"FRG",
     "Franchise":"FRG",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":9,
     "Batting Type":"BP",
@@ -4898,7 +4898,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":253.2,
-    "ERA-":95.479579188,
+    "ERA-":95.5576658737,
     "QS":1.0
   },
   {
@@ -5209,7 +5209,7 @@
     "Team":"CBC",
     "Franchise":"CBC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CBC",
     "Last Session":13,
     "Batting Type":"BP",
@@ -5242,7 +5242,7 @@
     "W-L%":0.6666666667,
     "SV%":0.0,
     "Avg Diff":259.85,
-    "ERA-":69.2306401465,
+    "ERA-":69.2872594916,
     "QS":2.0
   },
   {
@@ -6069,7 +6069,7 @@
     "Team":"CWJ",
     "Franchise":"CWJ",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CWJ",
     "Last Session":13,
     "Batting Type":"SF",
@@ -6102,7 +6102,7 @@
     "W-L%":0.6666666667,
     "SV%":0.0,
     "Avg Diff":269.301369863,
-    "ERA-":38.4900557774,
+    "ERA-":38.5215343503,
     "QS":3.0
   },
   {
@@ -6241,7 +6241,7 @@
     "Team":"MPD",
     "Franchise":"MPD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MPD",
     "Last Session":5,
     "Batting Type":"WC",
@@ -6274,7 +6274,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":228.380952381,
-    "ERA-":129.7544195427,
+    "ERA-":129.8605374441,
     "QS":0.0
   },
   {
@@ -6757,7 +6757,7 @@
     "Team":"WWC",
     "Franchise":"WWC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"WWC",
     "Last Session":9,
     "Batting Type":"1B",
@@ -6790,7 +6790,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":232.6976744186,
-    "ERA-":101.5709805238,
+    "ERA-":101.6540489799,
     "QS":1.0
   },
   {
@@ -7703,7 +7703,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"HEL",
     "Last Session":9,
     "Batting Type":"BN",
@@ -7736,7 +7736,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":245.1904761905,
-    "ERA-":253.4770888079,
+    "ERA-":253.6843916252,
     "QS":0.0
   },
   {
@@ -7789,7 +7789,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"HEL",
     "Last Session":13,
     "Batting Type":"BN",
@@ -7822,7 +7822,7 @@
     "W-L%":0.5,
     "SV%":1.0,
     "Avg Diff":248.7931034483,
-    "ERA-":123.3467092153,
+    "ERA-":123.4475866573,
     "QS":null
   },
   {
@@ -7875,7 +7875,7 @@
     "Team":"HEL",
     "Franchise":"HEL",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"HEL",
     "Last Session":13,
     "Batting Type":"BN",
@@ -7908,7 +7908,7 @@
     "W-L%":1.0,
     "SV%":1.0,
     "Avg Diff":250.8378378378,
-    "ERA-":63.2865340187,
+    "ERA-":63.3382920567,
     "QS":1.0
   },
   {
@@ -8133,7 +8133,7 @@
     "Team":"TAK",
     "Franchise":"TAK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TAK",
     "Last Session":12,
     "Batting Type":"EN",
@@ -8166,7 +8166,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":250.2424242424,
-    "ERA-":127.5944947833,
+    "ERA-":127.6988462194,
     "QS":0.0
   },
   {
@@ -8735,7 +8735,7 @@
     "Team":"BAC",
     "Franchise":"BAC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BAC",
     "Last Session":14,
     "Batting Type":"1B",
@@ -8768,7 +8768,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":262.8461538462,
-    "ERA-":93.7808490711,
+    "ERA-":93.8575464733,
     "QS":1.0
   },
   {
@@ -9423,7 +9423,7 @@
     "Team":"SAS",
     "Franchise":"SAS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAS",
     "Last Session":13,
     "Batting Type":"BN",
@@ -9456,7 +9456,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":264.6222222222,
-    "ERA-":109.6966589657,
+    "ERA-":109.7863728983,
     "QS":1.0
   },
   {
@@ -9595,7 +9595,7 @@
     "Team":"CWJ",
     "Franchise":"CWJ",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CWJ",
     "Last Session":12,
     "Batting Type":"1B",
@@ -9628,7 +9628,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":246.4545454545,
-    "ERA-":119.9731144142,
+    "ERA-":120.0712328072,
     "QS":1.0
   },
   {
@@ -10369,7 +10369,7 @@
     "Team":"SAS",
     "Franchise":"SAS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAS",
     "Last Session":6,
     "Batting Type":"BP",
@@ -10402,7 +10402,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":241.0,
-    "ERA-":121.8851766285,
+    "ERA-":121.9848587758,
     "QS":0.0
   },
   {
@@ -12347,7 +12347,7 @@
     "Team":"SGP",
     "Franchise":"SGP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":14,
     "Batting Type":"HK",
@@ -12380,7 +12380,7 @@
     "W-L%":0.3333333333,
     "SV%":0.0,
     "Avg Diff":247.0,
-    "ERA-":119.4843544009,
+    "ERA-":119.5820730681,
     "QS":1.0
   },
   {
@@ -12691,7 +12691,7 @@
     "Team":"CBC",
     "Franchise":"CBC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CBC",
     "Last Session":12,
     "Batting Type":"BC",
@@ -12724,7 +12724,7 @@
     "W-L%":0.8,
     "SV%":1.0,
     "Avg Diff":270.9716981132,
-    "ERA-":72.863402473,
+    "ERA-":72.9229928237,
     "QS":2.0
   },
   {
@@ -13293,7 +13293,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":5,
     "Batting Type":"1B",
@@ -13326,7 +13326,7 @@
     "W-L%":null,
     "SV%":null,
     "Avg Diff":198.0,
-    "ERA-":274.9615276485,
+    "ERA-":275.1864012242,
     "QS":null
   },
   {
@@ -13379,7 +13379,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":5,
     "Batting Type":"1B",
@@ -13412,7 +13412,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":212.5,
-    "ERA-":365.6555298856,
+    "ERA-":365.9545763275,
     "QS":0.0
   },
   {
@@ -13465,7 +13465,7 @@
     "Team":"SGP",
     "Franchise":"SGP",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":7,
     "Batting Type":"1B",
@@ -13498,7 +13498,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":194.7777777778,
-    "ERA-":255.5270985976,
+    "ERA-":255.7360779878,
     "QS":0.0
   },
   {
@@ -13895,7 +13895,7 @@
     "Team":"SGP",
     "Franchise":"SGP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":11,
     "Batting Type":"1B",
@@ -13928,7 +13928,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":311.6,
-    "ERA-":46.8725550382,
+    "ERA-":46.910889125,
     "QS":1.0
   },
   {
@@ -14411,7 +14411,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":14,
     "Batting Type":"TT",
@@ -14444,7 +14444,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":248.2954545455,
-    "ERA-":39.1148569522,
+    "ERA-":39.1468465102,
     "QS":2.0
   },
   {
@@ -14927,7 +14927,7 @@
     "Team":"SUP",
     "Franchise":"SUP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SUP",
     "Last Session":1,
     "Batting Type":"1B",
@@ -14960,7 +14960,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":177.8571428571,
-    "ERA-":274.2416474142,
+    "ERA-":274.4659322456,
     "QS":0.0
   },
   {
@@ -15185,7 +15185,7 @@
     "Team":"SUP",
     "Franchise":"SUP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SUP",
     "Last Session":14,
     "Batting Type":"XB",
@@ -15443,7 +15443,7 @@
     "Team":"RBD",
     "Franchise":"RBD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"RBD",
     "Last Session":14,
     "Batting Type":"1B",
@@ -15476,7 +15476,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":288.8421052632,
-    "ERA-":9.8572094064,
+    "ERA-":9.8652709921,
     "QS":1.0
   },
   {
@@ -16303,7 +16303,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":14,
     "Batting Type":"BN",
@@ -16336,7 +16336,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":241.6470588235,
-    "ERA-":99.8803211877,
+    "ERA-":99.9620069609,
     "QS":1.0
   },
   {
@@ -16561,7 +16561,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":12,
     "Batting Type":"MH",
@@ -16594,7 +16594,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":236.3043478261,
-    "ERA-":218.2735846721,
+    "ERA-":218.4520967785,
     "QS":0.0
   },
   {
@@ -17163,7 +17163,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":14,
     "Batting Type":"BC",
@@ -17196,7 +17196,7 @@
     "W-L%":1.0,
     "SV%":1.0,
     "Avg Diff":269.3829787234,
-    "ERA-":71.436931062,
+    "ERA-":71.4953547923,
     "QS":0.0
   },
   {
@@ -17937,7 +17937,7 @@
     "Team":"RBD",
     "Franchise":"RBD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"RBD",
     "Last Session":3,
     "Batting Type":"S",
@@ -17970,7 +17970,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":218.5517241379,
-    "ERA-":182.8277649428,
+    "ERA-":182.9772881638,
     "QS":0.0
   },
   {
@@ -18453,7 +18453,7 @@
     "Team":"SLT",
     "Franchise":"SLT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SLT",
     "Last Session":14,
     "Batting Type":"WC",
@@ -18486,7 +18486,7 @@
     "W-L%":0.6666666667,
     "SV%":0.0,
     "Avg Diff":256.6486486486,
-    "ERA-":62.300344132,
+    "ERA-":62.3512956279,
     "QS":2.0
   },
   {
@@ -19743,7 +19743,7 @@
     "Team":"SLT",
     "Franchise":"SLT",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":2,
     "Batting Type":"WC",
@@ -19776,7 +19776,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":210.4444444444,
-    "ERA-":160.3258861806,
+    "ERA-":160.4570065436,
     "QS":0.0
   },
   {
@@ -19829,7 +19829,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":14,
     "Batting Type":"WC",
@@ -19862,7 +19862,7 @@
     "W-L%":0.0,
     "SV%":null,
     "Avg Diff":245.5172413793,
-    "ERA-":131.982173509,
+    "ERA-":132.090113349,
     "QS":null
   },
   {
@@ -19915,7 +19915,7 @@
     "Team":"MVS",
     "Franchise":"MVS",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":14,
     "Batting Type":"WC",
@@ -19948,7 +19948,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":276.064516129,
-    "ERA-":114.2673530893,
+    "ERA-":114.3608051023,
     "QS":0.0
   },
   {
@@ -20173,7 +20173,7 @@
     "Team":"SLT",
     "Franchise":"SLT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SLT",
     "Last Session":10,
     "Batting Type":"1B",
@@ -20206,7 +20206,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":249.6956521739,
-    "ERA-":146.2622119543,
+    "ERA-":146.381830531,
     "QS":0.0
   },
   {
@@ -20861,7 +20861,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"POR",
     "Last Session":3,
     "Batting Type":"BP",
@@ -20894,7 +20894,7 @@
     "W-L%":0.6666666667,
     "SV%":null,
     "Avg Diff":255.4736842105,
-    "ERA-":73.8220248563,
+    "ERA-":73.8823992033,
     "QS":null
   },
   {
@@ -20947,7 +20947,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"POR",
     "Last Session":3,
     "Batting Type":"BP",
@@ -20980,7 +20980,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":239.28,
-    "ERA-":30.4712941571,
+    "ERA-":30.496214694,
     "QS":1.0
   },
   {
@@ -21033,7 +21033,7 @@
     "Team":"POR",
     "Franchise":"POR",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"POR",
     "Last Session":13,
     "Batting Type":"BP",
@@ -21066,7 +21066,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":268.125,
-    "ERA-":105.0345509597,
+    "ERA-":105.1204520501,
     "QS":0.0
   },
   {
@@ -21721,7 +21721,7 @@
     "Team":"POR",
     "Franchise":"POR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"POR",
     "Last Session":11,
     "Batting Type":"BN",
@@ -21754,7 +21754,7 @@
     "W-L%":0.3333333333,
     "SV%":0.0,
     "Avg Diff":233.6538461538,
-    "ERA-":118.3003184924,
+    "ERA-":118.3970688118,
     "QS":1.0
   },
   {
@@ -22151,7 +22151,7 @@
     "Team":"POR",
     "Franchise":"POR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"POR",
     "Last Session":9,
     "Batting Type":"BC",
@@ -22184,7 +22184,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":227.5517241379,
-    "ERA-":60.9425883143,
+    "ERA-":60.9924293879,
     "QS":1.0
   },
   {
@@ -22409,7 +22409,7 @@
     "Team":"AAL",
     "Franchise":"AAL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":1,
     "Batting Type":"BP",
@@ -22925,7 +22925,7 @@
     "Team":"CBC",
     "Franchise":"CBC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CBC",
     "Last Session":13,
     "Batting Type":"BC",
@@ -22958,7 +22958,7 @@
     "W-L%":0.5,
     "SV%":1.0,
     "Avg Diff":253.0447761194,
-    "ERA-":97.5970166017,
+    "ERA-":97.676835005,
     "QS":0.0
   },
   {
@@ -25333,7 +25333,7 @@
     "Team":"CBC",
     "Franchise":"CBC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CBC",
     "Last Session":12,
     "Batting Type":"TT",
@@ -25366,7 +25366,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":246.8,
-    "ERA-":108.059395399,
+    "ERA-":108.1477703177,
     "QS":0.0
   },
   {
@@ -25677,7 +25677,7 @@
     "Team":"CBC",
     "Franchise":"CBC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CBC",
     "Last Session":6,
     "Batting Type":"WC",
@@ -25710,7 +25710,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":234.8823529412,
-    "ERA-":172.7118887111,
+    "ERA-":172.8531387991,
     "QS":1.0
   },
   {
@@ -26967,7 +26967,7 @@
     "Team":"MBT",
     "Franchise":"MBT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MBT",
     "Last Session":14,
     "Batting Type":"S",
@@ -27000,7 +27000,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":210.3411764706,
-    "ERA-":164.9330877381,
+    "ERA-":165.0679760387,
     "QS":0.0
   },
   {
@@ -27397,7 +27397,7 @@
     "Team":"POR",
     "Franchise":"POR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"POR",
     "Last Session":5,
     "Batting Type":"1B",
@@ -27430,7 +27430,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":302.2777777778,
-    "ERA-":36.5655529886,
+    "ERA-":36.5954576328,
     "QS":1.0
   },
   {
@@ -27655,7 +27655,7 @@
     "Team":"MBT",
     "Franchise":"MBT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MBT",
     "Last Session":14,
     "Batting Type":"BP",
@@ -27688,7 +27688,7 @@
     "W-L%":0.25,
     "SV%":0.0,
     "Avg Diff":227.2432432432,
-    "ERA-":161.318616126,
+    "ERA-":161.4505483798,
     "QS":1.0
   },
   {
@@ -27999,7 +27999,7 @@
     "Team":"WWC",
     "Franchise":"WWC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"WWC",
     "Last Session":13,
     "Batting Type":"1B",
@@ -28032,7 +28032,7 @@
     "W-L%":0.25,
     "SV%":0.0,
     "Avg Diff":245.3855421687,
-    "ERA-":93.2182054765,
+    "ERA-":93.2944427282,
     "QS":1.0
   },
   {
@@ -28515,7 +28515,7 @@
     "Team":"SAS",
     "Franchise":"SAS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAS",
     "Last Session":5,
     "Batting Type":"BN",
@@ -28548,7 +28548,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":328.4,
-    "ERA-":154.7004164901,
+    "ERA-":154.8269361386,
     "QS":1.0
   },
   {
@@ -29719,7 +29719,7 @@
     "Team":"TAK",
     "Franchise":"TAK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TAK",
     "Last Session":14,
     "Batting Type":"SF",
@@ -29752,7 +29752,7 @@
     "W-L%":0.3333333333,
     "SV%":0.0,
     "Avg Diff":247.9504950495,
-    "ERA-":96.3926656449,
+    "ERA-":96.471499086,
     "QS":3.0
   },
   {
@@ -29805,7 +29805,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":7,
     "Batting Type":"SF",
@@ -29838,7 +29838,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":233.4117647059,
-    "ERA-":182.8277649428,
+    "ERA-":182.9772881638,
     "QS":0.0
   },
   {
@@ -30407,7 +30407,7 @@
     "Team":"TAK",
     "Franchise":"TAK",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":7,
     "Batting Type":"SM",
@@ -30493,7 +30493,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":14,
     "Batting Type":"SM",
@@ -30526,7 +30526,7 @@
     "W-L%":0.0,
     "SV%":null,
     "Avg Diff":239.5853658537,
-    "ERA-":73.2925109061,
+    "ERA-":73.3524521973,
     "QS":null
   },
   {
@@ -30579,7 +30579,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":14,
     "Batting Type":"SM",
@@ -30612,7 +30612,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":238.1891891892,
-    "ERA-":82.0876122148,
+    "ERA-":82.1547464609,
     "QS":2.0
   },
   {
@@ -30837,7 +30837,7 @@
     "Team":"MPD",
     "Franchise":"MPD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MPD",
     "Last Session":12,
     "Batting Type":"S",
@@ -30870,7 +30870,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":265.8684210526,
-    "ERA-":72.0228474333,
+    "ERA-":72.0817503474,
     "QS":1.0
   },
   {
@@ -31783,7 +31783,7 @@
     "Team":"CIM",
     "Franchise":"CIM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CIM",
     "Last Session":6,
     "Batting Type":"XB",
@@ -31816,7 +31816,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":261.5,
-    "ERA-":152.3564707857,
+    "ERA-":152.4810734698,
     "QS":0.0
   },
   {
@@ -32041,7 +32041,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":2,
     "Batting Type":"HK",
@@ -32074,7 +32074,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":320.0,
-    "ERA-":311.1682606208,
+    "ERA-":311.4227453846,
     "QS":0.0
   },
   {
@@ -32385,7 +32385,7 @@
     "Team":"POR",
     "Franchise":"POR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"POR",
     "Last Session":8,
     "Batting Type":"1B",
@@ -32418,7 +32418,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":224.9393939394,
-    "ERA-":49.8621177117,
+    "ERA-":49.9028967719,
     "QS":1.0
   },
   {
@@ -32643,7 +32643,7 @@
     "Team":"CIM",
     "Franchise":"CIM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CIM",
     "Last Session":12,
     "Batting Type":"TT",
@@ -32901,7 +32901,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":3,
     "Batting Type":"WC",
@@ -33503,7 +33503,7 @@
     "Team":"RBD",
     "Franchise":"RBD",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":10,
     "Batting Type":"XB",
@@ -33536,7 +33536,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":283.0444444444,
-    "ERA-":38.2070406614,
+    "ERA-":38.2382877742,
     "QS":2.0
   },
   {
@@ -33589,7 +33589,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":11,
     "Batting Type":"XB",
@@ -33622,7 +33622,7 @@
     "W-L%":0.5,
     "SV%":null,
     "Avg Diff":282.0,
-    "ERA-":36.0844272913,
+    "ERA-":36.1139384534,
     "QS":null
   },
   {
@@ -33675,7 +33675,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":11,
     "Batting Type":"XB",
@@ -34621,7 +34621,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SLT",
     "Last Session":9,
     "Batting Type":"WC",
@@ -34654,7 +34654,7 @@
     "W-L%":1.0,
     "SV%":1.0,
     "Avg Diff":255.3796296296,
-    "ERA-":96.8788428365,
+    "ERA-":96.9580738911,
     "QS":null
   },
   {
@@ -34707,7 +34707,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SLT",
     "Last Session":9,
     "Batting Type":"WC",
@@ -34740,7 +34740,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":235.6388888889,
-    "ERA-":193.8872894762,
+    "ERA-":194.0458575801,
     "QS":0.0
   },
   {
@@ -34793,7 +34793,7 @@
     "Team":"SLT",
     "Franchise":"SLT",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SLT",
     "Last Session":11,
     "Batting Type":"WC",
@@ -34826,7 +34826,7 @@
     "W-L%":1.0,
     "SV%":1.0,
     "Avg Diff":265.25,
-    "ERA-":57.7350836662,
+    "ERA-":57.7823015254,
     "QS":2.0
   },
   {
@@ -35223,7 +35223,7 @@
     "Team":"FRG",
     "Franchise":"FRG",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":8,
     "Batting Type":"BP",
@@ -35739,7 +35739,7 @@
     "Team":"AAL",
     "Franchise":"AAL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":5,
     "Batting Type":"XB",
@@ -35772,7 +35772,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":237.8461538462,
-    "ERA-":353.703254845,
+    "ERA-":353.99252628,
     "QS":0.0
   },
   {
@@ -36685,7 +36685,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":4,
     "Batting Type":"XB",
@@ -36718,7 +36718,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":194.0,
-    "ERA-":482.2802497326,
+    "ERA-":482.6746761281,
     "QS":0.0
   },
   {
@@ -36943,7 +36943,7 @@
     "Team":"SAS",
     "Franchise":"SAS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAS",
     "Last Session":9,
     "Batting Type":"BN",
@@ -36976,7 +36976,7 @@
     "W-L%":0.6666666667,
     "SV%":0.0,
     "Avg Diff":254.9180327869,
-    "ERA-":87.8447967301,
+    "ERA-":87.9166394119,
     "QS":2.0
   },
   {
@@ -37287,7 +37287,7 @@
     "Team":"SLT",
     "Franchise":"SLT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SLT",
     "Last Session":14,
     "Batting Type":"1B",
@@ -37320,7 +37320,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":273.5263157895,
-    "ERA-":45.9856420969,
+    "ERA-":46.0232508339,
     "QS":0.0
   },
   {
@@ -37803,7 +37803,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":9,
     "Batting Type":"1B",
@@ -38061,7 +38061,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":14,
     "Batting Type":"1B",
@@ -39007,7 +39007,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":5,
     "Batting Type":"BP",
@@ -39040,7 +39040,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":196.3333333333,
-    "ERA-":223.2763855054,
+    "ERA-":223.4589890849,
     "QS":0.0
   },
   {
@@ -39265,7 +39265,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":12,
     "Batting Type":"BP",
@@ -39298,7 +39298,7 @@
     "W-L%":0.0,
     "SV%":1.0,
     "Avg Diff":242.4285714286,
-    "ERA-":130.9097759434,
+    "ERA-":131.0168387375,
     "QS":0.0
   },
   {
@@ -39523,7 +39523,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":12,
     "Batting Type":"BC",
@@ -39556,7 +39556,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":242.5,
-    "ERA-":45.7069412357,
+    "ERA-":45.7443220409,
     "QS":0.0
   },
   {
@@ -39695,7 +39695,7 @@
     "Team":"BAC",
     "Franchise":"BAC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BAC",
     "Last Session":13,
     "Batting Type":"XB",
@@ -39728,7 +39728,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":298.7727272727,
-    "ERA-":18.8631035702,
+    "ERA-":18.878530505,
     "QS":1.0
   },
   {
@@ -40211,7 +40211,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":9,
     "Batting Type":"HK",
@@ -40244,7 +40244,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":256.0357142857,
-    "ERA-":113.9744586935,
+    "ERA-":114.0676711668,
     "QS":1.0
   },
   {
@@ -40469,7 +40469,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":12,
     "Batting Type":"WC",
@@ -40502,7 +40502,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":209.7142857143,
-    "ERA-":389.1313954512,
+    "ERA-":389.449641313,
     "QS":0.0
   },
   {
@@ -41673,7 +41673,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":1,
     "Batting Type":"SM",
@@ -41706,7 +41706,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":241.9090909091,
-    "ERA-":365.6555298856,
+    "ERA-":365.9545763275,
     "QS":0.0
   },
   {
@@ -41759,7 +41759,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":4,
     "Batting Type":"SM",
@@ -41792,7 +41792,7 @@
     "W-L%":0.0,
     "SV%":null,
     "Avg Diff":277.21875,
-    "ERA-":114.2673530893,
+    "ERA-":114.3608051023,
     "QS":null
   },
   {
@@ -41845,7 +41845,7 @@
     "Team":"AAL",
     "Franchise":"AAL",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":4,
     "Batting Type":"SM",
@@ -41878,7 +41878,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":295.7142857143,
-    "ERA-":30.4712941571,
+    "ERA-":30.496214694,
     "QS":1.0
   },
   {
@@ -42017,7 +42017,7 @@
     "Team":"AAL",
     "Franchise":"AAL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":10,
     "Batting Type":"BC",
@@ -42050,7 +42050,7 @@
     "W-L%":0.3333333333,
     "SV%":0.0,
     "Avg Diff":281.6296296296,
-    "ERA-":45.7069412357,
+    "ERA-":45.7443220409,
     "QS":1.0
   },
   {
@@ -42705,7 +42705,7 @@
     "Team":"CWJ",
     "Franchise":"CWJ",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CWJ",
     "Last Session":11,
     "Batting Type":"SM",
@@ -42738,7 +42738,7 @@
     "W-L%":0.3333333333,
     "SV%":0.0,
     "Avg Diff":240.2209302326,
-    "ERA-":149.4746999259,
+    "ERA-":149.5969457926,
     "QS":2.0
   },
   {
@@ -43737,7 +43737,7 @@
     "Team":"LID",
     "Franchise":"LID",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LID",
     "Last Session":14,
     "Batting Type":"SM",
@@ -43770,7 +43770,7 @@
     "W-L%":0.6666666667,
     "SV%":0.0,
     "Avg Diff":259.1466666667,
-    "ERA-":49.412909444,
+    "ERA-":49.4533211253,
     "QS":3.0
   },
   {
@@ -44425,7 +44425,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":5,
     "Batting Type":"HK",
@@ -44458,7 +44458,7 @@
     "W-L%":0.5,
     "SV%":null,
     "Avg Diff":236.9777777778,
-    "ERA-":91.4138824714,
+    "ERA-":91.4886440819,
     "QS":null
   },
   {
@@ -44511,7 +44511,7 @@
     "Team":"CWJ",
     "Franchise":"CWJ",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":5,
     "Batting Type":"HK",
@@ -44597,7 +44597,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":13,
     "Batting Type":"HK",
@@ -44630,7 +44630,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":245.9230769231,
-    "ERA-":101.5709805238,
+    "ERA-":101.6540489799,
     "QS":0.0
   },
   {
@@ -45113,7 +45113,7 @@
     "Team":"PBA",
     "Franchise":"PBA",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PBA",
     "Last Session":4,
     "Batting Type":"1B",
@@ -45146,7 +45146,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":232.7551020408,
-    "ERA-":106.4729252352,
+    "ERA-":106.5600026806,
     "QS":1.0
   },
   {
@@ -45715,7 +45715,7 @@
     "Team":"MBT",
     "Franchise":"MBT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MBT",
     "Last Session":14,
     "Batting Type":"BP",
@@ -45748,7 +45748,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":277.1186440678,
-    "ERA-":134.8171324371,
+    "ERA-":134.9273908099,
     "QS":0.0
   },
   {
@@ -45973,7 +45973,7 @@
     "Team":"AAL",
     "Franchise":"AAL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":10,
     "Batting Type":"WC",
@@ -46006,7 +46006,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":138.25,
-    "ERA-":592.0880771374,
+    "ERA-":592.5723083831,
     "QS":0.0
   },
   {
@@ -46231,7 +46231,7 @@
     "Team":"MVS",
     "Franchise":"MVS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":3,
     "Batting Type":"1B",
@@ -46264,7 +46264,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":190.25,
-    "ERA-":182.8277649428,
+    "ERA-":182.9772881638,
     "QS":0.0
   },
   {
@@ -46865,7 +46865,7 @@
     "GB\/FB":0.0,
     "W-L%":0.0,
     "SV%":0.0,
-    "Avg Diff":0.0,
+    "Avg Diff":0,
     "ERA-":"Inf.",
     "QS":0.0
   },
@@ -47091,7 +47091,7 @@
     "Team":"TTT",
     "Franchise":"TTT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TTT",
     "Last Session":11,
     "Batting Type":"1B",
@@ -47124,7 +47124,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":226.2857142857,
-    "ERA-":219.3933179314,
+    "ERA-":219.5727457965,
     "QS":0.0
   },
   {
@@ -48123,7 +48123,7 @@
     "Team":"MVS",
     "Franchise":"MVS",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":4,
     "Batting Type":"TT",
@@ -48209,7 +48209,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":5,
     "Batting Type":"TT",
@@ -48242,7 +48242,7 @@
     "W-L%":0.0,
     "SV%":null,
     "Avg Diff":279.0,
-    "ERA-":123.1284980179,
+    "ERA-":123.2291969988,
     "QS":null
   },
   {
@@ -48295,7 +48295,7 @@
     "Team":"LIM",
     "Franchise":"LIM",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":5,
     "Batting Type":"TT",
@@ -48328,7 +48328,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":263.8333333333,
-    "ERA-":142.0713438668,
+    "ERA-":142.1875349987,
     "QS":0.0
   },
   {
@@ -49155,7 +49155,7 @@
     "Team":"MVS",
     "Franchise":"MVS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":4,
     "Batting Type":"BP",
@@ -49188,7 +49188,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":262.2941176471,
-    "ERA-":228.5347061785,
+    "ERA-":228.7216102047,
     "QS":0.0
   },
   {
@@ -50359,7 +50359,7 @@
     "Team":"PUK",
     "Franchise":"PUK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PUK",
     "Last Session":13,
     "Batting Type":"TT",
@@ -50392,7 +50392,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":195.1851851852,
-    "ERA-":398.0030366359,
+    "ERA-":398.3285380497,
     "QS":0.0
   },
   {
@@ -50617,7 +50617,7 @@
     "Team":"POR",
     "Franchise":"POR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"POR",
     "Last Session":3,
     "Batting Type":"WC",
@@ -50961,7 +50961,7 @@
     "Team":"AAL",
     "Franchise":"AAL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":13,
     "Batting Type":"WC",
@@ -50994,7 +50994,7 @@
     "W-L%":0.2,
     "SV%":1.0,
     "Avg Diff":235.1121495327,
-    "ERA-":132.8691004182,
+    "ERA-":132.9777656194,
     "QS":1.0
   },
   {
@@ -51305,7 +51305,7 @@
     "Team":"FRG",
     "Franchise":"FRG",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":14,
     "Batting Type":"SM",
@@ -51338,7 +51338,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":269.7874015748,
-    "ERA-":77.0946609519,
+    "ERA-":77.1577117802,
     "QS":3.0
   },
   {
@@ -51649,7 +51649,7 @@
     "Team":"PBA",
     "Franchise":"PBA",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":10,
     "Batting Type":"BC",
@@ -51682,7 +51682,7 @@
     "W-L%":0.25,
     "SV%":1.0,
     "Avg Diff":236.5047619048,
-    "ERA-":59.6676789766,
+    "ERA-":59.7164773829,
     "QS":1.0
   },
   {
@@ -51735,7 +51735,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":14,
     "Batting Type":"BC",
@@ -51768,7 +51768,7 @@
     "W-L%":0.4,
     "SV%":1.0,
     "Avg Diff":243.1946902655,
-    "ERA-":53.274713372,
+    "ERA-":53.3182833775,
     "QS":null
   },
   {
@@ -51821,7 +51821,7 @@
     "Team":"FRG",
     "Franchise":"FRG",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":14,
     "Batting Type":"BC",
@@ -53025,7 +53025,7 @@
     "Team":"CIM",
     "Franchise":"CIM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CIM",
     "Last Session":12,
     "Batting Type":"BP",
@@ -53058,7 +53058,7 @@
     "W-L%":0.25,
     "SV%":0.0,
     "Avg Diff":223.28125,
-    "ERA-":190.9525255724,
+    "ERA-":191.1086935192,
     "QS":1.0
   },
   {
@@ -53283,7 +53283,7 @@
     "Team":"BAC",
     "Franchise":"BAC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BAC",
     "Last Session":14,
     "Batting Type":"1B",
@@ -53316,7 +53316,7 @@
     "W-L%":0.6666666667,
     "SV%":0.0,
     "Avg Diff":263.05,
-    "ERA-":94.721988267,
+    "ERA-":94.7994553672,
     "QS":0.0
   },
   {
@@ -53541,7 +53541,7 @@
     "Team":"RBD",
     "Franchise":"RBD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"RBD",
     "Last Session":8,
     "Batting Type":"1B",
@@ -53574,7 +53574,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":277.2972972973,
-    "ERA-":40.3892379404,
+    "ERA-":40.4222697338,
     "QS":1.0
   },
   {
@@ -53971,7 +53971,7 @@
     "Team":"FRG",
     "Franchise":"FRG",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":8,
     "Batting Type":"MH",
@@ -54004,7 +54004,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":246.2705882353,
-    "ERA-":138.4635026802,
+    "ERA-":138.5767431878,
     "QS":0.0
   },
   {
@@ -54831,7 +54831,7 @@
     "Team":"FRG",
     "Franchise":"FRG",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":5,
     "Batting Type":"HK",
@@ -55261,7 +55261,7 @@
     "Team":"HEL",
     "Franchise":"HEL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"HEL",
     "Last Session":6,
     "Batting Type":"XB",
@@ -55294,7 +55294,7 @@
     "W-L%":0.5,
     "SV%":1.0,
     "Avg Diff":208.2666666667,
-    "ERA-":102.383548368,
+    "ERA-":102.4672813717,
     "QS":0.0
   },
   {
@@ -55519,7 +55519,7 @@
     "Team":"LID",
     "Franchise":"LID",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LID",
     "Last Session":11,
     "Batting Type":"1B",
@@ -55552,7 +55552,7 @@
     "W-L%":0.6,
     "SV%":0.0,
     "Avg Diff":251.0583333333,
-    "ERA-":93.4208874949,
+    "ERA-":93.4972905073,
     "QS":2.0
   },
   {
@@ -56035,7 +56035,7 @@
     "Team":"TTT",
     "Franchise":"TTT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TTT",
     "Last Session":13,
     "Batting Type":"SF",
@@ -56068,7 +56068,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":227.0,
-    "ERA-":230.4245468187,
+    "ERA-":230.6129964255,
     "QS":1.0
   },
   {
@@ -56551,7 +56551,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":9,
     "Batting Type":"BC",
@@ -56584,7 +56584,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":268.6444444444,
-    "ERA-":116.3449413273,
+    "ERA-":116.4400924678,
     "QS":0.0
   },
   {
@@ -57325,7 +57325,7 @@
     "Team":"BAC",
     "Franchise":"BAC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BAC",
     "Last Session":12,
     "Batting Type":"1B",
@@ -57358,7 +57358,7 @@
     "W-L%":0.6666666667,
     "SV%":0.0,
     "Avg Diff":246.9558823529,
-    "ERA-":107.8582671366,
+    "ERA-":107.9464775652,
     "QS":2.0
   },
   {
@@ -57841,7 +57841,7 @@
     "Team":"SAR",
     "Franchise":"SAR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAR",
     "Last Session":4,
     "Batting Type":"SF",
@@ -57874,7 +57874,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":232.1951219512,
-    "ERA-":223.2844815264,
+    "ERA-":223.4670917272,
     "QS":0.0
   },
   {
@@ -58443,7 +58443,7 @@
     "Team":"FRG",
     "Franchise":"FRG",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":7,
     "Batting Type":"S",
@@ -58594,7 +58594,7 @@
     "AB":29,
     "TB":10,
     "G":6,
-    "ER":3,
+    "ER":2,
     "RE24":-1.0488897054,
     "WAR":0.2338371147,
     "WPA":-0.1968,
@@ -58615,7 +58615,7 @@
     "Team":"MPD",
     "Franchise":"MPD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MPD",
     "Last Session":11,
     "Batting Type":"BC",
@@ -58625,7 +58625,7 @@
     "Position":"RF",
     "Display Season":"S6",
     "Name":"Paulie Wag",
-    "ERA":2.16,
+    "ERA":1.44,
     "WHIP":0.96,
     "FIP":1.8541474311,
     "H6":4.32,
@@ -58648,7 +58648,7 @@
     "W-L%":1.0,
     "SV%":1.0,
     "Avg Diff":242.5483870968,
-    "ERA-":87.7573271726,
+    "ERA-":65.871823739,
     "QS":0.0
   },
   {
@@ -59819,7 +59819,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":4,
     "Batting Type":"BC",
@@ -59852,7 +59852,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":213.8181818182,
-    "ERA-":309.4008329802,
+    "ERA-":309.6538722771,
     "QS":0.0
   },
   {
@@ -59905,7 +59905,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":10,
     "Batting Type":"BC",
@@ -59938,7 +59938,7 @@
     "W-L%":0.0,
     "SV%":1.0,
     "Avg Diff":228.6111111111,
-    "ERA-":168.7640907165,
+    "ERA-":168.9021121512,
     "QS":null
   },
   {
@@ -59991,7 +59991,7 @@
     "Team":"FRG",
     "Franchise":"FRG",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":10,
     "Batting Type":"BC",
@@ -61453,7 +61453,7 @@
     "Team":"AAL",
     "Franchise":"AAL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":14,
     "Batting Type":"BN",
@@ -61486,7 +61486,7 @@
     "W-L%":1.0,
     "SV%":1.0,
     "Avg Diff":230.619047619,
-    "ERA-":162.3717546267,
+    "ERA-":162.5045481756,
     "QS":1.0
   },
   {
@@ -61883,7 +61883,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":11,
     "Batting Type":"TT",
@@ -61916,7 +61916,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":234.6046511628,
-    "ERA-":109.6966589657,
+    "ERA-":109.7863728983,
     "QS":0.0
   },
   {
@@ -62313,7 +62313,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":9,
     "Batting Type":"SM",
@@ -62346,7 +62346,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":260.4545454545,
-    "ERA-":247.241165005,
+    "ERA-":247.4433678562,
     "QS":0.0
   },
   {
@@ -62399,7 +62399,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":13,
     "Batting Type":"SM",
@@ -62432,7 +62432,7 @@
     "W-L%":0.75,
     "SV%":1.0,
     "Avg Diff":258.2,
-    "ERA-":86.9732971054,
+    "ERA-":87.044427043,
     "QS":null
   },
   {
@@ -62485,7 +62485,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":13,
     "Batting Type":"SM",
@@ -62518,7 +62518,7 @@
     "W-L%":0.75,
     "SV%":1.0,
     "Avg Diff":257.9724770642,
-    "ERA-":74.9532070129,
+    "ERA-":75.014506482,
     "QS":4.0
   },
   {
@@ -63087,7 +63087,7 @@
     "Team":"AAL",
     "Franchise":"AAL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":13,
     "Batting Type":"BC",
@@ -63120,7 +63120,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":195.375,
-    "ERA-":356.5141416385,
+    "ERA-":356.8057119193,
     "QS":0.0
   },
   {
@@ -63689,7 +63689,7 @@
     "Team":"CBC",
     "Franchise":"CBC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CBC",
     "Last Session":14,
     "Batting Type":"BP",
@@ -63722,7 +63722,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":244.7884615385,
-    "ERA-":99.7169483035,
+    "ERA-":99.7985004643,
     "QS":1.0
   },
   {
@@ -64033,7 +64033,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":3,
     "Batting Type":"SM",
@@ -64549,7 +64549,7 @@
     "Team":"CIM",
     "Franchise":"CIM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CIM",
     "Last Session":14,
     "Batting Type":"1B",
@@ -64582,7 +64582,7 @@
     "W-L%":0.8,
     "SV%":0.0,
     "Avg Diff":256.6666666667,
-    "ERA-":66.0246157987,
+    "ERA-":66.07861314,
     "QS":2.0
   },
   {
@@ -64893,7 +64893,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PBA",
     "Last Session":12,
     "Batting Type":"BC",
@@ -64926,7 +64926,7 @@
     "W-L%":0.5,
     "SV%":1.0,
     "Avg Diff":249.54,
-    "ERA-":53.7818341873,
+    "ERA-":53.8258189348,
     "QS":null
   },
   {
@@ -64979,7 +64979,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PBA",
     "Last Session":12,
     "Batting Type":"BC",
@@ -65012,7 +65012,7 @@
     "W-L%":null,
     "SV%":1.0,
     "Avg Diff":194.0,
-    "ERA-":334.9303082772,
+    "ERA-":335.2042265111,
     "QS":0.0
   },
   {
@@ -65065,7 +65065,7 @@
     "Team":"PBA",
     "Franchise":"PBA",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PBA",
     "Last Session":14,
     "Batting Type":"BC",
@@ -65098,7 +65098,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":255.7111111111,
-    "ERA-":27.4241647414,
+    "ERA-":27.4465932246,
     "QS":1.0
   },
   {
@@ -65495,7 +65495,7 @@
     "Team":"TTT",
     "Franchise":"TTT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TTT",
     "Last Session":13,
     "Batting Type":"S",
@@ -65528,7 +65528,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":293.24,
-    "ERA-":117.7054858371,
+    "ERA-":117.8017496806,
     "QS":0.0
   },
   {
@@ -66011,7 +66011,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":9,
     "Batting Type":"BP",
@@ -66044,7 +66044,7 @@
     "W-L%":0.0,
     "SV%":null,
     "Avg Diff":229.8909090909,
-    "ERA-":115.2571035505,
+    "ERA-":115.3513650177,
     "QS":null
   },
   {
@@ -66097,7 +66097,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":9,
     "Batting Type":"BP",
@@ -66130,7 +66130,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":235.3333333333,
-    "ERA-":117.607475718,
+    "ERA-":117.7036594053,
     "QS":0.0
   },
   {
@@ -66183,7 +66183,7 @@
     "Team":"MVS",
     "Franchise":"MVS",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":9,
     "Batting Type":"BP",
@@ -66216,7 +66216,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":226.5294117647,
-    "ERA-":113.8682472698,
+    "ERA-":113.9613728795,
     "QS":0.0
   },
   {
@@ -67129,7 +67129,7 @@
     "Team":"SAR",
     "Franchise":"SAR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAR",
     "Last Session":4,
     "Batting Type":"XB",
@@ -67162,7 +67162,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":203.7777777778,
-    "ERA-":243.7703532571,
+    "ERA-":243.9697175517,
     "QS":0.0
   },
   {
@@ -67903,7 +67903,7 @@
     "Team":"HEL",
     "Franchise":"HEL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"HEL",
     "Last Session":13,
     "Batting Type":"XB",
@@ -67936,7 +67936,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":227.6052631579,
-    "ERA-":174.9770086246,
+    "ERA-":175.1201112104,
     "QS":0.0
   },
   {
@@ -68935,7 +68935,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":3,
     "Batting Type":"1B",
@@ -68968,7 +68968,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":204.4,
-    "ERA-":182.8277649428,
+    "ERA-":182.9772881638,
     "QS":0.0
   },
   {
@@ -69193,7 +69193,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":4,
     "Batting Type":"SF",
@@ -69226,7 +69226,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":257.0,
-    "ERA-":171.1119891117,
+    "ERA-":171.2519307435,
     "QS":0.0
   },
   {
@@ -69451,7 +69451,7 @@
     "Team":"MBT",
     "Franchise":"MBT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MBT",
     "Last Session":1,
     "Batting Type":"BN",
@@ -69484,7 +69484,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":178.875,
-    "ERA-":519.3451197907,
+    "ERA-":519.7698591902,
     "QS":0.0
   },
   {
@@ -69795,7 +69795,7 @@
     "Team":"MBT",
     "Franchise":"MBT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MBT",
     "Last Session":13,
     "Batting Type":"HK",
@@ -69828,7 +69828,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":214.75,
-    "ERA-":267.6347189344,
+    "ERA-":267.8536003785,
     "QS":1.0
   },
   {
@@ -70311,7 +70311,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":3,
     "Batting Type":"SF",
@@ -70344,7 +70344,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":166.3636363636,
-    "ERA-":346.2300798605,
+    "ERA-":346.5132394601,
     "QS":0.0
   },
   {
@@ -70397,7 +70397,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":7,
     "Batting Type":"SF",
@@ -70430,7 +70430,7 @@
     "W-L%":0.0,
     "SV%":null,
     "Avg Diff":246.7894736842,
-    "ERA-":157.1100193683,
+    "ERA-":157.238509678,
     "QS":null
   },
   {
@@ -70483,7 +70483,7 @@
     "Team":"LIM",
     "Franchise":"LIM",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":7,
     "Batting Type":"SF",
@@ -70516,7 +70516,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":279.5555555556,
-    "ERA-":103.0757163705,
+    "ERA-":103.1600154545,
     "QS":0.0
   },
   {
@@ -71257,7 +71257,7 @@
     "Team":"PUK",
     "Franchise":"PUK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PUK",
     "Last Session":14,
     "Batting Type":"SF",
@@ -71290,7 +71290,7 @@
     "W-L%":0.3333333333,
     "SV%":0.0,
     "Avg Diff":268.8985507246,
-    "ERA-":70.3723238463,
+    "ERA-":70.4298769019,
     "QS":2.0
   },
   {
@@ -71945,7 +71945,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":4,
     "Batting Type":"S",
@@ -71978,7 +71978,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":353.4444444444,
-    "ERA-":79.1760225576,
+    "ERA-":79.2407755995,
     "QS":0.0
   },
   {
@@ -72031,7 +72031,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":10,
     "Batting Type":"S",
@@ -72064,7 +72064,7 @@
     "W-L%":1.0,
     "SV%":null,
     "Avg Diff":253.05,
-    "ERA-":78.5813125844,
+    "ERA-":78.6455792507,
     "QS":null
   },
   {
@@ -72117,7 +72117,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":10,
     "Batting Type":"S",
@@ -72150,7 +72150,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":223.9032258065,
-    "ERA-":78.3547564041,
+    "ERA-":78.4188377845,
     "QS":1.0
   },
   {
@@ -72633,7 +72633,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":2,
     "Batting Type":"BP",
@@ -72666,7 +72666,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":153.6666666667,
-    "ERA-":532.1106591619,
+    "ERA-":532.5458386856,
     "QS":0.0
   },
   {
@@ -72805,7 +72805,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":11,
     "Batting Type":"1B",
@@ -72838,7 +72838,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":214.4545454545,
-    "ERA-":282.2246143569,
+    "ERA-":282.4554279501,
     "QS":0.0
   },
   {
@@ -73493,7 +73493,7 @@
     "Team":"LID",
     "Franchise":"LID",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LID",
     "Last Session":3,
     "Batting Type":"BC",
@@ -73526,7 +73526,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":193.1363636364,
-    "ERA-":481.1266748905,
+    "ERA-":481.5201578504,
     "QS":0.0
   },
   {
@@ -73579,7 +73579,7 @@
     "Team":"RBD",
     "Franchise":"RBD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"RBD",
     "Last Session":14,
     "Batting Type":"XB",
@@ -73612,7 +73612,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":228.8510638298,
-    "ERA-":206.8301379909,
+    "ERA-":206.9992912288,
     "QS":1.0
   },
   {
@@ -74525,7 +74525,7 @@
     "Team":"SLT",
     "Franchise":"SLT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SLT",
     "Last Session":13,
     "Batting Type":"SM",
@@ -74558,7 +74558,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":237.0,
-    "ERA-":149.7131728186,
+    "ERA-":149.8356137171,
     "QS":0.0
   },
   {
@@ -74869,7 +74869,7 @@
     "Team":"TTT",
     "Franchise":"TTT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TTT",
     "Last Session":12,
     "Batting Type":"BC",
@@ -74902,7 +74902,7 @@
     "W-L%":0.6666666667,
     "SV%":0.0,
     "Avg Diff":255.5714285714,
-    "ERA-":115.6405066912,
+    "ERA-":115.7350817194,
     "QS":1.0
   },
   {
@@ -75041,7 +75041,7 @@
     "Team":"LIM",
     "Franchise":"LIM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":14,
     "Batting Type":"XB",
@@ -75074,7 +75074,7 @@
     "W-L%":0.2857142857,
     "SV%":0.0,
     "Avg Diff":228.524691358,
-    "ERA-":143.9861505342,
+    "ERA-":144.1039076649,
     "QS":3.0
   },
   {
@@ -75213,7 +75213,7 @@
     "Team":"CWJ",
     "Franchise":"CWJ",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CWJ",
     "Last Session":14,
     "Batting Type":"S",
@@ -75246,7 +75246,7 @@
     "W-L%":0.5,
     "SV%":1.0,
     "Avg Diff":252.4173228346,
-    "ERA-":79.7763877599,
+    "ERA-":79.8416318023,
     "QS":3.0
   },
   {
@@ -75557,7 +75557,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":5,
     "Batting Type":"SM",
@@ -75815,7 +75815,7 @@
     "Team":"TTT",
     "Franchise":"TTT",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":2,
     "Batting Type":"HK",
@@ -75901,7 +75901,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":4,
     "Batting Type":"HK",
@@ -75934,7 +75934,7 @@
     "W-L%":null,
     "SV%":null,
     "Avg Diff":269.8181818182,
-    "ERA-":132.2236514319,
+    "ERA-":132.3317887613,
     "QS":null
   },
   {
@@ -75987,7 +75987,7 @@
     "Team":"LIM",
     "Franchise":"LIM",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":4,
     "Batting Type":"HK",
@@ -76020,7 +76020,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":293.8,
-    "ERA-":68.5604118536,
+    "ERA-":68.6164830614,
     "QS":0.0
   },
   {
@@ -76417,7 +76417,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":14,
     "Batting Type":"SM",
@@ -76450,7 +76450,7 @@
     "W-L%":0.0,
     "SV%":null,
     "Avg Diff":258.2258064516,
-    "ERA-":67.94909653,
+    "ERA-":68.0046677818,
     "QS":null
   },
   {
@@ -76503,7 +76503,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":14,
     "Batting Type":"SM",
@@ -76536,7 +76536,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":229.8,
-    "ERA-":118.4176154275,
+    "ERA-":118.5144616766,
     "QS":0.0
   },
   {
@@ -76589,7 +76589,7 @@
     "Team":"MPD",
     "Franchise":"MPD",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":14,
     "Batting Type":"SM",
@@ -76622,7 +76622,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":267.2978723404,
-    "ERA-":54.6679073464,
+    "ERA-":54.7126167569,
     "QS":2.0
   },
   {
@@ -76761,7 +76761,7 @@
     "Team":"WWC",
     "Franchise":"WWC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"WWC",
     "Last Session":12,
     "Batting Type":"XB",
@@ -76794,7 +76794,7 @@
     "W-L%":0.3333333333,
     "SV%":0.0,
     "Avg Diff":242.7380952381,
-    "ERA-":75.6528682522,
+    "ERA-":75.7147399298,
     "QS":0.0
   },
   {
@@ -77449,7 +77449,7 @@
     "Team":"HEL",
     "Franchise":"HEL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"HEL",
     "Last Session":10,
     "Batting Type":"XB",
@@ -77482,7 +77482,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":266.2,
-    "ERA-":187.490220153,
+    "ERA-":187.6435565,
     "QS":0.0
   },
   {
@@ -77535,7 +77535,7 @@
     "Team":"BAC",
     "Franchise":"BAC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BAC",
     "Last Session":7,
     "Batting Type":"1B",
@@ -77568,7 +77568,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":224.2857142857,
-    "ERA-":365.6555298856,
+    "ERA-":365.9545763275,
     "QS":0.0
   },
   {
@@ -77707,7 +77707,7 @@
     "Team":"FRG",
     "Franchise":"FRG",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"FRG",
     "Last Session":2,
     "Batting Type":"1B",
@@ -77740,7 +77740,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":234.9285714286,
-    "ERA-":121.8851766285,
+    "ERA-":121.9848587758,
     "QS":0.0
   },
   {
@@ -77879,7 +77879,7 @@
     "Team":"WWC",
     "Franchise":"WWC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"WWC",
     "Last Session":10,
     "Batting Type":"WC",
@@ -78137,7 +78137,7 @@
     "Team":"BAC",
     "Franchise":"BAC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BAC",
     "Last Session":5,
     "Batting Type":"XB",
@@ -78170,7 +78170,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":245.0909090909,
-    "ERA-":214.8152872201,
+    "ERA-":214.9909710046,
     "QS":0.0
   },
   {
@@ -78309,7 +78309,7 @@
     "Team":"MVS",
     "Franchise":"MVS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":14,
     "Batting Type":"BN",
@@ -78342,7 +78342,7 @@
     "W-L%":0.8,
     "SV%":0.0,
     "Avg Diff":263.4916666667,
-    "ERA-":66.8235906733,
+    "ERA-":66.8782414454,
     "QS":2.0
   },
   {
@@ -78739,7 +78739,7 @@
     "Team":"SAS",
     "Franchise":"SAS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAS",
     "Last Session":3,
     "Batting Type":"BN",
@@ -78772,7 +78772,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":273.4814814815,
-    "ERA-":114.0571371966,
+    "ERA-":114.1504172874,
     "QS":0.0
   },
   {
@@ -79287,7 +79287,7 @@
     "GB\/FB":0.0,
     "W-L%":null,
     "SV%":0.0,
-    "Avg Diff":0.0,
+    "Avg Diff":0,
     "ERA-":"Inf.",
     "QS":0.0
   },
@@ -79513,7 +79513,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":12,
     "Batting Type":"BN",
@@ -79546,7 +79546,7 @@
     "W-L%":0.75,
     "SV%":0.0,
     "Avg Diff":255.7164179104,
-    "ERA-":91.5552301999,
+    "ERA-":91.6301074097,
     "QS":1.0
   },
   {
@@ -79685,7 +79685,7 @@
     "Team":"SAR",
     "Franchise":"SAR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAR",
     "Last Session":8,
     "Batting Type":"S",
@@ -79718,7 +79718,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":247.5106382979,
-    "ERA-":62.6838051233,
+    "ERA-":62.7350702276,
     "QS":1.0
   },
   {
@@ -79943,7 +79943,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":4,
     "Batting Type":"EN",
@@ -79976,7 +79976,7 @@
     "W-L%":0.3333333333,
     "SV%":null,
     "Avg Diff":256.4512195122,
-    "ERA-":105.0104483169,
+    "ERA-":105.0963296953,
     "QS":null
   },
   {
@@ -80029,7 +80029,7 @@
     "Team":"LIM",
     "Franchise":"LIM",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":4,
     "Batting Type":"EN",
@@ -80062,7 +80062,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":198.9166666667,
-    "ERA-":386.1770137058,
+    "ERA-":386.4928433663,
     "QS":0.0
   },
   {
@@ -80115,7 +80115,7 @@
     "Team":"SGP",
     "Franchise":"SGP",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":13,
     "Batting Type":"EN",
@@ -80148,7 +80148,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":266.3142857143,
-    "ERA-":67.161102976,
+    "ERA-":67.216029778,
     "QS":2.0
   },
   {
@@ -80545,7 +80545,7 @@
     "Team":"AAL",
     "Franchise":"AAL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":8,
     "Batting Type":"BN",
@@ -80717,7 +80717,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":1,
     "Batting Type":"WC",
@@ -80750,7 +80750,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":291.1428571429,
-    "ERA-":95.4767216924,
+    "ERA-":95.5548060411,
     "QS":0.0
   },
   {
@@ -80889,7 +80889,7 @@
     "Team":"PBA",
     "Franchise":"PBA",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PBA",
     "Last Session":12,
     "Batting Type":"BP",
@@ -80922,7 +80922,7 @@
     "W-L%":0.3333333333,
     "SV%":0.0,
     "Avg Diff":248.984375,
-    "ERA-":71.8746666721,
+    "ERA-":71.9334483985,
     "QS":0.0
   },
   {
@@ -81061,7 +81061,7 @@
     "Team":"PBA",
     "Franchise":"PBA",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PBA",
     "Last Session":13,
     "Batting Type":"XB",
@@ -81094,7 +81094,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":270.3846153846,
-    "ERA-":25.5108509223,
+    "ERA-":25.5317146275,
     "QS":2.0
   },
   {
@@ -81233,7 +81233,7 @@
     "Team":"POR",
     "Franchise":"POR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"POR",
     "Last Session":8,
     "Batting Type":"BP",
@@ -81266,7 +81266,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":265.0833333333,
-    "ERA-":142.694840931,
+    "ERA-":142.8115419815,
     "QS":0.0
   },
   {
@@ -81405,7 +81405,7 @@
     "Team":"SUP",
     "Franchise":"SUP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SUP",
     "Last Session":2,
     "Batting Type":"MH",
@@ -81438,7 +81438,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":320.4285714286,
-    "ERA-":74.5201464911,
+    "ERA-":74.5810917875,
     "QS":0.0
   },
   {
@@ -81663,7 +81663,7 @@
     "Team":"MVS",
     "Franchise":"MVS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":6,
     "Batting Type":"MH",
@@ -81696,7 +81696,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":254.1666666667,
-    "ERA-":52.2365042694,
+    "ERA-":52.2792251896,
     "QS":0.0
   },
   {
@@ -81835,7 +81835,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SUP",
     "Last Session":12,
     "Batting Type":"S",
@@ -81868,7 +81868,7 @@
     "W-L%":0.4,
     "SV%":null,
     "Avg Diff":251.0666666667,
-    "ERA-":97.2925419865,
+    "ERA-":97.3721113793,
     "QS":null
   },
   {
@@ -81921,7 +81921,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SUP",
     "Last Session":12,
     "Batting Type":"S",
@@ -81954,7 +81954,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":224.45,
-    "ERA-":99.9261063453,
+    "ERA-":100.0078295632,
     "QS":1.0
   },
   {
@@ -82007,7 +82007,7 @@
     "Team":"SUP",
     "Franchise":"SUP",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SUP",
     "Last Session":14,
     "Batting Type":"S",
@@ -82040,7 +82040,7 @@
     "W-L%":0.25,
     "SV%":0.0,
     "Avg Diff":255.1615384615,
-    "ERA-":96.928325639,
+    "ERA-":97.0075971624,
     "QS":1.0
   },
   {
@@ -82609,7 +82609,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":2,
     "Batting Type":"SF",
@@ -82867,7 +82867,7 @@
     "Team":"RBD",
     "Franchise":"RBD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"RBD",
     "Last Session":12,
     "Batting Type":"BP",
@@ -82900,7 +82900,7 @@
     "W-L%":0.6666666667,
     "SV%":0.0,
     "Avg Diff":246.7214285714,
-    "ERA-":81.8323010506,
+    "ERA-":81.899226494,
     "QS":3.0
   },
   {
@@ -83125,7 +83125,7 @@
     "Team":"RBD",
     "Franchise":"RBD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"RBD",
     "Last Session":2,
     "Batting Type":"BP",
@@ -83158,7 +83158,7 @@
     "W-L%":null,
     "SV%":1.0,
     "Avg Diff":168.2,
-    "ERA-":365.6555298856,
+    "ERA-":365.9545763275,
     "QS":0.0
   },
   {
@@ -83297,7 +83297,7 @@
     "Team":"SAR",
     "Franchise":"SAR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAR",
     "Last Session":14,
     "Batting Type":"S",
@@ -83330,7 +83330,7 @@
     "W-L%":0.7777777778,
     "SV%":0.0,
     "Avg Diff":255.4957264957,
-    "ERA-":73.577027355,
+    "ERA-":73.6372013342,
     "QS":7.0
   },
   {
@@ -83383,7 +83383,7 @@
     "Team":"SLT",
     "Franchise":"SLT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SLT",
     "Last Session":7,
     "Batting Type":"WC",
@@ -83416,7 +83416,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":255.0727272727,
-    "ERA-":48.0490512252,
+    "ERA-":48.0883474935,
     "QS":1.0
   },
   {
@@ -83555,7 +83555,7 @@
     "Team":"SGP",
     "Franchise":"SGP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":6,
     "Batting Type":"S",
@@ -83985,7 +83985,7 @@
     "Team":"TAK",
     "Franchise":"TAK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TAK",
     "Last Session":5,
     "Batting Type":"1B",
@@ -84018,7 +84018,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":254.1428571429,
-    "ERA-":140.8134850278,
+    "ERA-":140.9286474367,
     "QS":0.0
   },
   {
@@ -84243,7 +84243,7 @@
     "Team":"TTT",
     "Franchise":"TTT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TTT",
     "Last Session":14,
     "Batting Type":"XB",
@@ -84276,7 +84276,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":256.7272727273,
-    "ERA-":101.2179486706,
+    "ERA-":101.3007284043,
     "QS":1.0
   },
   {
@@ -84845,7 +84845,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAS",
     "Last Session":1,
     "Batting Type":"WC",
@@ -84878,7 +84878,7 @@
     "W-L%":null,
     "SV%":1.0,
     "Avg Diff":299.5,
-    "ERA-":78.3547564041,
+    "ERA-":78.4188377845,
     "QS":null
   },
   {
@@ -84931,7 +84931,7 @@
     "Team":"LIM",
     "Franchise":"LIM",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAS",
     "Last Session":1,
     "Batting Type":"WC",
@@ -84964,7 +84964,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":262.6,
-    "ERA-":182.8277649428,
+    "ERA-":182.9772881638,
     "QS":0.0
   },
   {
@@ -85017,7 +85017,7 @@
     "Team":"SAS",
     "Franchise":"SAS",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAS",
     "Last Session":5,
     "Batting Type":"WC",
@@ -85189,7 +85189,7 @@
     "Team":"HEL",
     "Franchise":"HEL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"HEL",
     "Last Session":14,
     "Batting Type":"BN",
@@ -85222,7 +85222,7 @@
     "W-L%":0.75,
     "SV%":0.0,
     "Avg Diff":246.6493506494,
-    "ERA-":123.278161875,
+    "ERA-":123.3789832564,
     "QS":2.0
   },
   {
@@ -85361,7 +85361,7 @@
     "Team":"MPD",
     "Franchise":"MPD",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":6,
     "Batting Type":"BN",
@@ -85394,7 +85394,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":239.4411764706,
-    "ERA-":144.0956291604,
+    "ERA-":144.2134758266,
     "QS":0.0
   },
   {
@@ -85447,7 +85447,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":10,
     "Batting Type":"BN",
@@ -85480,7 +85480,7 @@
     "W-L%":0.6666666667,
     "SV%":null,
     "Avg Diff":260.5512820513,
-    "ERA-":91.1851608978,
+    "ERA-":91.2597354514,
     "QS":null
   },
   {
@@ -85533,7 +85533,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":10,
     "Batting Type":"BN",
@@ -85566,7 +85566,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":276.8636363636,
-    "ERA-":56.4154246109,
+    "ERA-":56.4615632048,
     "QS":1.0
   },
   {
@@ -85705,7 +85705,7 @@
     "Team":"WWC",
     "Franchise":"WWC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"WWC",
     "Last Session":3,
     "Batting Type":"WC",
@@ -85877,7 +85877,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":13,
     "Batting Type":"BN",
@@ -85910,7 +85910,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":238.8032786885,
-    "ERA-":149.5203792239,
+    "ERA-":149.6426624487,
     "QS":0.0
   },
   {
@@ -86049,7 +86049,7 @@
     "Team":"LID",
     "Franchise":"LID",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LID",
     "Last Session":4,
     "Batting Type":"WC",
@@ -86082,7 +86082,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":247.7368421053,
-    "ERA-":184.8591845533,
+    "ERA-":185.0103691434,
     "QS":0.0
   },
   {
@@ -86307,7 +86307,7 @@
     "Team":"SAS",
     "Franchise":"SAS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAS",
     "Last Session":12,
     "Batting Type":"XB",
@@ -86340,7 +86340,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":276.2,
-    "ERA-":60.9425883143,
+    "ERA-":60.9924293879,
     "QS":1.0
   },
   {
@@ -86565,7 +86565,7 @@
     "Team":"PUK",
     "Franchise":"PUK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PUK",
     "Last Session":12,
     "Batting Type":"1B",
@@ -86598,7 +86598,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":241.1791044776,
-    "ERA-":76.7209573666,
+    "ERA-":76.7837025665,
     "QS":3.0
   },
   {
@@ -86737,7 +86737,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":3,
     "Batting Type":"SM",
@@ -86770,7 +86770,7 @@
     "W-L%":null,
     "SV%":0.8,
     "Avg Diff":275.25,
-    "ERA-":124.5937361092,
+    "ERA-":124.6956334153,
     "QS":null
   },
   {
@@ -86823,7 +86823,7 @@
     "Team":"LIM",
     "Franchise":"LIM",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":3,
     "Batting Type":"SM",
@@ -86909,7 +86909,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":8,
     "Batting Type":"SM",
@@ -86942,7 +86942,7 @@
     "W-L%":null,
     "SV%":0.75,
     "Avg Diff":236.8888888889,
-    "ERA-":186.8906041638,
+    "ERA-":187.043450123,
     "QS":0.0
   },
   {
@@ -87425,7 +87425,7 @@
     "Team":"LID",
     "Franchise":"LID",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LID",
     "Last Session":4,
     "Batting Type":"BN",
@@ -87683,7 +87683,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":7,
     "Batting Type":"1B",
@@ -87769,7 +87769,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":6,
     "Batting Type":"WC",
@@ -87802,7 +87802,7 @@
     "W-L%":0.5,
     "SV%":0.5,
     "Avg Diff":257.38,
-    "ERA-":139.7405095638,
+    "ERA-":139.8547944542,
     "QS":null
   },
   {
@@ -87855,7 +87855,7 @@
     "Team":"BAC",
     "Franchise":"BAC",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":6,
     "Batting Type":"WC",
@@ -87888,7 +87888,7 @@
     "W-L%":1.0,
     "SV%":1.0,
     "Avg Diff":266.1395348837,
-    "ERA-":92.2264503156,
+    "ERA-":92.3018764737,
     "QS":1.0
   },
   {
@@ -87941,7 +87941,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":6,
     "Batting Type":"WC",
@@ -87974,7 +87974,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":203.5714285714,
-    "ERA-":614.8811020456,
+    "ERA-":615.3839742592,
     "QS":0.0
   },
   {
@@ -88457,7 +88457,7 @@
     "Team":"MPD",
     "Franchise":"MPD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MPD",
     "Last Session":10,
     "Batting Type":"BN",
@@ -88490,7 +88490,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":241.1162790698,
-    "ERA-":118.1310130774,
+    "ERA-":118.2276249326,
     "QS":1.0
   },
   {
@@ -88887,7 +88887,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":14,
     "Batting Type":"BC",
@@ -88920,7 +88920,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":236.3076923077,
-    "ERA-":103.9546826779,
+    "ERA-":104.0397006126,
     "QS":0.0
   },
   {
@@ -89489,7 +89489,7 @@
     "Team":"CIM",
     "Franchise":"CIM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CIM",
     "Last Session":13,
     "Batting Type":"BP",
@@ -89522,7 +89522,7 @@
     "W-L%":0.6,
     "SV%":0.0,
     "Avg Diff":251.1008403361,
-    "ERA-":56.7396511892,
+    "ERA-":56.7860549474,
     "QS":3.0
   },
   {
@@ -89575,7 +89575,7 @@
     "Team":"POR",
     "Franchise":"POR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"POR",
     "Last Session":14,
     "Batting Type":"BP",
@@ -89608,7 +89608,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":275.3518518519,
-    "ERA-":68.4626525564,
+    "ERA-":68.5186438131,
     "QS":2.0
   },
   {
@@ -89747,7 +89747,7 @@
     "Team":"SUP",
     "Franchise":"SUP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SUP",
     "Last Session":8,
     "Batting Type":"BC",
@@ -89780,7 +89780,7 @@
     "W-L%":0.0,
     "SV%":1.0,
     "Avg Diff":231.1,
-    "ERA-":59.0201897927,
+    "ERA-":59.0684586587,
     "QS":0.0
   },
   {
@@ -90177,7 +90177,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PBA",
     "Last Session":7,
     "Batting Type":"SM",
@@ -90210,7 +90210,7 @@
     "W-L%":1.0,
     "SV%":null,
     "Avg Diff":244.3863636364,
-    "ERA-":104.7695827192,
+    "ERA-":104.855267109,
     "QS":null
   },
   {
@@ -90263,7 +90263,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PBA",
     "Last Session":7,
     "Batting Type":"SM",
@@ -90296,7 +90296,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":251.0,
-    "ERA-":76.2447065475,
+    "ERA-":76.3070622521,
     "QS":0.0
   },
   {
@@ -90349,7 +90349,7 @@
     "Team":"PBA",
     "Franchise":"PBA",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PBA",
     "Last Session":10,
     "Batting Type":"SM",
@@ -90382,7 +90382,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":234.8333333333,
-    "ERA-":142.0713438668,
+    "ERA-":142.1875349987,
     "QS":0.0
   },
   {
@@ -90521,7 +90521,7 @@
     "Team":"AAL",
     "Franchise":"AAL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":14,
     "Batting Type":"BP",
@@ -90554,7 +90554,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":246.3529411765,
-    "ERA-":82.9670144812,
+    "ERA-":83.0348679347,
     "QS":1.0
   },
   {
@@ -91553,7 +91553,7 @@
     "Team":"LIM",
     "Franchise":"LIM",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BAC",
     "Last Session":8,
     "Batting Type":"1B",
@@ -91586,7 +91586,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":231.6956521739,
-    "ERA-":60.1476849884,
+    "ERA-":60.1968759611,
     "QS":1.0
   },
   {
@@ -91639,7 +91639,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BAC",
     "Last Session":11,
     "Batting Type":"1B",
@@ -91672,7 +91672,7 @@
     "W-L%":0.6666666667,
     "SV%":0.5,
     "Avg Diff":243.9097222222,
-    "ERA-":85.3155759416,
+    "ERA-":85.3853501344,
     "QS":null
   },
   {
@@ -91725,7 +91725,7 @@
     "Team":"BAC",
     "Franchise":"BAC",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BAC",
     "Last Session":11,
     "Batting Type":"1B",
@@ -91758,7 +91758,7 @@
     "W-L%":1.0,
     "SV%":0.5,
     "Avg Diff":255.1466666667,
-    "ERA-":107.1594058256,
+    "ERA-":107.2470446999,
     "QS":0.0
   },
   {
@@ -92499,7 +92499,7 @@
     "Team":"RBD",
     "Franchise":"RBD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"RBD",
     "Last Session":1,
     "Batting Type":"1B",
@@ -92532,7 +92532,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":224.0,
-    "ERA-":109.6966589657,
+    "ERA-":109.7863728983,
     "QS":0.0
   },
   {
@@ -92585,7 +92585,7 @@
     "Team":"SUP",
     "Franchise":"SUP",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":1,
     "Batting Type":"EN",
@@ -92618,7 +92618,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":199.4545454545,
-    "ERA-":253.6157157537,
+    "ERA-":253.8231319452,
     "QS":0.0
   },
   {
@@ -92671,7 +92671,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":8,
     "Batting Type":"EN",
@@ -92704,7 +92704,7 @@
     "W-L%":0.5,
     "SV%":null,
     "Avg Diff":225.3333333333,
-    "ERA-":115.2798707972,
+    "ERA-":115.3741508842,
     "QS":null
   },
   {
@@ -92757,7 +92757,7 @@
     "Team":"LMN",
     "Franchise":"LMN",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LMN",
     "Last Session":8,
     "Batting Type":"EN",
@@ -92929,7 +92929,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":8,
     "Batting Type":"BN",
@@ -93101,7 +93101,7 @@
     "Team":"SUP",
     "Franchise":"SUP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SUP",
     "Last Session":13,
     "Batting Type":"XB",
@@ -93134,7 +93134,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":199.0,
-    "ERA-":155.6917345224,
+    "ERA-":155.819064907,
     "QS":0.0
   },
   {
@@ -93187,7 +93187,7 @@
     "Team":"SLT",
     "Franchise":"SLT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SLT",
     "Last Session":11,
     "Batting Type":"WC",
@@ -93220,7 +93220,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":243.5555555556,
-    "ERA-":137.1208237071,
+    "ERA-":137.2329661228,
     "QS":0.0
   },
   {
@@ -93445,7 +93445,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":5,
     "Batting Type":"S",
@@ -93478,7 +93478,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":294.3333333333,
-    "ERA-":10.9011955772,
+    "ERA-":10.910110973,
     "QS":0.0
   },
   {
@@ -93703,7 +93703,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":14,
     "Batting Type":"WC",
@@ -93736,7 +93736,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":265.3548387097,
-    "ERA-":72.4398826557,
+    "ERA-":72.4991266364,
     "QS":2.0
   },
   {
@@ -94133,7 +94133,7 @@
     "Team":"HEL",
     "Franchise":"HEL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"HEL",
     "Last Session":9,
     "Batting Type":"BP",
@@ -94166,7 +94166,7 @@
     "W-L%":0.6666666667,
     "SV%":0.0,
     "Avg Diff":247.6626506024,
-    "ERA-":73.1311059771,
+    "ERA-":73.1909152655,
     "QS":2.0
   },
   {
@@ -94391,7 +94391,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":12,
     "Batting Type":"BP",
@@ -94424,7 +94424,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":138.9,
-    "ERA-":754.8013144002,
+    "ERA-":755.4186184717,
     "QS":0.0
   },
   {
@@ -94563,7 +94563,7 @@
     "Team":"SGP",
     "Franchise":"SGP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":7,
     "Batting Type":"WC",
@@ -94735,7 +94735,7 @@
     "Team":"SGP",
     "Franchise":"SGP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":14,
     "Batting Type":"MH",
@@ -94768,7 +94768,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":271.1304347826,
-    "ERA-":45.7069412357,
+    "ERA-":45.7443220409,
     "QS":2.0
   },
   {
@@ -95165,7 +95165,7 @@
     "Team":"PUK",
     "Franchise":"PUK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PUK",
     "Last Session":10,
     "Batting Type":"BC",
@@ -95198,7 +95198,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":227.6296296296,
-    "ERA-":76.4448592167,
+    "ERA-":76.5073786135,
     "QS":1.0
   },
   {
@@ -95337,7 +95337,7 @@
     "Team":"TTT",
     "Franchise":"TTT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TTT",
     "Last Session":14,
     "Batting Type":"BC",
@@ -95370,7 +95370,7 @@
     "W-L%":0.3333333333,
     "SV%":0.0,
     "Avg Diff":253.671875,
-    "ERA-":102.5488713469,
+    "ERA-":102.6327395578,
     "QS":2.0
   },
   {
@@ -95681,7 +95681,7 @@
     "Team":"SUP",
     "Franchise":"SUP",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":12,
     "Batting Type":"1B",
@@ -95714,7 +95714,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":258.6666666667,
-    "ERA-":95.3883991006,
+    "ERA-":95.4664112159,
     "QS":1.0
   },
   {
@@ -95767,7 +95767,7 @@
     "Team":"2TM",
     "Franchise":"2TM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":14,
     "Batting Type":"1B",
@@ -95800,7 +95800,7 @@
     "W-L%":1.0,
     "SV%":null,
     "Avg Diff":265.4105263158,
-    "ERA-":85.9070220816,
+    "ERA-":85.9772799806,
     "QS":null
   },
   {
@@ -95853,7 +95853,7 @@
     "Team":"LIM",
     "Franchise":"LIM",
     "is_sub_row":true,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"LIM",
     "Last Session":14,
     "Batting Type":"1B",
@@ -95886,7 +95886,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":296.3529411765,
-    "ERA-":39.177378202,
+    "ERA-":39.2094188922,
     "QS":0.0
   },
   {
@@ -96369,7 +96369,7 @@
     "Team":"PHB",
     "Franchise":"PHB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PHB",
     "Last Session":14,
     "Batting Type":"HK",
@@ -96627,7 +96627,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":6,
     "Batting Type":"BP",
@@ -96660,7 +96660,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":231.75,
-    "ERA-":118.0403795855,
+    "ERA-":118.1369173174,
     "QS":0.0
   },
   {
@@ -96971,7 +96971,7 @@
     "Team":"CIM",
     "Franchise":"CIM",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"CIM",
     "Last Session":12,
     "Batting Type":"MH",
@@ -97004,7 +97004,7 @@
     "W-L%":null,
     "SV%":1.0,
     "Avg Diff":278.2173913043,
-    "ERA-":34.2802059268,
+    "ERA-":34.3082415307,
     "QS":0.0
   },
   {
@@ -97315,7 +97315,7 @@
     "Team":"POR",
     "Franchise":"POR",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"POR",
     "Last Session":10,
     "Batting Type":"WC",
@@ -97348,7 +97348,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":249.3636363636,
-    "ERA-":62.9742085101,
+    "ERA-":63.0257111169,
     "QS":2.0
   },
   {
@@ -97401,7 +97401,7 @@
     "Team":"SGP",
     "Franchise":"SGP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SGP",
     "Last Session":12,
     "Batting Type":"XB",
@@ -97434,7 +97434,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":251.6708860759,
-    "ERA-":19.588689101,
+    "ERA-":19.6047094461,
     "QS":3.0
   },
   {
@@ -97573,7 +97573,7 @@
     "Team":"TAK",
     "Franchise":"TAK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TAK",
     "Last Session":14,
     "Batting Type":"BC",
@@ -97606,7 +97606,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":252.9,
-    "ERA-":74.1123605409,
+    "ERA-":74.1729723351,
     "QS":0.0
   },
   {
@@ -98089,7 +98089,7 @@
     "Team":"SAS",
     "Franchise":"SAS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SAS",
     "Last Session":14,
     "Batting Type":"TT",
@@ -98122,7 +98122,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":290.4845360825,
-    "ERA-":52.1510865209,
+    "ERA-":52.1937375834,
     "QS":3.0
   },
   {
@@ -98777,7 +98777,7 @@
     "Team":"TAK",
     "Franchise":"TAK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TAK",
     "Last Session":11,
     "Batting Type":"1B",
@@ -98810,7 +98810,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":272.0526315789,
-    "ERA-":108.291215569,
+    "ERA-":108.3797800786,
     "QS":0.0
   },
   {
@@ -99035,7 +99035,7 @@
     "Team":"JEF",
     "Franchise":"JEF",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"JEF",
     "Last Session":14,
     "Batting Type":"BC",
@@ -99068,7 +99068,7 @@
     "W-L%":0.5,
     "SV%":1.0,
     "Avg Diff":236.3928571429,
-    "ERA-":133.2030858869,
+    "ERA-":133.3120242336,
     "QS":1.0
   },
   {
@@ -99121,7 +99121,7 @@
     "Team":"MVS",
     "Franchise":"MVS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":8,
     "Batting Type":"MH",
@@ -99293,7 +99293,7 @@
     "Team":"TAK",
     "Franchise":"TAK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TAK",
     "Last Session":5,
     "Batting Type":"XB",
@@ -99326,7 +99326,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":185.4444444444,
-    "ERA-":253.6157157537,
+    "ERA-":253.8231319452,
     "QS":0.0
   },
   {
@@ -99379,7 +99379,7 @@
     "Team":"MBT",
     "Franchise":"MBT",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MBT",
     "Last Session":8,
     "Batting Type":"1B",
@@ -99412,7 +99412,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":244.25,
-    "ERA-":72.1688545827,
+    "ERA-":72.2278769067,
     "QS":0.0
   },
   {
@@ -99465,7 +99465,7 @@
     "Team":"HEL",
     "Franchise":"HEL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"HEL",
     "Last Session":11,
     "Batting Type":"XB",
@@ -99498,7 +99498,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":270.7096774194,
-    "ERA-":124.6552942792,
+    "ERA-":124.7572419298,
     "QS":0.0
   },
   {
@@ -99637,7 +99637,7 @@
     "Team":"MVS",
     "Franchise":"MVS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":14,
     "Batting Type":"1B",
@@ -99670,7 +99670,7 @@
     "W-L%":0.0,
     "SV%":1.0,
     "Avg Diff":226.0769230769,
-    "ERA-":168.1436345006,
+    "ERA-":168.2811485035,
     "QS":1.0
   },
   {
@@ -99874,7 +99874,7 @@
     "AB":36,
     "TB":16,
     "G":3,
-    "ER":4,
+    "ER":5,
     "RE24":-0.8836317136,
     "WAR":0.2505882559,
     "WPA":0.1259,
@@ -99895,7 +99895,7 @@
     "Team":"MPD",
     "Franchise":"MPD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MPD",
     "Last Session":11,
     "Batting Type":"BC",
@@ -99905,7 +99905,7 @@
     "Position":"RF",
     "Display Season":"S6",
     "Name":"Roidy Magoo",
-    "ERA":2.4827586207,
+    "ERA":3.1034482759,
     "WHIP":1.1379310345,
     "FIP":1.117595707,
     "H6":5.5862068966,
@@ -99928,7 +99928,7 @@
     "W-L%":0.5,
     "SV%":0.0,
     "Avg Diff":269.1282051282,
-    "ERA-":112.1249032024,
+    "ERA-":112.2166030418,
     "QS":1.0
   },
   {
@@ -99981,7 +99981,7 @@
     "Team":"WWC",
     "Franchise":"WWC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"WWC",
     "Last Session":14,
     "Batting Type":"TT",
@@ -100014,7 +100014,7 @@
     "W-L%":0.6,
     "SV%":0.0,
     "Avg Diff":227.1610169492,
-    "ERA-":115.658270685,
+    "ERA-":115.7528602413,
     "QS":2.0
   },
   {
@@ -100067,7 +100067,7 @@
     "Team":"HEL",
     "Franchise":"HEL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"HEL",
     "Last Session":2,
     "Batting Type":"BP",
@@ -100100,7 +100100,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":255.0434782609,
-    "ERA-":73.4787473625,
+    "ERA-":73.5388409647,
     "QS":1.0
   },
   {
@@ -100153,7 +100153,7 @@
     "Team":"BBB",
     "Franchise":"BBB",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BBB",
     "Last Session":2,
     "Batting Type":"BP",
@@ -100186,7 +100186,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":155.1666666667,
-    "ERA-":548.4832948285,
+    "ERA-":548.9318644913,
     "QS":0.0
   },
   {
@@ -100669,7 +100669,7 @@
     "Team":"WWC",
     "Franchise":"WWC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"WWC",
     "Last Session":12,
     "Batting Type":"BP",
@@ -100702,7 +100702,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":236.9473684211,
-    "ERA-":117.8327283007,
+    "ERA-":117.9290962078,
     "QS":0.0
   },
   {
@@ -100927,7 +100927,7 @@
     "Team":"MVS",
     "Franchise":"MVS",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MVS",
     "Last Session":4,
     "Batting Type":"P",
@@ -100960,7 +100960,7 @@
     "W-L%":0.3333333333,
     "SV%":0.0,
     "Avg Diff":228.4464285714,
-    "ERA-":74.4638431253,
+    "ERA-":74.5247423747,
     "QS":0.0
   },
   {
@@ -101013,7 +101013,7 @@
     "Team":"MPD",
     "Franchise":"MPD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MPD",
     "Last Session":14,
     "Batting Type":"TT",
@@ -101046,7 +101046,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":283.0,
-    "ERA-":99.8803211877,
+    "ERA-":99.9620069609,
     "QS":1.0
   },
   {
@@ -101185,7 +101185,7 @@
     "Team":"MPD",
     "Franchise":"MPD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"MPD",
     "Last Session":1,
     "Batting Type":"BN",
@@ -101218,7 +101218,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":213.3,
-    "ERA-":365.6555298856,
+    "ERA-":365.9545763275,
     "QS":0.0
   },
   {
@@ -101271,7 +101271,7 @@
     "Team":"RBD",
     "Franchise":"RBD",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"RBD",
     "Last Session":4,
     "Batting Type":"WC",
@@ -101357,7 +101357,7 @@
     "Team":"AAL",
     "Franchise":"AAL",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"AAL",
     "Last Session":2,
     "Batting Type":"BC",
@@ -101390,7 +101390,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":243.0434782609,
-    "ERA-":143.4759914987,
+    "ERA-":143.5933314027,
     "QS":0.0
   },
   {
@@ -101443,7 +101443,7 @@
     "Team":"TAK",
     "Franchise":"TAK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TAK",
     "Last Session":12,
     "Batting Type":"P",
@@ -101476,7 +101476,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":242.2112676056,
-    "ERA-":157.0242277882,
+    "ERA-":157.1526479344,
     "QS":0.0
   },
   {
@@ -101529,7 +101529,7 @@
     "Team":"TAK",
     "Franchise":"TAK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"TAK",
     "Last Session":14,
     "Batting Type":"WC",
@@ -101562,7 +101562,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":194.8888888889,
-    "ERA-":219.3933179314,
+    "ERA-":219.5727457965,
     "QS":0.0
   },
   {
@@ -102303,7 +102303,7 @@
     "Team":"BAC",
     "Franchise":"BAC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BAC",
     "Last Session":9,
     "Batting Type":"TT",
@@ -102336,7 +102336,7 @@
     "W-L%":null,
     "SV%":0.0,
     "Avg Diff":196.0909090909,
-    "ERA-":174.6089021151,
+    "ERA-":174.75170365,
     "QS":0.0
   },
   {
@@ -102475,7 +102475,7 @@
     "Team":"SUP",
     "Franchise":"SUP",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"SUP",
     "Last Session":10,
     "Batting Type":"P",
@@ -102508,7 +102508,7 @@
     "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":251.375,
-    "ERA-":74.9960880612,
+    "ERA-":75.0574226,
     "QS":0.0
   },
   {
@@ -102561,7 +102561,7 @@
     "Team":"BAC",
     "Franchise":"BAC",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"BAC",
     "Last Session":14,
     "Batting Type":"SF",
@@ -102594,7 +102594,7 @@
     "W-L%":1.0,
     "SV%":0.0,
     "Avg Diff":266.1176470588,
-    "ERA-":111.0383229961,
+    "ERA-":111.1291341905,
     "QS":0.0
   },
   {
@@ -102626,7 +102626,7 @@
     "AB":19,
     "TB":15,
     "G":4,
-    "ER":3,
+    "ER":2,
     "RE24":0.1476904971,
     "WAR":0.0744794292,
     "WPA":-0.7828,
@@ -102635,7 +102635,7 @@
     "300+ Pitches":11,
     "400+ Pitches":6,
     "W":0.0,
-    "L":1.0,
+    "L":0.0,
     "SV":1.0,
     "HLD":1.0,
     "BS":0.0,
@@ -102657,7 +102657,7 @@
     "Position":"1B",
     "Display Season":"S10",
     "Name":"Dingers McGee",
-    "ERA":3.375,
+    "ERA":2.25,
     "WHIP":1.5,
     "FIP":4.2087254706,
     "H6":6.75,
@@ -102677,7 +102677,7 @@
     "GB%":0.7692307692,
     "FB%":0.2307692308,
     "GB\/FB":3.3333333333,
-    "W-L%":0.0,
+    "W-L%":null,
     "SV%":1.0,
     "Avg Diff":267.4782608696,
     "ERA-":61.4936389746,
@@ -107291,7 +107291,7 @@
     "Team":"PUK",
     "Franchise":"PUK",
     "is_sub_row":false,
-    "lgnER":1223.7382730315,
+    "lgnER":1222.7382730315,
     "Last Team":"PUK",
     "Last Session":9,
     "Batting Type":"P",
@@ -107324,7 +107324,7 @@
     "W-L%":0.3333333333,
     "SV%":0.0,
     "Avg Diff":242.1794871795,
-    "ERA-":147.6685793769,
+    "ERA-":147.7893481323,
     "QS":1.0
   },
   {
@@ -113806,7 +113806,7 @@
     "AB":5,
     "TB":3,
     "G":1,
-    "ER":3,
+    "ER":4,
     "RE24":2.4363311331,
     "WAR":-0.2203509014,
     "WPA":-0.1747,
@@ -113815,7 +113815,7 @@
     "300+ Pitches":1,
     "400+ Pitches":1,
     "W":0.0,
-    "L":0.0,
+    "L":1.0,
     "SV":0.0,
     "HLD":0.0,
     "BS":1.0,
@@ -113837,7 +113837,7 @@
     "Position":"2B",
     "Display Season":"S10",
     "Name":"Stevey Swinger",
-    "ERA":27.0,
+    "ERA":36.0,
     "WHIP":6.0,
     "FIP":5.5212254706,
     "H6":27.0,
@@ -113857,7 +113857,7 @@
     "GB%":0.5,
     "FB%":0.5,
     "GB\/FB":1.0,
-    "W-L%":null,
+    "W-L%":0.0,
     "SV%":0.0,
     "Avg Diff":171.3333333333,
     "ERA-":632.3813937104,
@@ -141436,7 +141436,7 @@
     "lgnER":737.8551034414,
     "Last Team":"OKT",
     "Last Session":16,
-    "Batting Type":"0",
+    "Batting Type":0,
     "Pitching Type":"BS-B",
     "Pitching Type (Main)":"BS",
     "Handedness":"Left",
@@ -141522,7 +141522,7 @@
     "lgnER":737.8551034414,
     "Last Team":"LOB",
     "Last Session":16,
-    "Batting Type":"0",
+    "Batting Type":0,
     "Pitching Type":"TT-H",
     "Pitching Type (Main)":"TT",
     "Handedness":"Left",
@@ -141952,7 +141952,7 @@
     "lgnER":737.8551034414,
     "Last Team":"POS",
     "Last Session":15,
-    "Batting Type":"0",
+    "Batting Type":0,
     "Pitching Type":"EG-H",
     "Pitching Type (Main)":"EG",
     "Handedness":"Left",
@@ -145593,7 +145593,7 @@
     "GB\/FB":0.0,
     "W-L%":null,
     "SV%":0.0,
-    "Avg Diff":0.0,
+    "Avg Diff":0,
     "ERA-":"Inf.",
     "QS":0.0
   },
