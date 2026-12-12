@@ -596,8 +596,8 @@ def get_scoreless_innings_streak(gamelog_df, active_ids=None, cur_season=None, c
     """
     Longest scoreless innings streak for pitchers.
     Outs are counted at the inning level: only innings with no run scored contribute
-    outs to the streak. Caught stealings count as outs. Any run in an inning
-    (including Manfred runners or runs credited to steal rows) discards all outs
+    outs to the streak. Caught stealings count as outs. Any run in an inning that the
+    pitcher allowed or is charged with (including Manfred runners or runs credited to steal rows) discards all outs
     from that inning and resets the streak.
     Record is displayed as an IP string (e.g. '12.1').
     """
@@ -617,6 +617,10 @@ def get_scoreless_innings_streak(gamelog_df, active_ids=None, cur_season=None, c
         gamelog_df['Exact Result'].isin(CS_RESULTS)
     ]
     cs_outs_map = cs_df.groupby(['Pitcher ID', 'Inning ID']).size().to_dict()
+
+    # a run can be charged to a pitcher on a reliever's row (fielder's choice, pinch runner)
+    runs_df = gamelog_df[gamelog_df['Run'] > 0]
+    charged_innings = set(zip(runs_df['Charged Pitcher ID'], runs_df['Inning ID']))
 
     df = _prep_pa_df(gamelog_df)
 
@@ -670,6 +674,7 @@ def get_scoreless_innings_streak(gamelog_df, active_ids=None, cur_season=None, c
 
             inning_has_run = (
                 inning_id in non_pa_run_inning_ids
+                or (pid, inning_id) in charged_innings
                 or bool((inning_df['Run'] > 0).any())
             )
             inning_outs = sum(

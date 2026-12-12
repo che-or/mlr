@@ -4,6 +4,7 @@ from determine_pitcher_decisions import get_pitcher_decisions, get_game_level_de
 from calculate_fip_constant import _get_fip_constants
 from calculate_pitching_neutrals import _calculate_pitching_neutrals
 from get_hitting_stats import _weighted_average, _create_agg_dict
+from get_single_game_stats import _charged_runs
 
 def get_pitching_stats(df, players, league, against = False):
     '''
@@ -151,7 +152,7 @@ def _pitching_stats_table(df, wls, neutrals, fip_constants, against = False):
     pitching_stats['G_list'] = df.groupby(cols)['Game ID'].apply(lambda x: set(x))
     pitching_stats['G'] = pitching_stats['G_list'].apply(lambda x: len(x))
     er_col = 'Earned Run' if 'Earned Run' in df.columns else 'Run' # LLR provides a real earned/unearned distinction; other leagues treat every run as earned
-    pitching_stats['ER'] = df.groupby(cols)[er_col].sum()
+    pitching_stats['ER'] = _charged_runs(df, cols, er_col)
     pitching_stats['Total Diff'] = df.groupby(cols)['Diff'].sum()
     pitching_stats['Total Plays'] = df.groupby(cols)['Diff'].count()
     pitching_stats['RE24'] = df.groupby(cols)['RE24'].sum()

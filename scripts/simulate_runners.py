@@ -1,3 +1,25 @@
+def _pass_charges(runners_before_play, play_outcome, batter, charges):
+    '''
+    Function for passing run responsibility along on a fielder's choice (MLB Rule 9.16(g)). Pitchers are charged with the
+    number of runners they put on base rather than with the individual runners, so when the batter reaches while another
+    runner is put out, the charges of the runners already on base move up to the survivors, lead runner first, and the
+    batter's own charge drops off. Other outs (caught stealing, double plays, etc.) remove the retired runner's charge.
+        runners_before_play - runners on [1st, 2nd, 3rd] before the play
+        play_outcome - output of _simulate_runners for the play
+        batter - the batter's marker
+        charges - dict of runner marker: charge. Updated in place. Must already include the batter
+
+    Runner and batter markers must be unique.
+    '''
+    if not play_outcome['outs'] or batter not in play_outcome['runners']:
+        return
+
+    before = [charges[r] for r in reversed(runners_before_play) if r is not None] # lead runner first
+    survivors = [r for r in reversed(play_outcome['runners']) if r is not None]
+    for runner, charge in zip(survivors, before):
+        charges[runner] = charge
+
+
 def _simulate_runners(runners_before_play, current_outs, result, diff, season, pa_type, current_hitter_id, lineout_season = 9):
     '''
     Function for simulating a play and tracking runners, runs, and outs.

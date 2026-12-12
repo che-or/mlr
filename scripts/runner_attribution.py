@@ -1,5 +1,5 @@
 import pandas as pd
-from simulate_runners import _simulate_runners
+from simulate_runners import _simulate_runners, _pass_charges
 
 def manfred_runner_row(play, prev_play, base, obc_value, pa_value):
     '''
@@ -76,6 +76,39 @@ def trailing_multisteal_row(play, runner_id, base, outs, obc_value, pa_value):
     return new_row
 
 
+def _charged_pitchers(game_df):
+    '''
+    Function for finding the pitcher responsible for each runner.
+        game_df - gamelog of one game, including Manfred runner rows but not trailing multisteal rows
+
+    Output: Series of pitcher IDs, indexed like game_df. This is the pitcher charged if the batter on that row scores,
+    which differs from 'Pitcher ID' only after a fielder's choice. Blank means a Manfred runner's (unearned) charge
+    '''
+    charged = game_df['Pitcher ID'].copy()
+
+    for inning, inning_df in game_df.groupby('Inning'):
+        runners = [None, None, None]
+        charges = {}
+        steal_runs = {} # steal row index: marker of the runner who scored on it
+        for idx, row in inning_df.iterrows():
+            marker = idx + 1 # markers must be truthy
+            charges[marker] = row['Pitcher ID']
+            play_outcome = _simulate_runners(runners, row['Outs'], row['Exact Result'], row['Diff'], row['Season'],
+                                             row['PA Type'], marker, row['Lineout Season'])
+            _pass_charges(runners, play_outcome, marker, charges)
+            runners = play_outcome['runners']
+            if row['PA Type'] in (4, 5, 6) and row['Run'] and play_outcome['runs']:
+                steal_runs[idx] = play_outcome['runs'][0]
+
+        for marker, pitcher in charges.items():
+            charged[marker - 1] = pitcher
+        # a run logged on a steal row belongs to whoever put that runner on base
+        for idx, marker in steal_runs.items():
+            charged[idx] = charges[marker]
+
+    return charged
+
+
 def _runner_attribution(gamelog_df):
     '''
     Function that expands gamelogs for easier stat calculations. This function:
@@ -83,6 +116,7 @@ def _runner_attribution(gamelog_df):
         2. Tracks whether Manfred Runners score
         3. Creates rows for trailing runners during multisteals. These rows are given PA Type = 15
         4. Identifies pinch runners and properly reassigns runs scored to them if applicable
+        5. Adds the 'Charged Pitcher ID' column: the pitcher responsible for the run on each row
     '''
     
     gamelog_df['PA of Inning'] = gamelog_df.groupby(['Game ID', 'Inning ID']).cumcount()
@@ -129,7 +163,11 @@ def _runner_attribution(gamelog_df):
     
         game_df = game_df.sort_values(by = ['Inning ID', 'PA of Inning']).reset_index(drop = True)
         
-    
+
+    #-----RUN RESPONSIBILITY-----
+        game_df['Charged Pitcher ID'] = _charged_pitchers(game_df)
+
+
     #-----MANFRED RUNNER SCORES-----
     # !CAUTION! This step must be processed before gamelogs are altered for multisteals
         if len(game_df[game_df['PA Type'] == 0]) > 0: # find games with Manfred Runners
@@ -248,6 +286,9 @@ def _runner_attribution(gamelog_df):
                             else:
                                 continue
     
+                            # the pinch runner's charge stays with whoever was responsible for the replaced runner
+                            game_df.loc[idx, 'Charged Pitcher ID'] = game_df.loc[removed_idx, 'Charged Pitcher ID']
+
                             # reassign run scored if necessary. Only when the replaced runner's row has the run:
                             # the log may already have it on the pinch runner's steal row, which must be kept
                             if game_df.loc[removed_idx, 'Run']:

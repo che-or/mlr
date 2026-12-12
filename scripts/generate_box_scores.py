@@ -18,12 +18,12 @@ from pathlib import Path
 import pandas as pd
 
 from load_gamelogs import _load_gamelogs
-from get_single_game_stats import _hitting_pivot_stats, _pitching_pivot_stats, make_round_label_fn
+from get_single_game_stats import _charged_runs, _hitting_pivot_stats, _pitching_pivot_stats, make_round_label_fn
 from determine_pitcher_decisions import get_game_level_decisions, get_active_session
 from game_played_adjustments import _parse_season, _game_key
 from runs_scored_adjustments import load_adjustments, _normalize
 from season_to_date import season_to_date, team_records, _batting_by_game
-from simulate_runners import _simulate_runners
+from simulate_runners import _simulate_runners, _pass_charges
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 _DATA = _SCRIPT_DIR.parent / 'data'
@@ -34,7 +34,7 @@ sys.path.append(str(_SCRIPT_DIR / 'lineup_entry'))
 from lineup_rules import POS_NAMES, norm_code, half_key  # noqa: E402
 
 # Bump when the output format or the stat logic changes, to force every season to rebuild.
-FORMAT_VERSION = 11
+FORMAT_VERSION = 12
 
 # Column order of the stat arrays in the output (mirrored in docs/js/views/box_scores.js).
 BATTING_COLS = ['AB', 'R', 'H', 'RBI', 'BB', 'K']
@@ -270,36 +270,37 @@ def _inherited_runners(df):
     '''
     (game ID, pitching team, pitcher ID) -> [runners inherited, how many of them scored], for pitchers who came
     in with runners on. Found by replaying each half inning with a distinct marker for every runner. A runner who
-    scores after further pitching changes still counts as scored for everyone who inherited them.
+    scores after further pitching changes still counts as scored for everyone who inherited them. On a fielder's
+    choice the inherited status moves along with the run responsibility, as in _pass_charges.
     '''
     inherited = {}
     # trailing runners of a multisteal (PA type 15) already move on the lead runner's row
     for (game_id, _), half in df[df['PA Type'] != 15].groupby(['Game ID', 'Inning'], sort=False):
-        runners, pitcher, passed_on = [None, None, None], None, []
-        scored = set()
+        runners, pitcher = [None, None, None], None
+        inheritors = {}  # runner marker -> pitchers who inherited that runner
         for number, play in enumerate(half.to_dict('records'), start=1):  # markers must be truthy
             if pd.notna(play['Pitcher ID']):
                 key = (int(game_id), play['Pitcher Team'], int(play['Pitcher ID']))
                 if pitcher is not None and key != pitcher:
-                    on_base = [r for r in runners if r is not None]
-                    if on_base:
-                        passed_on.append((key, on_base))
+                    for runner in (r for r in runners if r is not None):
+                        inheritors[runner] = inheritors[runner] + [key]
+                        inherited.setdefault(key, [0, 0])[0] += 1
                 pitcher = key
+            inheritors[number] = []
             outcome = _simulate_runners(runners, play['Outs'], play['Exact Result'], play['Diff'], play['Season'],
                                         play['PA Type'], number, play['Lineout Season'])
+            _pass_charges(runners, outcome, number, inheritors)
             runners = outcome['runners']
-            scored.update(outcome['runs'])
-        for key, on_base in passed_on:
-            total = inherited.setdefault(key, [0, 0])
-            total[0] += len(on_base)
-            total[1] += sum(r in scored for r in on_base)
+            for runner in outcome['runs']:
+                for key in inheritors[runner]:
+                    inherited[key][1] += 1
     return inherited
 
 
 def _pitching_lines(df):
     '''(Game ID, team) -> list of pitcher rows, in order of appearance.'''
     cols = ['Game ID', 'Pitcher Team', 'Pitcher ID']
-    ghosts = df[(df['PA Type'] == 0) & (df['Run'] > 0)]
+    ghosts = df[df['Charged Pitcher ID'].isna() & (df['Run'] > 0)]  # ghost runners, or who replaced them on a FC
     df = df[df['Pitcher ID'].notna()]  # ghost runner rows have no pitcher
     s = _pitching_pivot_stats(df, cols)
 
@@ -313,7 +314,7 @@ def _pitching_lines(df):
     # R is every run charged to the pitcher. As in real baseball, a ghost runner who scores is an unearned
     # run (R but not ER) for the pitcher who started that half-inning. LLR's unearned runs already differ
     # through its 'Earned Run' column.
-    s['R'] = df.groupby(cols)['Run'].sum()
+    s['R'] = _charged_runs(df, cols, 'Run')
     starters = df.drop_duplicates(['Game ID', 'Inning']).set_index(['Game ID', 'Inning'])
     for ghost in ghosts.to_dict('records'):
         first = starters.loc[(ghost['Game ID'], ghost['Inning'])]

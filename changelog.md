@@ -1,5 +1,9 @@
 # MLR Reference Changelog
 
+#### 2.7.1 - December 11, 2026
+- Charge runs after a fielder's choice to the pitcher responsible under MLB Rule 9.16(g)
+- Charge pinch runners' runs to the pitcher who put the replaced runner on base
+
 ### 2.7 - December 6, 2026
 - Add lineups and box scores
 - Add transactions
