@@ -11,6 +11,7 @@ import { renderSingleGameRecords } from './views/single_game_records.js';
 import { renderStreaks } from './views/streaks.js';
 import { renderBoxScores } from './views/box_scores.js';
 import { renderTransactions } from './views/transactions.js';
+import { renderFranchises } from './views/franchises.js';
 
 const el = id => document.getElementById(id);
 
@@ -21,6 +22,7 @@ const views = {
     glossary:    el('glossary-view'),
     awards:      el('awards-view'),
     hof:         el('hof-view'),
+    franchises:  el('franchises-view'),
     compare:     el('compare-view'),
     teamStats:   el('team-stats-view'),
     draft:             el('draft-view'),
@@ -107,6 +109,13 @@ export function updateView() {
     if (hash === '#/hof') {
         show('hof');
         renderHof();
+        return;
+    }
+
+    if (hash.startsWith('#/franchises')) {
+        show('franchises');
+        const team = new URL('http://x/' + hash.slice(1)).searchParams.get('team');
+        renderFranchises(team ? decodeURIComponent(team) : null);
         return;
     }
 

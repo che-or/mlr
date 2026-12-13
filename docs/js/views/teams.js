@@ -557,13 +557,16 @@ function buildTeamSeasons(franchiseKey, league, isMLR, isMiLR) {
         .sort((a, b) => getSeasonSort(a) - getSeasonSort(b));
 }
 
-function createTeamRosterTable(title, stats, isPitching, totals) {
+// opts (all optional): firstHeader (default 'Player'); rowLabel(r) -> html for the first cell (default: player link);
+// omitType drops the Batting/Pitching Type column; keepOrder skips the default PA/IP sort.
+export function createTeamRosterTable(title, stats, isPitching, totals, totalLabel = 'Team Total', opts = {}) {
     const typeCol = isPitching ? 'Pitching Type' : 'Batting Type';
     const cols = isPitching
         ? STAT_DEFINITIONS.pitching['Standard Pitching'].filter(s => s !== 'Display Season' && s !== 'Team')
         : STAT_DEFINITIONS.batting['Standard Batting'].filter(s => s !== 'Display Season' && s !== 'Team');
+    if (opts.omitType) cols.splice(0, cols.length, ...cols.filter(s => s !== typeCol));
 
-    const headers = ['Player', ...cols];
+    const headers = [opts.firstHeader || 'Player', ...cols];
     const typeDefs = isPitching ? state.typeDefinitions.pitching : state.typeDefinitions.batting;
 
     let html = `<h3>${title}</h3><div class="stats-table-container"><table class="stats-table"><thead><tr>`;
@@ -577,8 +580,11 @@ function createTeamRosterTable(title, stats, isPitching, totals) {
 
     const currentName = id => displayName(id);
     const sortKey = isPitching ? 'IP' : 'PA';
-    stats.slice().sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0)).forEach(r => {
-        html += `<tr><td class="sticky-col col-0"><span class="player-link" data-player-id="${r.ID}" style="cursor:pointer;text-decoration:underline">${currentName(r.ID)}</span></td>`;
+    const ordered = opts.keepOrder ? stats : stats.slice().sort((a, b) => (b[sortKey] || 0) - (a[sortKey] || 0));
+    ordered.forEach(r => {
+        const first = opts.rowLabel ? opts.rowLabel(r)
+            : `<span class="player-link" data-player-id="${r.ID}" style="cursor:pointer;text-decoration:underline">${currentName(r.ID)}</span>`;
+        html += `<tr><td class="sticky-col col-0">${first}</td>`;
         cols.forEach(stat => {
             if (stat === typeCol) {
                 const code     = r[stat] || '';
@@ -599,7 +605,7 @@ function createTeamRosterTable(title, stats, isPitching, totals) {
 
     html += '</tbody>';
     if (totals) {
-        html += '<tfoot><tr class="career-row"><td class="sticky-col col-0"><strong>Team Total</strong></td>';
+        html += `<tfoot><tr class="career-row"><td class="sticky-col col-0"><strong>${totalLabel}</strong></td>`;
         cols.forEach(stat => {
             if (stat === typeCol) { html += '<td>-</td>'; return; }
             html += `<td><strong>${formatStat(stat, totals[stat])}</strong></td>`;
@@ -610,7 +616,7 @@ function createTeamRosterTable(title, stats, isPitching, totals) {
     return html;
 }
 
-function makeTablesClickable(container) {
+export function makeTablesClickable(container) {
     container.querySelectorAll('.stats-table').forEach(table => {
         const headers = table.querySelectorAll('thead th');
         const titleEl = table.closest('.stats-table-container')?.previousElementSibling;
@@ -620,7 +626,7 @@ function makeTablesClickable(container) {
 
         headers.forEach((th, colIdx) => {
             const stat = th.textContent.trim();
-            if (stat === 'Player' || stat === 'Team') return;
+            if (stat === 'Player' || stat === 'Team' || stat === 'Season') return;
             th.style.cursor = 'pointer';
             th.addEventListener('click', () => {
                 const tbody = table.querySelector('tbody');
@@ -653,7 +659,7 @@ function makeTablesClickable(container) {
     });
 }
 
-function wirePlayerLinks(container, league) {
+export function wirePlayerLinks(container, league) {
     container.querySelectorAll('.player-link[data-player-id]').forEach(el => {
         el.addEventListener('click', () => {
             const id = parseInt(el.dataset.playerId);

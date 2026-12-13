@@ -38,6 +38,7 @@ export async function renderHome() {
                 <li><a href="#/leaderboards"><strong>Leaderboards:</strong></a> All-time and single-season leaderboards for a variety of stats.</li>
                 ${awardsLink}
                 ${hofLink}
+                <li><a href="#/franchises"><strong>Franchises:</strong></a> All-time records and every batter and pitcher in each MLR franchise's history.</li>
                 <li><a href="#/draft"><strong>Draft History:</strong></a> Season-by-season draft picks for MLR.</li>
                 <li><a href="#/transactions"><strong>Transactions:</strong></a> Every draft pick, signing, trade, release and retirement, by season and session.</li>
                 <li><a href="#/single-game-records"><strong>Single-Game Records:</strong></a> All-time single-game record holders for batting and pitching stats for all leagues.</li>

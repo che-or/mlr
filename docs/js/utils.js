@@ -315,6 +315,17 @@ const SESSION_ALIASES = {
     milr: { S3: { CIN: { through: 6, abbr: 'CIN', name: 'Cincinnati Blues' } } },
 };
 
+// MLR session aliases belonging to a franchise: [{ season: 'S1', name, through }], oldest first.
+export function getMlrSessionAliases(franchiseKey) {
+    const out = [];
+    for (const [season, byAbbr] of Object.entries(SESSION_ALIASES.mlr || {})) {
+        for (const [abbr, alias] of Object.entries(byAbbr)) {
+            if (getFranchiseKey(abbr, season) === franchiseKey) out.push({ season, name: alias.name, through: alias.through });
+        }
+    }
+    return out.sort((x, y) => getSeasonSort(x.season) - getSeasonSort(y.season));
+}
+
 // The identity a team played under in one session, or null if it is the usual one. Playoff rounds never match.
 export function getSessionAlias(league, displaySeason, session, abbr) {
     const alias = SESSION_ALIASES[league]?.[displaySeason]?.[abbr];
