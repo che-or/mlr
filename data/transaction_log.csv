@@ -80,7 +80,7 @@ transaction_id,season,period,session_num,window,when_label,timeline,transaction_
 79,1,draft,0,,S1 draft,0.6,draft,2051,Bo Kinsella,,WSH (S1-2),,WAS,,,1,3,12,,,S1 R3 #12 (WAS),,1,,,36
 80,1,draft,0,,S1 draft,0.6,draft,2053,Larry Wayne,,WSH (S1-2),,WAS,,,1,12,1,,,S1 R12 #1 (WAS),,1,,,133
 81,1,draft,0,,S1 draft,0.6,draft,2055,Catfish Champ,,WSH (S1-2),,WAS,,,1,5,12,,,S1 R5 #12 (WAS),,1,,,60
-82,1,draft,0,,S1 draft,0.6,draft,2060,Pip Squires,,PHI,,PHI,,,,,,,,1.7.10 / PHI,,1,,,
+82,1,draft,0,,S1 draft,0.6,draft,2060,Pip Squires,,PHI,,PHI,,,1,7,10,,,S1 R7 #10 (PHI),,1,,,82
 83,1,draft,0,,S1 draft,0.6,draft,2062,James Earl Pwns,,WSH (S1-2),,WAS,,,1,8,1,,,S1 R8 #1 (WAS),,1,,,85
 84,1,draft,0,,S1 draft,0.6,draft,2065,Sonny Streaker,,MIN (S1-2),,MIN,,,1,5,1,,,S1 R5 #1 (MIN),,1,,,49
 85,1,draft,0,,S1 draft,0.6,draft,2066,Randy Nummer,,TEX,,BAL,,,1,5,4,,,S1 R5 #4 (BAL),,1,,,52
