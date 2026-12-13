@@ -11,7 +11,7 @@ Player ID,Name,Team,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary
 39,Whitt Bass,COL,BC,NH,H,Right,P,,,/u/kickthepony,kickthepony,53,1,3,,
 54,Holly Kühnhackl,SFG,XB,NT,H,Left,SS,CF,,/u/MLR_NoReddit_User,southoffinland,53,1,7,,
 55,Rick McLightning,CIN,BN,,,Right,RF,1B,3B,/u/evan466,evan466,53,1,11,,
-59,La+ Darknesss,SDP,BC,TT,S,Left,PH,,,/u/Huskerfan90001,annadeneko,13,1,1,1,RHP
+59,La+ Darknesss,SDP,BC,TT,S,Left,P,,,/u/Huskerfan90001,annadeneko,43,1,3,1,RHP
 65,Dakota Carolina Montana,ARI,EN,BB,H,Left,1B,LF,3B,/u/New-Analysis-4060,dakotacarolinamontana,53,1,5,,
 66,Daniel Dove,SEA,SF,BB,H,Right,2B,RF,LF,/u/Smurfman254,smurfman254,53,1,6,,
 68,Erin Pickles,CHC,BN,TD,H,Right,2B,SS,C,/u/erindizmo,erindizmo,53,1,6,,
@@ -151,7 +151,7 @@ Player ID,Name,Team,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary
 1686,Brodie Knickerbocker,,P,WC,S,Left,P,,,/u/Historical-Web-4039,holycow78_73460,53,1,3,,
 1692,Tristan,CIN,BC,TT,S,Left,P,,,/u/TriAsian,.xtri,33,1,3,,
 1703,Harry McPotterson,MIN,HK,BF,H,Left,SS,3B,2B,/u/Boliestro,holo_icy_holo,31,1,7,,
-1705,Hoshimi Miyabi,SDP,S,NH,S,Left,SS,2B,3B,/u/ghosthardware515,sarahposting,33,1,7,,
+1705,Hoshimi Miyabi,SDP,S,NH,S,Left,SS,2B,3B,/u/ghosthardware515,sarahposting,53,1,7,,
 1709,Sean Carrcrash,CWS,WC,BS,S,Right,LF,RF,2B,/u/iCrashedMyCarr,icrashedmycarr,53,1,9,1,SPD
 1717,Corey Scooter,CHC,BN,WC,H,Left,1B,3B,CF,/u/mrwalrus99,butteryknees,53,1,5,1,DUM
 1719,Moby Dick,HOU,1B,WC,H,Left,C,1B,CF,/u/Scratched_Nalgene,macdog213,53,1,4,,
@@ -233,7 +233,7 @@ Player ID,Name,Team,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary
 2594,Hunter West,ANA,TT,WC,S,Right,RF,1B,C,/u/Jbwest31,jbwest31,13,1,11,,
 2597,Rod Kimball,TOR,BC,NH,B,Right,RF,CF,SS,/u/PinkSnuggie,pinksnuggie,43,1,11,,
 2598,Mattie Christewson,,S,,,Left,2B,SS,C,/u/AcuPriest,acupriest,53,1,6,,
-2606,Kim Wexler,MTL,SM,TD,B,Right,2B,RF,,/u/PeachyKeeeeeen,peachesurf,53,1,6,1,GGS
+2606,Kim Wexler,MTL,SM,TD,B,Right,2B,RF,,/u/PeachyKeeeeeen,peachesurf,53,1,6,1,
 2611,CJ Ayer,MIL,S,EG,H,Right,PH,,,/u/BaseballCJ22,zeltrox22,13,1,1,,
 2616,Peter Hadley,NYY,XB,WC,H,Right,C,3B,LF,/u/anatabolica,anatabolica,53,1,4,,
 2621,Mike Truk,NYY,BC,EG,S,Right,P,,,/u/Explosion2,explosion2,53,1,3,,
@@ -322,7 +322,7 @@ Player ID,Name,Team,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary
 2870,Lincoln Pickett,MIL,BN,,,Left,2B,RF,SS,/u/TotalTakapuna1,totaltakapuna,53,1,6,,
 2873,Jihmih Tyranus,HOU,SM,WC,S,Right,P,,,/u/Real_JoeWest,sauciestmoose,53,1,3,1,DUM
 2874,Ace Ventura,HOU,BP,,,Right,3B,LF,RF,/u/L3ACH13,l3ach13,53,1,8,,
-2875,Jab Jabich,SDP,SF,EG,S,Right,P,,,/u/MinorBaconator,minorbaconater,53,1,3,1,RHP
+2875,Jab Jabich,SDP,SF,EG,S,Right,PH,,,/u/MinorBaconator,minorbaconater,13,1,1,1,RHP
 2877,C. T. Bailiff,SFG,BC,TD,S,Right,P,,,/u/CNard12,cnard12,23,1,3,1,GGS
 2878,Goaticus Von Boaticus,PHI,S,TT,H,Left,1B,LF,C,/u/Victorystar0,victorystar0,33,1,5,1,SPD
 2880,Ryan McBryan,ANA,SF,TD,H,Right,LF,RF,CF,/u/BioCrohn,biocrohn,53,1,9,,
@@ -514,7 +514,7 @@ Player ID,Name,Team,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary
 3309,Roxy Hurricane,PHI,BC,TD,S,Left,P,,,/u/MLR_NoReddit_User,roxyoulikeahurricane,23,1,3,,
 3310,Tasane Keto,,S,,,Left,CF,RF,1B,/u/Jumpheart,Jumpheart,53,4,10,,
 3311,Mu Snuckle,CWS,XB,TD,S,Left,P,,,/u/Thegameisaboutglory1,Sickgrof,33,1,3,,
-3312,Fat Lever,SDP,SF,BS,S,Left,2B,1B,SS,/u/MLR_NoReddit_User,chillsock,53,1,6,1,RHP
+3312,Fat Lever,SDP,SF,BS,S,Left,2B,1B,SS,/u/MLR_NoReddit_User,chillsock,33,1,6,1,RHP
 3313,Longshank Hank,,BN,EN,H,Left,LF,RF,2B,/u/MLR_NoReddit_User,Tom1042,53,1,9,,
 3314,Big Cook,MTL,S,NH,H,Left,SS,CF,RF,/u/MLR_NoReddit_User,unconfident,53,1,7,,
 3315,Little Cook,,SM,,,Right,SS,2B,LF,/u/MLR_NoReddit_User,aneeq,53,1,7,,
