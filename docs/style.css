@@ -1665,8 +1665,8 @@ span.draft-pick-name {
 .franchise-card .franchise-titles { position: absolute; top: 8px; right: 10px; display: flex; }
 .paper-cup { height: 17px; width: 15px; object-fit: fill; vertical-align: middle; } /* deliberately wider than the source image's aspect ratio */
 .franchise-card .paper-cup + .paper-cup { margin-left: -4px; }
-.franchise-cups { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
-.franchise-cup { position: relative; display: inline-block; width: 76px; height: 88px; }
+.franchise-cups { display: flex; flex-wrap: nowrap; justify-content: center; gap: 6px; margin-top: 6px; }
+.franchise-cup { position: relative; display: block; flex: 0 1 76px; min-width: 0; aspect-ratio: 76 / 88; }
 .franchise-cup .paper-cup { width: 100%; height: 100%; margin: 0; }
 .franchise-cup-label {
     position: absolute; left: 0; right: 0; top: 46%; text-align: center;
@@ -1682,7 +1682,11 @@ span.draft-pick-name {
 .franchise-h2h { margin: 18px 0; }
 .franchise-toggles { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 22px 0 8px; }
 .franchise-records { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 6px 0 14px; }
-@media (max-width: 768px) { .franchise-records { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) {
+    .franchise-records { grid-template-columns: repeat(2, 1fr); }
+    .franchise-record-box:has(.franchise-cups) { grid-column: 1 / -1; } /* cups get a full row so they stay side by side */
+    .franchise-cup-label { font-size: clamp(18px, 6vw, 32px); }
+}
 .franchise-record-box { padding: 12px 10px; text-align: center; min-width: 0; }
 .franchise-record-list { line-height: 1.5; margin-top: 4px; }
 .franchise-record-label { color: var(--subtle-text-color); font-size: 0.9em; }
