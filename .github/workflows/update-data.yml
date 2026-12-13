@@ -3,7 +3,7 @@ name: Update Web Data
 
 on:
   schedule:
-    - cron:  '21 6 * * *' # Runs every day around midnight CT (6:21 UTC). Off-the-hour to avoid GitHub's cron congestion at round hours.
+    - cron:  '21 4 * * *' # Runs every day around 10-11pm CT (4:21 UTC), since GitHub delays scheduled runs. Off-the-hour to avoid GitHub's cron congestion at round hours.
   workflow_dispatch: # Allows you to run this workflow manually from the Actions tab
 
 permissions:

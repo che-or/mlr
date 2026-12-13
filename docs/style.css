@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Noto+Sans:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&family=Noto+Sans:wght@400;700&family=Permanent+Marker&display=swap');
 
 :root {
     --bg-color: #0e1113;
@@ -1643,6 +1643,14 @@ span.draft-pick-name {
     font-weight: bold;
 }
 
+/* Two columns on small screens (Hall of Fame and Franchises) */
+@media (max-width: 768px) {
+    .hof-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .hof-player-card { padding: 14px 8px; }
+    .hof-player-card p { font-size: 1.05em; overflow-wrap: anywhere; }
+    .hof-player-logo-container { width: 64px; height: 64px; }
+}
+
 /* Hall of Fame Note */
 .hof-note {
     text-align: left;
@@ -1650,6 +1658,43 @@ span.draft-pick-name {
     margin-top: -10px;
     margin-bottom: 20px;
 }
+
+/* Franchises */
+.franchise-card { cursor: pointer; text-decoration: none; color: var(--text-color); display: block; }
+.franchise-card { position: relative; }
+.franchise-card .franchise-titles { position: absolute; top: 8px; right: 10px; display: flex; }
+.paper-cup { height: 17px; width: 15px; object-fit: fill; vertical-align: middle; } /* deliberately wider than the source image's aspect ratio */
+.franchise-card .paper-cup + .paper-cup { margin-left: -4px; }
+.franchise-cups { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
+.franchise-cup { position: relative; display: inline-block; width: 76px; height: 88px; }
+.franchise-cup .paper-cup { width: 100%; height: 100%; margin: 0; }
+.franchise-cup-label {
+    position: absolute; left: 0; right: 0; top: 46%; text-align: center;
+    font-family: 'Permanent Marker', cursive; font-size: 32px; line-height: 1; color: #1b1b2f;
+    transform: rotate(-7deg); text-shadow: 0 0 3px rgba(255,255,255,0.9);
+}
+.h2h-grid .h2h-box { width: auto; }
+.h2h-box.schedule-W { border-color: #3fa34d; }
+.h2h-box.schedule-L { border-color: #d9534f; }
+.franchise-summary { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 4px 0 18px; }
+.franchise-summary div { color: var(--subtle-text-color); }
+.franchise-summary strong { color: var(--text-color); }
+.franchise-h2h { margin: 18px 0; }
+.franchise-toggles { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 22px 0 8px; }
+.franchise-records { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 6px 0 14px; }
+@media (max-width: 768px) { .franchise-records { grid-template-columns: repeat(2, 1fr); } }
+.franchise-record-box { padding: 12px 10px; text-align: center; min-width: 0; }
+.franchise-record-list { line-height: 1.5; margin-top: 4px; }
+.franchise-record-label { color: var(--subtle-text-color); font-size: 0.9em; }
+.franchise-record-value { font-size: 2.2em; font-weight: bold; color: var(--header-color); line-height: 1.2; }
+.franchise-record-pct { color: var(--subtle-text-color); }
+.h2h-grid .schedule-opp { height: 38px; }
+.h2h-grid .schedule-logo { height: 36px; width: 36px; }
+.h2h-grid .schedule-score { font-size: 1.15em; }
+.team-schedule-boxes.h2h-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 4px; }
+@media (max-width: 1100px) { .team-schedule-boxes.h2h-grid { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); } }
+/* Long tables: keep the header row visible while scrolling (works when the table isn't in a scrolling container) */
+#franchises-view .stats-table thead th { position: sticky; top: 0; z-index: 3; }
 
 /* Responsive tables with sticky columns */
 @media (max-width: 900px) {
