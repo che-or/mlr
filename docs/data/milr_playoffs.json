@@ -64,8 +64,8 @@
   "S8A": {
     "format": "2-per-league",
     "leagues": {
-      "PCL": { "label": "Pacific Coast<br>League", "seeds": ["BAG", "CCD"] },
-      "IL": { "label": "International<br>League", "seeds": ["LAC", "BIS"] }
+      "PCL": { "label": "Pacific Coast<br>League", "seeds": ["CCD", "BAG"] },
+      "IL": { "label": "International<br>League", "seeds": ["BIS", "LAC"] }
     },
     "rounds": [
       { "name": "League Championship", "session": 1 },
