@@ -6,6 +6,7 @@ export const state = {
     glossary: {},          // from glossary.json
     typeDefinitions: {},   // from data/type_definitions.json: { batting: {code: name}, pitching: {code: name} }
     awards: {},            // from data/mlr_awards.json
+    fcbChampions: {},      // from data/fcb_champions.json: { S5: 'SLC', ... } Red Solo Cup winners
     milrAwards: {},        // from data/milr_awards.json: { S3: {GM: [...], AS: [...]}, ... }
     logoOverrides: {},     // from data/logo_overrides.json: { player_season: {...}, player_default: {...} }
     bannedIds: new Set(),  // from data/banned_players.json: array of player IDs

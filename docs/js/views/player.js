@@ -1,8 +1,8 @@
 import { state } from '../state.js';
-import { loadStats, searchPlayers, getPlayerById, displayName, loadDraftHistory, loadMlrDebuts, loadBoxScoreIndex } from '../data.js';
+import { loadStats, searchPlayers, getPlayerById, displayName, loadDraftHistory, loadMlrDebuts, loadBoxScoreIndex, loadPlayoffBrackets } from '../data.js';
 import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrLogo, getMlrLogoPair, getMilrTeamName, getMilrLogoPair, getFcbTeamName, getHistoricalLogoPair, setStickyColumnOffsets, recordFranchiseKey, makeLogoImg, getLogoPair, getPlayerDefaultLogoOverride, getSessionAlias } from '../utils.js';
 import { STAT_DEFINITIONS, STAT_DESCRIPTIONS, VS_TEAM_STAT_DEFINITIONS, LEAGUES_WITH_CAREER, COUNTING_STATS } from '../constants.js';
-import { getPlayerAwards } from './awards.js';
+import { getPlayerAwards, getPlayerChampionships } from './awards.js';
 import { playerTransactionsHtml } from './transactions.js';
 import { computeLeagueLeaders } from '../leaders.js';
 
@@ -121,7 +121,7 @@ export async function displayPlayerPage(playerId) {
             }
         }
         // the draft and debut lines are extras: the page still loads without them
-        fetches.push(loadDraftHistory().catch(() => null), loadMlrDebuts().catch(() => null));
+        fetches.push(loadDraftHistory().catch(() => null), loadMlrDebuts().catch(() => null), loadPlayoffBrackets('mlr').catch(() => null), loadPlayoffBrackets('milr').catch(() => null));
         const boxIndexLoad = loadBoxScoreIndex().catch(() => null);
         await Promise.all(fetches);
         const boxIndex = await boxIndexLoad;
@@ -224,12 +224,14 @@ function buildHeader(player, playerId, mlrH, mlrP, fcbH, nprH, wbcH, milrH, boxI
     }
 
     // Awards
-    const awards = getPlayerAwards(playerId);
+    const awards = [...getPlayerAwards(playerId), ...getPlayerChampionships(playerId)];
     if (awards.length) {
         html += '<div class="awards-container">';
         awards.forEach(award => {
             const seasonTitle = award.seasons?.length ? ` title="${award.seasons.join(', ')}"` : '';
-            if (award.cls === 'award-hof') {
+            if (award.href) {
+                html += `<a href="${award.href}"><div class="award-box ${award.cls}"${seasonTitle}>${award.text}</div></a>`;
+            } else if (award.cls === 'award-hof') {
                 html += `<a href="#/hof"><div class="award-box ${award.cls}"${seasonTitle}>${award.text}</div></a>`;
             } else if (award.seasons?.length) {
                 const last = award.seasons[award.seasons.length - 1];

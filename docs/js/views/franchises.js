@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { loadStats, loadSchedule, loadBoxScoreIndex, loadPlayoffBrackets } from '../data.js';
-import { getMlrLogoPair, getMlrTeamName, getFranchiseKey, getMlrSessionAliases, getSeasonSort, makeLogoImg } from '../utils.js';
+import { getMlrLogoPair, getMlrTeamName, getFranchiseKey, getMlrSessionAliases, getSeasonSort, makeLogoImg, paperCupTitles } from '../utils.js';
 import { createTeamRosterTable, makeTablesClickable, wirePlayerLinks } from './teams.js';
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -35,18 +35,6 @@ function recordText(row) {
 function winPct(row) {
     const w = row?.W || 0, l = row?.L || 0;
     return w + l ? (w / (w + l)).toFixed(3).replace(/^0/, '') : '-';
-}
-
-// { franchise key: [season, ...] } of Paper Cup wins, from the winner of each season's final playoff game
-function paperCupTitles() {
-    const titles = {};
-    for (const [season, bracket] of Object.entries(state.playoffBrackets.mlr || {})) {
-        const g = bracket.rounds?.[bracket.rounds.length - 1]?.matchups?.[0];
-        if (!g || g.home_score === g.away_score) continue;
-        const key = getFranchiseKey(g.home_score > g.away_score ? g.home : g.away, season);
-        (titles[key] ||= []).push(season);
-    }
-    return titles;
 }
 
 const cups = n => '<img src="./img/paper_cup.png" class="paper-cup" alt="Paper Cup">'.repeat(n);

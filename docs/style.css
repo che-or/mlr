@@ -1201,7 +1201,7 @@ input:checked + .slider:before {
     border-color: #B8860B; /* Darker Gold */
 }
 
-.award-mvp, .award-cya {
+.award-mvp, .award-cya, .award-papercup {
     background-color: var(--accent-color);
     color: #fff;
     border-color: #E53E00;
