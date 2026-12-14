@@ -70,7 +70,7 @@ export function updateView() {
         const team   = url.searchParams.get('team');
         const league = url.searchParams.get('league') || 'mlr';
         if (team) {
-            displayTeamStatsPage(decodeURIComponent(team), season, league);
+            displayTeamStatsPage(decodeURIComponent(team), season, league, url.searchParams.get('scope'));
         } else {
             displayTeamList(season, league, url.searchParams.get('view'));
         }

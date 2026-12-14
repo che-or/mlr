@@ -146,7 +146,7 @@ function renderFranchisePage(container, key) {
         .sort((a, b) => getSeasonSort(a['Display Season']) - getSeasonSort(b['Display Season']));
     const tablesFor = scope => {
         const st = k => state.stats[`${scope}_${k}`] || [];
-        const lgParam = scope === 'mlr' ? '' : '&league=mlr_playoff';
+        const lgParam = scope === 'mlr' ? '' : '&scope=post';
         const teamOpts = {
             firstHeader: 'Season', omitType: true, keepOrder: true,
             rowLabel: r => `<a href="#/team-stats?season=${r['Display Season']}&team=${encodeURIComponent(r.Team)}${lgParam}">${r['Display Season']} ${r.Team}</a>`,

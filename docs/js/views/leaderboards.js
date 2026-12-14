@@ -516,7 +516,7 @@ function buildFranchiseTableHTML(data, stat, topN) {
         const name = getMlrFranchiseLabel(r.Franchise);
         html += `<tr>
             <td>${dispRank}</td>
-            <td>${name}</td>
+            <td><a class="team-link" href="#/franchises?team=${encodeURIComponent(r.Franchise)}">${name}</a></td>
             <td>${formatStat(stat, r[stat])}</td>
         </tr>`;
     });
