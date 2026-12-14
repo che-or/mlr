@@ -338,12 +338,13 @@ def _determine_blown_saves(game_df, pitcher_df, save):
     return blown_saves
 
 
-def _wls(df, active_season, active_session):
+def _wls(df, active_season, active_session, finished_ids = None):
     '''
     Function for creating a dataframe recording wins, losses, saves, holds, and blown saves for each game.
         df - gamelog dataframe for a season or seasons
         active_season - currently ongoing season
         active_session - currently ongoing session
+        finished_ids - Game IDs that are over although they are in the ongoing session (they have a saved lineup)
 
     Output:
         wls - dataframe of pitcher decisions
@@ -355,7 +356,8 @@ def _wls(df, active_season, active_session):
         game_df = df[df['Game ID'] == game]
 
         if game_df['Season'].iloc[0] == active_season and game_df['Session'].iloc[0] == active_session: # check if the game is active
-            continue
+            if finished_ids is None or int(game) not in finished_ids: # a game of the ongoing session is over once it has a lineup
+                continue
         
         home_pitcher_df, away_pitcher_df = _get_home_away_pitcher_dfs(game_df) # get pitchers for each team
 
@@ -469,13 +471,14 @@ def get_active_session(df, league):
     return active_season, active_session
 
 
-def get_pitcher_decisions(df, league, against = False, decisions = None):
+def get_pitcher_decisions(df, league, against = False, decisions = None, finished_ids = None):
     '''
     Function for getting a dataframe of pitcher decisions, formatted in the same way as stat tables for easy merging.
         df - gamelog dataframe for a season or league
         league - league name. Options mlr, mlr_playoff, milr, fcb, gib, eco, wbc
         against - if True, key each decision to the opponent's team instead of the pitcher's own team
         decisions - per-game decisions from get_game_level_decisions, if already computed
+        finished_ids - Game IDs of the ongoing session that are already over, used when decisions is not given
 
     Outputs:
         player_decisions - dataframe of pitcher decisions
@@ -488,7 +491,7 @@ def get_pitcher_decisions(df, league, against = False, decisions = None):
 
     if decisions is None:
         active_season, active_session = get_active_session(df, league)
-        decisions = _wls(df, active_season, active_session) # get decisions for each game
+        decisions = _wls(df, active_season, active_session, finished_ids) # get decisions for each game
 
     # count decisions and reformat
     wins = pd.pivot_table(decisions, index = ['W', 'Season', win_team_col], aggfunc = 'size', fill_value = 0).reset_index()
@@ -566,6 +569,6 @@ def get_pitcher_decisions(df, league, against = False, decisions = None):
     return player_decisions
 
 
-def get_game_level_decisions(gamelog_df, active_season, active_session):
+def get_game_level_decisions(gamelog_df, active_season, active_session, finished_ids = None):
     """Return per-game pitcher decisions DataFrame (W, L columns with pitcher IDs)."""
-    return _wls(gamelog_df, active_season, active_session)
+    return _wls(gamelog_df, active_season, active_session, finished_ids)

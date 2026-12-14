@@ -7,6 +7,7 @@ left alone, so run with --force after correcting an old gamelog. Run from the sc
 
     python generate_schedules.py [--force] [--league mlr] [--season 12]
 
+Only finished games are listed: those of past sessions, and those of the ongoing session once they have a saved lineup.
 Each file is {'games': [{'id', 's', 'a', 'h', 'ar', 'hr'}]}: game ID, session (or round label in the playoffs),
 away and home team, and their runs. Games the pitcher decision sheet awards a win in (home run derbies, forfeits,
 games decided under other rules) also carry 'w', the winning side ('a' or 'h').
@@ -21,6 +22,7 @@ import pandas as pd
 
 from load_gamelogs import _load_gamelogs
 from get_single_game_stats import make_round_label_fn
+from finished_games import finished_game_ids
 
 _SCRIPT_DIR = Path(__file__).resolve().parent
 _DATA = _SCRIPT_DIR.parent / 'data'
@@ -49,8 +51,11 @@ def _games(df, league, display_season):
     '''List of schedule entries for one season of gamelog rows, in the order played.'''
     round_label = make_round_label_fn(df) if league.endswith('_playoff') else None
     elsewhere = _decided_elsewhere(league)
+    finished = finished_game_ids(df, league)
     games = []
     for game_id, game in df.groupby('Game ID'):
+        if int(game_id) not in finished:
+            continue  # still being played: no lineup yet
         top = game[game['Inning'].str.startswith('T')]
         bottom = game[game['Inning'].str.startswith('B')]
         if top.empty:

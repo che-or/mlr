@@ -52,6 +52,20 @@ export function buildTiebreakerContext(scheduleGames, autos, ruleSet = 'current'
     return { games, wins, ties, autos: autos || {}, ruleSet };
 }
 
+// Every team's W, L and PCT from the season's finished games: the one record the standings, the team page and the
+// tiebreakers all use. A drawn game with no decided winner counts for nobody.
+export function recordsFromContext(ctx) {
+    const records = {};
+    for (const g of ctx.games) {
+        for (const t of [g.a, g.h]) records[t] ||= { W: 0, L: 0, PCT: 0 };
+        if (!g.winner) continue;
+        records[g.winner].W++;
+        records[g.winner === g.a ? g.h : g.a].L++;
+    }
+    for (const r of Object.values(records)) r.PCT = r.W + r.L ? r.W / (r.W + r.L) : 0;
+    return records;
+}
+
 // W-L of `team` against opponents accepted by `oppOk`: { w, l }
 function recordVs(ctx, team, oppOk) {
     let w = 0, l = 0;

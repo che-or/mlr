@@ -20,6 +20,7 @@ import pandas as pd
 from load_gamelogs import _load_gamelogs
 from get_single_game_stats import _charged_runs, _hitting_pivot_stats, _pitching_pivot_stats, make_round_label_fn
 from determine_pitcher_decisions import get_game_level_decisions, get_active_session
+from finished_games import lineup_game_ids
 from game_played_adjustments import _parse_season, _game_key
 from runs_scored_adjustments import load_adjustments, _normalize
 from season_to_date import season_to_date, team_records, _batting_by_game
@@ -34,7 +35,7 @@ sys.path.append(str(_SCRIPT_DIR / 'lineup_entry'))
 from lineup_rules import POS_NAMES, norm_code, half_key  # noqa: E402
 
 # Bump when the output format or the stat logic changes, to force every season to rebuild.
-FORMAT_VERSION = 12
+FORMAT_VERSION = 13
 
 # Column order of the stat arrays in the output (mirrored in docs/js/views/box_scores.js).
 BATTING_COLS = ['AB', 'R', 'H', 'RBI', 'BB', 'K']
@@ -437,7 +438,7 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
     game_only, risp = _game_only_lines(df)
     for (game_id, team, pid), counts in _inherited_runners(df).items():
         next(p for p in pitching[(game_id, team)] if p['id'] == pid)['ir'] = counts
-    wls = get_game_level_decisions(season_log, active_season, active_session)
+    wls = get_game_level_decisions(season_log, active_season, active_session, lineup_game_ids(league))
     wls = wls.set_index(wls['Game ID'].astype(int))
 
     runs_adj = _normalize(load_adjustments(), league)

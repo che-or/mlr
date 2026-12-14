@@ -4,6 +4,8 @@
 - Break standings ties with MLR's tiebreakers instead of alphabetical order
 - Add wild card standings (MLR from S2, MiLR S5 and S7)
 - Count tied games as half a win in the standings
+- Standings, team schedules and tiebreakers use the same finished games; a game of the ongoing session counts (with its pitcher decisions) once its lineup is saved
+- Show every finished game on team schedules, linking to a box score when there is one
 
 #### 2.7.1 - December 11, 2026
 - Charge runs after a fielder's choice to the pitcher responsible under MLB Rule 9.16(g)
