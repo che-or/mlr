@@ -934,9 +934,7 @@ a:hover {
 }
 
 .standings-table td:first-child {
-    display: flex;
-    align-items: center;
-    min-width: 0;
+    min-width: 0; /* stays a table cell so row borders line up; the .team-link inside is the flex box */
 }
 
 .standings-table .team-link {
@@ -945,12 +943,24 @@ a:hover {
     min-width: 0;
 }
 
+.standings-table tr.wildcard-cutoff td {
+    border-bottom: 2px solid #888; /* last wild card playoff place */
+}
+
 .standings-logo {
     height: 24px;
     width: 24px;
     object-fit: contain;
     margin-right: 8px;
     flex-shrink: 0;
+}
+
+.standings-table td.standings-div {
+    font-weight: normal; /* the Div column comes first, but only the team name is bold */
+}
+
+.standings-table .standings-team-name {
+    font-weight: bold;
 }
 
 .standings-team-name {

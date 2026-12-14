@@ -1,5 +1,10 @@
 # MLR Reference Changelog
 
+#### 2.7.2 - December 13, 2026
+- Break standings ties with MLR's tiebreakers instead of alphabetical order
+- Add wild card standings (MLR from S2, MiLR S5 and S7)
+- Count tied games as half a win in the standings
+
 #### 2.7.1 - December 11, 2026
 - Charge runs after a fielder's choice to the pitcher responsible under MLB Rule 9.16(g)
 - Charge pinch runners' runs to the pitcher who put the replaced runner on base

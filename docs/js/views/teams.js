@@ -5,6 +5,7 @@ import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrTeamE
          getDivisionsForSeason, getMlrLogoPair, getFcbLogoPair, makeLogoImg, getTeamName, getLogoPair,
          getSessionAlias, getGameLogoPair } from '../utils.js';
 import { STAT_DEFINITIONS, STAT_DESCRIPTIONS } from '../constants.js';
+import { buildTiebreakerContext, rankDivision, rankWildCard, ruleSetFor } from '../tiebreakers.js';
 
 // ── Team list / Standings ─────────────────────────────────────────────────────
 
@@ -20,7 +21,7 @@ const TEAM_LEAGUES = [
     { key: 'wbc',   label: 'WBC'   },
 ];
 
-export async function displayTeamList(season, league = 'mlr') {
+export async function displayTeamList(season, league = 'mlr', view = null) {
     const container = document.getElementById('team-stats-view');
     container.innerHTML = '<p>Loading...</p>';
 
@@ -41,8 +42,14 @@ export async function displayTeamList(season, league = 'mlr') {
             .filter(r => r['Display Season'] === currentSeason);
         const records = buildTeamRecords(teamPitching, league, currentSeason);
         const divisionMap = getDivisionsForSeason(league, currentSeason);
+        const tbContext = await loadTiebreakerContext(league, currentSeason);
 
         const lgParam = league !== 'mlr' ? `&league=${league}` : '';
+
+        // divisions or the wild card race, never both: the wild card view only exists for seasons with a wild card
+        const wildCardSeason = hasWildCard(league, currentSeason) && !!divisionMap;
+        const showWildCard = wildCardSeason && view === 'wildcard';
+        const viewParam = showWildCard ? '&view=wildcard' : '';
 
         const leagueOptions = TEAM_LEAGUES.map(l =>
             `<option value="${l.key}" ${l.key === league ? 'selected' : ''}>${l.label}</option>`
@@ -56,20 +63,26 @@ export async function displayTeamList(season, league = 'mlr') {
                 Standings —
                 <select id="team-league-select" class="title-season-select">${leagueOptions}</select>
                 <select id="team-season-select" class="title-season-select">${seasonOptions}</select>
+                ${wildCardSeason ? `<select id="team-view-select" class="title-season-select">
+                    <option value="" ${showWildCard ? '' : 'selected'}>Divisions</option>
+                    <option value="wildcard" ${showWildCard ? 'selected' : ''}>Wild Card</option>
+                </select>` : ''}
             </h2>
             <div class="season-nav-buttons">
-                ${prevSeason ? `<a href="#/team-stats?season=${prevSeason}${lgParam}" class="season-nav-button">&lt; Prev Season</a>` : ''}
-                ${nextSeason ? `<a href="#/team-stats?season=${nextSeason}${lgParam}" class="season-nav-button">Next Season &gt;</a>` : ''}
+                ${prevSeason ? `<a href="#/team-stats?season=${prevSeason}${lgParam}${viewParam}" class="season-nav-button">&lt; Prev Season</a>` : ''}
+                ${nextSeason ? `<a href="#/team-stats?season=${nextSeason}${lgParam}${viewParam}" class="season-nav-button">Next Season &gt;</a>` : ''}
             </div>
         </div>`;
 
         html += '<div class="standings-columns">';
-        if (divisionMap) {
-            html += renderDivisionMap(divisionMap, records, league, currentSeason, lgParam);
+        if (showWildCard) {
+            html += await renderWildCards(divisionMap, records, league, currentSeason, lgParam, tbContext);
+        } else if (divisionMap) {
+            html += renderDivisionMap(divisionMap, records, league, currentSeason, lgParam, tbContext);
         } else {
             // No division data — show a single league-wide standings table
             const teams = [...new Set(teamPitching.map(r => r.Team).filter(t => t && !/^\d+TM$/.test(t)))];
-            html += renderDivisionCard('League Standings', teams, records, league, currentSeason, lgParam);
+            html += renderDivisionCard('League Standings', teams, records, league, currentSeason, lgParam, tbContext);
         }
         html += '</div>';
 
@@ -94,7 +107,10 @@ export async function displayTeamList(season, league = 'mlr') {
             window.location.hash = `#/team-stats?season=${currentSeason}${newLgParam}`;
         });
         container.querySelector('#team-season-select').addEventListener('change', e => {
-            window.location.hash = `#/team-stats?season=${e.target.value}${lgParam}`;
+            window.location.hash = `#/team-stats?season=${e.target.value}${lgParam}${viewParam}`;
+        });
+        container.querySelector('#team-view-select')?.addEventListener('change', e => {
+            window.location.hash = `#/team-stats?season=${currentSeason}${lgParam}${e.target.value ? `&view=${e.target.value}` : ''}`;
         });
         container.querySelectorAll('.team-link, .team-list-item').forEach(el => {
             el.addEventListener('click', () => {
@@ -108,42 +124,113 @@ export async function displayTeamList(season, league = 'mlr') {
     }
 }
 
-function renderDivisionMap(divisionMap, records, league, season, lgParam) {
+function renderDivisionMap(divisionMap, records, league, season, lgParam, tbContext) {
     // Handle nested (AL/NL) or flat division structure
     const isNested = Object.values(divisionMap).every(v => typeof v === 'object' && !Array.isArray(v));
     if (!isNested) {
         return Object.entries(divisionMap).map(([divName, teams]) =>
-            renderDivisionCard(divName, teams, records, league, season, lgParam)
+            renderDivisionCard(divName, teams, records, league, season, lgParam, tbContext)
         ).join('');
     }
     return Object.entries(divisionMap).map(([lg, divs]) =>
         Object.entries(divs).map(([divName, teams]) =>
-            renderDivisionCard(`${lg} ${divName}`, teams, records, league, season, lgParam)
+            renderDivisionCard(`${lg} ${divName}`, teams, records, league, season, lgParam, tbContext)
         ).join('')
     ).join('');
 }
 
-function renderDivisionCard(divName, teams, records, league, season, lgParam) {
-    const standings = teams.map(abbr => ({ abbr, ...(records[abbr] || { W: 0, L: 0, PCT: 0 }) }))
-        .sort((a, b) => b.PCT - a.PCT);
+// ── Wild cards ───────────────────────────────────────────────────────────────
 
-    // Games back relative to division leader
-    const leader = standings[0];
+// Seasons with a wild card: MLR from S2 on, MiLR in S5 and S7
+function hasWildCard(league, season) {
+    if (league === 'mlr') return Number(season.match(/^S(\d+)/)?.[1]) >= 2;
+    if (league === 'milr') return season === 'S5' || season === 'S7';
+    return false;
+}
+
+// Wild card spots per league: the playoff field of the season (or of the latest season before it, while it is still
+// being played) minus its division winners
+async function wildCardSpots(league, season, leagueKey, divisionCount) {
+    try {
+        const brackets = await loadPlayoffBrackets(league);
+        const seasons = Object.keys(brackets).filter(s => brackets[s].leagues && getSeasonSort(s) <= getSeasonSort(season))
+            .sort((a, b) => getSeasonSort(a) - getSeasonSort(b));
+        const reference = brackets[season]?.leagues ? season : seasons[seasons.length - 1];
+        const seeds = brackets[reference]?.leagues?.[leagueKey]?.seeds?.length || 0;
+        return Math.max(0, seeds - divisionCount);
+    } catch (e) {
+        return 0;
+    }
+}
+
+// West, Central and East show as W, C and E; any other division shows its last word
+function divisionLabel(divName) {
+    const word = divName.split(' ').pop();
+    return { West: 'W', Central: 'C', East: 'E' }[word] || word;
+}
+
+// One card per league listing every team that is not leading its division, in wild card order
+async function renderWildCards(divisionMap, records, league, season, lgParam, tbContext) {
+    if (!hasWildCard(league, season) || !divisionMap) return '';
+    // divisions belong to the league named first in their name ("AL West"); a lone word is not a league (MLR's "Defunct")
+    const leagues = {};
+    for (const [divName, teams] of Object.entries(divisionMap)) {
+        const lgKey = divName.includes(' ') ? divName.split(' ')[0] : null;
+        if (Array.isArray(teams) && lgKey) (leagues[lgKey] ||= []).push([divName, teams]);
+    }
+    let html = '';
+    for (const [lgKey, divisions] of Object.entries(leagues)) {
+        if (divisions.length < 2) continue;
+        const divisionOf = {}, divisionRank = {}, race = [], leaders = [], divLabels = {};
+        for (const [divName, teams] of divisions) {
+            const ranked = rankDivision(teams.map(abbr => ({ abbr, ...(records[abbr] || { W: 0, L: 0, PCT: 0 }) })), tbContext);
+            ranked.forEach((t, i) => {
+                divisionOf[t.abbr] = divName;
+                divisionRank[t.abbr] = i;
+                const team = { abbr: t.abbr, W: t.W, L: t.L, PCT: t.PCT };
+                if (i > 0) race.push(team);
+                else { leaders.push(team); divLabels[t.abbr] = divisionLabel(divName); }
+            });
+        }
+        const spots = await wildCardSpots(league, season, lgKey, divisions.length);
+        const standings = rankWildCard(race, tbContext, divisionOf, divisionRank);
+        // the division leaders in seeding order: they are in different divisions, so only the shared tiebreakers apply
+        const seeded = rankWildCard(leaders, tbContext, divisionOf, divisionRank);
+        html += `<div class="division-standings-container">
+            ${renderStandingsTable(`${lgKey} Division Leaders`, seeded, league, season, 0, divLabels)}
+            ${renderStandingsTable(`${lgKey} Wild Card`, standings, league, season, spots)}
+        </div>`;
+    }
+    return html;
+}
+
+function renderDivisionCard(divName, teams, records, league, season, lgParam, tbContext) {
+    const standings = rankDivision(
+        teams.map(abbr => ({ abbr, ...(records[abbr] || { W: 0, L: 0, PCT: 0 }) })),
+        tbContext
+    );
+
+    return `<div class="division-standings-container">${renderStandingsTable(divName, standings, league, season)}</div>`;
+}
+
+// The title and standings table of one card (the caller wraps it, so a card can hold two tables); a wild card card marks the last of its `spots` playoff places.
+// With divLabels ({ team: label }) it is a table of division leaders: a Div column instead of GB.
+function renderStandingsTable(divName, standings, league, season, spots = 0, divLabels = null) {
+    // Games back relative to the leader of the card, or to the last wild card place (teams in a place are "+")
+    const leader = (spots && standings[spots - 1]) || standings[0];
     standings.forEach(t => {
         const gb = ((leader.W - t.W) + (t.L - leader.L)) / 2;
-        if (gb === 0)      t.GB = '-';           // leader and any tied teams
-        else if (gb % 1)   t.GB = gb.toFixed(1); // half-game: show one decimal
-        else               t.GB = gb.toString();  // whole number: no decimal
+        const size = Math.abs(gb) % 1 ? Math.abs(gb).toFixed(1) : String(Math.abs(gb)); // half-game: one decimal
+        t.GB = gb === 0 ? '-' : gb < 0 ? `+${size}` : size;
     });
 
     const isMLR = league === 'mlr' || league === 'mlr_playoff';
 
-    let html = `<div class="division-standings-container">
-        <h3 class="division-title">${divName}</h3>
+    let html = `<h3 class="division-title">${divName}</h3>
         <table class="stats-table standings-table">
-            <thead><tr><th>Team</th><th>W</th><th>L</th><th>PCT</th><th>GB</th></tr></thead>
+            <thead><tr>${divLabels ? '<th>Div</th>' : ''}<th>Team</th><th>W</th><th>L</th><th>PCT</th>${divLabels ? '' : '<th>GB</th>'}</tr></thead>
             <tbody>`;
-    for (const t of standings) {
+    for (const [i, t] of standings.entries()) {
         let logo = '';
         let name = t.abbr;
         if (isMLR) {
@@ -164,15 +251,41 @@ function renderDivisionCard(divName, teams, records, league, season, lgParam) {
             const pair = getHistoricalLogoPair(league, t.abbr, season);
             logo = pair ? makeLogoImg(pair.dark, pair.light, 'standings-logo') : '';
         }
-        html += `<tr>
+        const cls = spots && i === spots - 1 ? ' class="wildcard-cutoff"' : '';
+        html += `<tr${cls}${t.tiebreak ? ` title="Tied on record; placed by ${t.tiebreak}"` : ''}>
+            ${divLabels ? `<td class="standings-div">${divLabels[t.abbr]}</td>` : ''}
             <td><span class="team-link" data-team="${t.abbr}" style="cursor:pointer">${logo}<span class="standings-team-name">${name}</span></span></td>
             <td>${t.W}</td><td>${t.L}</td>
             <td>${formatStat('W-L%', t.PCT)}</td>
-            <td>${t.GB}</td>
+            ${divLabels ? '' : `<td>${t.GB}</td>`}
         </tr>`;
     }
-    html += '</tbody></table></div>';
+    html += '</tbody></table>';
     return html;
+}
+
+// Finished games and autos for the standings tiebreakers. Without a schedule every criterion ties, leaving alphabetical order.
+async function loadTiebreakerContext(league, season) {
+    const [games, index, hitting, pitching] = await Promise.all([
+        loadSchedule(league, season),
+        loadBoxScoreIndex().catch(() => null),
+        loadStats(league, 'team_hitting'),
+        loadStats(league, 'team_pitching'),
+    ]);
+    // like the team schedule, leave out games without a box score when the season has box scores (still being logged)
+    const entry = index?.seasons?.find(e => e.league === league && e.season === season);
+    const finished = entry ? games.filter(g => (entry.ids || []).includes(g.id)) : games;
+
+    const autos = {};
+    const addAutos = (rows, col) => {
+        for (const r of rows) {
+            if (r['Display Season'] !== season || !r.Team || r.Team === '2TM') continue;
+            autos[r.Team] = (autos[r.Team] || 0) + (r[col] || 0);
+        }
+    };
+    addAutos(hitting, 'Auto K');
+    addAutos(pitching, 'Auto BB');
+    return buildTiebreakerContext(finished, autos, ruleSetFor(league, season));
 }
 
 function teamListCard(abbr, league, season, lgParam) {
@@ -204,6 +317,8 @@ function renderPlayoffBracket(bracket, league, season) {
     const finalRound = rounds[rounds.length - 1];
 
     const seedsMap = {};
+    // a single bracket (MiLR S3) lists its seeds at the top level instead of per league
+    (bracket.seeds || []).forEach((abbr, i) => { seedsMap[abbr] = i + 1; });
     for (const [, lgData] of leagueEntries) {
         (lgData.seeds || []).forEach((abbr, i) => { seedsMap[abbr] = i + 1; });
     }

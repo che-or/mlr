@@ -72,7 +72,7 @@ export function updateView() {
         if (team) {
             displayTeamStatsPage(decodeURIComponent(team), season, league);
         } else {
-            displayTeamList(season, league);
+            displayTeamList(season, league, url.searchParams.get('view'));
         }
         return;
     }
