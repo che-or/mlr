@@ -4,7 +4,7 @@
       "league": "eco",
       "season": "S1",
       "games": 23,
-      "hash": "ff0647983ff38f4f",
+      "hash": "2b23f9fdc3241a67",
       "ids": [
         1001,
         1002,
@@ -36,7 +36,7 @@
       "league": "fcb",
       "season": "S3",
       "games": 10,
-      "hash": "eb96e8702766c859",
+      "hash": "dc3c60ffae879aa9",
       "ids": [
         3001,
         3002,
@@ -55,7 +55,7 @@
       "league": "fcb",
       "season": "S4",
       "games": 12,
-      "hash": "4973deeac7acd650",
+      "hash": "5826405ebbe2a064",
       "ids": [
         4001,
         4002,
@@ -76,7 +76,7 @@
       "league": "fcb",
       "season": "S5",
       "games": 24,
-      "hash": "9b71c906ee8b5c39",
+      "hash": "83f96de4082716a0",
       "ids": [
         5001,
         5002,
@@ -109,7 +109,7 @@
       "league": "fcb",
       "season": "S6",
       "games": 8,
-      "hash": "13eabfb007f1c179",
+      "hash": "ce121c6bd5255ca5",
       "ids": [
         6001,
         6002,
@@ -126,7 +126,7 @@
       "league": "fcb",
       "season": "S7",
       "games": 15,
-      "hash": "0547f09415d092c4",
+      "hash": "c9792dfbc8295cfe",
       "ids": [
         7001,
         7002,
@@ -150,7 +150,7 @@
       "league": "fcb",
       "season": "S8",
       "games": 16,
-      "hash": "c8c6c77d91806bdb",
+      "hash": "ab897b3961ec5fed",
       "ids": [
         8001,
         8002,
@@ -175,7 +175,7 @@
       "league": "fcb",
       "season": "S9",
       "games": 18,
-      "hash": "35ce105ccb7c50be",
+      "hash": "dc972e0b18554abd",
       "ids": [
         9001,
         9002,
@@ -202,7 +202,7 @@
       "league": "fcb",
       "season": "S10",
       "games": 15,
-      "hash": "a390f9c069564163",
+      "hash": "426474ee5b659bcb",
       "ids": [
         10001,
         10002,
@@ -226,7 +226,7 @@
       "league": "fcb",
       "season": "S11",
       "games": 18,
-      "hash": "ed0fb429c5b2a707",
+      "hash": "f4a2d961cfbcfe35",
       "ids": [
         11001,
         11002,
@@ -253,7 +253,7 @@
       "league": "fcb",
       "season": "S12",
       "games": 18,
-      "hash": "ee2537d1e1b81f85",
+      "hash": "cb8844ea708c332d",
       "ids": [
         12001,
         12002,
@@ -280,7 +280,7 @@
       "league": "fcb",
       "season": "S13",
       "games": 18,
-      "hash": "74792182ef1357c3",
+      "hash": "a8031072692e71a9",
       "ids": [
         13001,
         13002,
@@ -307,7 +307,7 @@
       "league": "gib",
       "season": "S1",
       "games": 18,
-      "hash": "41f62373d32db869",
+      "hash": "58775ec90bd6173f",
       "ids": [
         1001,
         1002,
@@ -334,7 +334,7 @@
       "league": "gib",
       "season": "S2",
       "games": 35,
-      "hash": "0c8a738899ab9631",
+      "hash": "5b871e3149abeabe",
       "ids": [
         2001,
         2002,
@@ -378,7 +378,7 @@
       "league": "gib",
       "season": "S3",
       "games": 37,
-      "hash": "777f16c338265eb3",
+      "hash": "acdae836c765c4e3",
       "ids": [
         3001,
         3002,
@@ -424,7 +424,7 @@
       "league": "llr",
       "season": "S1",
       "games": 36,
-      "hash": "1af3c73ba58e6362",
+      "hash": "7c949e34a4217f7f",
       "ids": [
         1001,
         1002,
@@ -469,7 +469,7 @@
       "league": "milr",
       "season": "S2",
       "games": 3,
-      "hash": "d2f2277176c64497",
+      "hash": "1e3acc3eb57c54cf",
       "ids": [
         2001,
         2002,
@@ -481,7 +481,7 @@
       "league": "milr",
       "season": "S3",
       "games": 56,
-      "hash": "45fdc5947d80f328",
+      "hash": "c16ae9c043448f91",
       "ids": [
         3001,
         3002,
@@ -546,7 +546,7 @@
       "league": "milr",
       "season": "S4",
       "games": 112,
-      "hash": "33df9c96e0da7c54",
+      "hash": "baa35f151647f151",
       "ids": [
         4001,
         4002,
@@ -667,7 +667,7 @@
       "league": "milr",
       "season": "S5",
       "games": 168,
-      "hash": "ef99c6bb303e977f",
+      "hash": "a98ce25fde68c784",
       "ids": [
         5001,
         5002,
@@ -844,7 +844,7 @@
       "league": "milr",
       "season": "S6",
       "games": 196,
-      "hash": "c694850a2fbd3f09",
+      "hash": "bbe9f531c491edf7",
       "ids": [
         6001,
         6002,
@@ -1049,7 +1049,7 @@
       "league": "milr",
       "season": "S7",
       "games": 112,
-      "hash": "51b5091bb6a60577",
+      "hash": "d18ae8332f339b23",
       "ids": [
         7001,
         7002,
@@ -1170,7 +1170,7 @@
       "league": "milr",
       "season": "S8A",
       "games": 48,
-      "hash": "12c8cdbca364d507",
+      "hash": "654b241999affe2c",
       "ids": [
         8001,
         8002,
@@ -1227,7 +1227,7 @@
       "league": "milr",
       "season": "S8B",
       "games": 32,
-      "hash": "8a37cfcf2f11d290",
+      "hash": "8ef200b52d25bde3",
       "ids": [
         8501,
         8502,
@@ -1268,7 +1268,7 @@
       "league": "milr",
       "season": "S9",
       "games": 56,
-      "hash": "ac4dcb1514c28a71",
+      "hash": "a87a707b3829b164",
       "ids": [
         9001,
         9002,
@@ -1333,7 +1333,7 @@
       "league": "milr",
       "season": "S10",
       "games": 70,
-      "hash": "359e9089f576ff41",
+      "hash": "90f57ea188560969",
       "ids": [
         10001,
         10002,
@@ -1412,7 +1412,7 @@
       "league": "milr",
       "season": "S11",
       "games": 96,
-      "hash": "8f69cca33caa30df",
+      "hash": "70de152baa773431",
       "ids": [
         11001,
         11002,
@@ -1517,7 +1517,7 @@
       "league": "milr",
       "season": "S12",
       "games": 70,
-      "hash": "dbd6b7661b674f9f",
+      "hash": "3ba0a491af9344b7",
       "ids": [
         12001,
         12002,
@@ -1596,7 +1596,7 @@
       "league": "milr",
       "season": "S13",
       "games": 35,
-      "hash": "a2aed4c0c8ce1cb5",
+      "hash": "686914df0117d9cb",
       "ids": [
         13001,
         13002,
@@ -1640,7 +1640,7 @@
       "league": "milr_playoff",
       "season": "S3",
       "games": 3,
-      "hash": "53afb6fec2422049",
+      "hash": "85c989479e2cc71a",
       "ids": [
         3001,
         3002,
@@ -1652,7 +1652,7 @@
       "league": "milr_playoff",
       "season": "S4",
       "games": 7,
-      "hash": "7fe2f3dcaea4fb87",
+      "hash": "9c3870fb06bdd0cd",
       "ids": [
         4001,
         4002,
@@ -1668,7 +1668,7 @@
       "league": "milr_playoff",
       "season": "S5",
       "games": 7,
-      "hash": "15bde84378cc64b4",
+      "hash": "2ca86bd8533a3718",
       "ids": [
         5001,
         5002,
@@ -1684,7 +1684,7 @@
       "league": "milr_playoff",
       "season": "S6",
       "games": 11,
-      "hash": "f535efd33480d98c",
+      "hash": "f418d867d83bfe50",
       "ids": [
         6001,
         6002,
@@ -1704,7 +1704,7 @@
       "league": "milr_playoff",
       "season": "S7",
       "games": 11,
-      "hash": "f433a7e61f842b1c",
+      "hash": "dc2a79c2af05aa8e",
       "ids": [
         7001,
         7002,
@@ -1724,7 +1724,7 @@
       "league": "milr_playoff",
       "season": "S8A",
       "games": 3,
-      "hash": "e94a5617d33f9b10",
+      "hash": "27b9bbd9bc5fed27",
       "ids": [
         8001,
         8002,
@@ -1736,7 +1736,7 @@
       "league": "milr_playoff",
       "season": "S8B",
       "games": 3,
-      "hash": "8dc9762474709651",
+      "hash": "0cbec80dd18972be",
       "ids": [
         8501,
         8502,
@@ -1748,7 +1748,7 @@
       "league": "milr_playoff",
       "season": "S9",
       "games": 3,
-      "hash": "58ff49140e20b839",
+      "hash": "000ef97a0f9272e4",
       "ids": [
         9001,
         9002,
@@ -1760,7 +1760,7 @@
       "league": "milr_playoff",
       "season": "S10",
       "games": 3,
-      "hash": "ad09f90f7169b934",
+      "hash": "6152620d3ef5efe2",
       "ids": [
         10001,
         10002,
@@ -1772,7 +1772,7 @@
       "league": "milr_playoff",
       "season": "S11",
       "games": 3,
-      "hash": "b27cc267860f7b4b",
+      "hash": "ac59074cb862c70b",
       "ids": [
         11001,
         11002,
@@ -1784,7 +1784,7 @@
       "league": "milr_playoff",
       "season": "S12",
       "games": 3,
-      "hash": "61c8f267fd92d2b5",
+      "hash": "75141fd8c4afc173",
       "ids": [
         12001,
         12002,
@@ -1796,7 +1796,7 @@
       "league": "mlr",
       "season": "S1",
       "games": 42,
-      "hash": "06e447a3293d1137",
+      "hash": "2b39c5ad821a1e61",
       "ids": [
         1001,
         1002,
@@ -1847,7 +1847,7 @@
       "league": "mlr",
       "season": "S2",
       "games": 191,
-      "hash": "36bbe39326aa73c9",
+      "hash": "26d1f16cb242fb47",
       "ids": [
         2001,
         2002,
@@ -2047,7 +2047,7 @@
       "league": "mlr",
       "season": "S3",
       "games": 192,
-      "hash": "74d5a8055d53ccc9",
+      "hash": "847c224ef0191fe0",
       "ids": [
         3001,
         3002,
@@ -2248,7 +2248,7 @@
       "league": "mlr",
       "season": "S4",
       "games": 240,
-      "hash": "a8da757ef17f9139",
+      "hash": "2b1f10acb7db7e99",
       "ids": [
         4001,
         4002,
@@ -2497,7 +2497,7 @@
       "league": "mlr",
       "season": "S5",
       "games": 240,
-      "hash": "e3f57b20c56f1397",
+      "hash": "ec1367da647fef82",
       "ids": [
         5001,
         5002,
@@ -2746,7 +2746,7 @@
       "league": "mlr",
       "season": "S6",
       "games": 240,
-      "hash": "0693f1c6917f06a0",
+      "hash": "64fcf5fc5fa50e21",
       "ids": [
         6001,
         6002,
@@ -2995,7 +2995,7 @@
       "league": "mlr",
       "season": "S7",
       "games": 240,
-      "hash": "8fd0ca5a1ca081ad",
+      "hash": "de2df6d542f8938b",
       "ids": [
         7001,
         7002,
@@ -3244,7 +3244,7 @@
       "league": "mlr",
       "season": "S8",
       "games": 240,
-      "hash": "6c22fd300f8d6b47",
+      "hash": "5d9510ae1b889e60",
       "ids": [
         8001,
         8002,
@@ -3493,7 +3493,7 @@
       "league": "mlr",
       "season": "S9",
       "games": 240,
-      "hash": "d0d718409ffb472e",
+      "hash": "712a32ed8b212530",
       "ids": [
         9001,
         9002,
@@ -3742,7 +3742,7 @@
       "league": "mlr",
       "season": "S10",
       "games": 240,
-      "hash": "6e39bd7347e46e52",
+      "hash": "8469c8f950bda3d9",
       "ids": [
         10001,
         10002,
@@ -3991,7 +3991,7 @@
       "league": "mlr",
       "season": "S11",
       "games": 240,
-      "hash": "8fc9d2af0abdf284",
+      "hash": "709efa4ab378a32a",
       "ids": [
         11001,
         11002,
@@ -4240,7 +4240,7 @@
       "league": "mlr",
       "season": "S12",
       "games": 240,
-      "hash": "18cd5400c1d0f2aa",
+      "hash": "0f716b6527028ec9",
       "ids": [
         12001,
         12002,
@@ -4489,7 +4489,7 @@
       "league": "mlr",
       "season": "S13",
       "games": 105,
-      "hash": "87eaa0e3ff19ab51",
+      "hash": "79cf2003f57c9b87",
       "ids": [
         13001,
         13002,
@@ -4603,7 +4603,7 @@
       "league": "mlr_playoff",
       "season": "S1",
       "games": 1,
-      "hash": "7f07c3275283d4f7",
+      "hash": "64a4c49bb56ed6e8",
       "ids": [
         1001
       ],
@@ -4613,7 +4613,7 @@
       "league": "mlr_playoff",
       "season": "S2",
       "games": 7,
-      "hash": "797876f94b370fd6",
+      "hash": "fc54f957d1a43f1b",
       "ids": [
         2001,
         2002,
@@ -4629,7 +4629,7 @@
       "league": "mlr_playoff",
       "season": "S3",
       "games": 7,
-      "hash": "71a6bfc3b5607dfd",
+      "hash": "c39bef4ec2a643fa",
       "ids": [
         3001,
         3002,
@@ -4645,7 +4645,7 @@
       "league": "mlr_playoff",
       "season": "S4",
       "games": 11,
-      "hash": "f8a37dded4e710c6",
+      "hash": "6bf2a496652b48c3",
       "ids": [
         4001,
         4002,
@@ -4665,7 +4665,7 @@
       "league": "mlr_playoff",
       "season": "S5",
       "games": 11,
-      "hash": "bed8ec766c8186dc",
+      "hash": "5dc031754c139f7d",
       "ids": [
         5001,
         5002,
@@ -4685,7 +4685,7 @@
       "league": "mlr_playoff",
       "season": "S6",
       "games": 11,
-      "hash": "70c030c9fe34564c",
+      "hash": "f8ab6ad79869bdb7",
       "ids": [
         6001,
         6002,
@@ -4705,7 +4705,7 @@
       "league": "mlr_playoff",
       "season": "S7",
       "games": 11,
-      "hash": "609f5ed93f5006ba",
+      "hash": "beaf4328244fe8ee",
       "ids": [
         7001,
         7002,
@@ -4725,7 +4725,7 @@
       "league": "mlr_playoff",
       "season": "S8",
       "games": 11,
-      "hash": "a1475c9aa410b369",
+      "hash": "95bf811abb1e5701",
       "ids": [
         8001,
         8002,
@@ -4745,7 +4745,7 @@
       "league": "mlr_playoff",
       "season": "S9",
       "games": 11,
-      "hash": "14f606ddb7577dca",
+      "hash": "04555098b1e3353b",
       "ids": [
         9001,
         9002,
@@ -4765,7 +4765,7 @@
       "league": "mlr_playoff",
       "season": "S10",
       "games": 11,
-      "hash": "5b89aee1ba64d0d2",
+      "hash": "8e46af2e1e76c70f",
       "ids": [
         10001,
         10002,
@@ -4785,7 +4785,7 @@
       "league": "mlr_playoff",
       "season": "S11",
       "games": 11,
-      "hash": "d38b4b891dc16fc7",
+      "hash": "b106ba2890e3ea63",
       "ids": [
         11001,
         11002,
@@ -4805,7 +4805,7 @@
       "league": "mlr_playoff",
       "season": "S12",
       "games": 11,
-      "hash": "6f78afe313d2072a",
+      "hash": "005811482652d7ae",
       "ids": [
         12001,
         12002,
@@ -4825,7 +4825,7 @@
       "league": "npr",
       "season": "S1",
       "games": 20,
-      "hash": "10d51fd6e8c0ffa4",
+      "hash": "3d6619c3e0f500c0",
       "ids": [
         1001,
         1002,
@@ -4854,7 +4854,7 @@
       "league": "wbc",
       "season": "S1",
       "games": 27,
-      "hash": "64ea7ace6e287339",
+      "hash": "3aeec2c0f4ace70e",
       "ids": [
         1001,
         1002,

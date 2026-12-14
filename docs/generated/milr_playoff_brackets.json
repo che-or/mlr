@@ -513,15 +513,15 @@
       "PCL": {
         "label": "Pacific Coast<br>League",
         "seeds": [
-          "BAG",
-          "CCD"
+          "CCD",
+          "BAG"
         ]
       },
       "IL": {
         "label": "International<br>League",
         "seeds": [
-          "LAC",
-          "BIS"
+          "BIS",
+          "LAC"
         ]
       }
     },

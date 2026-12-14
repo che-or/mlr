@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 from determine_pitcher_decisions import get_pitcher_decisions, get_game_level_decisions, get_active_session
+from finished_games import lineup_game_ids
 from calculate_fip_constant import _get_fip_constants
 from calculate_pitching_neutrals import _calculate_pitching_neutrals
 from get_hitting_stats import _weighted_average, _create_agg_dict
@@ -19,7 +20,7 @@ def get_pitching_stats(df, players, league, against = False):
         pitching_stats - df of pitching stats
     '''
 
-    game_decisions = get_game_level_decisions(df, *get_active_session(df, league)) # decisions for each game
+    game_decisions = get_game_level_decisions(df, *get_active_session(df, league), lineup_game_ids(league)) # decisions for each game (games of the ongoing session count once they have a lineup)
     wls = get_pitcher_decisions(df, league, against, game_decisions) # count them by pitcher
     neutrals = _calculate_pitching_neutrals(df, league, against) # determine neutral ER and neutral IP for each pitcher
     fip_constants = _get_fip_constants(league) # retrieve FIP constants for the league

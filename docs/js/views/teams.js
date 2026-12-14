@@ -5,7 +5,7 @@ import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrTeamE
          getDivisionsForSeason, getMlrLogoPair, getFcbLogoPair, makeLogoImg, getTeamName, getLogoPair,
          getSessionAlias, getGameLogoPair } from '../utils.js';
 import { STAT_DEFINITIONS, STAT_DESCRIPTIONS } from '../constants.js';
-import { buildTiebreakerContext, rankDivision, rankWildCard, ruleSetFor } from '../tiebreakers.js';
+import { buildTiebreakerContext, rankDivision, rankWildCard, ruleSetFor, recordsFromContext } from '../tiebreakers.js';
 
 // ── Team list / Standings ─────────────────────────────────────────────────────
 
@@ -40,9 +40,10 @@ export async function displayTeamList(season, league = 'mlr', view = null) {
 
         const teamPitching = (state.stats[`${league}_team_pitching`] || [])
             .filter(r => r['Display Season'] === currentSeason);
-        const records = buildTeamRecords(teamPitching, league, currentSeason);
         const divisionMap = getDivisionsForSeason(league, currentSeason);
         const tbContext = await loadTiebreakerContext(league, currentSeason);
+        // records come from the same finished games as the team schedule; only a season with no schedule falls back to the stats
+        const records = tbContext.games.length ? recordsFromContext(tbContext) : buildTeamRecords(teamPitching, league, currentSeason);
 
         const lgParam = league !== 'mlr' ? `&league=${league}` : '';
 
@@ -266,15 +267,11 @@ function renderStandingsTable(divName, standings, league, season, spots = 0, div
 
 // Finished games and autos for the standings tiebreakers. Without a schedule every criterion ties, leaving alphabetical order.
 async function loadTiebreakerContext(league, season) {
-    const [games, index, hitting, pitching] = await Promise.all([
-        loadSchedule(league, season),
-        loadBoxScoreIndex().catch(() => null),
+    const [games, hitting, pitching] = await Promise.all([
+        loadSchedule(league, season), // finished games only: past sessions, and games of the ongoing one once they have a lineup
         loadStats(league, 'team_hitting'),
         loadStats(league, 'team_pitching'),
     ]);
-    // like the team schedule, leave out games without a box score when the season has box scores (still being logged)
-    const entry = index?.seasons?.find(e => e.league === league && e.season === season);
-    const finished = entry ? games.filter(g => (entry.ids || []).includes(g.id)) : games;
 
     const autos = {};
     const addAutos = (rows, col) => {
@@ -285,7 +282,7 @@ async function loadTiebreakerContext(league, season) {
     };
     addAutos(hitting, 'Auto K');
     addAutos(pitching, 'Auto BB');
-    return buildTiebreakerContext(finished, autos, ruleSetFor(league, season));
+    return buildTiebreakerContext(games, autos, ruleSetFor(league, season));
 }
 
 function teamListCard(abbr, league, season, lgParam) {
@@ -598,7 +595,7 @@ const ROUND_NAMES = { WC: 'Wild Card', DS: 'Division Series', CS: 'Championship 
 const MILR_ROUND_NAMES = { ...ROUND_NAMES, PC: 'Styrofoam Cup' };
 
 // One team's finished games in a season, regular season or playoffs depending on the league being viewed: opponent and final score,
-// linking to the box score. Only games with a box score are shown. Returns '' when no games were built for the season.
+// linking to the box score when there is one. The schedule files list finished games only. Returns '' when no games were built for the season.
 async function buildSchedule(league, season, abbr) {
     const base = league.replace('_playoff', '');
     // the regular season and the playoffs are separate views, like the rest of the team page
@@ -615,10 +612,8 @@ async function buildSchedule(league, season, abbr) {
     const boxFor = (g, scope, label) => {
         const away = g.a === abbr;
         if (!away && g.h !== abbr) return null;
-        // a game without a box score is still in progress (or not finished being logged): leave it out of the
-        // schedule and the record. If the index failed to load, show every game rather than none.
+        // the schedule file only has finished games, so every game here counts; it links to a box score if it has one
         const hasBox = boxIds.get(`${scope}_${season}`)?.has(g.id);
-        if (index && !hasBox) return null;
         const own = away ? g.ar : g.hr, other = away ? g.hr : g.ar;
         const opp = away ? g.h : g.a;
         const result = g.w ? (g.w === (away ? 'a' : 'h') ? 'W' : 'L') : own > other ? 'W' : own < other ? 'L' : 'T';
