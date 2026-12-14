@@ -109,6 +109,27 @@ export function getFranchiseKey(abbr, displaySeason) {
     return abbr;
 }
 
+// { season: abbr } of each season's champion, the winner of the final playoff game
+// (needs state.playoffBrackets[league] loaded)
+export function playoffChampions(league) {
+    const champs = {};
+    for (const [season, bracket] of Object.entries(state.playoffBrackets[league] || {})) {
+        const g = bracket.rounds?.[bracket.rounds.length - 1]?.matchups?.[0];
+        if (!g || g.home_score === g.away_score) continue;
+        champs[season] = g.home_score > g.away_score ? g.home : g.away;
+    }
+    return champs;
+}
+
+// { franchise key: [season, ...] } of Paper Cup wins
+export function paperCupTitles() {
+    const titles = {};
+    for (const [season, abbr] of Object.entries(playoffChampions('mlr'))) {
+        (titles[getFranchiseKey(abbr, season)] ||= []).push(season);
+    }
+    return titles;
+}
+
 // Returns { name, abbr, logo_dark, logo_light } for an MLR franchise+season.
 export function getMlrTeamEntry(franchiseKey, displaySeason) {
     const seasonNum = parseInt(displaySeason.replace(/^S/, ''));

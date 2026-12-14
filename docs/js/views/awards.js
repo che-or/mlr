@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { loadStats, displayName } from '../data.js';
-import { getSeasonSort, getMlrLogoPair, getMlrTeamAbbr, getMilrLogoPair, recordFranchiseKey, makeLogoImg, getSeasonLogoOverride, playerLink } from '../utils.js';
+import { getSeasonSort, getMlrLogoPair, getMlrTeamAbbr, getMilrLogoPair, recordFranchiseKey, makeLogoImg, getSeasonLogoOverride, playerLink, playoffChampions } from '../utils.js';
 import { LEAGUE_LABELS } from '../constants.js';
 
 // Site leagues with awards data, for the MLR/MiLR selector on this page.
@@ -644,4 +644,42 @@ export function getPlayerAwards(playerId) {
         }
     }
     return displayList;
+}
+
+// ── Championship flags (team honors; shown after all individual awards) ──────
+
+// A player is a champion for a season if they appeared for the title-winning team in that season's
+// regular season or playoffs. Add an entry here for each championship.
+// `league` is the site league; `champions()` gives { season: team abbr } (from its playoff bracket, or a hand-kept list).
+const CHAMPIONSHIPS = [
+    { label: 'Paper Cup', league: 'mlr', champions: () => playoffChampions('mlr'), cls: 'award-papercup', statKeys: ['mlr_hitting', 'mlr_pitching', 'mlr_playoff_hitting', 'mlr_playoff_pitching'] },
+    { label: 'Styrofoam Cup', league: 'milr', champions: () => playoffChampions('milr'), cls: 'award-styrofoamcup', statKeys: ['milr_hitting', 'milr_pitching', 'milr_playoff_hitting', 'milr_playoff_pitching'] },
+    { label: 'Red Solo Cup', league: 'fcb', champions: () => state.fcbChampions, cls: 'award-redsolocup', statKeys: ['fcb_hitting', 'fcb_pitching'] },
+];
+
+export function getPlayerChampionships(playerId) {
+    const flags = [];
+    for (const c of CHAMPIONSHIPS) {
+        const champs = c.champions(); // season -> abbr that season
+        const won = new Set();
+        for (const statKey of c.statKeys) {
+            for (const r of state.stats[statKey] || []) {
+                if (r.ID !== playerId) continue;
+                const season = r['Display Season'];
+                // the per-team rows carry the season's own abbreviation; the multi-team (nTM) summary rows don't
+                if (champs[season] && r.Team === champs[season]) won.add(season);
+            }
+        }
+        if (!won.size) continue;
+        const seasons = [...won].sort((a, b) => getSeasonSort(a) - getSeasonSort(b));
+        const last = seasons[seasons.length - 1];
+        const lg = c.league === 'mlr' ? '' : `&league=${c.league}`;
+        flags.push({
+            text: seasons.length > 1 ? `${seasons.length}x ${c.label}` : c.label,
+            cls: c.cls,
+            seasons,
+            href: `#/team-stats?season=${last}&team=${encodeURIComponent(champs[last])}${lg}`,
+        });
+    }
+    return flags;
 }

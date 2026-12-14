@@ -64,6 +64,7 @@ export async function loadCoreData() {
         llrDivisions,
         wbcDivisions,
         gibDivisions,
+        fcbChampions,
     ] = await Promise.all([
         fetch(`${GENERATED}/all_players.json`).then(r => r.json()),
         fetch(`${ROOT}/glossary.json`).then(r => r.json()),
@@ -88,6 +89,7 @@ export async function loadCoreData() {
         fetch(`${DATA}/llr_divisions.json`).then(r => r.json()),
         fetch(`${DATA}/wbc_divisions.json`).then(r => r.json()),
         fetch(`${DATA}/gib_divisions.json`).then(r => r.json()),
+        fetch(`${DATA}/fcb_champions.json`).then(r => r.json()),
     ]);
 
     state.allPlayers = allPlayers;
@@ -113,6 +115,7 @@ export async function loadCoreData() {
     state.divisions.llr = llrDivisions;
     state.divisions.wbc = wbcDivisions;
     state.divisions.gib = gibDivisions;
+    state.fcbChampions = fcbChampions;
 
     buildPlayerMap();
     buildSeasonsWithStats();
