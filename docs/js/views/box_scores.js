@@ -13,6 +13,7 @@ const LEAGUES = {
 };
 const BATTING_COLS = ['AB', 'R', 'H', 'RBI', 'BB', 'K'];
 const PITCHING_COLS = ['H', 'R', 'ER', 'BB', 'K', 'HR'];
+const PARK_FACTORS = ['HR', '3B', '2B', '1B', 'BB'];
 const ROUND_NAMES = { WC: 'Wild Card', DS: 'Division Series', CS: 'Championship Series', PC: 'Paper Cup' };
 const MILR_ROUND_NAMES = { ...ROUND_NAMES, PC: 'Styrofoam Cup' };  // the MiLR championship
 
@@ -302,6 +303,18 @@ function pitchingNotes(side) {
     </div>`;
 }
 
+// Details about the game itself, at the foot of the box score; only the fields that are known are listed.
+function gameInfo(game) {
+    const { date, park } = game.info || {};
+    // the date has no time of day, so read and format it in one zone to keep it from shifting a day
+    const lines = [
+        date && noteLine('Date', new Date(`${date}T00:00:00Z`)
+            .toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' })),
+        park && noteLine('Park', `${park.name} (${park.factors.map((f, i) => `${PARK_FACTORS[i]}: ${f.toFixed(3)}`).join(', ')})`),
+    ].filter(Boolean).join('');
+    return lines ? `<div class="box-notes box-info">${lines}</div>` : '';
+}
+
 function gameView(league, season, games, gameId, links) {
     const game = games.find(g => g.id === gameId);
     if (!game) return `<p>Game not found. <a href="${boxHash(league, season)}">See all games</a></p>`;
@@ -331,7 +344,8 @@ function gameView(league, season, games, gameId, links) {
         ${lineScore(league, season, game)}
         ${decisions(game)}
         <div class="box-tabs">${tab('away')}${tab('home')}</div>
-        <div class="box-teams box-panels" data-show="away">${team('away')}${team('home')}</div>`;
+        <div class="box-teams box-panels" data-show="away">${team('away')}${team('home')}</div>
+        ${gameInfo(game)}`;
 }
 
 // ── Entry point ─────────────────────────────────────────────────────────────

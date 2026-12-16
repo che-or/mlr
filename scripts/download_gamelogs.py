@@ -152,3 +152,19 @@ def _download_gamelogs():
             f.write(content)
     except RuntimeError as e:
         print(f'WARNING: keeping the existing Reddit game links: {e}')
+
+    # Download the session dates and the ballparks (shown on the box scores). As with the Reddit links, a failed
+    # download keeps the last copy.
+    doc_id = '1hyr3ITHxRkJy7mmM8ae7gLrWxA6J0eZUx0Qud7sreWI'
+    for name, gid, header in [('session_dates', 763838353, b'League,Season,Session,Date'),
+                              ('parks', 1085734538, b'League,Season,Name,Team,HR,3B,2B,1B,BB')]:
+        description = name.replace('_', ' ')
+        url = f'https://docs.google.com/spreadsheets/d/{doc_id}/export?format=csv&gid={gid}'
+        try:
+            content = _fetch_csv(url, description)
+            if not content.startswith(header):
+                raise RuntimeError(f'{description} sheet does not start with the expected header')
+            with open (rf'../data/{name}.csv', 'wb') as f:
+                f.write(content)
+        except RuntimeError as e:
+            print(f'WARNING: keeping the existing {description}: {e}')

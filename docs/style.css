@@ -2454,6 +2454,8 @@ a.box-button:hover { border-color: var(--accent-color); }
 /* substitution notes: dimmer, and set apart from the game stat notes below them */
 .box-subnotes { margin-bottom: 12px; color: var(--subtle-text-color); }
 .box-subnotes a { color: inherit; }
+/* game details at the foot of the box score, under both teams */
+.box-info { margin-top: 20px; padding-top: 10px; border-top: 2px solid var(--secondary-color); }
 .box-table tr.box-totals td, .box-table tr.box-totals td.box-name {
     font-weight: bold;
     color: var(--header-color);
