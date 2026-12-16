@@ -35,7 +35,7 @@ sys.path.append(str(_SCRIPT_DIR / 'lineup_entry'))
 from lineup_rules import POS_NAMES, norm_code, half_key  # noqa: E402
 
 # Bump when the output format or the stat logic changes, to force every season to rebuild.
-FORMAT_VERSION = 13
+FORMAT_VERSION = 15
 
 # Column order of the stat arrays in the output (mirrored in docs/js/views/box_scores.js).
 BATTING_COLS = ['AB', 'R', 'H', 'RBI', 'BB', 'K']
@@ -76,6 +76,36 @@ def _reddit_links(league, display_season):
             for g, link, note in zip(sheet['Game ID'], sheet['Reddit Link'], sheet['Notes'])}
 
 
+def _session_dates(league, display_season):
+    '''{session: 'YYYY-MM-DD'} for one season, from the dates sheet the download step saves.'''
+    try:
+        sheet = pd.read_csv(_DATA / 'session_dates.csv', dtype=str)
+    except FileNotFoundError:
+        return {}
+    sheet = sheet[(sheet['League'].str.lower() == league) & (sheet['Season'].str.upper() == display_season[1:])]
+    dates = pd.to_datetime(sheet['Date'], format='%m/%d/%y', errors='coerce')
+    return {int(s): d.strftime('%Y-%m-%d') for s, d in zip(sheet['Session'], dates) if pd.notna(d)}
+
+
+_NEUTRAL_PARK = {'name': 'Neutral Park', 'factors': [1, 1, 1, 1, 1]}
+_PARK_FACTORS = ['HR', '3B', '2B', '1B', 'BB']  # mirrored in docs/js/views/box_scores.js
+
+
+def _parks(league, display_season):
+    '''
+    {home team: {'name', 'factors'}} for one season. Only MLR and MiLR have their own parks, which their playoffs
+    share; any team not listed played in a neutral park.
+    '''
+    league, season = league.removesuffix('_playoff'), display_season[1:]
+    try:
+        sheet = pd.read_csv(_DATA / 'parks.csv', dtype=str)
+    except FileNotFoundError:
+        return {}
+    sheet = sheet[(sheet['League'].str.lower() == league) & (sheet['Season'].str.upper() == season)]
+    return {r['Team']: {'name': r['Name'], 'factors': [float(r[c]) for c in _PARK_FACTORS]}
+            for r in sheet.to_dict('records')}
+
+
 def _active_seasons():
     '''{(league, display season)} of the gamelogs still being played, from gamelog_links.csv.'''
     links = pd.read_csv(_DATA / 'gamelog_links.csv', encoding='utf-8-sig')
@@ -106,6 +136,8 @@ def _input_hash(league, display_season, lineup_path):
     h.update(_decision_adjustments(league).to_csv(index=False, lineterminator='\n').encode())
 
     h.update(json.dumps(sorted(_reddit_links(league, display_season).items())).encode())
+    h.update(json.dumps(sorted(_session_dates(league, display_season).items())).encode())
+    h.update(json.dumps(sorted(_parks(league, display_season).items())).encode())
 
     links = pd.read_csv(_DATA / 'gamelog_links.csv')
     active = links[(links['League'].astype(str).str.lower() == league) & links['Active']]
@@ -464,6 +496,10 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
     records = team_records(season_log, decisions, finished={int(g) for g in wls.index})
 
     reddit = _reddit_links(league, display_season)
+    dates = _session_dates(league, display_season)
+    parks = _parks(league, display_season)
+    # from S5 on, every MLR and MiLR team is expected to be on the parks sheet
+    has_parks = league.removesuffix('_playoff') in ('mlr', 'milr') and base >= 5
     # leagues with fielding errors (LLR) log them as PA types 31 (batter reached), 32 (error on its own) and 33
     # (caught stealing on an error); each is charged to the fielding team, which is the pitcher's team
     error_rows = df[df['PA Type'].isin([31, 32, 33])]
@@ -611,6 +647,17 @@ def _build_season(league, display_season, lineup_path, season_df, warn):
                     warn(f'game {game_id}: pitcher {p["id"]} has more ER than R')
 
         record = {'id': game_id, 'session': session}
+        # details about the game itself, shown at the foot of the box score
+        info = {}
+        if session in dates:
+            info['date'] = dates[session]
+        park = parks.get(home)
+        if park is None and has_parks:
+            warn(f'game {game_id}: no park listed for {home}')
+        else:
+            info['park'] = park or _NEUTRAL_PARK
+        if info:
+            record['info'] = info
         if game_id in reddit:
             record['reddit'] = reddit[game_id]
         if round_label:

@@ -51,6 +51,8 @@ jobs:
           data/game_played_adjustments.csv
           data/runs_scored_adjustments.csv
           data/reddit_game_links.csv
+          data/session_dates.csv
+          data/parks.csv
 
     - name: Fail job if data generation failed
       if: steps.generate.outcome == 'failure'
