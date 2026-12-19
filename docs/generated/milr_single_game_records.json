@@ -217,15 +217,15 @@
       },
       "LGO": {
         "record": 3,
-        "tie_count": 17,
+        "tie_count": 18,
         "most_recent": {
-          "id": 3109,
-          "game": 13009,
+          "id": 3029,
+          "game": 13036,
           "season": "S13",
-          "session": 2,
-          "team": "DUM",
-          "location": "Home",
-          "opponent": "LOO"
+          "session": 8,
+          "team": "MMS",
+          "location": "Away",
+          "opponent": "BLU"
         }
       },
       "PA": {

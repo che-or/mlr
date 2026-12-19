@@ -457,20 +457,20 @@
           "session_end": 7
         },
         {
+          "record": 11,
+          "id": 29,
+          "season_start": "S6",
+          "session_start": 7,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
           "record": 10,
           "id": 3094,
           "season_start": "S12",
           "session_start": 12,
           "season_end": "S13",
           "session_end": 8
-        },
-        {
-          "record": 10,
-          "id": 29,
-          "season_start": "S6",
-          "session_start": 7,
-          "season_end": "S13",
-          "session_end": 6
         },
         {
           "record": 9,
@@ -483,6 +483,14 @@
         {
           "record": 9,
           "id": 2568,
+          "season_start": "S12",
+          "session_start": 15,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 8,
+          "id": 2679,
           "season_start": "S12",
           "session_start": 15,
           "season_end": "S13",
@@ -511,20 +519,9 @@
           "session_start": 12,
           "season_end": "S13",
           "session_end": 7
-        },
-        {
-          "record": 7,
-          "id": 32,
-          "season_start": "S13",
-          "session_start": 1,
-          "season_end": "S13",
-          "session_end": 8
         }
       ],
-      "tie_at_boundary": {
-        "count": 6,
-        "record": 7
-      }
+      "tie_at_boundary": null
     }
   },
   "hr_streak": {
@@ -619,6 +616,14 @@
     "active": {
       "entries": [
         {
+          "record": 3,
+          "id": 2882,
+          "season_start": "S13",
+          "session_start": 5,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
           "record": 2,
           "id": 530,
           "season_start": "S13",
@@ -684,14 +689,6 @@
         },
         {
           "record": 2,
-          "id": 2882,
-          "season_start": "S13",
-          "session_start": 5,
-          "season_end": "S13",
-          "session_end": 7
-        },
-        {
-          "record": 2,
           "id": 3060,
           "season_start": "S13",
           "session_start": 6,
@@ -700,7 +697,7 @@
         }
       ],
       "tie_at_boundary": {
-        "count": 11,
+        "count": 10,
         "record": 2
       }
     }
@@ -829,6 +826,14 @@
           "session_end": 5
         },
         {
+          "record": "6.2",
+          "id": 2702,
+          "season_start": "S13",
+          "session_start": 6,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
           "record": "6.0",
           "id": 1843,
           "season_start": "S13",
@@ -837,10 +842,10 @@
           "session_end": 6
         },
         {
-          "record": "5.2",
-          "id": 2702,
+          "record": "5.1",
+          "id": 2855,
           "season_start": "S13",
-          "session_start": 6,
+          "session_start": 4,
           "season_end": "S13",
           "session_end": 8
         },
@@ -867,17 +872,12 @@
           "session_start": 7,
           "season_end": "S13",
           "session_end": 7
-        },
-        {
-          "record": "5.0",
-          "id": 3471,
-          "season_start": "S13",
-          "session_start": 7,
-          "season_end": "S13",
-          "session_end": 7
         }
       ],
-      "tie_at_boundary": null
+      "tie_at_boundary": {
+        "count": 4,
+        "record": "5.0"
+      }
     }
   },
   "pa_hit_streak": {
@@ -997,7 +997,31 @@
         },
         {
           "record": 3,
+          "id": 2692,
+          "season_start": "S13",
+          "session_start": 6,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 3,
+          "id": 2882,
+          "season_start": "S13",
+          "session_start": 7,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 3,
           "id": 3126,
+          "season_start": "S13",
+          "session_start": 6,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 3,
+          "id": 3139,
           "season_start": "S13",
           "session_start": 6,
           "season_end": "S13",
@@ -1026,36 +1050,9 @@
           "session_start": 8,
           "season_end": "S13",
           "session_end": 8
-        },
-        {
-          "record": 2,
-          "id": 339,
-          "season_start": "S13",
-          "session_start": 6,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 2,
-          "id": 400,
-          "season_start": "S13",
-          "session_start": 8,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 2,
-          "id": 788,
-          "season_start": "S13",
-          "session_start": 8,
-          "season_end": "S13",
-          "session_end": 8
         }
       ],
-      "tie_at_boundary": {
-        "count": 15,
-        "record": 2
-      }
+      "tie_at_boundary": null
     }
   },
   "pa_onbase_streak": {
@@ -1156,6 +1153,14 @@
         },
         {
           "record": 5,
+          "id": 3139,
+          "season_start": "S13",
+          "session_start": 6,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 5,
           "id": 220,
           "season_start": "S13",
           "session_start": 5,
@@ -1179,12 +1184,12 @@
           "session_end": 7
         },
         {
-          "record": 4,
-          "id": 3139,
+          "record": 3,
+          "id": 339,
           "season_start": "S13",
           "session_start": 6,
           "season_end": "S13",
-          "session_end": 6
+          "session_end": 8
         },
         {
           "record": 3,
@@ -1204,15 +1209,7 @@
         },
         {
           "record": 3,
-          "id": 2568,
-          "season_start": "S13",
-          "session_start": 7,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 3,
-          "id": 3126,
+          "id": 2692,
           "season_start": "S13",
           "session_start": 6,
           "season_end": "S13",
@@ -1220,7 +1217,7 @@
         },
         {
           "record": 3,
-          "id": 3237,
+          "id": 2882,
           "season_start": "S13",
           "session_start": 7,
           "season_end": "S13",
@@ -1228,7 +1225,7 @@
         }
       ],
       "tie_at_boundary": {
-        "count": 10,
+        "count": 12,
         "record": 3
       }
     }
@@ -1333,7 +1330,7 @@
           "session_end": 8
         },
         {
-          "record": 19,
+          "record": 20,
           "id": 2868,
           "season_start": "S12",
           "session_start": 15,
@@ -1357,6 +1354,30 @@
           "session_end": 7
         },
         {
+          "record": 14,
+          "id": 238,
+          "season_start": "S13",
+          "session_start": 3,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 14,
+          "id": 443,
+          "season_start": "S13",
+          "session_start": 3,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 14,
+          "id": 683,
+          "season_start": "S13",
+          "session_start": 1,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
           "record": 13,
           "id": 34,
           "season_start": "S13",
@@ -1366,25 +1387,9 @@
         },
         {
           "record": 13,
-          "id": 238,
-          "season_start": "S13",
-          "session_start": 3,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 13,
-          "id": 443,
-          "season_start": "S13",
-          "session_start": 3,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 13,
-          "id": 683,
-          "season_start": "S13",
-          "session_start": 1,
+          "id": 3018,
+          "season_start": "S12",
+          "session_start": 15,
           "season_end": "S13",
           "session_end": 8
         },
@@ -1395,17 +1400,12 @@
           "session_start": 3,
           "season_end": "S13",
           "session_end": 7
-        },
-        {
-          "record": 13,
-          "id": 2474,
-          "season_start": "S7",
-          "session_start": 16,
-          "season_end": "S13",
-          "session_end": 3
         }
       ],
-      "tie_at_boundary": null
+      "tie_at_boundary": {
+        "count": 4,
+        "record": 13
+      }
     }
   },
   "pa_baseless_streak": {
@@ -1501,17 +1501,17 @@
       "entries": [
         {
           "record": 12,
-          "id": 2988,
+          "id": 3013,
           "season_start": "S13",
-          "session_start": 2,
+          "session_start": 1,
           "season_end": "S13",
           "session_end": 8
         },
         {
-          "record": 12,
-          "id": 3013,
+          "record": 11,
+          "id": 238,
           "season_start": "S13",
-          "session_start": 1,
+          "session_start": 4,
           "season_end": "S13",
           "session_end": 8
         },
@@ -1533,22 +1533,6 @@
         },
         {
           "record": 10,
-          "id": 238,
-          "season_start": "S13",
-          "session_start": 4,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 10,
-          "id": 3018,
-          "season_start": "S12",
-          "session_start": 15,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 10,
           "id": 3456,
           "season_start": "S13",
           "session_start": 4,
@@ -1565,7 +1549,23 @@
         },
         {
           "record": 9,
-          "id": 66,
+          "id": 402,
+          "season_start": "S12",
+          "session_start": 15,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 9,
+          "id": 1703,
+          "season_start": "S13",
+          "session_start": 6,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 9,
+          "id": 2768,
           "season_start": "S13",
           "session_start": 4,
           "season_end": "S13",
@@ -1573,9 +1573,9 @@
         },
         {
           "record": 9,
-          "id": 402,
-          "season_start": "S12",
-          "session_start": 15,
+          "id": 2942,
+          "season_start": "S13",
+          "session_start": 4,
           "season_end": "S13",
           "session_end": 8
         }
@@ -1678,16 +1678,8 @@
     "active": {
       "entries": [
         {
-          "record": 20,
+          "record": 23,
           "id": 2702,
-          "season_start": "S13",
-          "session_start": 6,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 13,
-          "id": 1801,
           "season_start": "S13",
           "session_start": 6,
           "season_end": "S13",
@@ -1710,10 +1702,10 @@
           "session_end": 6
         },
         {
-          "record": 10,
-          "id": 2738,
+          "record": 11,
+          "id": 2744,
           "season_start": "S13",
-          "session_start": 6,
+          "session_start": 8,
           "season_end": "S13",
           "session_end": 8
         },
@@ -1724,6 +1716,22 @@
           "session_start": 16,
           "season_end": "S13",
           "session_end": 5
+        },
+        {
+          "record": 9,
+          "id": 1759,
+          "season_start": "S13",
+          "session_start": 8,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 9,
+          "id": 3025,
+          "season_start": "S13",
+          "session_start": 6,
+          "season_end": "S13",
+          "session_end": 8
         },
         {
           "record": 9,
@@ -1743,23 +1751,15 @@
         },
         {
           "record": 8,
-          "id": 2962,
+          "id": 651,
           "season_start": "S13",
           "session_start": 8,
           "season_end": "S13",
           "session_end": 8
-        },
-        {
-          "record": 8,
-          "id": 2947,
-          "season_start": "S13",
-          "session_start": 2,
-          "season_end": "S13",
-          "session_end": 7
         }
       ],
       "tie_at_boundary": {
-        "count": 5,
+        "count": 6,
         "record": 8
       }
     }
@@ -1854,9 +1854,17 @@
       "entries": [
         {
           "record": 9,
-          "id": 2738,
+          "id": 2702,
           "season_start": "S13",
           "session_start": 6,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 8,
+          "id": 651,
+          "season_start": "S13",
+          "session_start": 8,
           "season_end": "S13",
           "session_end": 8
         },
@@ -1894,7 +1902,7 @@
         },
         {
           "record": 7,
-          "id": 651,
+          "id": 166,
           "season_start": "S13",
           "session_start": 8,
           "season_end": "S13",
@@ -1918,23 +1926,15 @@
         },
         {
           "record": 6,
-          "id": 166,
+          "id": 361,
           "season_start": "S13",
           "session_start": 8,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 6,
-          "id": 2702,
-          "season_start": "S13",
-          "session_start": 6,
           "season_end": "S13",
           "session_end": 8
         }
       ],
       "tie_at_boundary": {
-        "count": 3,
+        "count": 2,
         "record": 6
       }
     }
@@ -2218,7 +2218,15 @@
         },
         {
           "record": 2,
-          "id": 3405,
+          "id": 2744,
+          "season_start": "S13",
+          "session_start": 8,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 2,
+          "id": 3192,
           "season_start": "S13",
           "session_start": 8,
           "season_end": "S13",
@@ -2234,7 +2242,7 @@
         },
         {
           "record": 1,
-          "id": 39,
+          "id": 1692,
           "season_start": "S13",
           "session_start": 8,
           "season_end": "S13",
@@ -2242,7 +2250,7 @@
         },
         {
           "record": 1,
-          "id": 166,
+          "id": 2702,
           "season_start": "S13",
           "session_start": 8,
           "season_end": "S13",
@@ -2250,7 +2258,7 @@
         },
         {
           "record": 1,
-          "id": 361,
+          "id": 2840,
           "season_start": "S13",
           "session_start": 8,
           "season_end": "S13",
@@ -2258,7 +2266,7 @@
         },
         {
           "record": 1,
-          "id": 651,
+          "id": 3228,
           "season_start": "S13",
           "session_start": 8,
           "season_end": "S13",
@@ -2266,7 +2274,7 @@
         },
         {
           "record": 1,
-          "id": 2744,
+          "id": 3263,
           "season_start": "S13",
           "session_start": 8,
           "season_end": "S13",
@@ -2274,15 +2282,7 @@
         },
         {
           "record": 1,
-          "id": 3119,
-          "season_start": "S13",
-          "session_start": 8,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 1,
-          "id": 3192,
+          "id": 3405,
           "season_start": "S13",
           "session_start": 8,
           "season_end": "S13",
@@ -2290,7 +2290,7 @@
         }
       ],
       "tie_at_boundary": {
-        "count": 22,
+        "count": 18,
         "record": 1
       }
     }
@@ -3105,6 +3105,22 @@
         },
         {
           "record": 3,
+          "id": 2692,
+          "season_start": "S13",
+          "session_start": 6,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 3,
+          "id": 2882,
+          "season_start": "S13",
+          "session_start": 7,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 3,
           "id": 3126,
           "season_start": "S13",
           "session_start": 6,
@@ -3121,9 +3137,9 @@
         },
         {
           "record": 2,
-          "id": 339,
+          "id": 549,
           "season_start": "S13",
-          "session_start": 6,
+          "session_start": 7,
           "season_end": "S13",
           "session_end": 8
         },
@@ -3137,7 +3153,7 @@
         },
         {
           "record": 2,
-          "id": 1763,
+          "id": 2864,
           "season_start": "S13",
           "session_start": 8,
           "season_end": "S13",
@@ -3145,15 +3161,7 @@
         },
         {
           "record": 2,
-          "id": 2692,
-          "season_start": "S13",
-          "session_start": 6,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 2,
-          "id": 2730,
+          "id": 2908,
           "season_start": "S13",
           "session_start": 8,
           "season_end": "S13",
@@ -3161,23 +3169,15 @@
         },
         {
           "record": 2,
-          "id": 2882,
+          "id": 2916,
           "season_start": "S13",
-          "session_start": 7,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 2,
-          "id": 2932,
-          "season_start": "S13",
-          "session_start": 7,
+          "session_start": 8,
           "season_end": "S13",
           "session_end": 8
         }
       ],
       "tie_at_boundary": {
-        "count": 22,
+        "count": 19,
         "record": 2
       }
     }
@@ -3295,6 +3295,14 @@
           "session_end": 6
         },
         {
+          "record": 5,
+          "id": 3139,
+          "season_start": "S13",
+          "session_start": 6,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
           "record": 4,
           "id": 2893,
           "season_start": "S13",
@@ -3309,14 +3317,6 @@
           "session_start": 6,
           "season_end": "S13",
           "session_end": 7
-        },
-        {
-          "record": 4,
-          "id": 3139,
-          "season_start": "S13",
-          "session_start": 6,
-          "season_end": "S13",
-          "session_end": 6
         },
         {
           "record": 4,
@@ -3336,23 +3336,23 @@
         },
         {
           "record": 3,
-          "id": 662,
+          "id": 339,
           "season_start": "S13",
-          "session_start": 4,
+          "session_start": 6,
           "season_end": "S13",
           "session_end": 8
         },
         {
           "record": 3,
-          "id": 2486,
+          "id": 662,
           "season_start": "S13",
-          "session_start": 6,
+          "session_start": 4,
           "season_end": "S13",
           "session_end": 8
         }
       ],
       "tie_at_boundary": {
-        "count": 22,
+        "count": 24,
         "record": 3
       }
     }
@@ -3834,18 +3834,10 @@
           "session_end": 6
         },
         {
-          "record": 94,
+          "record": 95,
           "id": 108,
           "season_start": "S11",
           "session_start": 4,
-          "season_end": "S13",
-          "session_end": 8
-        },
-        {
-          "record": 91,
-          "id": 2353,
-          "season_start": "S10",
-          "session_start": 1,
           "season_end": "S13",
           "session_end": 8
         },
@@ -3878,6 +3870,14 @@
           "id": 2897,
           "season_start": "S10",
           "session_start": 8,
+          "season_end": "S13",
+          "session_end": 8
+        },
+        {
+          "record": 74,
+          "id": 2857,
+          "season_start": "S11",
+          "session_start": 5,
           "season_end": "S13",
           "session_end": 8
         }
@@ -4006,7 +4006,7 @@
           "session_end": 8
         },
         {
-          "record": 43,
+          "record": 46,
           "id": 39,
           "season_start": "S13",
           "session_start": 5,
@@ -4014,7 +4014,7 @@
           "session_end": 8
         },
         {
-          "record": 41,
+          "record": 44,
           "id": 3025,
           "season_start": "S13",
           "session_start": 2,
