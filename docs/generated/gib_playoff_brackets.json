@@ -1,0 +1,147 @@
+{
+  "S1": {
+    "format": "4-team",
+    "champion_label": "GIB Champion",
+    "regular_sessions": 5,
+    "rounds": [
+      {
+        "name": "Semifinals",
+        "matchups": [
+          {
+            "game_id": 16,
+            "home": "ORL",
+            "away": "WBK",
+            "home_score": 2,
+            "away_score": 3
+          },
+          {
+            "game_id": 17,
+            "home": "GIB",
+            "away": "WOO",
+            "home_score": 4,
+            "away_score": 1
+          }
+        ]
+      },
+      {
+        "name": "Final",
+        "matchups": [
+          {
+            "game_id": 18,
+            "home": "GIB",
+            "away": "WBK",
+            "home_score": 3,
+            "away_score": 4
+          }
+        ]
+      }
+    ]
+  },
+  "S2": {
+    "format": "4-team",
+    "champion_label": "GIB Champion",
+    "regular_sessions": 8,
+    "rounds": [
+      {
+        "name": "Semifinals",
+        "matchups": [
+          {
+            "game_id": 33,
+            "home": "VIP",
+            "away": "GIB",
+            "home_score": 0,
+            "away_score": 1
+          },
+          {
+            "game_id": 34,
+            "home": "SYC",
+            "away": "WOO",
+            "home_score": 8,
+            "away_score": 4
+          }
+        ]
+      },
+      {
+        "name": "Final",
+        "matchups": [
+          {
+            "game_id": 35,
+            "home": "SYC",
+            "away": "GIB",
+            "home_score": 6,
+            "away_score": 4
+          }
+        ]
+      }
+    ]
+  },
+  "S3": {
+    "format": "4-team",
+    "champion_label": "GIB Champion",
+    "regular_sessions": 8,
+    "rounds": [
+      {
+        "name": "Semifinals",
+        "matchups": [
+          {
+            "game_id": 35,
+            "home": "ORL",
+            "away": "SYC",
+            "home_score": 2,
+            "away_score": 0
+          },
+          {
+            "game_id": 36,
+            "home": "GIB",
+            "away": "VIP",
+            "home_score": 5,
+            "away_score": 2
+          }
+        ]
+      },
+      {
+        "name": "Final",
+        "matchups": [
+          {
+            "game_id": 37,
+            "home": "GIB",
+            "away": "ORL",
+            "home_score": 1,
+            "away_score": 0
+          }
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "label": "Tiebreakers",
+        "columns": [
+          {
+            "name": "Session 9",
+            "matchups": [
+              {
+                "game_id": 33,
+                "home": "WBK",
+                "away": "SYC",
+                "home_score": 2,
+                "away_score": 3
+              }
+            ]
+          },
+          {
+            "name": "Session 10",
+            "matchups": [
+              {
+                "game_id": 34,
+                "home": "WOO",
+                "away": "SYC",
+                "home_score": 2,
+                "away_score": 3
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "S1": {
+    "format": "double-elimination",
+    "champion_label": "LLR Champion",
+    "regular_sessions": 5,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "United States",
+        "columns": [
+          {
+            "name": "Round 1",
+            "matchups": [
+              {
+                "game_id": 22,
+                "home": "WAS",
+                "away": "NY",
+                "home_score": 6,
+                "away_score": 9
+              },
+              {
+                "game_id": 23,
+                "home": "HI",
+                "away": "CAL",
+                "home_score": 4,
+                "away_score": 1
+              }
+            ]
+          },
+          {
+            "name": "Round 2",
+            "matchups": [
+              {
+                "game_id": 25,
+                "home": "HI",
+                "away": "NY",
+                "home_score": 4,
+                "away_score": 1,
+                "label": "Winners"
+              },
+              {
+                "game_id": 26,
+                "home": "WAS",
+                "away": "CAL",
+                "home_score": 6,
+                "away_score": 1,
+                "label": "Elimination"
+              }
+            ]
+          },
+          {
+            "name": "Elimination Final",
+            "matchups": [
+              {
+                "game_id": 30,
+                "home": "NY",
+                "away": "WAS",
+                "home_score": 4,
+                "away_score": 5
+              }
+            ]
+          },
+          {
+            "name": "US Final",
+            "matchups": [
+              {
+                "game_id": 33,
+                "home": "HI",
+                "away": "WAS",
+                "home_score": 0,
+                "away_score": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "International",
+        "columns": [
+          {
+            "name": "Round 1",
+            "matchups": [
+              {
+                "game_id": 21,
+                "home": "JPN",
+                "away": "SYD",
+                "home_score": 5,
+                "away_score": 2
+              },
+              {
+                "game_id": 24,
+                "home": "VEN",
+                "away": "GCA",
+                "home_score": 2,
+                "away_score": 5
+              }
+            ]
+          },
+          {
+            "name": "Round 2",
+            "matchups": [
+              {
+                "game_id": 28,
+                "home": "JPN",
+                "away": "GCA",
+                "home_score": 2,
+                "away_score": 1,
+                "label": "Winners"
+              },
+              {
+                "game_id": 27,
+                "home": "VEN",
+                "away": "SYD",
+                "home_score": 2,
+                "away_score": 8,
+                "label": "Elimination"
+              }
+            ]
+          },
+          {
+            "name": "Elimination Final",
+            "matchups": [
+              {
+                "game_id": 31,
+                "home": "GCA",
+                "away": "SYD",
+                "home_score": 3,
+                "away_score": 1
+              }
+            ]
+          },
+          {
+            "name": "International Final",
+            "matchups": [
+              {
+                "game_id": 32,
+                "home": "JPN",
+                "away": "GCA",
+                "home_score": 4,
+                "away_score": 9
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Championship",
+        "columns": [
+          {
+            "name": "Championship",
+            "matchups": [
+              {
+                "game_id": 36,
+                "home": "WAS",
+                "away": "GCA",
+                "home_score": 8,
+                "away_score": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Placement Games",
+        "columns": [
+          {
+            "name": "3rd Place",
+            "matchups": [
+              {
+                "game_id": 35,
+                "home": "HI",
+                "away": "JPN",
+                "home_score": 7,
+                "away_score": 5
+              }
+            ]
+          },
+          {
+            "name": "5th Place",
+            "matchups": [
+              {
+                "game_id": 34,
+                "home": "NY",
+                "away": "SYD",
+                "home_score": 7,
+                "away_score": 3
+              }
+            ]
+          },
+          {
+            "name": "7th Place",
+            "matchups": [
+              {
+                "game_id": 29,
+                "home": "CAL",
+                "away": "VEN",
+                "home_score": 4,
+                "away_score": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "champion": {
+      "game_id": 36,
+      "home": "WAS",
+      "away": "GCA",
+      "home_score": 8,
+      "away_score": 1
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "S1": {
+    "format": "4-team",
+    "champion_label": "WBC Champion",
+    "regular_sessions": 6,
+    "rounds": [
+      {
+        "name": "Semifinals",
+        "matchups": [
+          {
+            "game_id": 25,
+            "home": "SM",
+            "away": "VC",
+            "home_score": 7,
+            "away_score": 0
+          },
+          {
+            "game_id": 26,
+            "home": "SCO",
+            "away": "GRE",
+            "home_score": 2,
+            "away_score": 1
+          }
+        ]
+      },
+      {
+        "name": "Final",
+        "matchups": [
+          {
+            "game_id": 27,
+            "home": "SM",
+            "away": "SCO",
+            "home_score": 2,
+            "away_score": 5
+          }
+        ]
+      }
+    ]
+  }
+}

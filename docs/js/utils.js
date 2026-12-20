@@ -115,8 +115,8 @@ export function playoffChampions(league) {
     const champs = {};
     for (const [season, bracket] of Object.entries(state.playoffBrackets[league] || {})) {
         const g = bracket.rounds?.[bracket.rounds.length - 1]?.matchups?.[0];
-        if (!g || g.home_score === g.away_score) continue;
-        champs[season] = g.home_score > g.away_score ? g.home : g.away;
+        if (!g || (!g.w && g.home_score === g.away_score)) continue;
+        champs[season] = (g.w ? g.w === 'h' : g.home_score > g.away_score) ? g.home : g.away;
     }
     return champs;
 }

@@ -2241,6 +2241,46 @@ span.draft-pick-name {
     background-color: transparent;
 }
 
+/* ── Sections: tiebreakers and double elimination ─── */
+
+.bracket-section {
+    margin-top: 1.5rem;
+}
+
+.bracket-body + .bracket-section {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.bracket-section-cols {
+    display: flex;
+    justify-content: safe center;
+    align-items: stretch;
+    gap: calc(2 * var(--bracket-aw));
+}
+
+.bracket-section-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: var(--slot-w);
+}
+
+.bracket-section-matchups {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: center;
+    gap: var(--pair-gap);
+}
+
+.bracket-game-label {
+    text-align: center;
+    font-size: 0.65em;
+    color: var(--subtle-text-color);
+    margin-bottom: 2px;
+}
+
 /* ── Champion banner ─── */
 
 .bracket-champion {

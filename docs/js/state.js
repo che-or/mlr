@@ -43,7 +43,7 @@ export const state = {
     // Lazy-loaded draft history — populated on first visit to draft view
     draftHistory: null,
 
-    // Lazy-loaded playoff bracket data — keyed by league ('mlr', 'milr')
+    // Lazy-loaded playoff bracket data — keyed by league ('mlr', 'milr', 'fcb', 'gib', 'wbc', 'llr')
     playoffBrackets: {},
 
     // Lazy-loaded single-game records — keyed by league ('mlr', 'mlr_playoff')

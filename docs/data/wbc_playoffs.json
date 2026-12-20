@@ -1,0 +1,17 @@
+{
+  "S1": {
+    "format": "4-team",
+    "regular_sessions": 6,
+    "champion_label": "WBC Champion",
+    "rounds": [
+      {
+        "name": "Semifinals",
+        "session": 7
+      },
+      {
+        "name": "Final",
+        "session": 8
+      }
+    ]
+  }
+}

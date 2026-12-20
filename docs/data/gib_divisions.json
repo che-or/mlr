@@ -3,7 +3,8 @@
         "GIB": ["GIB", "ORL", "SYC", "VAN", "WBK", "WOO"]
     },
     "S2": {
-        "GIB": ["FUB", "GIB", "NOL", "ORL", "SYC", "VIP", "WBK", "WOO"]
+        "Division A": ["FUB", "GIB", "NOL", "VIP"],
+        "Division B": ["ORL", "SYC", "WBK", "WOO"]
     },
     "S3": "S2"
 }
