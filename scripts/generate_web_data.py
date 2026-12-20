@@ -496,6 +496,10 @@ def main():
     print('Generating playoff brackets...')
     generate_brackets('mlr')
     generate_brackets('milr')
+    generate_brackets('fcb')
+    generate_brackets('gib')
+    generate_brackets('wbc')
+    generate_brackets('llr')
     print('Playoff brackets generated.')
 
     # Outside the per-league loop so lineup or adjustment edits are picked up for finished leagues too.

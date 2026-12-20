@@ -1,0 +1,119 @@
+{
+  "S1": {
+    "format": "double-elimination",
+    "regular_sessions": 5,
+    "champion_label": "LLR Champion",
+    "champion_game": 36,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "United States",
+        "columns": [
+          {
+            "name": "Round 1",
+            "games": [
+              22,
+              23
+            ]
+          },
+          {
+            "name": "Round 2",
+            "games": [
+              {
+                "id": 25,
+                "label": "Winners"
+              },
+              {
+                "id": 26,
+                "label": "Elimination"
+              }
+            ]
+          },
+          {
+            "name": "Elimination Final",
+            "games": [
+              30
+            ]
+          },
+          {
+            "name": "US Final",
+            "games": [
+              33
+            ]
+          }
+        ]
+      },
+      {
+        "label": "International",
+        "columns": [
+          {
+            "name": "Round 1",
+            "games": [
+              21,
+              24
+            ]
+          },
+          {
+            "name": "Round 2",
+            "games": [
+              {
+                "id": 28,
+                "label": "Winners"
+              },
+              {
+                "id": 27,
+                "label": "Elimination"
+              }
+            ]
+          },
+          {
+            "name": "Elimination Final",
+            "games": [
+              31
+            ]
+          },
+          {
+            "name": "International Final",
+            "games": [
+              32
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Championship",
+        "columns": [
+          {
+            "name": "Championship",
+            "games": [
+              36
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Placement Games",
+        "columns": [
+          {
+            "name": "3rd Place",
+            "games": [
+              35
+            ]
+          },
+          {
+            "name": "5th Place",
+            "games": [
+              34
+            ]
+          },
+          {
+            "name": "7th Place",
+            "games": [
+              29
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

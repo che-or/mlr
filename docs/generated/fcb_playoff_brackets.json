@@ -1,0 +1,538 @@
+{
+  "S5": {
+    "format": "bowls",
+    "champion_label": "Red Solo Cup Champion",
+    "regular_sessions": 5,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "matchups": [
+              {
+                "game_id": 21,
+                "home": "GT",
+                "away": "SLC",
+                "home_score": 1,
+                "away_score": 2
+              }
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "matchups": [
+              {
+                "game_id": 22,
+                "home": "WSU",
+                "away": "CCU",
+                "home_score": 4,
+                "away_score": 8
+              }
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "matchups": [
+              {
+                "game_id": 23,
+                "home": "NCS",
+                "away": "UNC",
+                "home_score": 1,
+                "away_score": 11
+              }
+            ]
+          },
+          {
+            "name": "7th Place Bowl",
+            "matchups": [
+              {
+                "game_id": 24,
+                "home": "NEB",
+                "away": "LOU",
+                "home_score": 3,
+                "away_score": 6
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "champion": {
+      "game_id": 21,
+      "home": "GT",
+      "away": "SLC",
+      "home_score": 1,
+      "away_score": 2
+    }
+  },
+  "S6": {
+    "format": "bowls",
+    "champion_label": "Red Solo Cup Champion",
+    "regular_sessions": 3,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "matchups": [
+              {
+                "game_id": 7,
+                "home": "GEO",
+                "away": "OSU",
+                "home_score": 1,
+                "away_score": 2
+              }
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "matchups": [
+              {
+                "game_id": 8,
+                "home": "NEB",
+                "away": "GT",
+                "home_score": 4,
+                "away_score": 4,
+                "w": "a"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "champion": {
+      "game_id": 7,
+      "home": "GEO",
+      "away": "OSU",
+      "home_score": 1,
+      "away_score": 2
+    }
+  },
+  "S7": {
+    "format": "bowls",
+    "champion_label": "Red Solo Cup Champion",
+    "regular_sessions": 4,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "matchups": [
+              {
+                "game_id": 13,
+                "home": "RU",
+                "away": "MICH",
+                "home_score": 1,
+                "away_score": 0
+              }
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "matchups": [
+              {
+                "game_id": 14,
+                "home": "USF",
+                "away": "LBS",
+                "home_score": 2,
+                "away_score": 6
+              }
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "matchups": [
+              {
+                "game_id": 15,
+                "home": "UVA",
+                "away": "UCLA",
+                "home_score": 1,
+                "away_score": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "champion": {
+      "game_id": 13,
+      "home": "RU",
+      "away": "MICH",
+      "home_score": 1,
+      "away_score": 0
+    }
+  },
+  "S8": {
+    "format": "bowls",
+    "champion_label": "Red Solo Cup Champion",
+    "regular_sessions": 3,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "matchups": [
+              {
+                "game_id": 13,
+                "home": "PUR",
+                "away": "PAN",
+                "home_score": 2,
+                "away_score": 10
+              }
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "matchups": [
+              {
+                "game_id": 14,
+                "home": "TEN",
+                "away": "ORD",
+                "home_score": 1,
+                "away_score": 2
+              }
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "matchups": [
+              {
+                "game_id": 15,
+                "home": "MCH",
+                "away": "HRW",
+                "home_score": 6,
+                "away_score": 3
+              }
+            ]
+          },
+          {
+            "name": "7th Place Bowl",
+            "matchups": [
+              {
+                "game_id": 16,
+                "home": "UCL",
+                "away": "MSU",
+                "home_score": 6,
+                "away_score": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "champion": {
+      "game_id": 13,
+      "home": "PUR",
+      "away": "PAN",
+      "home_score": 2,
+      "away_score": 10
+    }
+  },
+  "S9": {
+    "format": "bowls",
+    "champion_label": "Red Solo Cup Champion",
+    "regular_sessions": 5,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "matchups": [
+              {
+                "game_id": 16,
+                "home": "TEN",
+                "away": "TOL",
+                "home_score": 3,
+                "away_score": 6
+              }
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "matchups": [
+              {
+                "game_id": 17,
+                "home": "UCC",
+                "away": "UGA",
+                "home_score": 3,
+                "away_score": 2
+              }
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "matchups": [
+              {
+                "game_id": 18,
+                "home": "HVD",
+                "away": "WSU",
+                "home_score": 3,
+                "away_score": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "champion": {
+      "game_id": 16,
+      "home": "TEN",
+      "away": "TOL",
+      "home_score": 3,
+      "away_score": 6
+    }
+  },
+  "S10": {
+    "format": "bowls",
+    "champion_label": "Red Solo Cup Champion",
+    "regular_sessions": 4,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "matchups": [
+              {
+                "game_id": 13,
+                "home": "TXS",
+                "away": "UNA",
+                "home_score": 5,
+                "away_score": 9
+              }
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "matchups": [
+              {
+                "game_id": 14,
+                "home": "TOL",
+                "away": "BSU",
+                "home_score": 2,
+                "away_score": 2,
+                "w": "h"
+              }
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "matchups": [
+              {
+                "game_id": 15,
+                "home": "NWU",
+                "away": "FOK",
+                "home_score": 3,
+                "away_score": 5
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "champion": {
+      "game_id": 13,
+      "home": "TXS",
+      "away": "UNA",
+      "home_score": 5,
+      "away_score": 9
+    }
+  },
+  "S11": {
+    "format": "bowls",
+    "champion_label": "Red Solo Cup Champion",
+    "regular_sessions": 5,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "matchups": [
+              {
+                "game_id": 16,
+                "home": "ZOO",
+                "away": "KSU",
+                "home_score": 1,
+                "away_score": 5
+              }
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "matchups": [
+              {
+                "game_id": 17,
+                "home": "BSU",
+                "away": "BDE",
+                "home_score": 0,
+                "away_score": 3
+              }
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "matchups": [
+              {
+                "game_id": 18,
+                "home": "UWU",
+                "away": "CSU",
+                "home_score": 6,
+                "away_score": 3
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "champion": {
+      "game_id": 16,
+      "home": "ZOO",
+      "away": "KSU",
+      "home_score": 1,
+      "away_score": 5
+    }
+  },
+  "S12": {
+    "format": "bowls",
+    "champion_label": "Red Solo Cup Champion",
+    "regular_sessions": 5,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "matchups": [
+              {
+                "game_id": 16,
+                "home": "LSU",
+                "away": "OWL",
+                "home_score": 4,
+                "away_score": 11
+              }
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "matchups": [
+              {
+                "game_id": 17,
+                "home": "FUR",
+                "away": "SYR",
+                "home_score": 4,
+                "away_score": 8
+              }
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "matchups": [
+              {
+                "game_id": 18,
+                "home": "WKU",
+                "away": "UOM",
+                "home_score": 5,
+                "away_score": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "champion": {
+      "game_id": 16,
+      "home": "LSU",
+      "away": "OWL",
+      "home_score": 4,
+      "away_score": 11
+    }
+  },
+  "S13": {
+    "format": "bowls",
+    "champion_label": "Red Solo Cup Champion",
+    "regular_sessions": 5,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "matchups": [
+              {
+                "game_id": 16,
+                "home": "SLG",
+                "away": "UMN",
+                "home_score": 4,
+                "away_score": 5
+              }
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "matchups": [
+              {
+                "game_id": 17,
+                "home": "CAL",
+                "away": "DPU",
+                "home_score": 1,
+                "away_score": 0
+              }
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "matchups": [
+              {
+                "game_id": 18,
+                "home": "KSU",
+                "away": "PSU",
+                "home_score": 2,
+                "away_score": 0
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "champion": {
+      "game_id": 16,
+      "home": "SLG",
+      "away": "UMN",
+      "home_score": 4,
+      "away_score": 5
+    }
+  }
+}

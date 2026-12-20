@@ -2,6 +2,7 @@ import json
 import pandas as pd
 from pathlib import Path
 from simulate_runners import _simulate_runners
+from generate_schedules import _decided_elsewhere
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 GAMELOG_DIR = SCRIPT_DIR.parent / 'data' / 'raw_gamelogs'
@@ -40,16 +41,22 @@ def _final_score(game_df):
     return home, away
 
 
+# Leagues whose playoff games are in the one gamelog with the regular season (their stats are not split)
+COMBINED_LEAGUES = {'fcb', 'gib', 'wbc', 'llr'}
+
+
 def _process_season(season_key, meta, league_prefix):
-    gamelog_path = GAMELOG_DIR / f'{league_prefix}_playoff_raw_gamelog_{season_key}.csv'
+    kind = '' if league_prefix in COMBINED_LEAGUES else '_playoff'
+    gamelog_path = GAMELOG_DIR / f'{league_prefix}{kind}_raw_gamelog_{season_key}.csv'
 
     out = {'format': meta['format']}
     if 'reseeded' in meta:
         out['reseeded'] = meta['reseeded']
     if 'leagues' in meta:
         out['leagues'] = meta['leagues']
-    if 'seeds' in meta:
-        out['seeds'] = meta['seeds']
+    for key in ('seeds', 'champion_label', 'regular_sessions', 'title', 'seed_by_bowls'):
+        if key in meta:
+            out[key] = meta[key]
 
     league_map = {}
     for lg_key, lg_data in meta.get('leagues', {}).items():
@@ -66,6 +73,9 @@ def _process_season(season_key, meta, league_prefix):
     df['Lineout Season'] = 10 if league_prefix == 'fcb' else 9
 
     session_matchups = {}
+    games = {}
+    # Games whose score doesn't show the winner (home run derbies, forfeits), from the decision sheet
+    elsewhere = _decided_elsewhere(league_prefix) if league_prefix in COMBINED_LEAGUES else {}
     for gid in df['Game ID'].unique():
         game_df = df[df['Game ID'] == gid].copy()
         first = game_df.iloc[0]
@@ -81,12 +91,16 @@ def _process_season(season_key, meta, league_prefix):
             'home_score': home_score,
             'away_score': away_score,
         }
+        won = elsewhere.get(int(_season_num(season_key)) * 1000 + int(gid))
+        if won in (away, home):
+            matchup['w'] = 'a' if won == away else 'h'
         home_lg = league_map.get(home)
         away_lg = league_map.get(away)
         if home_lg and home_lg == away_lg:
             matchup['league'] = home_lg
 
         session_matchups.setdefault(session, []).append(matchup)
+        games[int(gid)] = matchup
 
     rounds_out = []
     for r in meta['rounds']:
@@ -95,6 +109,21 @@ def _process_season(season_key, meta, league_prefix):
         rounds_out.append({'name': r['name'], 'matchups': matchups})
 
     out['rounds'] = rounds_out
+
+    # Sections list games by ID, for anything a session-per-round bracket can't show
+    def pick(entry):
+        if isinstance(entry, dict):
+            return {**games[entry['id']], 'label': entry['label']}
+        return games[entry]
+
+    if 'sections' in meta:
+        out['sections'] = [
+            {'label': s['label'], 'columns': [{'name': c['name'], 'matchups': [pick(e) for e in c['games']]}
+                                              for c in s['columns']]}
+            for s in meta['sections']
+        ]
+    if 'champion_game' in meta:
+        out['champion'] = games[meta['champion_game']]
     return out
 
 
@@ -118,3 +147,7 @@ def generate_brackets(league_prefix):
 if __name__ == '__main__':
     generate_brackets('mlr')
     generate_brackets('milr')
+    generate_brackets('fcb')
+    generate_brackets('gib')
+    generate_brackets('wbc')
+    generate_brackets('llr')

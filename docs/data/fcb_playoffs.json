@@ -1,0 +1,314 @@
+{
+  "S5": {
+    "format": "bowls",
+    "regular_sessions": 5,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "champion_label": "Red Solo Cup Champion",
+    "champion_game": 21,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "games": [
+              21
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "games": [
+              22
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "games": [
+              23
+            ]
+          },
+          {
+            "name": "7th Place Bowl",
+            "games": [
+              24
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "S6": {
+    "format": "bowls",
+    "regular_sessions": 3,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "champion_label": "Red Solo Cup Champion",
+    "champion_game": 7,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "games": [
+              7
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "games": [
+              8
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "S7": {
+    "format": "bowls",
+    "regular_sessions": 4,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "champion_label": "Red Solo Cup Champion",
+    "champion_game": 13,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "games": [
+              13
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "games": [
+              14
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "games": [
+              15
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "S8": {
+    "format": "bowls",
+    "regular_sessions": 3,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "champion_label": "Red Solo Cup Champion",
+    "champion_game": 13,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "games": [
+              13
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "games": [
+              14
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "games": [
+              15
+            ]
+          },
+          {
+            "name": "7th Place Bowl",
+            "games": [
+              16
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "S9": {
+    "format": "bowls",
+    "regular_sessions": 5,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "champion_label": "Red Solo Cup Champion",
+    "champion_game": 16,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "games": [
+              16
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "games": [
+              17
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "games": [
+              18
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "S10": {
+    "format": "bowls",
+    "regular_sessions": 4,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "champion_label": "Red Solo Cup Champion",
+    "champion_game": 13,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "games": [
+              13
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "games": [
+              14
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "games": [
+              15
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "S11": {
+    "format": "bowls",
+    "regular_sessions": 5,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "champion_label": "Red Solo Cup Champion",
+    "champion_game": 16,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "games": [
+              16
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "games": [
+              17
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "games": [
+              18
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "S12": {
+    "format": "bowls",
+    "regular_sessions": 5,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "champion_label": "Red Solo Cup Champion",
+    "champion_game": 16,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "games": [
+              16
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "games": [
+              17
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "games": [
+              18
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "S13": {
+    "format": "bowls",
+    "regular_sessions": 5,
+    "title": "Bowl Games",
+    "seed_by_bowls": true,
+    "champion_label": "Red Solo Cup Champion",
+    "champion_game": 16,
+    "rounds": [],
+    "sections": [
+      {
+        "label": "",
+        "columns": [
+          {
+            "name": "Red Solo Cup",
+            "games": [
+              16
+            ]
+          },
+          {
+            "name": "3rd Place Bowl",
+            "games": [
+              17
+            ]
+          },
+          {
+            "name": "5th Place Bowl",
+            "games": [
+              18
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

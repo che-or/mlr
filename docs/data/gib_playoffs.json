@@ -1,0 +1,66 @@
+{
+  "S1": {
+    "format": "4-team",
+    "regular_sessions": 5,
+    "champion_label": "GIB Champion",
+    "rounds": [
+      {
+        "name": "Semifinals",
+        "session": 6
+      },
+      {
+        "name": "Final",
+        "session": 7
+      }
+    ]
+  },
+  "S2": {
+    "format": "4-team",
+    "regular_sessions": 8,
+    "champion_label": "GIB Champion",
+    "rounds": [
+      {
+        "name": "Semifinals",
+        "session": 9
+      },
+      {
+        "name": "Final",
+        "session": 10
+      }
+    ]
+  },
+  "S3": {
+    "format": "4-team",
+    "regular_sessions": 8,
+    "champion_label": "GIB Champion",
+    "rounds": [
+      {
+        "name": "Semifinals",
+        "session": 11
+      },
+      {
+        "name": "Final",
+        "session": 12
+      }
+    ],
+    "sections": [
+      {
+        "label": "Tiebreakers",
+        "columns": [
+          {
+            "name": "Session 9",
+            "games": [
+              33
+            ]
+          },
+          {
+            "name": "Session 10",
+            "games": [
+              34
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

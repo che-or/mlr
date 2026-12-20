@@ -87,7 +87,7 @@ export async function displayTeamList(season, league = 'mlr', view = null) {
         }
         html += '</div>';
 
-        if (league === 'mlr' || league === 'milr') {
+        if (BRACKET_LEAGUES.includes(league)) {
             try {
                 const brackets = await loadPlayoffBrackets(league);
                 const seasonBracket = brackets?.[currentSeason];
@@ -210,8 +210,20 @@ function renderDivisionCard(divName, teams, records, league, season, lgParam, tb
         teams.map(abbr => ({ abbr, ...(records[abbr] || { W: 0, L: 0, PCT: 0 }) })),
         tbContext
     );
+    orderByBowls(standings, tbContext.bowlSeed);
 
     return `<div class="division-standings-container">${renderStandingsTable(divName, standings, league, season)}</div>`;
+}
+
+// Teams level on record are placed in the order of the bowls they played in, home team first
+function orderByBowls(standings, bowlSeed) {
+    const level = (a, b) => a.W === b.W && a.L === b.L;
+    standings.sort((a, b) => level(a, b) ? (bowlSeed[a.abbr] ?? 0) - (bowlSeed[b.abbr] ?? 0) : 0);
+    for (const t of standings) {
+        if (bowlSeed[t.abbr] != null && standings.some(o => o !== t && level(o, t))) {
+            t.tiebreak = 'bowl pairing';
+        }
+    }
 }
 
 // The title and standings table of one card (the caller wraps it, so a card can hold two tables); a wild card card marks the last of its `spots` playoff places.
@@ -267,11 +279,15 @@ function renderStandingsTable(divName, standings, league, season, spots = 0, div
 
 // Finished games and autos for the standings tiebreakers. Without a schedule every criterion ties, leaving alphabetical order.
 async function loadTiebreakerContext(league, season) {
-    const [games, hitting, pitching] = await Promise.all([
+    const [schedule, hitting, pitching, brackets] = await Promise.all([
         loadSchedule(league, season), // finished games only: past sessions, and games of the ongoing one once they have a lineup
         loadStats(league, 'team_hitting'),
         loadStats(league, 'team_pitching'),
+        BRACKET_LEAGUES.includes(league) ? loadPlayoffBrackets(league).catch(() => null) : null,
     ]);
+    // FCB, GIB, WBC and LLR keep their playoffs in the same schedule; standings count only the sessions before them
+    const lastSession = brackets?.[season]?.regular_sessions;
+    const games = lastSession ? schedule.filter(g => g.s <= lastSession) : schedule;
 
     const autos = {};
     const addAutos = (rows, col) => {
@@ -282,7 +298,13 @@ async function loadTiebreakerContext(league, season) {
     };
     addAutos(hitting, 'Auto K');
     addAutos(pitching, 'Auto BB');
-    return buildTiebreakerContext(games, autos, ruleSetFor(league, season));
+    // FCB bowls pair teams in standings order with the higher place at home, so they show how ties were settled
+    const bracket = brackets?.[season];
+    const bowlSeed = {};
+    if (bracket?.seed_by_bowls) {
+        bracket.sections[0].columns.forEach((c, i) => c.matchups.forEach(m => { bowlSeed[m.home] = 2 * i; bowlSeed[m.away] = 2 * i + 1; }));
+    }
+    return { ...buildTiebreakerContext(games, autos, ruleSetFor(league, season)), bowlSeed };
 }
 
 function teamListCard(abbr, league, season, lgParam) {
@@ -304,11 +326,16 @@ function buildTeamRecords(teamPitching, league, season) {
 
 // ── Playoff bracket rendering ─────────────────────────────────────────────────
 
+// MLR and MiLR keep their postseason as separate data; the others play it in the same gamelog as the regular season
+const BRACKET_LEAGUES = ['mlr', 'milr', 'fcb', 'gib', 'wbc', 'llr'];
+
 function renderPlayoffBracket(bracket, league, season) {
-    const hasData = bracket.rounds.some(r => r.matchups.length > 0);
+    const sections = bracket.sections || [];
+    const hasData = bracket.rounds.some(r => r.matchups.length > 0) || sections.length > 0;
     if (!hasData) return '';
 
-    const lgParam = `${league !== 'mlr' ? `&league=${league}` : ''}&scope=post`;
+    const hasPostseasonTab = league === 'mlr' || league === 'milr';
+    const lgParam = `${league !== 'mlr' ? `&league=${league}` : ''}${hasPostseasonTab ? '&scope=post' : ''}`;
     const leagueEntries = Object.entries(bracket.leagues || {});
     const rounds = bracket.rounds;
     const finalRound = rounds[rounds.length - 1];
@@ -321,7 +348,9 @@ function renderPlayoffBracket(bracket, league, season) {
     }
 
     let bodyHtml;
-    if (leagueEntries.length >= 2 && rounds.length > 1) {
+    if (!rounds.length) {
+        bodyHtml = '';
+    } else if (leagueEntries.length >= 2 && rounds.length > 1) {
         bodyHtml = renderTwoLeagueBracketBody(rounds, leagueEntries, league, season, lgParam, seedsMap);
     } else if (rounds.length === 1) {
         // Championship: single centered matchup, no connector lines needed
@@ -332,22 +361,38 @@ function renderPlayoffBracket(bracket, league, season) {
     }
 
     // Champion banner
-    const finalGame = finalRound?.matchups?.[0];
+    const finalGame = bracket.champion || finalRound?.matchups?.[0];
     let championHtml = '';
     if (finalGame) {
-        const winnerAbbr = finalGame.home_score > finalGame.away_score ? finalGame.home : finalGame.away;
+        const winnerAbbr = bracketWinner(finalGame) === 'h' ? finalGame.home : finalGame.away;
         const { name, logo } = teamInfoForBracket(winnerAbbr, league, season, 'bracket-champion-logo');
         const championHref = `#/team-stats?season=${season}&team=${encodeURIComponent(winnerAbbr)}${lgParam}`;
         championHtml = `<div class="bracket-champion">
-            <div class="bracket-champion-label">${shortenRoundName(finalRound.name)} Champion</div>
+            <div class="bracket-champion-label">${bracket.champion_label || `${shortenRoundName(finalRound.name)} Champion`}</div>
             <div class="bracket-champion-team">${logo}<a class="bracket-champion-name bracket-team-link" href="${championHref}">${name}</a></div>
         </div>`;
     }
 
     return `<div class="playoff-bracket">
-        <h3 class="playoff-bracket-title">Playoffs</h3>
-        <div class="bracket-body">${bodyHtml}</div>
+        <h3 class="playoff-bracket-title">${bracket.title || 'Playoffs'}</h3>
+        ${bodyHtml ? `<div class="bracket-body">${bodyHtml}</div>` : ''}
+        ${sections.map(s => renderBracketSection(s, league, season, lgParam, seedsMap)).join('')}
         ${championHtml}
+    </div>`;
+}
+
+// A titled row of rounds without connector lines, for tiebreakers and double elimination
+function renderBracketSection(section, league, season, lgParam, seedsMap) {
+    const cols = section.columns.map(c => `<div class="bracket-section-col">
+        ${c.name === section.label ? '' : `<div class="bracket-round-name">${c.name}</div>`}
+        <div class="bracket-section-matchups">${c.matchups.map(m => `<div>
+            ${m.label ? `<div class="bracket-game-label">${m.label}</div>` : ''}
+            ${renderMatchupCard(m, league, season, lgParam, seedsMap)}
+        </div>`).join('')}</div>
+    </div>`).join('');
+    return `<div class="bracket-section">
+        ${section.label ? `<div class="bracket-league-header">${section.label}</div>` : ''}
+        <div class="bracket-section-cols">${cols}</div>
     </div>`;
 }
 
@@ -462,9 +507,16 @@ function renderBracketCol(roundName, matchups, nextMatchups, league, season, lgP
     </div>`;
 }
 
+// 'a', 'h' or null. 'w' is set on games whose score doesn't show the winner
+function bracketWinner(m) {
+    return m.w || (m.away_score > m.home_score ? 'a' : m.home_score > m.away_score ? 'h' : null);
+}
+
 function renderMatchupCard(m, league, season, lgParam, seedsMap = {}) {
-    const awayWon = m.away_score > m.home_score;
-    const homeWon = m.home_score > m.away_score;
+    const awayWon = bracketWinner(m) === 'a';
+    const homeWon = bracketWinner(m) === 'h';
+    // a level score was settled by a home run derby
+    const derby = m.w && m.away_score === m.home_score ? '<div class="bracket-game-label">Won in HRD</div>' : '';
     const away = teamInfoForBracket(m.away, league, season, 'bracket-logo');
     const home = teamInfoForBracket(m.home, league, season, 'bracket-logo');
     const awayHref = `#/team-stats?season=${season}&team=${encodeURIComponent(m.away)}${lgParam}`;
@@ -480,6 +532,7 @@ function renderMatchupCard(m, league, season, lgParam, seedsMap = {}) {
     return `<div class="bracket-matchup">
         <a class="bracket-team-slot${awayWon ? ' bracket-winner' : (homeWon ? ' bracket-loser' : '')}" href="${awayHref}" title="${awayTitle}"><span class="bracket-slot-logo">${awaySeed}${awayInner}</span>${awayScore}</a>
         <a class="bracket-team-slot${homeWon ? ' bracket-winner' : (awayWon ? ' bracket-loser' : '')}" href="${homeHref}" title="${homeTitle}"><span class="bracket-slot-logo">${homeSeed}${homeInner}</span>${homeScore}</a>
+        ${derby}
     </div>`;
 }
 
@@ -493,6 +546,14 @@ function teamInfoForBracket(abbr, league, season, logoClass) {
     } else if (league === 'milr') {
         name = getMilrTeamName(abbr, season);
         const pair = getMilrLogoPair(abbr, season);
+        logo = pair ? makeLogoImg(pair.dark, pair.light, logoClass) : '';
+    } else if (league === 'fcb') {
+        name = getFcbTeamName(abbr, season);
+        const pair = getFcbLogoPair(abbr, season);
+        logo = pair ? makeLogoImg(pair.dark, pair.light, logoClass) : '';
+    } else {
+        name = getHistoricalTeamName(league, abbr, season);
+        const pair = getHistoricalLogoPair(league, abbr, season);
         logo = pair ? makeLogoImg(pair.dark, pair.light, logoClass) : '';
     }
     return { name, logo };
