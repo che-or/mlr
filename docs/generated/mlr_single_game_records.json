@@ -108,15 +108,15 @@
       },
       "HR": {
         "record": 3,
-        "tie_count": 12,
+        "tie_count": 13,
         "most_recent": {
-          "id": 530,
-          "game": 12217,
-          "season": "S12",
-          "session": 15,
-          "team": "MIN",
+          "id": 2908,
+          "game": 13114,
+          "season": "S13",
+          "session": 8,
+          "team": "NYM",
           "location": "Home",
-          "opponent": "SEA"
+          "opponent": "ATL"
         }
       },
       "IBB": {
@@ -660,53 +660,16 @@
       },
       "PO": {
         "record": 11,
-        "holders": [
-          {
-            "id": 301,
-            "game": 12169,
-            "season": "S12",
-            "session": 12,
-            "team": "CLE",
-            "location": "Away",
-            "opponent": "DET"
-          },
-          {
-            "id": 1759,
-            "game": 11073,
-            "season": "S11",
-            "session": 5,
-            "team": "NYY",
-            "location": "Home",
-            "opponent": "CLE"
-          },
-          {
-            "id": 605,
-            "game": 7214,
-            "season": "S7",
-            "session": 15,
-            "team": "OAK",
-            "location": "Away",
-            "opponent": "DET"
-          },
-          {
-            "id": 1695,
-            "game": 5114,
-            "season": "S5",
-            "session": 8,
-            "team": "MIN",
-            "location": "Home",
-            "opponent": "ARI"
-          },
-          {
-            "id": 320,
-            "game": 3096,
-            "season": "S3",
-            "session": 8,
-            "team": "SDP",
-            "location": "Home",
-            "opponent": "SFG"
-          }
-        ]
+        "tie_count": 6,
+        "most_recent": {
+          "id": 1759,
+          "game": 13108,
+          "season": "S13",
+          "session": 8,
+          "team": "NYY",
+          "location": "Away",
+          "opponent": "CIN"
+        }
       },
       "RE24": {
         "record": -6.207607815793481,
