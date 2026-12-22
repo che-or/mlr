@@ -659,17 +659,18 @@
         ]
       },
       "PO": {
-        "record": 11,
-        "tie_count": 6,
-        "most_recent": {
-          "id": 1759,
-          "game": 13108,
-          "season": "S13",
-          "session": 8,
-          "team": "NYY",
-          "location": "Away",
-          "opponent": "CIN"
-        }
+        "record": 13,
+        "holders": [
+          {
+            "id": 1759,
+            "game": 13108,
+            "season": "S13",
+            "session": 8,
+            "team": "NYY",
+            "location": "Away",
+            "opponent": "CIN"
+          }
+        ]
       },
       "RE24": {
         "record": -6.207607815793481,
@@ -1052,23 +1053,15 @@
         ]
       },
       "PO": {
-        "record": 12,
+        "record": 13,
         "holders": [
           {
-            "team": "MIN",
-            "game": 11131,
-            "season": "S11",
-            "session": 9,
-            "location": "Home",
-            "opponent": "DET"
-          },
-          {
-            "team": "ARI",
-            "game": 5114,
-            "season": "S5",
+            "team": "CIN",
+            "game": 13108,
+            "season": "S13",
             "session": 8,
-            "location": "Away",
-            "opponent": "MIN"
+            "location": "Home",
+            "opponent": "NYY"
           }
         ]
       },
@@ -1552,23 +1545,15 @@
         ]
       },
       "PO": {
-        "record": 12,
+        "record": 13,
         "holders": [
           {
-            "team": "DET",
-            "game": 11131,
-            "season": "S11",
-            "session": 9,
-            "location": "Away",
-            "opponent": "MIN"
-          },
-          {
-            "team": "MIN",
-            "game": 5114,
-            "season": "S5",
+            "team": "NYY",
+            "game": 13108,
+            "season": "S13",
             "session": 8,
-            "location": "Home",
-            "opponent": "ARI"
+            "location": "Away",
+            "opponent": "CIN"
           }
         ]
       },
