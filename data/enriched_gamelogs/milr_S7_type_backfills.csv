@@ -1,0 +1,80 @@
+League,Season,Session,Player ID,Name,Role,Filled From Session,Type,Pitching Bonus,Rows
+milr,7,1,100,Merodach Baladan,Pitcher,4,WC,B,4
+milr,7,1,189,Jeffrey LaVert,Pitcher,2,FP,H,13
+milr,7,1,1963,Slim Mathers,Pitcher,2,NH,S,3
+milr,7,1,2456,Xavier Johnson,Batter,4,XB,,3
+milr,7,1,2540,Jacob deGem,Batter,4,BP,,3
+milr,7,1,2544,Mark Schihne,Batter,3,TT,,3
+milr,7,1,2547,Cameron gall,Pitcher,4,BS,H,17
+milr,7,1,2557,Matt Longballo,Batter,4,P,,1
+milr,7,1,2560,Steve Rogers,Batter,4,1B,,2
+milr,7,1,2585,Rocky Li,Batter,4,TT,,2
+milr,7,2,2456,Xavier Johnson,Batter,4,XB,,3
+milr,7,2,2509,Chicano Bradley,Batter,3,MH,,2
+milr,7,2,2523,Martin Ducksworth,Batter,4,TT,,3
+milr,7,2,2542,Ovaltine Jenkins II,Pitcher,3,TD,H,8
+milr,7,2,2544,Mark Schihne,Batter,3,TT,,3
+milr,7,2,2555,Noooot,Batter,3,WC,,3
+milr,7,2,2594,Hunter West,Pitcher,3,WC,S,10
+milr,7,2,2606,Peachy Keen,Pitcher,4,FP,B,22
+milr,7,2,2611,CJ Ayer,Batter,3,HK,,3
+milr,7,2,2621,Mike Truk,Batter,3,BC,,1
+milr,7,2,2624,Kilometers Straw,Pitcher,4,EG,H,26
+milr,7,3,89,Gottlieb Giannopolous,Batter,4,EN,,2
+milr,7,3,195,Swing N. Miss,Pitcher,4,FP,S,23
+milr,7,3,2456,Xavier Johnson,Batter,4,XB,,4
+milr,7,3,2507,Hank Braun,Pitcher,4,WC,S,6
+milr,7,3,2528,Christina Olsen,Pitcher,4,EG,S,13
+milr,7,3,2540,Jacob deGem,Batter,4,BP,,2
+milr,7,3,2547,Cameron gall,Pitcher,4,BS,H,10
+milr,7,3,2560,Steve Rogers,Batter,4,1B,,2
+milr,7,3,2563,Howie DeWitt,Pitcher,4,BS,H,17
+milr,7,3,2606,Peachy Keen,Pitcher,4,FP,B,5
+milr,7,3,2607,Brit Kennedy,Pitcher,4,TD,H,24
+milr,7,4,282,Jayson Burdwell,Batter,5,1B,,2
+milr,7,4,553,Alexander Hamilton II,Batter,5,1B,,1
+milr,7,4,553,Alexander Hamilton II,Pitcher,5,BS,H,10
+milr,7,4,698,Joaquin Flair,Batter,5,SF,,4
+milr,7,4,1799,Alternate Site,Batter,5,XB,,2
+milr,7,4,1799,Alternate Site,Pitcher,5,EG,B,24
+milr,7,4,2511,Ryan PINGU,Batter,5,BC,,2
+milr,7,5,100,Merodach Baladan,Pitcher,7,WC,B,9
+milr,7,5,686,Julio Escobar,Pitcher,10,BS,B,17
+milr,7,5,2456,Xavier Johnson,Batter,15,XB,,3
+milr,7,5,2501,Hakuna Moncada,Pitcher,6,TD,S,11
+milr,7,5,2523,Martin Ducksworth,Batter,6,TT,,2
+milr,7,5,2524,WoodCutter Jones,Pitcher,13,TD,H,21
+milr,7,5,2528,Christina Olsen,Pitcher,6,EG,S,13
+milr,7,5,2585,Rocky Li,Batter,6,TT,,3
+milr,7,5,2593,Jake Crouton,Pitcher,6,TD,S,24
+milr,7,6,100,Merodach Baladan,Pitcher,7,WC,B,22
+milr,7,6,183,Egirl Jimenez,Pitcher,7,WC,S,19
+milr,7,6,2456,Xavier Johnson,Batter,15,XB,,2
+milr,7,6,2499,Freddie Confinedman,Pitcher,7,FP,H,21
+milr,7,6,2508,Fatts Richard,Pitcher,7,SF,S,22
+milr,7,6,2601,Tobias Fünke,Pitcher,7,BS,S,23
+milr,7,7,2456,Xavier Johnson,Batter,15,XB,,2
+milr,7,7,2560,Steve Rogers,Batter,8,TT,,3
+milr,7,7,2625,"Dutch ""Clogs"" Boggs",Pitcher,8,EG,H,21
+milr,7,8,1699,Pork Torkleton,Batter,9,SM,,1
+milr,7,8,2456,Xavier Johnson,Batter,15,XB,,2
+milr,7,8,2589,Jordan Hass,Pitcher,9,TT,H,16
+milr,7,8,2624,Kilometers Straw,Pitcher,9,EG,H,27
+milr,7,8,2637,Mo Cheeks,Pitcher,9,WC,S,7
+milr,7,8,2641,Jerome Peterson,Pitcher,9,NH,H,11
+milr,7,9,89,Gottlieb Giannopolous,Pitcher,10,BF,S,26
+milr,7,9,686,Julio Escobar,Pitcher,10,BS,B,7
+milr,7,9,1814,Maximus Os,Batter,10,BP,,2
+milr,7,9,2456,Xavier Johnson,Batter,15,XB,,3
+milr,7,9,2588,Derek Rasmussen,Pitcher,10,BS,H,1
+milr,7,9,2633,Juan Sexton,Pitcher,10,NT,H,23
+milr,7,9,2644,Slav Slavanovich,Pitcher,10,EG,S,18
+milr,7,10,2646,Larry Fishmang,Batter,11,BC,,3
+milr,7,11,2393,Tanguy Chan,Pitcher,13,NT,B,25
+milr,7,11,2456,Xavier Johnson,Batter,15,XB,,4
+milr,7,12,563,Fizzbear Doormat,Pitcher,13,NT,H,19
+milr,7,12,2456,Xavier Johnson,Batter,15,XB,,3
+milr,7,12,2651,Mick McMick,Batter,13,BP,,3
+milr,7,14,2656,Dru N.K.,Pitcher,15,BS,H,20
+milr,7,14,2657,Vader Page,Batter,15,P,,1
+milr,7,14,2657,Vader Page,Pitcher,15,1B,S,9
