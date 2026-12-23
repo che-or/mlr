@@ -88,7 +88,12 @@ function showSuggestions(players, container) {
 
 // ── Player page ───────────────────────────────────────────────────────────────
 
+// Counts page loads. A load that a newer one has overtaken stops after its awaits, so two loads in flight
+// (even of the same player) can't both write to the page.
+let latestLoad = 0;
+
 export async function displayPlayerPage(playerId) {
+    const load = ++latestLoad;
     const display = document.getElementById('stats-content-display');
     state.currentPlayerId = playerId;
     display.innerHTML = '<p>Loading...</p>';
@@ -125,6 +130,7 @@ export async function displayPlayerPage(playerId) {
         const boxIndexLoad = loadBoxScoreIndex().catch(() => null);
         await Promise.all(fetches);
         const boxIndex = await boxIndexLoad;
+        if (load !== latestLoad) return;
 
         const player = getPlayerById(playerId);
         if (!player) { display.innerHTML = '<p>Player not found.</p>'; return; }
@@ -195,7 +201,8 @@ export async function displayPlayerPage(playerId) {
         // the player's transactions: an extra, so the page still loads without them
         try {
             const tx = await playerTransactionsHtml(playerId);
-            if (tx && state.currentPlayerId === playerId) display.insertAdjacentHTML('beforeend', `<div class="player-transactions">${tx}</div>`);
+            if (load !== latestLoad) return;
+            if (tx) display.insertAdjacentHTML('beforeend', `<div class="player-transactions">${tx}</div>`);
         } catch (_) { /* no transactions file */ }
 
         wireTeamLinks(display);
@@ -203,6 +210,7 @@ export async function displayPlayerPage(playerId) {
         setStickyColumnOffsets();
     } catch (err) {
         console.error(err);
+        if (load !== latestLoad) return;
         display.innerHTML = '<p>Failed to load player stats.</p>';
     }
 }
