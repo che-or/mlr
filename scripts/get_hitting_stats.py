@@ -60,11 +60,12 @@ def get_aggregated_hitting_stats(hitting_stats, aggregation_level):
     return hitting_stats
     
     
-def _hitting_stats_table(df, against = False):
+def _hitting_stats_table(df, against = False, split = None):
     '''
     Function for calculating counting stats from gamelogs. Rate stats are added by this function calling _calculate_hitting_rate_stats().
         df - gamelog dataframe
         against - if True, group by the opponent's (pitcher's) team/franchise instead of the batter's own team/franchise
+        split - optional extra gamelog column to group by (it must not contain nulls)
 
     Output:
         hitting_stats - dataframe of hitting stats
@@ -72,7 +73,7 @@ def _hitting_stats_table(df, against = False):
 
     team_col = 'Pitcher Team' if against else 'Batter Team'
     franchise_col = 'Pitcher Franchise' if against else 'Batter Franchise'
-    cols = ['Hitter ID', 'Season', 'Display Season', team_col, franchise_col]
+    cols = ['Hitter ID', 'Season', 'Display Season', team_col, franchise_col] + ([split] if split else [])
 
     # PA Type 31 (LLR only - batter reached on an error that should have been an out) must not be
     # credited with the specific out type it would have been, so it's excluded from the exact-result

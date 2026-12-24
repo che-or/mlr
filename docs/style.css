@@ -2555,3 +2555,8 @@ a.schedule-box:hover { border-color: var(--accent-color); }
 .tx-when { margin: 0 6px 0 0; text-decoration: none; }
 .player-transactions .tx-when { color: inherit; font: inherit; }
 #stats-content-display[data-active-league]:not([data-active-league="mlr"]) .player-transactions { display: none; }
+
+.split-note {
+    font-size: 0.85em;
+    opacity: 0.75;
+}

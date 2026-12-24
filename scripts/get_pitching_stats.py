@@ -4,10 +4,11 @@ from determine_pitcher_decisions import get_pitcher_decisions, get_game_level_de
 from finished_games import lineup_game_ids
 from calculate_fip_constant import _get_fip_constants
 from calculate_pitching_neutrals import _calculate_pitching_neutrals
+from pitcher_type_keys import TypeKeys
 from get_hitting_stats import _weighted_average, _create_agg_dict
 from get_single_game_stats import _charged_runs
 
-def get_pitching_stats(df, players, league, against = False):
+def get_pitching_stats(df, players, league, against = False, split_types = None):
     '''
     Function for creating a pitching stats table
         df - gamelog dataframe
@@ -15,23 +16,36 @@ def get_pitching_stats(df, players, league, against = False):
         aggregation_level - how the data should be aggregated. Options: ['season', 'team', 'career']
         league - fake baseball league. Options: ['mlr', 'mlr_playoff', 'milr', 'fcb', 'gib', 'eco', 'npr', 'wbc']
         against - if True, aggregate by the opponent's (batter's) team/franchise instead of the pitcher's own team/franchise
+        split_types - None for one row per player, season and team. 'full' or 'main' adds the pitching type at the
+            time of each game (TYPE-BONUS, or only the main type) to that grain, in the 'Pitching Type' column
 
     Output:
         pitching_stats - df of pitching stats
     '''
 
     game_decisions = get_game_level_decisions(df, *get_active_session(df, league), lineup_game_ids(league)) # decisions for each game (games of the ongoing session count once they have a lineup)
-    wls = get_pitcher_decisions(df, league, against, game_decisions) # count them by pitcher
+    keys = None
+    if split_types:
+        # count each (player, type) as its own pitcher, so decisions, neutrals and runs all split the same way
+        keys = TypeKeys(df, main_only = split_types == 'main')
+        df = keys.relabel_gamelog(df)
+    decisions = keys.relabel_decisions(game_decisions) if keys else game_decisions
+    wls = get_pitcher_decisions(df, league, against, decisions) # count them by pitcher
     neutrals = _calculate_pitching_neutrals(df, league, against) # determine neutral ER and neutral IP for each pitcher
     fip_constants = _get_fip_constants(league) # retrieve FIP constants for the league
 
     pitching_stats = _pitching_stats_table(df, wls, neutrals, fip_constants, against) # calculate most stats
-    pitching_stats = pitching_stats.merge(players, on = ['Season', 'ID'], how = 'left') # merge with player types
+    if keys:
+        pitching_stats = keys.merge_players(pitching_stats, players)
+    else:
+        pitching_stats = pitching_stats.merge(players, on = ['Season', 'ID'], how = 'left') # merge with player types
     pitching_stats['Pitching Type (Main)'] = pitching_stats['Pitching Type'].str.split('-', n = 1).str[0] # get main pitching type
 
     pitching_stats = _calculate_era_minus(pitching_stats) # calculate ERA-
 
-    pitching_stats = _apply_pitcher_decision_adjustments(pitching_stats, league, against, game_decisions)
+    pitching_stats = _apply_pitcher_decision_adjustments(pitching_stats, league, against, game_decisions, keys)
+    if keys:
+        pitching_stats['ID'] = keys.player_ids(pitching_stats['ID'])
 
     return pitching_stats
 
@@ -247,7 +261,7 @@ def _calculate_era_minus(df):
     return df
 
 
-def _apply_pitcher_decision_adjustments(pitching_stats, league, against = False, game_decisions = None):
+def _apply_pitcher_decision_adjustments(pitching_stats, league, against = False, game_decisions = None, keys = None):
     '''
     Function for adjusting pitcher Wins and Losses. This is necessary for games that end in a home run derby, as they show as ties in the gamelogs. This is also necessary do to WSH forfeiting S2.11 and DET winning S1.1 due to earlier runner advancement rules.
         pitching_stats - dataframe of pitching stats prior to adjustments being applied
@@ -268,6 +282,8 @@ def _apply_pitcher_decision_adjustments(pitching_stats, league, against = False,
 
     if game_decisions is not None and len(league_pda):
         league_pda = _drop_redundant_adjustments(league_pda, game_decisions, league)
+    if keys and len(league_pda):
+        league_pda = keys.relabel_adjustments(league_pda)
 
     # each row pairs a Win+/Loss+ (or Win-/Loss-) team together from the same game, so the
     # opponent for one side is simply the team recorded for the other side of the same row

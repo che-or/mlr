@@ -1,0 +1,247 @@
+'''
+Stat tables at a finer grain than player / season / team:
+
+  - by type: the batting or pitching type at the time of each play, for seasons with a mid-season type change and for
+    the by-type totals
+  - by position and by lineup spot (batting, MLR and MLR playoffs, enriched seasons only)
+
+The "build" functions make the grain from a gamelog (these are what gets cached); the rest layer on the lineup and
+adjustment sheet games and runs, and turn the tables into the generated files.
+'''
+import functools
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from create_subrows import create_hitting_subrows, create_pitching_subrows
+from game_played_adjustments import apply_hitting_game_adjustments, appearances
+from runs_scored_adjustments import apply_hitting_run_adjustments
+from get_hitting_stats import (_hitting_stats_table, _calculate_ops_plus, _aggregate_stats as _aggregate_hitting)
+from get_pitching_stats import get_pitching_stats, _aggregate_stats as _aggregate_pitching
+from lineup_appearances import position_appearances, lineup_spot_appearances
+from lineup_rules import POS_NAMES
+
+_DATA = Path(__file__).resolve().parent.parent / 'data'
+
+# gamelog Position numbers: 1-9 fielding positions, 10 DH, 11 PH, 12 PR
+_POSITIONS = {**{n: POS_NAMES[str(n)] for n in range(1, 10)}, 10: 'DH', 11: 'PH', 12: 'PR'}
+_GAMELOG_COLS = {'Pos': 'Position', 'Lineup Spot': 'Batting Order'}
+_HITTING_COUNTS = ['HR', '3B', '2B', '1B', 'BB', 'IBB', 'FO', 'SO', 'Auto K', 'PO', 'RGO', 'LGO', 'LO',
+    'SF', 'SH', 'GO', 'GIDP', 'GITP', 'SB', 'CS', 'H', 'PA', 'AB', 'TB', 'G', 'R', 'RBI',
+    '1RHR', '2RHR', '3RHR', '4RHR', 'TB+', 'H_RISP', 'AB_RISP',
+    'SB 2B', 'SB 3B', 'SB Home', 'CS 2B', 'CS 3B', 'CS Home',
+    'Total Diff', 'Total Plays', 'RE24', 'WPA', 'WAR', '0 Diffs', '500 Diffs',
+    'nH', 'nTB', 'nBB', 'nFO', 'nSH', 'nPA', 'nAB', 'nSF']
+_MULTI_TYPE = re.compile(r'\d+TY')
+
+
+# ---- building the grain from a gamelog ------------------------------------
+
+def _finish_hitting_split(table, players, split):
+    table = table.merge(players.drop(columns = split, errors = 'ignore'), on = ['Season', 'ID'], how = 'left')
+    return _calculate_ops_plus(table)
+
+
+def build_typed_hitting(df, players):
+    table = _hitting_stats_table(df.assign(**{'Batting Type': df['Bat Type']}), split = 'Batting Type')
+    return _finish_hitting_split(table, players, 'Batting Type')
+
+
+def build_typed_pitching(df, players, league):
+    return get_pitching_stats(df, players, league, split_types = 'full')
+
+
+def build_split_hitting(df, players, split):
+    '''Batting stats by 'Pos' or 'Lineup Spot' for the enriched seasons in df; None if there are none.'''
+    df = df[df['Enriched'].astype(bool)]
+    if df.empty:
+        return None
+    values = pd.to_numeric(df[_GAMELOG_COLS[split]], errors = 'coerce')
+    if split == 'Pos':
+        labels = values.map(_POSITIONS)
+    else:
+        labels = values.map(lambda v: str(int(v)), na_action = 'ignore')
+    # rows with no value stay in (as '') so the league averages cover every play; they are dropped from the output
+    table = _hitting_stats_table(df.assign(**{split: labels.fillna('')}), split = split)
+    return _finish_hitting_split(table, players, split)
+
+
+# ---- games and runs -------------------------------------------------------
+
+def _type_lookup(typed, col):
+    '''
+    (player, season, game) -> the type he had in that game, from the games behind each row of the typed table. A game
+    with no gamelog row for him (lineup only) takes the type of his nearest game that season.
+    '''
+    games = {}
+    for pid, season, kind, game_ids in zip(typed['ID'], typed['Season'], typed[col], typed['G_list']):
+        games.setdefault((int(pid), float(season)), {}).update({int(g): kind for g in game_ids})
+
+    def lookup(pid, season, game):
+        mine = games.get((int(pid), float(season)))
+        if not mine:
+            return None
+        return mine[min(mine, key = lambda g: (abs(g - int(game)), g))]
+
+    return lookup
+
+
+def adjust_typed_hitting(typed, league, players):
+    lookup = _type_lookup(typed, 'Batting Type')
+    sheet = {(int(i), float(s)): t for i, s, t in zip(players['ID'], players['Season'], players['Batting Type'])
+             if isinstance(t, str)}
+
+    def type_in(pid, season, game):
+        return lookup(pid, season, game) or sheet.get((int(pid), float(season)), '')
+
+    apps = appearances(league)
+    apps = apps.assign(**{'Batting Type': [type_in(i, s, g) for i, s, g in
+                                           zip(apps['ID'], apps['Season'], apps['GameKey'])]})
+    typed = apply_hitting_game_adjustments(typed, league, split = 'Batting Type', split_apps = apps)
+    return apply_hitting_run_adjustments(typed, league, split = 'Batting Type',
+                                         resolve = lambda r, pid, delta: type_in(pid, r.Season, r.GameKey))
+
+
+@functools.lru_cache(maxsize = None)
+def _scoring_positions(league, raw_season):
+    '''(raw Game ID, hitter ID) -> Position on the row where he is logged as scoring.'''
+    path = _DATA / 'raw_gamelogs' / f'{league}_raw_gamelog_S{raw_season}.csv'
+    log = pd.read_csv(path)
+    log = log[(log['Run'] > 0) & log['Position'].notna() & log['Hitter ID'].notna()]
+    return {(int(g), int(h)): _POSITIONS.get(int(p)) for g, h, p in zip(log['Game ID'], log['Hitter ID'], log['Position'])}
+
+
+def _split_appearances(league, split):
+    return position_appearances(league) if split == 'Pos' else lineup_spot_appearances(league)
+
+
+def adjust_split_hitting(table, league, split):
+    apps = _split_appearances(league, split)
+    codes = {}
+    for pid, game, value in zip(apps['ID'], apps['GameKey'], apps[split]):
+        codes.setdefault((int(pid), int(game)), []).append(value)
+
+    def resolve(r, pid, delta):
+        held = codes.get((pid, int(r.GameKey)))
+        if split == 'Pos' and delta < 0:
+            # take the run off the position it was logged under
+            raw_game = int(r.GameKey) % 1000 - (500 if r.RawSeason.upper().endswith('B') else 0)
+            logged = _scoring_positions(league, r.RawSeason).get((raw_game, pid))
+            if logged:
+                return logged
+        if not held:
+            return None
+        return 'PR' if 'PR' in held else held[-1]
+
+    table = apply_hitting_game_adjustments(table, league, split = split, split_apps = apps)
+    return apply_hitting_run_adjustments(table, league, split = split, resolve = resolve)
+
+
+# ---- type labels ----------------------------------------------------------
+
+def _label(kinds):
+    return next(iter(kinds)) if len(kinds) == 1 else f'{len(kinds)}TY'
+
+
+def label_types(stats, typed, col):
+    '''
+    Set the type column of a season table (with multi-team total rows) from the typed table: the one type played
+    under, or 2TY / 3TY. Pitching also gets its main type, null when the main types differ.
+    '''
+    team_kinds, season_kinds = {}, {}
+    for pid, season, team, kind in zip(typed['ID'], typed['Season'], typed['Team'], typed[col]):
+        if isinstance(kind, str) and kind:
+            team_kinds.setdefault((int(pid), float(season), team), set()).add(kind)
+            season_kinds.setdefault((int(pid), float(season)), set()).add(kind)
+
+    labels, mains = stats[col].astype(object).tolist(), None
+    if col == 'Pitching Type':
+        mains = stats['Pitching Type (Main)'].astype(object).tolist()
+    for n, (pid, season, team) in enumerate(zip(stats['ID'], stats['Season'], stats['Team'])):
+        if re.fullmatch(r'\d+TM', str(team)):
+            kinds = season_kinds.get((int(pid), float(season)))
+        else:
+            kinds = team_kinds.get((int(pid), float(season), team))
+        if not kinds:
+            continue
+        labels[n] = _label(kinds)
+        if mains is not None:
+            main = {k.split('-')[0] for k in kinds}
+            mains[n] = next(iter(main)) if len(main) == 1 else np.nan
+    stats[col] = labels
+    if mains is not None:
+        stats['Pitching Type (Main)'] = mains
+    return stats
+
+
+def null_multi_types(agg):
+    '''Career and team rows keep a type only when everything in them shares it, so a 2TY season blanks it.'''
+    for col in ['Batting Type', 'Pitching Type']:
+        if col in agg.columns:
+            agg.loc[agg[col].map(lambda v: isinstance(v, str) and bool(_MULTI_TYPE.fullmatch(v))), col] = np.nan
+    return agg
+
+
+def label_totals(agg, typed, col, keys):
+    '''
+    Type column of a player's career (keys ['ID']) or per-franchise (['ID', 'Franchise']) rows: the one type played
+    under, or how many (2TY, 3TY ...). Team-wide columns of the other role are blanked as in null_multi_types.
+    '''
+    agg = null_multi_types(agg)
+    kinds = typed_only(typed, col).groupby(keys)[col].agg(lambda s: _label(set(s)))
+    index = pd.MultiIndex.from_frame(agg[keys]) if len(keys) > 1 else pd.Index(agg[keys[0]])
+    labels = pd.Series(kinds.reindex(index).to_numpy(), index = agg.index)
+    agg[col] = labels.fillna(agg[col])
+    return agg
+
+
+def typed_only(typed, col):
+    '''Rows with a known type, for the by-type totals.'''
+    return typed[typed[col].fillna('') != '']
+
+
+def type_splits(typed, col, is_pitching):
+    '''The per-type rows of every player-season with more than one type, including its multi-team totals.'''
+    typed = typed_only(typed, col)
+    multi = typed[typed.groupby(['ID', 'Season'])[col].transform('nunique') > 1].copy()
+    if multi.empty:
+        return multi
+    create = create_pitching_subrows if is_pitching else create_hitting_subrows
+    return create(multi, keys = [col])
+
+
+def main_type_splits(load, league, typed_pitching):
+    '''
+    Extra rows by main type alone, needed only for a season where a pitcher changed main type and also has two
+    bonuses of one main type (otherwise each full-type row is already its main type's row). load() returns the
+    gamelog and player types of every season. Returns None when there is no such season.
+    '''
+    def needs(kinds):
+        mains = [k.split('-')[0] for k in set(kinds)]
+        return len(set(mains)) > 1 and len(mains) > len(set(mains))
+
+    kinds = typed_only(typed_pitching, 'Pitching Type').groupby(['ID', 'Season'])['Pitching Type'].apply(needs)
+    if not kinds.any():
+        return None
+    df, players = load()
+    table = get_pitching_stats(df, players, league, split_types = 'main')
+    keep = set(kinds[kinds].index)
+    return table[[(i, s) in keep for i, s in zip(table['ID'], table['Season'])]]
+
+
+# ---- position / lineup spot outputs ----------------------------------------
+
+def aggregate_split(table, group, split):
+    '''Career totals of a split table, e.g. group ['ID', 'Pos'].'''
+    table = table[table[split] != '']
+    constants = [c for c in ['Handedness'] if c in table.columns]
+    return _aggregate_hitting(table, _HITTING_COUNTS, constants, ['G_list'], group)
+
+
+def split_season_rows(table, split):
+    '''Season rows of a split table, with multi-team totals.'''
+    table = table[table[split] != ''].copy()
+    table = create_hitting_subrows(table, keys = [split])
+    return table.drop(columns = ['Batting Type', 'Pitching Type', 'Position'], errors = 'ignore')

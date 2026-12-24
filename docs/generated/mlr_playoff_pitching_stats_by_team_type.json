@@ -3266,7 +3266,7 @@
     "ER":2,
     "RE24":-0.2957393484,
     "WAR":0.0812836779,
-    "WPA":2.303929617e-19,
+    "WPA":4.472333962e-19,
     "0 Diffs":1,
     "500 Diffs":0,
     "300+ Pitches":8,
@@ -4468,7 +4468,7 @@
   {
     "ID":180,
     "Franchise":"FLA",
-    "Pitching Type":"EG",
+    "Pitching Type":"POS",
     "HR":1,
     "3B":1,
     "2B":0,

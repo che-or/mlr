@@ -54,6 +54,33 @@ export function lowerIsBetter(stat, isHitting) {
         || (!isHitting && LOWER_IS_BETTER_PITCHING.has(stat));
 }
 
+// ── Mid-season type changes ──────────────────────────────────────────────────
+
+// A season row covering several types reads "2TY" (or "3TY").
+export const isMultiType = value => /^\d+TY$/.test(value || '');
+
+// The per-type rows behind one season row: a team sub-row's types for that team,
+// otherwise the whole season's. `mainOnly` picks the pitching rows by main type,
+// which exist only where a season has two bonuses of one main type and another.
+function typeSplitRows(splits, row, mainOnly = false) {
+    const mine = splits.filter(s => s.ID === row.ID && s['Display Season'] === row['Display Season']
+        && (row.is_sub_row ? s.Franchise === row.Franchise : !s.is_sub_row));
+    const byMain = mine.filter(s => s.main_only);
+    const chosen = mainOnly && byMain.length ? byMain : mine.filter(s => !s.main_only);
+    return chosen.sort((a, b) => (a['Last Session'] || 0) - (b['Last Session'] || 0));
+}
+
+// Season rows for a type filter: rows that span types are replaced by their
+// per-type rows, so only the stats earned as the selected type count.
+export function withTypeSplits(data, splits, isHitting) {
+    const typeCol = isHitting ? 'Batting Type' : 'Pitching Type (Main)';
+    return data.flatMap(r => {
+        const spans = isHitting ? isMultiType(r[typeCol]) : isMultiType(r['Pitching Type']) && !r[typeCol];
+        if (!spans) return [r];
+        return typeSplitRows(splits, r, !isHitting).map(s => ({ ...s, is_sub_row: r.is_sub_row, Team: r.Team, Franchise: r.Franchise }));
+    });
+}
+
 // ── Qualifying-row filters (shared with Leaderboards) ────────────────────────
 
 export function filterCareer(data, stat, isHitting, isCounting, selTeam, selType, minAtt, minDec, atQualMin) {
