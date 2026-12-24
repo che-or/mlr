@@ -4,7 +4,7 @@ import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrLogo,
 import { STAT_DEFINITIONS, STAT_DESCRIPTIONS, VS_TEAM_STAT_DEFINITIONS, LEAGUES_WITH_CAREER, COUNTING_STATS } from '../constants.js';
 import { getPlayerAwards, getPlayerChampionships } from './awards.js';
 import { playerTransactionsHtml } from './transactions.js';
-import { computeLeagueLeaders } from '../leaders.js';
+import { computeLeagueLeaders, isMultiType } from '../leaders.js';
 
 const LOWER_BETTER_PITCH = new Set(['ERA', 'FIP', 'WHIP', 'H6', 'HR6', 'BB6', 'RE24', 'HR%', 'BB%', 'ERA-', 'FB%']);
 const LOWER_BETTER_BAT = new Set(['K%', 'GB%', 'GB/FB', 'Avg Diff']);
@@ -495,15 +495,21 @@ function renderLeagueStats(container, label, lgH, lgP, primaryRole, league) {
         return;
     }
 
-    // Single tab bar switches BOTH batting and pitching together between the season-by-season
-    // tables and the vs-team breakdown. The vs-team data is lazy-loaded on first switch, since
-    // its backing JSON files can be large and shouldn't be fetched on every page load.
+    // A single tab bar switches between the season-by-season tables and the career breakdowns.
+    // Each breakdown is lazy-loaded on first switch, since its JSON files can be large and
+    // shouldn't be fetched on every page load.
+    const tabs = [{ key: 'vsteam', label: 'vs Team', build: () => buildVsTeam(prefix, lgH, lgP, primaryRole, league) }];
+    // Hidden for now: uncomment to show the By Position and By Lineup Spot tabs
+    // if (lgH.length) {
+    //     tabs.push({ key: 'position', label: 'By Position', build: () => buildSplit(prefix, league, 'career_hitting_by_position', 'Pos') });
+    //     tabs.push({ key: 'spot', label: 'By Lineup Spot', build: () => buildSplit(prefix, league, 'career_hitting_by_order', 'Lineup Spot') });
+    // }
+
     const tabBar = document.createElement('div');
     tabBar.className = 'lt-season-toggle';
     tabBar.style.margin = '4px 0 10px';
-    tabBar.innerHTML = `
-        <button class="lt-season-btn active" data-tab="season">Season-by-Season</button>
-        <button class="lt-season-btn" data-tab="vsteam">vs Team</button>`;
+    tabBar.innerHTML = '<button class="lt-season-btn active" data-tab="season">Season-by-Season</button>'
+        + tabs.map(t => `<button class="lt-season-btn" data-tab="${t.key}">${t.label}</button>`).join('');
     container.appendChild(tabBar);
 
     const seasonDiv = document.createElement('div');
@@ -516,54 +522,96 @@ function renderLeagueStats(container, label, lgH, lgP, primaryRole, league) {
     }
     container.appendChild(seasonDiv);
 
-    const vsTeamDiv = document.createElement('div');
-    vsTeamDiv.style.display = 'none';
-    container.appendChild(vsTeamDiv);
+    for (const tab of tabs) {
+        tab.div = document.createElement('div');
+        tab.div.style.display = 'none';
+        container.appendChild(tab.div);
+    }
 
-    let loaded = false;
     tabBar.querySelectorAll('.lt-season-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
             tabBar.querySelectorAll('.lt-season-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            const showVsTeamTab = btn.dataset.tab === 'vsteam';
-            seasonDiv.style.display = showVsTeamTab ? 'none' : '';
-            vsTeamDiv.style.display = showVsTeamTab ? '' : 'none';
+            seasonDiv.style.display = btn.dataset.tab === 'season' ? '' : 'none';
+            for (const t of tabs) t.div.style.display = btn.dataset.tab === t.key ? '' : 'none';
 
-            if (showVsTeamTab && !loaded) {
-                loaded = true;
-                vsTeamDiv.innerHTML = '<p>Loading...</p>';
+            const tab = tabs.find(t => t.key === btn.dataset.tab);
+            if (tab && !tab.loaded) {
+                tab.loaded = true;
+                tab.div.innerHTML = '<p>Loading...</p>';
                 try {
-                    const [hittingData, pitchingData] = await Promise.all([
-                        lgH.length ? loadStats(league, 'hitting_vs_team')  : Promise.resolve(null),
-                        lgP.length ? loadStats(league, 'pitching_vs_team') : Promise.resolve(null),
-                    ]);
-
-                    const buildSide = (data, isPitching, sectionTitle) => {
-                        if (!data) return '';
-                        const rows = data.filter(r => r.ID === state.currentPlayerId);
-                        const sortField = isPitching ? 'IP' : 'PA';
-                        rows.sort((a, b) => (b[sortField] || 0) - (a[sortField] || 0));
-                        return createVsTeamTable(sectionTitle, rows, isPitching);
-                    };
-
-                    let html = '';
-                    if (primaryRole === 'pitcher') {
-                        html += buildSide(pitchingData, true,  `${prefix}Pitching Stats`);
-                        html += buildSide(hittingData,  false, `${prefix}Batting Stats`);
-                    } else {
-                        html += buildSide(hittingData,  false, `${prefix}Batting Stats`);
-                        html += buildSide(pitchingData, true,  `${prefix}Pitching Stats`);
-                    }
-                    vsTeamDiv.innerHTML = html;
-                    vsTeamDiv.querySelectorAll('.stats-table').forEach(t => makeTableSortable(t, { sortableTeam: true }));
+                    tab.div.innerHTML = await tab.build();
+                    tab.div.querySelectorAll('.stats-table').forEach(t => makeTableSortable(t, { sortableTeam: true }));
                 } catch (err) {
                     console.error(err);
-                    vsTeamDiv.innerHTML = '<p>Failed to load vs-team stats.</p>';
+                    tab.loaded = false;
+                    tab.div.innerHTML = `<p>Failed to load ${tab.label} stats.</p>`;
                 }
             }
             setStickyColumnOffsets();
         });
     });
+}
+
+async function buildVsTeam(prefix, lgH, lgP, primaryRole, league) {
+    const playerId = state.currentPlayerId;
+    const [hittingData, pitchingData] = await Promise.all([
+        lgH.length ? loadStats(league, 'hitting_vs_team')  : Promise.resolve(null),
+        lgP.length ? loadStats(league, 'pitching_vs_team') : Promise.resolve(null),
+    ]);
+
+    const buildSide = (data, isPitching, sectionTitle) => {
+        if (!data) return '';
+        const rows = data.filter(r => r.ID === playerId);
+        const sortField = isPitching ? 'IP' : 'PA';
+        rows.sort((a, b) => (b[sortField] || 0) - (a[sortField] || 0));
+        return createVsTeamTable(sectionTitle, rows, isPitching);
+    };
+
+    const hitting  = buildSide(hittingData,  false, `${prefix}Batting Stats`);
+    const pitching = buildSide(pitchingData, true,  `${prefix}Pitching Stats`);
+    return primaryRole === 'pitcher' ? pitching + hitting : hitting + pitching;
+}
+
+// Career batting by position or lineup spot (MLR / MLR Playoffs only)
+const POSITION_ORDER = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF', 'DH', 'PH', 'PR'];
+
+async function buildSplit(prefix, league, statType, column) {
+    const playerId = state.currentPlayerId;
+    const data = await loadStats(league, statType);
+    const rank = r => column === 'Pos' ? POSITION_ORDER.indexOf(r.Pos) : Number(r[column]);
+    const rows = data.filter(r => r.ID === playerId).sort((a, b) => rank(a) - rank(b));
+    const label = column === 'Pos' ? 'Position' : 'Spot';
+    const cols = [column, ...VS_TEAM_STAT_DEFINITIONS.batting.filter(c => c !== 'Franchise')];
+
+    let html = `<div class="stats-section"><h3 class="section-title">${prefix}Batting Stats</h3><h4>Batting by ${column === 'Pos' ? 'Position' : 'Lineup Spot'}</h4>`;
+    html += '<div class="stats-table-container"><table class="stats-table"><thead><tr>';
+    cols.forEach((col, i) => {
+        const cls  = i < 2 ? ` class="sticky-col col-${i}"` : '';
+        html += `<th${cls} title="${STAT_DESCRIPTIONS[col] || ''}">${col === column ? label : col}</th>`;
+    });
+    html += '</tr></thead><tbody>';
+
+    if (!rows.length) html += `<tr><td colspan="${cols.length}">No data.</td></tr>`;
+
+    rows.forEach((r, idx) => {
+        html += `<tr data-original-index="${idx}">`;
+        cols.forEach((col, i) => {
+            const cls = i < 2 ? ` class="sticky-col col-${i}"` : '';
+            if (col === column) {
+                html += `<td${cls}>${r[column]}</td>`;
+                return;
+            }
+            let val = r[col];
+            if (val !== null && val !== undefined) val = suppressRateStat(col, val, r, false, false);
+            html += `<td${cls}>${formatStat(col, val)}</td>`;
+        });
+        html += '</tr>';
+    });
+
+    html += '</tbody></table></div>';
+    html += '<p class="split-note">S13 not included.</p></div>';
+    return html;
 }
 
 function renderLeagueWithPlayoffToggle(container, label, regH, regP, poH, poP, primaryRole, regLeague, poLeague) {
@@ -675,7 +723,8 @@ function buildCell(col, r, isPitching, isCareer, isFranchise, groupName, league,
     if (col === 'Batting Type' || col === 'Pitching Type') {
         const code     = r[col] || '';
         const category = col === 'Batting Type' ? 'batting' : 'pitching';
-        const fullName = code && state.typeDefinitions[category]?.[code] ? state.typeDefinitions[category][code] : '';
+        const fullName = isMultiType(code) ? 'Played under more than one type'
+            : code && state.typeDefinitions[category]?.[code] ? state.typeDefinitions[category][code] : '';
         return `<td${classAttr([stickyCls])} title="${fullName}">${code || '-'}</td>`;
     }
 
@@ -1054,7 +1103,7 @@ function makeTableSortable(table, opts = {}) {
 
     headers.forEach((th, colIdx) => {
         const stat = th.textContent.replace(/[↑↓]/, '').trim();
-        if (stat === 'Season' || (stat === 'Team' && !sortableTeam)) return;
+        if (['Season', 'Position', 'Spot'].includes(stat) || (stat === 'Team' && !sortableTeam)) return;
         th.style.cursor = 'pointer';
 
         th.addEventListener('click', () => {

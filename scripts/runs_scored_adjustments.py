@@ -48,7 +48,8 @@ def _normalize(adj_df, league):
     return df[cols].drop_duplicates()
 
 
-def apply_hitting_run_adjustments(hitting_stats, league, against=False, participants=None):
+def apply_hitting_run_adjustments(hitting_stats, league, against=False, participants=None,
+                                  split=None, resolve=None):
     '''
     Re-attribute runs scored in the hitting stats frame. Each sheet row moves one run:
     +1 to the `Run+` player, -1 from the `Run-` player, for the game's `Team`. This
@@ -61,6 +62,8 @@ def apply_hitting_run_adjustments(hitting_stats, league, against=False, particip
         against       - if True, credit/debit the run against the opponent's team
                         (the vs-team split)
         participants  - optional pre-built (Season, GameKey) -> {teams} map
+        split         - extra grain column of hitting_stats (e.g. 'Batting Type', 'Pos'), if any
+        resolve       - with split: (row, player ID, +1 / -1) -> the split value the run belongs to, or None to skip
 
     Only the `R` column is touched (R feeds no rate stat, and every higher
     aggregation sums it). This module does NOT create rows: a Run+/Run- player with
@@ -95,10 +98,15 @@ def apply_hitting_run_adjustments(hitting_stats, league, against=False, particip
         else:
             credit_team = r.Team
 
-        if not pd.isna(r.RunPlus):
-            deltas.append({'ID': int(r.RunPlus), 'Season': r.Season, 'Team': credit_team, 'delta': 1})
-        if not pd.isna(r.RunMinus):
-            deltas.append({'ID': int(r.RunMinus), 'Season': r.Season, 'Team': credit_team, 'delta': -1})
+        for player, delta in ((r.RunPlus, 1), (r.RunMinus, -1)):
+            if pd.isna(player):
+                continue
+            row = {'ID': int(player), 'Season': r.Season, 'Team': credit_team, 'delta': delta}
+            if split:
+                row[split] = resolve(r, int(player), delta)
+                if row[split] is None:
+                    continue
+            deltas.append(row)
 
     if unmatched:
         print(f'  WARNING: {len(unmatched)} runs-scored adjustment row(s) for {league}{label} '
@@ -113,21 +121,17 @@ def apply_hitting_run_adjustments(hitting_stats, league, against=False, particip
     elif bool((adj['Season'] % 1 == 0).all()):
         adj['Season'] = adj['Season'].astype(int)
 
-    key = ['ID', 'Season', 'Team']
+    key = ['ID', 'Season', 'Team'] + ([split] if split else [])
     net = adj.groupby(key)['delta'].sum().reset_index(name='dR')
 
-    present = set(zip(hitting_stats['ID'], hitting_stats['Season'], hitting_stats['Team']))
-    orphan = net[[
-        (i, s, t) not in present for i, s, t in zip(net['ID'], net['Season'], net['Team'])
-    ]]
+    present = set(zip(*[hitting_stats[c] for c in key]))
+    orphan = net[[k not in present for k in zip(*[net[c] for c in key])]]
     if len(orphan):
         print(f'  WARNING: {len(orphan)} runs-scored adjustment target(s) for {league}{label} '
               f'have no hitting line for that (Season, Team) and were skipped '
               f'(add them to the game-played sheet): '
               f'{list(orphan[key].itertuples(index=False, name=None))[:10]}')
-        net = net[[
-            (i, s, t) in present for i, s, t in zip(net['ID'], net['Season'], net['Team'])
-        ]]
+        net = net[[k in present for k in zip(*[net[c] for c in key])]]
     if net.empty:
         return hitting_stats
 

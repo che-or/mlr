@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 import json
 from pathlib import Path
@@ -35,6 +36,7 @@ def _load_gamelogs(current_season, league, all_seasons = True):
                 # to object dtype for every season, breaking downstream arithmetic. Skip it -
                 # there's no data to contribute anyway.
                 continue
+            season_df['Enriched'] = 'Batter Type' in season_df.columns
             season_df['Season'] = season
             season_df['Display Season'] = f'S{season}'
             season_df['Game ID'] = season * 1000 + season_df['Game ID']
@@ -48,12 +50,14 @@ def _load_gamelogs(current_season, league, all_seasons = True):
 
             try:
                 season_dfA = pd.read_csv(gamelogA)
+                season_dfA['Enriched'] = 'Batter Type' in season_dfA.columns
                 season_dfA['Season'] = season + 0.1
                 season_dfA['Display Season'] = f'S{season}A'
                 season_dfA['Game ID'] = season * 1000 + season_dfA['Game ID']
                 season_dfA['Inning ID'] = season * 10000 + season_dfA['Inning ID']
 
                 season_dfB = pd.read_csv(gamelogB)
+                season_dfB['Enriched'] = 'Batter Type' in season_dfB.columns
                 season_dfB['Season'] = season + 0.2
                 season_dfB['Display Season'] = f'S{season}B'
                 season_dfB['Game ID'] = season * 1000 + season_dfB['Game ID'] + 500
@@ -123,7 +127,58 @@ def _load_gamelogs(current_season, league, all_seasons = True):
         gamelog_df['Batter Franchise'] = gamelog_df['Batter Team']
         gamelog_df['Pitcher Franchise'] = gamelog_df['Pitcher Team']
     
-    return gamelog_df
+    return _add_row_types(gamelog_df, league)
+
+
+def _season_types(season, league):
+    '''The end-of-season type sheet for one season (or both halves of it), empty if there is none.'''
+    cols = ['Season', 'ID', 'Batting Type', 'Pitching Type']
+    try:
+        return _load_player_types(season, league, all_seasons = False)[cols]
+    except KeyError: # no type sheet for this season
+        return pd.DataFrame(columns = cols)
+
+
+def _add_row_types(df, league):
+    '''
+    Add 'Bat Type' and 'Pit Type' (TYPE-BONUS) columns: each row's batter and pitcher type at the time of the play.
+    Enriched gamelogs carry them; anything blank, and every season without the columns, takes the season's type sheet.
+    Also gives the added Manfred runner and trailing steal rows their own player's position and batting order (they
+    are copies of another player's row).
+    '''
+    df = df.reset_index(drop = True)
+    blank = pd.Series(np.nan, index = df.index, dtype = object)
+
+    def text(col):
+        if col not in df.columns:
+            return blank
+        return df[col].where(df[col].isna(), df[col].astype(str).str.strip()).replace('', np.nan).where(df['Enriched'])
+
+    bat = text('Batter Type')
+    bonus = text('Pitcher Hand Bonus')
+    pit = text('Pitcher Type')
+    pit = pit.where(bonus.isna(), pit + '-' + bonus)
+
+    added = df['PA Type'].isin([0, 15])
+    if added.any():
+        carried = df.reindex(columns = ['Position', 'Batting Order']).assign(Bat = bat)
+        carried.loc[added] = np.nan
+        keys = [df['Game ID'], df['Hitter ID']]
+        carried = carried.groupby(keys).ffill().fillna(carried.groupby(keys).bfill())
+        bat = bat.where(~added, carried['Bat'])
+        for col in ['Position', 'Batting Order']:
+            if col in df.columns:
+                df.loc[added, col] = carried.loc[added, col]
+
+    seasons = sorted({int(s) for s in df['Season'].unique()})
+    types = pd.concat([_season_types(s, league) for s in seasons], ignore_index = True)
+    types = types.drop_duplicates(['Season', 'ID']).set_index(['Season', 'ID'])
+    for name, values, col, id_col in [('Bat Type', bat, 'Batting Type', 'Hitter ID'),
+                                      ('Pit Type', pit, 'Pitching Type', 'Pitcher ID')]:
+        sheet = types[col].reindex(pd.MultiIndex.from_arrays([df['Season'], df[id_col]]))
+        df[name] = values.fillna(pd.Series(sheet.to_numpy(), index = df.index)).fillna('')
+
+    return df
     
 
 def _load_player_types(current_season, league, all_seasons = True):

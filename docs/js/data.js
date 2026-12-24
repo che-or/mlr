@@ -16,6 +16,9 @@ function statPath(league, type) {
     //       'hitting_by_team' | 'pitching_by_team'
     //       'hitting_by_type' | 'pitching_by_type'
     //       'hitting_by_team_type' | 'pitching_by_team_type'
+    //       'hitting_type_splits' | 'pitching_type_splits'
+    //       'hitting_by_position' | 'career_hitting_by_position'
+    //       'career_hitting_by_team_position' | 'career_hitting_by_order' (MLR / MLR playoffs only)
     const map = {
         hitting:               `${GENERATED}/${league}_hitting_stats.json`,
         pitching:              `${GENERATED}/${league}_pitching_stats.json`,
@@ -33,6 +36,12 @@ function statPath(league, type) {
         franchise_pitching:    `${GENERATED}/${league}_franchise_pitching_stats.json`,
         hitting_vs_team:       `${GENERATED}/${league}_hitting_stats_vs_team.json`,
         pitching_vs_team:      `${GENERATED}/${league}_pitching_stats_vs_team.json`,
+        hitting_type_splits:   `${GENERATED}/${league}_hitting_type_splits.json`,
+        pitching_type_splits:  `${GENERATED}/${league}_pitching_type_splits.json`,
+        hitting_by_position:   `${GENERATED}/${league}_hitting_stats_by_position.json`,
+        career_hitting_by_position:      `${GENERATED}/${league}_career_hitting_by_position.json`,
+        career_hitting_by_team_position: `${GENERATED}/${league}_career_hitting_by_team_position.json`,
+        career_hitting_by_order:         `${GENERATED}/${league}_career_hitting_by_order.json`,
     };
     return map[type] || null;
 }

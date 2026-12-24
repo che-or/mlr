@@ -85,6 +85,26 @@ def _normalize(adj_df, league):
     return df[cols].drop_duplicates()
 
 
+def appearances(league):
+    '''
+    Every known game appearance that may have no plate appearance: the saved lineups for enriched seasons, plus the
+    adjustments sheet for other seasons and for any game without a lineup.
+
+    Output columns: ID, Season, Session, Team, GameKey, RawSeason.
+    '''
+    from lineup_appearances import lineup_rows # imports this module's season helpers
+
+    cols = ['ID', 'Season', 'Session', 'Team', 'GameKey', 'RawSeason']
+    sheet = _normalize(load_adjustments(), league)
+    lineups = lineup_rows(league)[cols]
+    if lineups.empty:
+        return sheet
+    covered = set(zip(lineups['Season'], lineups['GameKey']))
+    sheet = sheet[[(s, g) not in covered for s, g in zip(sheet['Season'], sheet['GameKey'])]]
+    frames = [f for f in (lineups, sheet) if not f.empty]
+    return pd.concat(frames, ignore_index=True).drop_duplicates(['ID', 'Season', 'Team', 'GameKey'])
+
+
 def _load_game_participants(league, norm_adj):
     '''
     (Season_value, GameKey) -> set of team abbreviations that played that game, read
@@ -108,7 +128,7 @@ def _load_game_participants(league, norm_adj):
 
 def game_played_appearance_rows(league, seasons, team_franchise=None):
     '''
-    Player game appearances from the game-played adjustments, formatted like the batter
+    Player game appearances from the lineups and game-played adjustments, formatted like the batter
     appearance frame in get_streak_records._build_player_game_appearances so they can feed
     the consecutive-games-played streak. Restricted to `seasons` (a collection of Season
     values) to stay consistent with the streak module's per-season cache fast-path.
@@ -118,7 +138,7 @@ def game_played_appearance_rows(league, seasons, team_franchise=None):
     Output columns: ID, Season, Display Season, Session, Franchise (deduped on ID/Season/Session).
     '''
     out_cols = ['ID', 'Season', 'Display Season', 'Session', 'Franchise']
-    norm = _normalize(load_adjustments(), league)
+    norm = appearances(league)
     norm = norm[norm['Season'].isin(set(seasons))] if not norm.empty else norm
     if norm.empty:
         return pd.DataFrame(columns=out_cols)
@@ -134,23 +154,28 @@ def game_played_appearance_rows(league, seasons, team_franchise=None):
     return out.drop_duplicates(subset=['ID', 'Season', 'Session'])
 
 
-def apply_hitting_game_adjustments(hitting_stats, league, against=False, participants=None):
+def apply_hitting_game_adjustments(hitting_stats, league, against=False, participants=None,
+                                   split=None, split_apps=None):
     '''
-    Credit manually-tracked games toward hitting G. Mirrors
+    Credit games from the lineups and the game-played sheet toward hitting G. Mirrors
     _apply_pitcher_decision_adjustments in get_pitching_stats.py.
 
         hitting_stats - per-(ID, Season, Team) hitting stats frame (pre-aggregation)
         league        - lowercase league name (e.g. 'mlr', 'mlr_playoff')
         against       - if True, credit the game against the opponent's team (vs-team split)
         participants  - optional pre-built (Season, GameKey) -> {teams} map
+        split         - extra grain column of hitting_stats (e.g. 'Batting Type', 'Pos'), if any
+        split_apps    - appearances carrying that column; required with split
 
     A game is added to the player's G_list (a set of canonical Game IDs), so adding a game
     the player did in fact bat in is a harmless no-op. When the player has no row for that
     (Season, Team), a new row is created with 0 counting stats and null rate stats.
     '''
-    norm = _normalize(load_adjustments(), league)
+    norm = split_apps if split else appearances(league)
     if norm.empty:
         return hitting_stats
+    extra = [split] if split else []
+    values = norm[split] if split else [None] * len(norm)
     if participants is None:
         participants = _load_game_participants(league, norm)
 
@@ -158,7 +183,7 @@ def apply_hitting_game_adjustments(hitting_stats, league, against=False, partici
 
     # Resolve which team each listed game should be credited to.
     rows, unmatched = [], []
-    for r in norm.itertuples(index=False):
+    for r, value in zip(norm.itertuples(index=False), values):
         teams = participants.get((r.Season, int(r.GameKey)))
         if not teams or r.Team not in teams:
             unmatched.append((r.ID, r.RawSeason, r.Team, int(r.GameKey)))
@@ -172,7 +197,7 @@ def apply_hitting_game_adjustments(hitting_stats, league, against=False, partici
         else:
             credit_team = r.Team
         rows.append({'ID': r.ID, 'Season': r.Season, 'Team': credit_team,
-                     'GameKey': int(r.GameKey), 'Session': int(r.Session)})
+                     'GameKey': int(r.GameKey), 'Session': int(r.Session), **({split: value} if split else {})})
 
     if unmatched:
         print(f'  WARNING: {len(unmatched)} game-played adjustment row(s) for {league}{label} '
@@ -187,7 +212,7 @@ def apply_hitting_game_adjustments(hitting_stats, league, against=False, partici
     elif bool((adj['Season'] % 1 == 0).all()):
         adj['Season'] = adj['Season'].astype(int)
 
-    key = ['ID', 'Season', 'Team']
+    key = ['ID', 'Season', 'Team'] + extra
     adj_by_key = adj.groupby(key).agg(
         add_keys=('GameKey', lambda s: set(s)),
         session=('Session', 'max'),
@@ -205,11 +230,8 @@ def apply_hitting_game_adjustments(hitting_stats, league, against=False, partici
     merged = merged.drop(columns='add_keys')
 
     # Missing rows: build synthetic 0-stat rows.
-    present = set(zip(hitting_stats['ID'], hitting_stats['Season'], hitting_stats['Team']))
-    missing = adj_by_key[[
-        (i, s, t) not in present
-        for i, s, t in zip(adj_by_key['ID'], adj_by_key['Season'], adj_by_key['Team'])
-    ]]
+    present = set(zip(*[hitting_stats[c] for c in key]))
+    missing = adj_by_key[[k not in present for k in zip(*[adj_by_key[c] for c in key])]]
 
     if len(missing):
         season_const = hitting_stats.groupby('Season')[_SEASON_CONST_COLS].first()
@@ -217,7 +239,7 @@ def apply_hitting_game_adjustments(hitting_stats, league, against=False, partici
         attrs = attrs.drop_duplicates(['Season', 'ID']).set_index(['Season', 'ID'])
 
         recs = []
-        for r in missing.itertuples(index=False):
+        for r, value in zip(missing.itertuples(index=False), missing[split] if split else [None] * len(missing)):
             franchise = team_franchise.get((r.Season, r.Team), r.Team)
             rec = {c: 0 for c in _ZERO_COLS}
             rec.update({
@@ -231,6 +253,8 @@ def apply_hitting_game_adjustments(hitting_stats, league, against=False, partici
             attr_row = attrs.loc[(r.Season, r.ID)] if (r.Season, r.ID) in attrs.index else None
             for c in _PLAYER_ATTR_COLS:
                 rec[c] = attr_row[c] if attr_row is not None else np.nan
+            if split:
+                rec[split] = value
             recs.append(rec)
 
         new_df = pd.DataFrame(recs)

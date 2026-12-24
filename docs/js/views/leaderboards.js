@@ -8,7 +8,7 @@ import {
 } from '../constants.js';
 import {
     LOWER_IS_BETTER, LOWER_IS_BETTER_BATTING, LOWER_IS_BETTER_PITCHING, CAN_BE_NEGATIVE,
-    getAlltimeMin, getSeasonMin, filterCareer, filterSeasonRows, sortableValue,
+    getAlltimeMin, getSeasonMin, filterCareer, filterSeasonRows, sortableValue, withTypeSplits,
 } from '../leaders.js';
 
 function updateSeasonDefaults(league) {
@@ -33,6 +33,7 @@ export function initLeaderboardControls() {
         populateLeaderboardStatSelect();
     });
     document.getElementById('leaderboard-stat-select').addEventListener('change', updateMinimumControls);
+    document.getElementById('leaderboard-position-filter')?.addEventListener('change', updateTypeAvailability);
     document.getElementById('leaderboard-button').addEventListener('click', renderLeaderboard);
 }
 
@@ -109,6 +110,22 @@ function updateMlrFilters(league, type) {
         if (teamSel) teamSel.value = '';
         if (typeSel) typeSel.value = '';
     }
+
+    // positions are batting splits, so the filter is hidden on pitching leaderboards
+    const showPosition = hasBreakdowns && type === 'batting';
+    const posControl = document.getElementById('leaderboard-position-control'); // absent while commented out in index.html
+    if (posControl) posControl.style.display = showPosition ? '' : 'none';
+    const posSel = document.getElementById('leaderboard-position-filter');
+    if (posSel && !showPosition) posSel.value = '';
+    updateTypeAvailability();
+}
+
+// There are no position-by-type splits, so choosing a position turns the type filter off.
+function updateTypeAvailability() {
+    const typeSel = document.getElementById('leaderboard-type-filter');
+    const hasPosition = !!document.getElementById('leaderboard-position-filter')?.value;
+    typeSel.disabled = hasPosition;
+    if (hasPosition) typeSel.value = '';
 }
 
 function populateTeamFilter() {
@@ -161,6 +178,7 @@ async function renderLeaderboard() {
     const selTeam   = document.getElementById('leaderboard-team-filter')?.value || '';
     const selType   = document.getElementById('leaderboard-type-filter')?.value || '';
     const isTeam    = (document.getElementById('leaderboard-entity-select')?.value || 'player') === 'team';
+    const selPos    = document.getElementById('leaderboard-position-filter')?.value || '';
 
     if (!stat) { display.innerHTML = '<p>Please select a stat.</p>'; return; }
 
@@ -182,7 +200,15 @@ async function renderLeaderboard() {
     try {
         let seasonData, careerData, teamHittingData, franchiseData;
 
-        if (isTeam) {
+        if (selPos && !isTeam) {
+            [seasonData, careerData, teamHittingData] = await Promise.all([
+                loadStats(league, 'hitting_by_position'),
+                loadStats(league, selTeam ? 'career_hitting_by_team_position' : 'career_hitting_by_position'),
+                loadStats(league, 'team_hitting'),
+            ]);
+            seasonData = seasonData.filter(r => r.Pos === selPos);
+            careerData = careerData.filter(r => r.Pos === selPos);
+        } else if (isTeam) {
             const hasFranchise = LEAGUES_WITH_FRANCHISE.includes(league);
             [seasonData, franchiseData] = await Promise.all([
                 loadStats(league, isHitting ? 'team_hitting' : 'team_pitching'),
@@ -210,6 +236,10 @@ async function renderLeaderboard() {
                     : Promise.resolve([]),
                 loadStats(league, 'team_hitting'),
             ]);
+            if (selType) {
+                const splits = await loadStats(league, isHitting ? 'hitting_type_splits' : 'pitching_type_splits');
+                seasonData = withTypeSplits(seasonData, splits, isHitting);
+            }
         }
 
         // ── All-Time card ──────────────────────────────────────────────────
