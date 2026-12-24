@@ -39,14 +39,14 @@ def read_list(sheet_id, gid):
     return {p['Player ID']: p for p in csv.DictReader(io.StringIO(fetch(sheet_id, gid)))}
 
 
-def session_lists(season, sessions=None, rows=None):
+def session_lists(season, sessions=None, rows=None, league='MLR'):
     '''
-    {session: {Player ID: row}} for a season. `sessions` limits which are downloaded; sessions with no link are
+    {session: {Player ID: row}} for a season of one index League (MLR lists also serve MiLR; FCB has its own). `sessions` limits which are downloaded; sessions with no link are
     left out. A download that fails raises (no partial results).
     '''
     out = {}
     for r in rows if rows is not None else index_rows():
-        if int(r['Season']) != int(season) or (sessions is not None and int(r['Session']) not in sessions):
+        if r.get('League', 'MLR').strip().upper() != league.upper() or int(r['Season']) != int(season) or (sessions is not None and int(r['Session']) not in sessions):
             continue
         link = list_link(r)
         if link:

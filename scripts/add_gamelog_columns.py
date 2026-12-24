@@ -35,6 +35,8 @@ import re
 import sys
 from pathlib import Path
 
+import csv
+
 import pandas as pd
 
 from generate_box_scores import _split_assignments, _row_start, _PA_TYPES, _LINEUP_SIZE
@@ -51,6 +53,12 @@ HAND = {'Left': 'L', 'Right': 'R'}
 # pinch hitter (PH) who pitches is pitching type POS. Pinch hitters keep their real types, and in other leagues
 # every player keeps the types in the session list.
 PITCHER_RULE_LEAGUES = {'mlr', 'mlr_playoff'}
+# Name decisions from reviewing names_to_review.csv (spelling, capitalization and space differences between a gamelog
+# name and the player list name): these players keep the name in the original raw gamelog; the list's name is not
+# applied. Only APPLY_NAME players (season type sheet runs, where names are otherwise never changed) get the list name.
+# Differences that are a different name altogether are still corrected from the per-session lists.
+KEEP_RAW_NAME = {('mlr', '9', '2785'), ('milr', '7', '770'), ('milr', '9', '2499'), ('milr', '9', '2785'), ('milr', '7', '2619'), ('milr', '7', '2647'), ('mlr', '7', '2629'), ('fcb', '11', '3112'), ('fcb', '11', '3081'), ('mlr', '9', '149'), ('milr', '9', '149'), ('fcb', '10', '3058'), ('milr', '8A', '2547'), ('mlr', '10', '3018'), ('mlr_playoff', '7', '2262'), ('mlr', '9', '2875'), ('fcb', '13', '3423'), ('fcb', '11', '2982'), ('fcb', '11', '3093'), ('mlr', '11', '59'), ('mlr', '8', '2547'), ('milr', '9', '2875'), ('fcb', '11', '3141'), ('mlr', '7', '770')}
+APPLY_NAME = {('llr', '1', '180')}
 POS_NUMBER = {**{str(n): n for n in range(1, 10)}, 'D': 10, 'H': 11, 'R': 12}
 
 
@@ -81,6 +89,8 @@ def _list_session(league, season, session):
         return session
     if league == 'mlr_playoff':
         return REGULAR_SESSIONS + session
+    if league == 'fcb':  # FCB has its own lists, one per gamelog session
+        return session
     if league in ('milr', 'milr_playoff'):
         dates = pd.read_csv(_DATA / 'session_dates.csv', dtype=str)
         name = 'MiLR' if league == 'milr' else 'MiLR_Playoff'
@@ -106,7 +116,7 @@ def _position_at(lineup_row, at):
     return POS_NUMBER[code[held]]
 
 
-def add_columns(league, season, dry_run=False):
+def add_columns(league, season, dry_run=False, season_types=False):
     log_path = _DATA / 'raw_gamelogs' / f'{league}_raw_gamelog_S{season}.csv'
     raw = log_path.read_bytes()
     ends_with_newline = raw.endswith(b'\n')
@@ -120,10 +130,25 @@ def add_columns(league, season, dry_run=False):
 
     # ---- names, types and hands from the per-session lists
     sessions = sorted(num['Session'].dropna().astype(int).unique())
-    all_lists = session_lists(_base_season(season))  # every session, since a blank type is filled from a later session's list
+    if season_types:
+        # only the end-of-season type sheet exists: one list (key 0) for every session; names are never overwritten
+        tp = _DATA / 'raw_player_types' / f'{league}_raw_player_type_S{season}.csv'
+        with open(tp, encoding='utf-8', errors='replace', newline='') as f:
+            all_lists = {0: {p['Player ID']: p for p in csv.DictReader(f)}}
+        list_of = lambda lg, se, s: 0
+    else:
+        all_lists = session_lists(_base_season(season), league='FCB' if league == 'fcb' else 'MLR')  # every session, since a blank type is filled from a later session's list
+        list_of = _list_session
     for s in sessions:
-        if _list_session(league, season, s) not in all_lists:
-            raise SystemExit(f'no player list for session {_list_session(league, season, s)} (gamelog session {s})')
+        if list_of(league, season, s) not in all_lists:
+            raise SystemExit(f'no player list for session {list_of(league, season, s)} (gamelog session {s})')
+
+    # last resort for a blank type: the end-of-season type sheet, when there is one
+    sheet_path = _DATA / 'raw_player_types' / f'{league}_raw_player_type_S{season}.csv'
+    season_sheet = {}
+    if not season_types and sheet_path.exists():
+        with open(sheet_path, encoding='utf-8', errors='replace', newline='') as f:
+            season_sheet = {p['Player ID']: p for p in csv.DictReader(f)}
 
     def later_with_type(pid, list_session, type_col):
         '''(session, list row) of the next session's list in which the player has this type, else (None, None).'''
@@ -131,6 +156,9 @@ def add_columns(league, season, dry_run=False):
             q = all_lists[s2].get(pid)
             if s2 > list_session and q and q[type_col].strip():
                 return s2, q
+        q = season_sheet.get(pid)
+        if q and q[type_col].strip():
+            return 'season type sheet', q
         return None, None
 
     corrections, not_listed, backfills, still_blank = {}, {}, {}, {}
@@ -141,7 +169,7 @@ def add_columns(league, season, dry_run=False):
                                              ('Batter', 'Hitter', 'Hitter ID', 'Batting Type')]:
         types, hands, bonus = [], [], []
         for i, r in log.iterrows():
-            ls = _list_session(league, season, int(r['Session']))
+            ls = list_of(league, season, int(r['Session']))
             p = all_lists[ls].get(r[id_col])
             q_session, q = (None, None)
             if p is None or not p[type_col].strip():
@@ -177,18 +205,27 @@ def add_columns(league, season, dry_run=False):
                     k = (role, int(r['Session']), r[id_col], ref['Name'])
                     still_blank[k] = still_blank.get(k, 0) + 1
             types.append(kind)
-            hands.append(HAND.get((p or q)['Handedness'] if (p or q)['Handedness'] else ref['Handedness'], ''))
+            hand = (p or q)['Handedness'] if (p or q)['Handedness'] else ref['Handedness']
+            if not hand and r[id_col] in season_sheet:
+                hand = season_sheet[r[id_col]]['Handedness']
+            hands.append(HAND.get(hand, ''))
             bonus.append(used['Pitching Bonus'] if used and role == 'Pitcher' and kind != 'POS' else '')  # POS pitchers never have a bonus
             if p is not None and p['Name'] != r[name_col]:
                 skipped = '\ufffd' in p['Name']
                 key = (int(r['Session']), r[id_col], r[name_col], p['Name'])
-                corrections.setdefault(key, [('SKIPPED (garbled in the list)' if skipped else 'corrected'), 0])[1] += 1
-                if not skipped:
+                ident = (league, str(season), str(r[id_col]))
+                keep = ident in KEEP_RAW_NAME or (season_types and ident not in APPLY_NAME)
+                what = ('NOT APPLIED (reviewed; raw name kept)' if ident in KEEP_RAW_NAME else 'NOT APPLIED (season type sheet; names kept)') if keep else ('SKIPPED (garbled in the list)' if skipped else 'corrected')
+                corrections.setdefault(key, [what, 0])[1] += 1
+                if not skipped and not keep:
                     log.at[i, name_col] = p['Name']
         log[f'{role} Type'] = types
         log[f'{role} Hand'] = hands
         if role == 'Pitcher':
             log['Pitcher Hand Bonus'] = bonus
+
+    for c in ('Hitter', 'Pitcher'):  # no leading/trailing spaces in names
+        log[c] = log[c].str.strip()
 
     # ---- position and batting order from the lineup
     lineup_path = _DATA / 'game_lineups' / f'{league}_S{season}.csv'
@@ -226,12 +263,13 @@ def add_columns(league, season, dry_run=False):
                     row = mine.iloc[0]
                 pos_no = _position_at(row, half_key(play['Inning']))
                 code = norm_code(row['Pos'])
+                if code[0] == 'H' and is_pa and row.name not in pa_done:
+                    # his first plate appearance is the pinch hit, even if his next position already started in the
+                    # same half (a pinch hitter who bats around and hits again, e.g. H4 with T6 T6)
+                    pos_no = POS_NUMBER['H']
                 if code[0] == 'H' and is_pa and row.name in pa_done:
                     # a player pinch hits for one plate appearance only; a later plate appearance is under the
                     # position he moves to (steals are not plate appearances and stay as they are)
-                    prev = rows[(rows['Batting Slot'] == row['Batting Slot'])
-                                & (rows['Slot Order'] == row['Slot Order'] - 1)]
-                    replaced = prev.iloc[0] if len(prev) else None
                     prev = rows[(rows['Batting Slot'] == row['Batting Slot'])
                                 & (rows['Slot Order'] == row['Slot Order'] - 1)]
                     replaced = prev.iloc[0] if len(prev) else None
@@ -272,7 +310,7 @@ def add_columns(league, season, dry_run=False):
     log['Batting Order'] = [order.get(i, '') for i in log.index]
 
     # ---- report
-    print(f'{league} S{season}: {len(log)} rows, sessions {sessions} -> player lists {[_list_session(league, season, s) for s in sessions]}')
+    print(f'{league} S{season}: {len(log)} rows, sessions {sessions} -> player lists {[list_of(league, season, s) for s in sessions] if not season_types else 'end-of-season type sheet'}')
     print(f'  position / batting order filled: {len(position)}; unmatched: {len(unmatched)}')
     for u in unmatched[:20]:
         print(f'    unmatched game {u[0]} row {u[1]}: {u[2]}')
@@ -291,7 +329,7 @@ def add_columns(league, season, dry_run=False):
     for w in warnings:
         print('  warning:', w)
     print(f'  name differences vs the session lists: {len(corrections)}')
-    for (s, pid, old, new), (what, n) in sorted(corrections.items(), key=lambda kv: (kv[0][0], int(kv[0][1]))):
+    for (s, pid, old, new), (what, n) in sorted(corrections.items(), key=lambda kv: (kv[0][0], int(kv[0][1])))[:(25 if season_types else None)]:
         print(f'    session {s}: {old!r} -> {new!r} ({what}, {n} cells)')
     print(f'  blank types filled from a later session: {sum(backfills.values())} cells')
     for (role, sess, pid, name, src, kind, bon), n in sorted(backfills.items(), key=lambda kv: (kv[0][0], kv[0][1], int(kv[0][2]))):
@@ -377,5 +415,6 @@ if __name__ == '__main__':
     ap.add_argument('--league', required=True)
     ap.add_argument('--season', required=True, help='season number, or a half such as 8A / 8B')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--season-types', action='store_true', help='use data/raw_player_types (end-of-season) for every session; names are not changed')
     a = ap.parse_args()
-    add_columns(a.league.lower(), a.season.upper().lstrip('S'), a.dry_run)
+    add_columns(a.league.lower(), a.season.upper().lstrip('S'), a.dry_run, a.season_types)

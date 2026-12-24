@@ -37,6 +37,7 @@ def playoff_players(season):
 
 def main():
     rows = index_rows(sys.argv[1]) if len(sys.argv) > 1 else index_rows()
+    rows = [r for r in rows if r.get('League', 'MLR').strip().upper() == 'MLR']  # FCB lists are separate
     seasons = sorted({int(r['Season']) for r in rows})
     log = []
     for season in seasons:
