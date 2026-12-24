@@ -1,8 +1,0 @@
-League,Season,Session,Game ID,Team,Player ID,Pinch Hitter,Lineup Pos,Lineup Innings,Inning Of Second PA,Result,Replaced Player,Replaced Pos,Issue,Position Used
-milr,7,11,82,WSW,165,Geno Scaramucci,H6,T2 B2,T2,FO,Molded Cheese,6,Second plate appearance while still a pinch hitter; used his next lineup position (6). Check the lineup,6
-milr,8A,5,26,PPM,2474,Six,H9,B4 T5,B4,RGO,King Kruul,9,Second plate appearance while still a pinch hitter; used his next lineup position (9). Check the lineup,9
-mlr,11,2,20,CIN,2291,Richard Avery,H,B5,B5,RGO,Lightning Balls,D,Lineup has no position after PH; replaced the DH so Position 10 was used,10
-mlr,11,9,131,DET,104,Morris Deratt,H,T9,T11,2B,Mo Bonzalez,D,Lineup has no position after PH; replaced the DH so Position 10 was used,10
-mlr,8,12,177,CIN,2340,Guthlac son of Romund,H,B5,B5,LGO,Nori Aru,D,Lineup has no position after PH; replaced the DH so Position 10 was used,10
-mlr,9,13,186,CHC,2371,Frederick Thunderpants,H9,B1 T2,B1,K,Iosef Mere,7,Second plate appearance while still a pinch hitter; used his next lineup position (9). Check the lineup,9
-mlr_playoff,8,2,7,OAK,2327,Kared Jelenik,H,B4,B4,BB,Sid Houn,D,Lineup has no position after PH; replaced the DH so Position 10 was used,10
