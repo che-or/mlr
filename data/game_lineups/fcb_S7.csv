@@ -155,34 +155,34 @@ fcb,7,3,8,USF,6,1,2568,Munki Oshu,4,,
 fcb,7,3,8,USF,7,1,2524,WoodCutter Jones,5,,
 fcb,7,3,8,USF,8,1,2528,Allie Olsen,7,,
 fcb,7,3,8,USF,9,1,2527,Chipper James,8,,
-fcb,7,3,9,LBS,1,1,2581,Milk Man Dan,9,,
-fcb,7,3,9,LBS,2,1,2500,Reggie Kleggie,D,,
-fcb,7,3,9,LBS,2,2,2612,Randy Riceandsandy,H,B3,
-fcb,7,3,9,LBS,3,1,2507,Hank Braun,7,,
-fcb,7,3,9,LBS,3,2,2619,Barry Mays,H,B4,
-fcb,7,3,9,LBS,4,1,2577,Joe DiBango,2,,
-fcb,7,3,9,LBS,4,2,2610,Jay Delahunt,H,B4,
-fcb,7,3,9,LBS,5,1,2502,Tony BigStickz,8,,
-fcb,7,3,9,LBS,5,2,2593,Don Sturgeon,H,B4,
-fcb,7,3,9,LBS,6,1,2508,Fatts Richard,6,,
-fcb,7,3,9,LBS,6,2,2606,Kim Wexler,H,B4,
-fcb,7,3,9,LBS,7,1,2501,Hakuna Moncada,5,,
-fcb,7,3,9,LBS,8,1,2499,Cash Considerations,3,,
-fcb,7,3,9,LBS,9,1,2504,Peter Hoomanawanui,4,,
-fcb,7,3,9,UVA,1,1,2569,Medium Goose,4,,
-fcb,7,3,9,UVA,1,2,2587,toronto mans,H4,T3 B3,
-fcb,7,3,9,UVA,2,1,2536,Bim Bam,3,,
-fcb,7,3,9,UVA,2,2,2602,Chad Dongers,H3,T3 B3,
-fcb,7,3,9,UVA,2,3,256,Threefinger Jansen lll,H3,T4 B4,
-fcb,7,3,9,UVA,3,1,2542,Ovaltine,5,,
-fcb,7,3,9,UVA,3,2,2598,Mattie Christewson,H5,T4 B4,
-fcb,7,3,9,UVA,4,1,2539,Bill Stokes,6,,
-fcb,7,3,9,UVA,5,1,2532,Herb Bumbleflower,8,,
-fcb,7,3,9,UVA,6,1,2543,Numbers Spector,D,,
-fcb,7,3,9,UVA,7,1,2535,Jake Kim,7,,
-fcb,7,3,9,UVA,8,1,2537,Brayden Ennis,9,,
-fcb,7,3,9,UVA,9,1,2541,Nima Meile,2,,
-fcb,7,3,9,UVA,9,2,2616,Peter Hadley,H2,T3 B3,
+fcb,7,3,9,LBS,1,1,2581,Milk Man Dan,9,,irregular
+fcb,7,3,9,LBS,2,1,2500,Reggie Kleggie,D,,irregular
+fcb,7,3,9,LBS,2,2,2612,Randy Riceandsandy,H,B3,irregular
+fcb,7,3,9,LBS,3,1,2507,Hank Braun,7,,irregular
+fcb,7,3,9,LBS,3,2,2619,Barry Mays,H,B4,irregular
+fcb,7,3,9,LBS,4,1,2577,Joe DiBango,2,,irregular
+fcb,7,3,9,LBS,4,2,2610,Jay Delahunt,H,B4,irregular
+fcb,7,3,9,LBS,5,1,2502,Tony BigStickz,8,,irregular
+fcb,7,3,9,LBS,5,2,2593,Jake Crouton,H,B4,irregular
+fcb,7,3,9,LBS,6,1,2508,Fatts Richard,6,,irregular
+fcb,7,3,9,LBS,6,2,2606,Peachy Keen,H,B4,irregular
+fcb,7,3,9,LBS,7,1,2501,Hakuna Moncada,5,,irregular
+fcb,7,3,9,LBS,8,1,2499,Freddie Confinedman,3,,irregular
+fcb,7,3,9,LBS,9,1,2504,Peter Hoomanawanui,4,,irregular
+fcb,7,3,9,UVA,1,1,2569,Medium Goose,4,,irregular
+fcb,7,3,9,UVA,1,2,2587,toronto mans,H4,T3 B3,irregular
+fcb,7,3,9,UVA,2,1,2536,Bim Bam,3,,irregular
+fcb,7,3,9,UVA,2,2,2602,Chad Dongers,H3,T3 B3,irregular
+fcb,7,3,9,UVA,2,3,256,Threefinger Jansen lll,H3,T4 B4,irregular
+fcb,7,3,9,UVA,3,1,2542,Ovaltine Jenkins,5,,irregular
+fcb,7,3,9,UVA,3,2,2598,Mattie Christewson,H5,T4 T4,irregular
+fcb,7,3,9,UVA,4,1,2539,Bill Stokes,6,,irregular
+fcb,7,3,9,UVA,5,1,2532,Herb Bumbleflower,8,,irregular
+fcb,7,3,9,UVA,6,1,2543,Numbers Spector,D,,irregular
+fcb,7,3,9,UVA,7,1,2535,Jake Kim,7,,irregular
+fcb,7,3,9,UVA,8,1,2537,Brayden Ennis,9,,irregular
+fcb,7,3,9,UVA,9,1,2541,Nima Meile,2,,irregular
+fcb,7,3,9,UVA,9,2,2616,Peter Hadley,H2,T3 B3,irregular
 fcb,7,4,10,LBS,1,1,2612,Randy Riceandsandy,9,,
 fcb,7,4,10,LBS,2,1,2606,Kim Wexler,4,,
 fcb,7,4,10,LBS,3,1,2507,Hank Braun,3,,

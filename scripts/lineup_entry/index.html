@@ -206,7 +206,9 @@ function applySuggestions(p, starter) {
   const want = [p.pos[0] === 'H' ? (pa[0] || '') : steal];
   if (n > 1) {
     const base = p.sug[0] || !p.inn[0] ? want[0] : p.inn[0];
-    want[1] = p.pos[1] === 'D' ? (p.pos[0] === 'H' ? (pa[1] || '') : (pa[0] || '')) : (base ? nextFielding(base) : '');
+    // a PH who bats again in his entry half is a fielder from that plate appearance (needs the override), so his position starts in that same half
+    const again = p.pos[0] === 'H' && base && pa[1] === base;
+    want[1] = p.pos[1] === 'D' ? (p.pos[0] === 'H' ? (pa[1] || '') : (pa[0] || '')) : (again ? base : base ? nextFielding(base) : '');
   }
   for (let k = 0; k < n; k++) {
     const w = want[k] || '';
@@ -222,8 +224,9 @@ function fieldProblem(p, starter, side) {
     const c = p.pos[k], label = p.inn[k];
     if (!label) return `needs an inning for ${POS_NAMES[c]}`;
     if (!INN_OK.test(label)) return `bad inning ${label}`;
+    if (STATE.irregular) continue;  // the override waives the batting / fielding half rules (e.g. a PH who bats again: H4 with T6 T6)
     if (bat && 'HR'.includes(c) && label[0] !== bat) return `${POS_NAMES[c]} must enter while the team is batting (${bat}#)`;
-    if (bat && '123456789'.includes(c) && label[0] === bat) return `${POS_NAMES[c]} must start while the team is in the field (${bat === 'T' ? 'B' : 'T'}#)`;
+    if (bat && '123456789'.includes(c) && label[0] === bat) return `${POS_NAMES[c]} must start while the team is in the field (${bat === 'T' ? 'B' : 'T'}#) - tick Override if he batted again in this half`;
   }
   return '';
 }
@@ -338,7 +341,7 @@ function render() {
     ${(s.sheet_warnings || []).map(w => `<div class="warn">⚠ ${esc(w)}</div>`).join('')}
     <div class="legend"><b>Positions box:</b> D (or 0) DH · 1 P · 2 C · 3 1B · 4 2B · 5 3B · 6 SS · 7 LF · 8 CF · 9 RF · H pinch hitter · R pinch runner - one character per position held, in order (<code>H47</code> = PH, then 2B, then LF).
       <br><b>Innings box:</b> the half-inning each position began, T# (top) or B# (bottom), in the same order (<code>T6 B6 T8</code>). A starter's first position takes no inning, so a starter who never moves has nothing to enter.
-      A pinch hitter or runner enters while his team is batting (away: T, home: B); a fielding position starts while his team is in the field.
+      A pinch hitter or runner enters while his team is batting (away: T, home: B); a fielding position starts while his team is in the field. A pinch hitter who bats again in the half he entered is no longer a PH: enter his position in that same half (<code>H4</code> <code>T6 T6</code>) and tick Override.
       Suggested from the log: a pinch hitter's first plate appearance, a pinch runner's first steal attempt, then the next half-inning for the following position (a DH starts with the next plate appearance).
       Enter = next player's position box (Shift+Enter = previous), Tab = the innings box. <span class="sw"></span>= suggested, Enter accepts.</div>
     <div id="checks"></div>

@@ -36,11 +36,36 @@ def batting_half(side):
     return {'away': 'T', 'home': 'B'}.get(side)
 
 
+def timing_issues(player, starter, side):
+    '''
+    When each kind of change can happen: a pinch hitter / runner enters while his team is batting and a fielding
+    position (1-9) begins while his team is in the field. The DH (D) is not tied to either half. A pinch hitter who
+    bats again in the half he entered is a fielder from then on (e.g. H4 with T6 T6), so these are waived by the
+    override, unlike the structural problems from player_issues.
+    '''
+    bat = batting_half(side)
+    code = norm_code(player.get('pos', ''))
+    if not bat or not code:
+        return []
+    inn = [str(x or '').strip().upper() for x in (player.get('inn') or [])]
+    inn += [''] * (len(code) - len(inn))
+    issues = []
+    for k, c in enumerate(code):
+        label = inn[k]
+        if (k == 0 and starter) or not half_key(label):
+            continue
+        if c in 'HR' and label[0] != bat:
+            issues.append(f"{_name(c)} must enter while the team is batting ({bat}#), not {label}")
+        elif c in FIELDING and label[0] == bat:
+            other = 'B' if bat == 'T' else 'T'
+            issues.append(f"a change to {_name(c)} must happen while the team is in the field ({other}#), not {label}")
+    return issues
+
+
 def player_issues(player, starter, side=None):
     '''
     Blocking problems with one player's own position / inning entries. With `side` ('away' / 'home') it also
-    enforces when each kind of change can happen: a pinch hitter / runner enters while his team is batting and a
-    fielding position (1-9) begins while his team is in the field. The DH (D) is not tied to either half.
+    includes the timing problems from timing_issues (check_lineup leaves those out so the override can waive them).
     '''
     code = norm_code(player.get('pos', ''))
     if not code:
@@ -73,13 +98,7 @@ def player_issues(player, starter, side=None):
         if last is not None and key < last:
             issues.append(f'{label} is earlier than the previous change')
         last = key
-        bat = batting_half(side)
-        if bat and c in 'HR' and label[0] != bat:
-            issues.append(f"{_name(c)} must enter while the team is batting ({bat}#), not {label}")
-        elif bat and c in FIELDING and label[0] == bat:
-            other = 'B' if bat == 'T' else 'T'
-            issues.append(f"a change to {_name(c)} must happen while the team is in the field ({other}#), not {label}")
-    return issues
+    return issues + (timing_issues(player, starter, side) if side else [])
 
 
 def start_issues(first_codes):
@@ -186,11 +205,14 @@ def check_lineup(payload, info=None):
 
         for i, slot in enumerate(slots, start=1):
             for j, p in enumerate(slot):
-                for msg in player_issues(p, starter=(j == 0), side=label):
+                for msg in player_issues(p, starter=(j == 0)):
                     errors.append(f"{tag}: slot {i} {p['name']} - {msg}")
 
         lineup_problems = list(reentries)
-        if all(slots) and not any(player_issues(p, j == 0, label) for slot in slots for j, p in enumerate(slot)):
+        for i, slot in enumerate(slots, start=1):
+            for j, p in enumerate(slot):
+                lineup_problems += [f"{tag}: slot {i} {p['name']} - {msg}" for msg in timing_issues(p, j == 0, label)]
+        if all(slots) and not any(player_issues(p, j == 0) for slot in slots for j, p in enumerate(slot)):
             first = [norm_code(slot[0]['pos'])[0] for slot in slots]
             lineup_problems += [f'{tag}: start - {m}' for m in start_issues(first)]
             lineup_problems += [f'{tag}: defensive coverage - {m} (defense in {span})'

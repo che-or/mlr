@@ -141,11 +141,11 @@ mlr,2,1,8,ARI,3,1,384,Dom Stakes,5,,
 mlr,2,1,8,ARI,4,1,220,Charles Magnus,9,,
 mlr,2,1,8,ARI,5,1,23,Michael Voorhees,3,,
 mlr,2,1,8,ARI,6,1,8,Will Power,4,,
-mlr,2,1,8,ARI,7,1,133,Bud Tuggli,2,,
-mlr,2,1,8,ARI,8,1,14,Baba Ganoosh,D,,
-mlr,2,1,8,ARI,8,2,274,Rich Poorman,H,T5,
+mlr,2,1,8,ARI,7,1,133,Garren Smudge,2,,
+mlr,2,1,8,ARI,8,1,14,A.Z. Chapman,D,,
+mlr,2,1,8,ARI,8,2,274,Tsar Zaar,HD,T5 T6,
 mlr,2,1,8,ARI,9,1,2015,S.K. Brettbug,8,,
-mlr,2,1,8,ARI,9,2,277,Becky McBadbat,H8,T5 B5,
+mlr,2,1,8,ARI,9,2,277,Matty Lynn,H8,T5 B5,
 mlr,2,1,8,COL,1,1,2026,Rusty Kuntz,6,,
 mlr,2,1,8,COL,2,1,73,Jack Alpha,5,,
 mlr,2,1,8,COL,3,1,17,Haywood Jablome,9,,
@@ -1054,12 +1054,12 @@ mlr,2,5,53,MTL,8,2,224,Trey Rangers,H,T6,irregular
 mlr,2,5,53,MTL,9,1,230,Howie Feltersnatch,7,,irregular
 mlr,2,5,53,MTL,9,2,317,Demondre Bradford,H7,T6 B6,irregular
 mlr,2,5,54,ARI,1,1,2014,Rico Veringhipster,6,,irregular
-mlr,2,5,54,ARI,1,2,2069,Jay Embee,H5,T5 B5,irregular
-mlr,2,5,54,ARI,2,1,277,Becky McBadbat,D9,- B5,irregular
+mlr,2,5,54,ARI,1,2,2069,Jay Embee,H65,T5 T5 B5,irregular
+mlr,2,5,54,ARI,2,1,277,Matty Lynn,D9,- B5,irregular
 mlr,2,5,54,ARI,3,1,220,Charles Magnus,9,,irregular
-mlr,2,5,54,ARI,3,2,14,Baba Ganoosh,H9,T3 B3,irregular
+mlr,2,5,54,ARI,3,2,14,A.Z. Chapman,H9,T3 B3,irregular
 mlr,2,5,54,ARI,3,3,74,Einhorn,16,B4 B6,irregular
-mlr,2,5,54,ARI,4,1,133,Bud Tuggli,2,,irregular
+mlr,2,5,54,ARI,4,1,133,Garren Smudge,2,,irregular
 mlr,2,5,54,ARI,4,2,23,Michael Voorhees,H2,T5 B5,irregular
 mlr,2,5,54,ARI,5,1,384,Dom Stakes,8,,irregular
 mlr,2,5,54,ARI,6,1,1965,Dominick Vielbaum,3,,irregular
@@ -1220,7 +1220,7 @@ mlr,2,6,62,SDP,1,1,406,Catfish O'Acid,6,,
 mlr,2,6,62,SDP,2,1,1992,Rory Nipponsteer,9,,
 mlr,2,6,62,SDP,2,2,1993,Rambo McFly,H9,B5 T6,
 mlr,2,6,62,SDP,3,1,294,Dwendle Van Hammersmith,4,,
-mlr,2,6,62,SDP,4,1,2157,ID 2157,7,,
+mlr,2,6,62,SDP,4,1,2157,Joshua Samson Jr,7,,
 mlr,2,6,62,SDP,4,2,246,KayLee Stewart,H7,B1 T2,
 mlr,2,6,62,SDP,5,1,328,Forehead Jones,3,,
 mlr,2,6,62,SDP,6,1,2138,Golly McOxbig,5,,
@@ -3466,28 +3466,28 @@ mlr,2,17,176,TOR,6,1,405,Sven Jorgenson,9,,
 mlr,2,17,176,TOR,7,1,56,Ziggy Cedar,3,,
 mlr,2,17,176,TOR,8,1,410,Victor Justice,7,,
 mlr,2,17,176,TOR,9,1,397,Stella Adams,D,,
-mlr,2,17,177,BAL,1,1,679,Scherbie Fully-Loaded,8,,
-mlr,2,17,177,BAL,2,1,162,Whit Merto,9,,
-mlr,2,17,177,BAL,3,1,155,Nikki Falke,3,,
-mlr,2,17,177,BAL,4,1,158,Sam Smith,7,,
-mlr,2,17,177,BAL,5,1,151,Indy Sayne,2,,
-mlr,2,17,177,BAL,6,1,157,Nikolas Romero,4,,
-mlr,2,17,177,BAL,7,1,1967,Hans Goober,5,,
-mlr,2,17,177,BAL,8,1,1968,Ludd Van Shark,D,,
-mlr,2,17,177,BAL,9,1,1972,Bernie Petrol,6,,
-mlr,2,17,177,DET,1,1,103,Mason Spurs,6,,
-mlr,2,17,177,DET,2,1,99,Tyler Phoenix,3,,
-mlr,2,17,177,DET,3,1,292,Scottish Tweegy,5,,
-mlr,2,17,177,DET,3,2,91,John Johnson Jr.,H5,T6 B6,
-mlr,2,17,177,DET,4,1,1984,Jimbo Fishy,7,,
-mlr,2,17,177,DET,5,1,104,Morris Deratt,92,- B3,
-mlr,2,17,177,DET,6,1,105,Mike Oxlittle,D,,
-mlr,2,17,177,DET,6,2,98,Kenneth Moore,H,T6,
-mlr,2,17,177,DET,7,1,106,Sevag Vapor,8,,
-mlr,2,17,177,DET,7,2,107,Otis Nixon Sr.,H8,T2 B2,
-mlr,2,17,177,DET,8,1,2073,Mike Anderson,2,,
-mlr,2,17,177,DET,8,2,93,Tree Fiddy,9,B3,
-mlr,2,17,177,DET,9,1,100,Merodach Baladan,4,,
+mlr,2,17,177,BAL,1,1,679,Scherbie Fully-Loaded,8,,irregular
+mlr,2,17,177,BAL,2,1,162,Whit Merto,9,,irregular
+mlr,2,17,177,BAL,3,1,155,Nikki Falke,3,,irregular
+mlr,2,17,177,BAL,4,1,158,Sam Smith,7,,irregular
+mlr,2,17,177,BAL,5,1,151,Indy Sayne,2,,irregular
+mlr,2,17,177,BAL,6,1,157,Nikolas Romero,4,,irregular
+mlr,2,17,177,BAL,7,1,1967,Hans Goober,5,,irregular
+mlr,2,17,177,BAL,8,1,1968,Ludd Van Shark,D,,irregular
+mlr,2,17,177,BAL,9,1,1972,Bernie Petrol,6,,irregular
+mlr,2,17,177,DET,1,1,103,Mason Spurs,6,,irregular
+mlr,2,17,177,DET,2,1,99,Tyler Phoenix,3,,irregular
+mlr,2,17,177,DET,3,1,292,Scottish Tweegy,5,,irregular
+mlr,2,17,177,DET,3,2,91,John Johnson Jr.,H5,T6 T6,irregular
+mlr,2,17,177,DET,4,1,1984,Jimbo Fishy,7,,irregular
+mlr,2,17,177,DET,5,1,104,Morris Deratt,92,- B3,irregular
+mlr,2,17,177,DET,6,1,105,Mike Oxlittle,D,,irregular
+mlr,2,17,177,DET,6,2,98,Kenneth Moore,H,T6,irregular
+mlr,2,17,177,DET,7,1,106,Sevag Vapor,8,,irregular
+mlr,2,17,177,DET,7,2,107,Otis Nixon Sr.,H8,T2 B2,irregular
+mlr,2,17,177,DET,8,1,2073,Mike Anderson,2,,irregular
+mlr,2,17,177,DET,8,2,93,Master Cashier,9,B3,irregular
+mlr,2,17,177,DET,9,1,100,Merodach Baladan,4,,irregular
 mlr,2,17,178,ARI,1,1,133,Bud Tuggli,2,,
 mlr,2,17,178,ARI,2,1,8,Will Power,4,,
 mlr,2,17,178,ARI,2,2,274,Rich Poorman,H4,B3 T4,
