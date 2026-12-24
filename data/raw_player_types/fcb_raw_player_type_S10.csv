@@ -19,7 +19,7 @@ Player ID,Name,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary Posi
 2986,Zach Le,P,BF,H,Right,P
 2987,Kyogo Jota,S,,,Right,1B
 2988,AJ Kushner,XB,,,Left,RF
-2989,Serengeti Fingers,P,WC,S,Right,P
+2989,Serengeti Fingers,XB,WC,S,Right,P
 2990,Finnegan Craigellachie,1B,SF,S,Right,SS
 2991,Tanzig Nordic,P,FP,S,Right,P
 2992,Butch Sterling,EN,,,Right,CF
@@ -63,15 +63,15 @@ Player ID,Name,Batting Type,Pitching Type,Pitching Bonus,Handedness,Primary Posi
 3036,Parker Story,MH,,,Right,SS
 3037,Matt Pudds,S,,,Left,CF
 3038,Stealing Seconds,S,,,Left,3B
-3039,Speed Shark,P,BF,S,Right,P
+3039,Speed Shark,S,BF,S,Right,P
 3040,Cole Slaw,S,,,Left,CF
-3041,Raymond Philippe,P,TT,H,Left,P
+3041,Raymond Philippe,BC,TT,H,Left,P
 3042,Archie Henderson,BC,,,Right,RF
 3043,Reggie Stocker II,P,WC,S,Right,P
 3044,Cat ToeBeans,BC,WC,S,Left,P
 3045,Keith Bourgignon,XB,,,Right,2B
 3046,Norm Niner,XB,,,Right,SS
-3047,Electric Windgodfist,P,BS,H,Right,P
+3047,Electric Windgodfist,SF,BS,H,Right,P
 3048,Cliff Griffin,WC,,,Right,2B
 3049,Gary Ross Dahl,S,,,Right,LF
 3051,Jed I. Knight,S,,,Right,CF
