@@ -1,5 +1,5 @@
 Hitter,Hitter ID,Swing,Pitcher,Pitcher ID,Pitch,Old Result,Diff,Inning,Outs,OBC,Home Score,Away Score,Batter WPA,Pitcher WPA,RBI,Run,Inning ID,Game ID,Session,Batter Team,Pitcher Team,Exact Result,Result at Neutral,Result All Neutral,PA Type,Pitcher Type,Pitcher Hand,Pitcher Hand Bonus,Batter Type,Batter Hand,Position,Batting Order
-Joel Embiid,285,103,Dylan Green,305,478,PO,375,T1,0,0,0,0,-2.51%,2.51%,0,0,1,1,1,PHI,PIT,PO,PO,,1,BS,R,B,P,L,1,1
+Joel Embiid,285,103,Dylan Green,305,478,PO,375,T1,0,0,0,0,-2.51%,2.51%,0,0,1,1,1,PHI,PIT,PO,PO,,1,BS,R,B,BC,L,1,1
 Fly Spaceman,245,498,Dylan Green,305,530,2B,32,T1,1,0,0,0,4.65%,-4.65%,0,0,1,1,1,PHI,PIT,2B,2B,,1,BS,R,B,BN,L,9,2
 Tommy Brown,142,727,Dylan Green,305,355,K,372,T1,1,2,0,0,-3.78%,3.78%,0,0,1,1,1,PHI,PIT,K,K,,1,BS,R,B,BN,L,7,3
 Willie Dustice,288,819,Dylan Green,305,580,FO,239,T1,2,2,0,0,-4.81%,4.81%,0,0,1,1,1,PHI,PIT,FO,FO,,1,BS,R,B,BP,L,2,4
@@ -14,7 +14,7 @@ Junior Biggins,313,412,Joel Embiid,285,809,RGO,397,B2,1,0,0,0,-2.38%,2.38%,0,0,4
 Emer Bock,309,214,Joel Embiid,285,558,RGO,344,B2,2,0,0,0,-2.03%,2.03%,0,0,4,1,1,PIT,PHI,RGO,RGO,,1,BF,L,B,BN,L,3,6
 Jamison Wells,2038,283,Dylan Green,305,222,1B,61,T3,0,0,0,0,3.31%,-3.31%,0,1,5,1,1,PHI,PIT,1B,1B,,1,BS,R,B,BC,R,6,8
 Conrad Love,300,761,Dylan Green,305,978,FO,217,T3,0,1,0,0,-3.57%,3.57%,0,0,5,1,1,PHI,PIT,FO,FO,,1,BS,R,B,BN,L,8,9
-Joel Embiid,285,998,Dylan Green,305,57,1B,59,T3,1,1,0,0,4.75%,-4.75%,0,0,5,1,1,PHI,PIT,1B,1B,,1,BS,R,B,P,L,1,1
+Joel Embiid,285,998,Dylan Green,305,57,1B,59,T3,1,1,0,0,4.75%,-4.75%,0,0,5,1,1,PHI,PIT,1B,1B,,1,BS,R,B,BC,L,1,1
 Fly Spaceman,245,375,Dylan Green,305,970,K,405,T3,1,4,0,0,-4.65%,4.65%,0,0,5,1,1,PHI,PIT,K,K,,1,BS,R,B,BN,L,9,2
 Tommy Brown,142,669,Dylan Green,305,738,1B,69,T3,2,4,0,0,15.16%,-15.16%,1,0,5,1,1,PHI,PIT,1B,1B,,1,BS,R,B,BN,L,7,3
 Willie Dustice,288,100,Darth Vader,336,848,FO,252,T3,2,5,0,1,-6.32%,6.32%,0,0,5,1,1,PHI,PIT,FO,FO,,1,BS,R,B,BP,L,2,4
@@ -30,7 +30,7 @@ Lance Lummox,314,302,Joel Embiid,285,846,LGO,456,B4,1,0,0,1,-3.91%,3.91%,0,0,8,1
 Joey Bagpipes,318,114,Joel Embiid,285,857,FO,257,B4,2,0,0,1,-3.24%,3.24%,0,0,8,1,1,PIT,PHI,FO,FO,,1,BF,L,B,BP,R,10,4
 Jamison Wells,2038,12,Darth Vader,336,457,LGO,445,T5,0,0,0,1,-2.29%,2.29%,0,0,9,1,1,PHI,PIT,LGO,LGO,,1,BS,R,B,BC,R,6,8
 Conrad Love,300,285,Darth Vader,336,556,FO,271,T5,1,0,0,1,-2.08%,2.08%,0,0,9,1,1,PHI,PIT,FO,FO,,1,BS,R,B,BN,L,8,9
-Joel Embiid,285,738,Darth Vader,336,873,1B,135,T5,2,0,0,1,1.87%,-1.87%,0,1,9,1,1,PHI,PIT,1B,1B,,1,BS,R,B,P,L,1,1
+Joel Embiid,285,738,Darth Vader,336,873,1B,135,T5,2,0,0,1,1.87%,-1.87%,0,1,9,1,1,PHI,PIT,1B,1B,,1,BS,R,B,BC,L,1,1
 Fly Spaceman,245,62,Darth Vader,336,98,2B,36,T5,2,1,0,1,13.83%,-13.83%,1,0,9,1,1,PHI,PIT,2B,2B,,1,BS,R,B,BN,L,9,2
 Tommy Brown,142,227,Darth Vader,336,633,K,406,T5,2,2,0,2,-2.78%,2.78%,0,0,9,1,1,PHI,PIT,K,K,,1,BS,R,B,BN,L,7,3
 Junior Biggins,313,369,Joel Embiid,285,369,K,255,B5,0,0,0,2,-4.27%,4.27%,0,0,10,1,1,PIT,PHI,K,K,,1,BF,L,B,BC,L,4,5
@@ -346,4 +346,4 @@ Lane Drew,190,334,Hudson Hildebrandt,284,565,FO,231,B6,0,0,2,3,-8.33%,8.33%,0,0,
 Joey McCarty,390,1,Hudson Hildebrandt,284,142,BB,141,B6,1,0,2,3,7.39%,-7.39%,0,0,82,7,3,TOR,PHI,BB,BB,,1,BS,L,B,BP,R,3,8
 Quentin Adams,397,738,Hudson Hildebrandt,284,935,FO,197,B6,1,1,2,3,-7.88%,7.88%,0,0,82,7,3,TOR,PHI,FO,FO,,1,BS,L,B,BP,R,10,9
 Thomas Berry,446,510,Hudson Hildebrandt,284,338,BB,172,B6,2,1,2,3,7.79%,-7.79%,0,0,82,7,3,TOR,PHI,BB,BB,,1,BS,L,B,BC,R,8,1
-Levi Pyram,237,728,Hudson Hildebrandt,284,510,FO,218,B6,2,4,2,3,-21.71%,21.71%,0,0,82,7,3,TOR,PHI,FO,FO,,1,BS,L,B,P,R,11,2
+Levi Pyram,237,728,Hudson Hildebrandt,284,510,FO,218,B6,2,4,2,3,-21.71%,21.71%,0,0,82,7,3,TOR,PHI,FO,FO,,1,BS,L,B,BC,R,11,2

@@ -50,7 +50,7 @@ Scotty Smalls,179,101,Richard Saks,321,824,K,277,B6,0,2,1,4,-4.70%,4.70%,0,0,12,
 Bo-Horse Jackman,168,415,Richard Saks,321,409,HR,6,B6,1,2,1,4,7.82%,-7.82%,2,1,12,1,1,LAD,CIN,HR,HR,HR,1,BS,R,H,BN,R,2,3
 Federal Credit Union Boi,173,520,Richard Saks,321,204,K,316,B6,1,0,3,4,-7.59%,7.59%,0,0,12,1,1,LAD,CIN,K,K,K,1,BS,R,H,1B,R,8,4
 Randy Poovey,545,624,Richard Saks,321,616,HR,8,B6,2,0,3,4,48.29%,-48.29%,1,1,12,1,1,LAD,CIN,HR,HR,HR,1,BS,R,H,1B,L,7,5
-Bobo Bones,478,313,Whitt Bass,39,307,HR,6,B6,2,0,4,4,44.89%,-44.89%,1,1,12,1,1,LAD,CIN,HR,HR,HR,1,NT,R,S,P,L,11,6
+Bobo Bones,478,313,Whitt Bass,39,307,HR,6,B6,2,0,4,4,44.89%,-44.89%,1,1,12,1,1,LAD,CIN,HR,HR,HR,1,NT,R,S,WC,L,11,6
 dick richards,487,12,Artanis Jones,37,686,K,326,T1,0,0,0,0,-2.51%,2.51%,0,0,13,2,1,NYM,MIA,K,K,K,1,BS,L,H,BC,R,6,1
 Star Burns,558,495,Artanis Jones,37,777,FO,282,T1,1,0,0,0,-2.18%,2.18%,0,0,13,2,1,NYM,MIA,FO,K,FO,1,BS,L,H,BP,R,2,2
 Sablo Panchez,638,268,Artanis Jones,37,754,LGO,486,T1,2,0,0,0,-1.76%,1.76%,0,0,13,2,1,NYM,MIA,LGO,LGO,LGO,1,BS,L,H,BC,R,8,3
@@ -128,7 +128,7 @@ Randy Townsend,648,725,Jordan Lamas,481,188,LGO,463,B2,0,0,0,2,-2.94%,2.94%,0,0,
 Hefe Rojo,472,81,Jordan Lamas,481,1,1B,80,B2,1,0,0,2,2.98%,-2.98%,0,1,28,3,1,CLE,BAL,1B,1B,1B,1,NH,R,H,1B,R,7,5
 Baron Harold Willingsby,765,879,Jordan Lamas,481,920,3B,41,B2,1,1,0,2,18.83%,-18.83%,1,0,28,3,1,CLE,BAL,3B,2B,2B,1,NH,R,H,HK,R,4,6
 Matt Taylor,780,321,Jordan Lamas,481,710,PO,389,B2,1,3,1,2,-8.26%,8.26%,0,0,28,3,1,CLE,BAL,PO,RGO,PO,1,NH,R,H,BC,R,9,7
-Lawless Gomez,524,214,Jordan Lamas,481,521,K,307,B2,2,3,1,2,-6.17%,6.17%,0,0,28,3,1,CLE,BAL,K,K,K,1,NH,R,H,P,R,1,8
+Lawless Gomez,524,214,Jordan Lamas,481,521,K,307,B2,2,3,1,2,-6.17%,6.17%,0,0,28,3,1,CLE,BAL,K,K,K,1,NH,R,H,WC,R,1,8
 Poop McGee,596,833,Lawless Gomez,524,400,RGO,433,T3,0,0,1,2,-2.37%,2.37%,0,0,29,3,1,BAL,CLE,RGO,RGO,RGO,1,NH,R,H,XB,L,4,2
 Emmett Michael,10,665,Lawless Gomez,524,210,LGO,455,T3,1,0,1,2,-2.03%,2.03%,0,0,29,3,1,BAL,CLE,LGO,LGO,LGO,1,NH,R,H,1B,L,8,3
 Nelson Van Halen,649,525,Lawless Gomez,524,572,3B,47,T3,2,0,1,2,3.07%,-3.07%,0,1,29,3,1,BAL,CLE,3B,2B,2B,1,NH,R,H,XB,R,9,4
@@ -150,7 +150,7 @@ Matt Taylor,780,222,Jordan Lamas,481,901,K,321,B4,2,1,2,4,-5.36%,5.36%,0,0,32,3,
 Emmett Michael,10,100,Tyler Palmatier,258,752,PO,348,T5,0,0,2,4,-1.31%,1.31%,0,0,33,3,1,BAL,CLE,PO,PO,K,1,NT,R,H,1B,L,8,3
 Nelson Van Halen,649,78,Tyler Palmatier,258,501,RGO,423,T5,1,0,2,4,-1.19%,1.19%,0,0,33,3,1,BAL,CLE,RGO,RGO,RGO,1,NT,R,H,XB,R,9,4
 Doob Tuber,240,205,Tyler Palmatier,258,557,PO,352,T5,2,0,2,4,-1.13%,1.13%,0,0,33,3,1,BAL,CLE,PO,PO,K,1,NT,R,H,XB,L,3,5
-Tyler Palmatier,258,379,Jordan Lamas,481,462,1B,83,B5,0,0,2,4,6.11%,-6.11%,0,1,34,3,1,CLE,BAL,1B,1B,1B,1,NH,R,H,P,R,1,8
+Tyler Palmatier,258,379,Jordan Lamas,481,462,1B,83,B5,0,0,2,4,6.11%,-6.11%,0,1,34,3,1,CLE,BAL,1B,1B,1B,1,NH,R,H,SM,R,1,8
 Biff Studd,254,221,Jordan Lamas,481,69,BB,152,B5,0,1,2,4,10.82%,-10.82%,0,0,34,3,1,CLE,BAL,BB,BB,BB,1,NH,R,H,TT,R,5,9
 Hingle McCringleberry,257,969,Jordan Lamas,481,399,DP,430,B5,0,4,2,4,-20.07%,20.07%,0,0,34,3,1,CLE,BAL,RGO,RGO,DP,1,NH,R,H,EN,L,3,1
 Bingo Hammersmith,639,853,Jordan Lamas,481,845,HR,8,B5,2,3,2,4,38.40%,-38.40%,2,1,34,3,1,CLE,BAL,HR,HR,HR,1,NH,R,H,WC,L,8,2
@@ -165,7 +165,7 @@ J.J. Romero,629,350,Mason Miller,270,83,FO,267,T6,2,0,4,6,-0.69%,0.69%,0,0,35,3,
 Hefe Rojo,472,911,Chip Otle,4,954,2B,43,B6,0,0,4,6,12.77%,-12.77%,0,0,36,3,1,CLE,BAL,2B,2B,2B,1,BS,L,H,1B,R,7,5
 Baron Harold Willingsby,765,761,Chip Otle,4,888,BB,127,B6,0,2,4,6,7.95%,-7.95%,0,0,36,3,1,CLE,BAL,BB,BB,1B,1,BS,L,H,HK,R,4,6
 Tara Dactyl,252,247,Chip Otle,4,838,PO,409,B6,0,4,4,6,-8.34%,8.34%,0,0,36,3,1,CLE,BAL,PO,PO,DP,1,BS,L,H,BP,R,11,7
-Mason Miller,270,512,Chip Otle,4,715,FO,203,B6,1,4,4,6,-8.91%,8.91%,0,0,36,3,1,CLE,BAL,FO,FO,FO,1,BS,L,H,P,R,1,8
+Mason Miller,270,512,Chip Otle,4,715,FO,203,B6,1,4,4,6,-8.91%,8.91%,0,0,36,3,1,CLE,BAL,FO,FO,FO,1,BS,L,H,1B,R,1,8
 Biff Studd,254,715,Chip Otle,4,163,RGO,448,B6,2,4,4,6,-14.10%,14.10%,0,0,36,3,1,CLE,BAL,RGO,RGO,RGO,1,BS,L,H,TT,R,5,9
 Eric Leeder,29,999,Cal Lidous,227,853,BB,146,T1,0,0,0,0,2.91%,-2.91%,0,1,37,4,1,BOS,SEA,BB,BB,BB,1,NH,R,H,SF,R,6,1
 Dixon Uraz,34,876,Cal Lidous,227,701,BB,175,T1,0,1,0,0,5.56%,-5.56%,0,0,37,4,1,BOS,SEA,BB,FO,BB,1,NH,R,H,S,L,8,2
@@ -341,13 +341,13 @@ Scotty Smalls,179,45,Nick Tits,59,750,K,295,T3,0,1,0,1,-2.87%,2.87%,0,0,75,7,2,L
 Bo-Horse Jackman,168,671,Nick Tits,59,555,BB,116,T3,1,1,0,1,3.47%,-3.47%,0,0,75,7,2,LAD,CHC,BB,BB,1B,1,NT,R,H,BN,R,2,3
 Federal Credit Union Boi,173,669,Nick Tits,59,1,K,332,T3,1,4,0,1,-3.45%,3.45%,0,0,75,7,2,LAD,CHC,K,K,K,1,NT,R,H,1B,R,8,4
 Randy Poovey,545,568,Tonto Kowalski,188,959,RGO,391,T3,2,4,0,1,-5.91%,5.91%,0,0,75,7,2,LAD,CHC,RGO,RGO,PO,1,FP,L,B,1B,L,7,5
-Sini Alexander,605,501,Q Kimbrel,20,929,RGO,428,B3,0,0,0,1,-3.58%,3.58%,0,0,76,7,2,CHC,LAD,RGO,RGO,RGO,1,NH,R,S,P,R,10,8
+Sini Alexander,605,501,Q Kimbrel,20,929,RGO,428,B3,0,0,0,1,-3.58%,3.58%,0,0,76,7,2,CHC,LAD,RGO,RGO,RGO,1,NH,R,S,1B,R,10,8
 Luther Strangelove III,741,540,Q Kimbrel,20,918,PO,378,B3,1,0,0,1,-3.10%,3.10%,0,0,76,7,2,CHC,LAD,PO,PO,PO,1,NH,R,S,1B,R,5,9
 Leonard Boyfriend,67,820,Q Kimbrel,20,378,LGO,442,B3,2,0,0,1,-2.59%,2.59%,0,0,76,7,2,CHC,LAD,LGO,LGO,RGO,1,NH,R,S,1B,L,9,1
 Lee Allen Ripley,771,100,Sini Alexander,605,611,LGO,489,T4,0,0,0,1,-2.44%,2.44%,0,0,77,7,2,LAD,CHC,LGO,LGO,LGO,1,WC,R,H,XB,R,5,6
 Caleb Craven,640,616,Sini Alexander,605,584,2B,32,T4,1,0,0,1,4.67%,-4.67%,0,0,77,7,2,LAD,CHC,2B,2B,2B,1,WC,R,H,BC,R,4,7
 Coco Watanabe,204,342,Sini Alexander,605,652,PO,310,T4,1,2,0,1,-3.74%,3.74%,0,0,77,7,2,LAD,CHC,PO,PO,K,1,WC,R,H,1B,R,3,8
-Geno Scaramucci,165,666,Sini Alexander,605,891,K,225,T4,2,2,0,1,-4.99%,4.99%,0,0,77,7,2,LAD,CHC,K,K,FO,1,WC,R,H,P,L,11,9
+Geno Scaramucci,165,666,Sini Alexander,605,891,K,225,T4,2,2,0,1,-4.99%,4.99%,0,0,77,7,2,LAD,CHC,K,K,FO,1,WC,R,H,EN,L,11,9
 Nikola Tefla,719,12,Q Kimbrel,20,522,LGO,490,B4,0,0,0,1,-4.38%,4.38%,0,0,78,7,2,CHC,LAD,LGO,LGO,LGO,1,NH,R,S,1B,L,8,2
 Isaac Saffron,377,121,Q Kimbrel,20,12,1B,109,B4,1,0,0,1,4.07%,-4.07%,0,0,78,7,2,CHC,LAD,1B,1B,1B,1,NH,R,S,1B,L,2,3
 Isaac Saffron,377,299,Q Kimbrel,20,686,CS,387,B4,1,1,0,1,-7.98%,7.98%,0,0,78,7,2,CHC,LAD,CS 2B,CS 2B,CS,4,NH,R,S,1B,L,2,3
@@ -362,9 +362,9 @@ Caleb Craven,640,717,Sini Alexander,605,444,K,273,T5,2,5,0,3,-1.92%,1.92%,0,0,79
 Miroslav,71,150,Q Kimbrel,20,131,2B,19,B5,0,0,0,3,7.13%,-7.13%,0,0,80,7,2,CHC,LAD,2B,2B,HR,1,NH,R,S,BC,R,7,5
 Good Doggo,522,723,Artie Ziff,164,571,FO,152,B5,0,2,0,3,-4.96%,4.96%,0,0,80,7,2,CHC,LAD,FO,BB,BB,1,TT,R,S,BC,R,4,6
 Erin Pickles,68,135,Artie Ziff,164,904,K,231,B5,1,2,0,3,-4.66%,4.66%,0,0,80,7,2,CHC,LAD,K,K,FO,1,TT,R,S,WC,R,6,7
-Sini Alexander,605,725,Artie Ziff,164,414,K,311,B5,2,2,0,3,-3.60%,3.60%,0,0,80,7,2,CHC,LAD,K,K,K,1,TT,R,S,P,R,1,8
+Sini Alexander,605,725,Artie Ziff,164,414,K,311,B5,2,2,0,3,-3.60%,3.60%,0,0,80,7,2,CHC,LAD,K,K,K,1,TT,R,S,1B,R,1,8
 Coco Watanabe,204,502,Sini Alexander,605,987,LGO,485,T6,0,0,0,3,-0.37%,0.37%,0,0,81,7,2,LAD,CHC,LGO,LGO,LGO,1,WC,R,H,1B,R,3,8
-Geno Scaramucci,165,17,Sini Alexander,605,360,PO,343,T6,1,0,0,3,-0.37%,0.37%,0,0,81,7,2,LAD,CHC,PO,PO,K,1,WC,R,H,P,L,10,9
+Geno Scaramucci,165,17,Sini Alexander,605,360,PO,343,T6,1,0,0,3,-0.37%,0.37%,0,0,81,7,2,LAD,CHC,PO,PO,K,1,WC,R,H,EN,L,10,9
 Ted James III,174,533,Sini Alexander,605,855,PO,322,T6,2,0,0,3,-0.33%,0.33%,0,0,81,7,2,LAD,CHC,PO,PO,K,1,WC,R,H,1B,R,6,1
 Michael Ikenberry,63,741,Artie Ziff,164,387,K,354,B6,0,0,0,3,-2.48%,2.48%,0,0,82,7,2,CHC,LAD,K,K,K,1,TT,R,S,SM,L,11,9
 Leonard Boyfriend,67,69,Geno Scaramucci,165,623,LGO,446,B6,1,0,0,3,-1.65%,1.65%,0,0,82,7,2,CHC,LAD,LGO,LGO,RGO,1,NT,L,B,1B,L,9,1
@@ -449,7 +449,7 @@ Coco Watanabe,204,378,Ryan Tyburn,517,444,1B,66,B2,2,1,0,0,3.29%,-3.29%,0,1,100,
 Clifton Outlaw,178,616,Ryan Tyburn,517,580,2B,36,B2,2,5,0,0,22.11%,-22.11%,2,0,100,9,3,LAD,NYM,2B,2B,2B,1,NH,R,H,BN,L,10,9
 Ted James III,174,787,Ryan Tyburn,517,241,LGO,454,B2,2,2,2,0,-2.88%,2.88%,0,0,100,9,3,LAD,NYM,LGO,LGO,LGO,1,NH,R,H,1B,R,6,1
 Kris Kringle,683,888,Artie Ziff,164,82,FO,194,T3,0,0,2,0,-2.94%,2.94%,0,0,101,9,3,NYM,LAD,FO,FO,FO,1,TT,R,S,1B,R,3,8
-Ryan Tyburn,517,600,Artie Ziff,164,309,K,291,T3,1,0,2,0,-2.36%,2.36%,0,0,101,9,3,NYM,LAD,K,K,K,1,TT,R,S,P,R,1,9
+Ryan Tyburn,517,600,Artie Ziff,164,309,K,291,T3,1,0,2,0,-2.36%,2.36%,0,0,101,9,3,NYM,LAD,K,K,K,1,TT,R,S,1B,R,1,9
 dick richards,487,515,Artie Ziff,164,132,PO,383,T3,2,0,2,0,-1.83%,1.83%,0,0,101,9,3,NYM,LAD,PO,K,PO,1,TT,R,S,BC,R,6,1
 Scotty Smalls,179,880,Ryan Tyburn,517,992,1B,112,B3,0,0,2,0,1.15%,-1.15%,0,1,102,9,3,LAD,NYM,1B,1B,1B,1,NH,R,H,BC,R,9,2
 Scotty Smalls,179,400,Ryan Tyburn,517,517,SB,117,B3,0,1,2,0,2.25%,-2.25%,0,0,102,9,3,LAD,NYM,Steal 2B,Steal 2B,SB,4,NH,R,H,BC,R,9,2
@@ -482,8 +482,8 @@ Deej Gambino,594,260,Geno Scaramucci,165,262,HR,2,T6,2,2,4,0,1.12%,-1.12%,2,1,10
 Wallace Grommet,492,263,Geno Scaramucci,165,19,FO,244,T6,2,0,4,2,-1.67%,1.67%,0,0,107,9,3,NYM,LAD,FO,FO,FO,1,NT,L,B,BC,R,4,5
 Carlos Brownson,132,800,Nori Aru,131,444,PO,356,T1,0,0,0,0,-2.51%,2.51%,0,0,108,10,3,KCR,NYY,PO,PO,K,1,FP,R,H,WC,L,7,1
 Tyler Gordon,136,619,Nori Aru,131,800,FO,181,T1,1,0,0,0,-2.18%,2.18%,0,0,108,10,3,KCR,NYY,FO,FO,FO,1,FP,R,H,S,L,3,2
-Brett Breadard,130,250,Nori Aru,131,169,1B,81,T1,2,0,0,0,1.98%,-1.98%,0,0,108,10,3,KCR,NYY,1B,1B,1B,1,FP,R,H,P,L,10,3
-Brett Breadard,130,942,Nori Aru,131,666,SB,276,T1,2,1,0,0,1.07%,-1.07%,0,0,108,10,3,KCR,NYY,Steal 2B,Steal 2B,SB,4,FP,R,H,P,L,10,3
+Brett Breadard,130,250,Nori Aru,131,169,1B,81,T1,2,0,0,0,1.98%,-1.98%,0,0,108,10,3,KCR,NYY,1B,1B,1B,1,FP,R,H,1B,L,10,3
+Brett Breadard,130,942,Nori Aru,131,666,SB,276,T1,2,1,0,0,1.07%,-1.07%,0,0,108,10,3,KCR,NYY,Steal 2B,Steal 2B,SB,4,FP,R,H,1B,L,10,3
 Mutton Happleburth,493,423,Nori Aru,131,69,PO,354,T1,2,2,0,0,-4.81%,4.81%,0,0,108,10,3,KCR,NYY,PO,K,K,1,FP,R,H,BP,L,5,4
 Zum Saparilla,160,555,Zander Ackley,127,12,LGO,457,B1,0,0,0,0,-2.48%,2.48%,0,0,109,10,3,NYY,KCR,LGO,LGO,LGO,1,TT,R,H,1B,L,5,1
 Tyrone Jennings,256,666,Zander Ackley,127,701,2B,35,B1,1,0,0,0,4.73%,-4.73%,0,0,109,10,3,NYY,KCR,2B,3B,2B,1,TT,R,H,WC,L,2,2
@@ -503,7 +503,7 @@ Tyler Gordon,136,123,Tanner Hendrix,375,876,K,247,T3,2,0,0,0,-2.31%,2.31%,0,0,11
 Layzer Gunn,259,636,Zander Ackley,127,922,K,286,B3,0,0,0,0,-3.07%,3.07%,0,0,113,10,3,NYY,KCR,K,K,K,1,TT,R,H,XB,R,6,8
 Daxton Riley,247,727,Zander Ackley,127,456,K,271,B3,1,0,0,0,-2.77%,2.77%,0,0,113,10,3,NYY,KCR,K,K,FO,1,TT,R,H,XB,R,8,9
 Zum Saparilla,160,662,Zander Ackley,127,36,K,374,B3,2,0,0,0,-2.27%,2.27%,0,0,113,10,3,NYY,KCR,K,K,K,1,TT,R,H,1B,L,5,1
-Brett Breadard,130,869,Tanner Hendrix,375,677,FO,192,T4,0,0,0,0,-3.58%,3.58%,0,0,114,10,3,KCR,NYY,FO,FO,FO,1,BS,L,H,P,L,10,3
+Brett Breadard,130,869,Tanner Hendrix,375,677,FO,192,T4,0,0,0,0,-3.58%,3.58%,0,0,114,10,3,KCR,NYY,FO,FO,FO,1,BS,L,H,1B,L,10,3
 Robin Reynolds,371,378,Tanner Hendrix,375,954,PO,424,T4,1,0,0,0,-3.19%,3.19%,0,0,114,10,3,KCR,NYY,PO,K,RGO,1,BS,L,H,TT,R,11,4
 Garren Smudge,133,678,Tanner Hendrix,375,355,K,323,T4,2,0,0,0,-2.75%,2.75%,0,0,114,10,3,KCR,NYY,K,K,K,1,BS,L,H,BP,L,2,5
 Tyrone Jennings,256,283,Zander Ackley,127,62,K,221,B4,0,0,0,0,-3.43%,3.43%,0,0,115,10,3,NYY,KCR,K,FO,FO,1,TT,R,H,WC,L,2,2
@@ -521,7 +521,7 @@ Tyler Gordon,136,555,Tanner Hendrix,375,283,K,272,T6,2,0,0,0,-4.91%,4.91%,0,0,11
 Layzer Gunn,259,686,Zander Ackley,127,401,K,285,B6,0,0,0,0,-5.27%,5.27%,0,0,119,10,3,NYY,KCR,K,K,K,1,TT,R,H,XB,R,6,8
 Daxton Riley,247,250,Zander Ackley,127,352,FO,102,B6,1,0,0,0,-5.09%,5.09%,0,0,119,10,3,NYY,KCR,FO,BB,1B,1,TT,R,H,XB,R,8,9
 Zum Saparilla,160,420,Zander Ackley,127,738,K,318,B6,2,0,0,0,-5.11%,5.11%,0,0,119,10,3,NYY,KCR,K,K,K,1,TT,R,H,1B,L,5,1
-Brett Breadard,130,826,Pablo Sanchez III,250,121,Bunt Sac,295,T7,0,2,0,0,0.51%,-0.51%,0,0,120,10,3,KCR,NYY,Bunt Sac,Bunt Sac,Bunt Sac,3,NH,R,S,P,L,10,3
+Brett Breadard,130,826,Pablo Sanchez III,250,121,Bunt Sac,295,T7,0,2,0,0,0.51%,-0.51%,0,0,120,10,3,KCR,NYY,Bunt Sac,Bunt Sac,Bunt Sac,3,NH,R,S,1B,L,10,3
 Robin Reynolds,371,750,Pablo Sanchez III,250,633,BB,117,T7,1,3,0,0,0.45%,-0.45%,0,0,120,10,3,KCR,NYY,BB,BB,1B,1,NH,R,S,TT,R,5,4
 Robin Reynolds,371,650,Pablo Sanchez III,250,666,SB,16,T7,1,5,0,0,5.64%,-5.64%,0,0,120,10,3,KCR,NYY,Steal 2B,Steal 2B,SB,5,NH,R,S,TT,R,5,4
 Garren Smudge,133,,Pablo Sanchez III,250,,IBB,,T7,1,6,0,0,0.63%,-0.63%,0,0,120,10,3,KCR,NYY,IBB,IBB,IBB,8,NH,R,S,BP,L,2,5
