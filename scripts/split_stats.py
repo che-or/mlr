@@ -34,6 +34,10 @@ _HITTING_COUNTS = ['HR', '3B', '2B', '1B', 'BB', 'IBB', 'FO', 'SO', 'Auto K', 'P
     'SB 2B', 'SB 3B', 'SB Home', 'CS 2B', 'CS 3B', 'CS Home',
     'Total Diff', 'Total Plays', 'RE24', 'WPA', 'WAR', '0 Diffs', '500 Diffs',
     'nH', 'nTB', 'nBB', 'nFO', 'nSH', 'nPA', 'nAB', 'nSF']
+_PITCHING_COUNTS = ['HR', '3B', '2B', '1B', 'BB', 'IBB', 'Auto BB', 'FO', 'SO', 'PO', 'RGO', 'LGO', 'LO',
+    'SF', 'SH', 'GO', 'DP', 'TP', 'SB', 'CS', 'H', 'IP', 'BF', 'AB', 'TB', 'G', 'ER',
+    'Total Diff', 'Total Plays', 'RE24', 'WAR', 'WPA', '0 Diffs', '500 Diffs', '300+ Pitches', '400+ Pitches',
+    'W', 'L', 'SV', 'HLD', 'BS', 'GS', 'GF', 'CG', 'SHO', 'OPP', 'nER', 'nIP']
 _MULTI_TYPE = re.compile(r'\d+TY')
 
 
@@ -212,23 +216,37 @@ def type_splits(typed, col, is_pitching):
     return create(multi, keys = [col])
 
 
-def main_type_splits(load, league, typed_pitching):
+def main_type_splits(typed_pitching):
     '''
     Extra rows by main type alone, needed only for a season where a pitcher changed main type and also has two
-    bonuses of one main type (otherwise each full-type row is already its main type's row). load() returns the
-    gamelog and player types of every season. Returns None when there is no such season.
+    bonuses of one main type (otherwise each full-type row is already its main type's row). They are added up from
+    the typed table, so no gamelog is read. Returns None when there is no such season.
     '''
     def needs(kinds):
         mains = [k.split('-')[0] for k in set(kinds)]
         return len(set(mains)) > 1 and len(mains) > len(set(mains))
 
-    kinds = typed_only(typed_pitching, 'Pitching Type').groupby(['ID', 'Season'])['Pitching Type'].apply(needs)
+    typed = typed_only(typed_pitching, 'Pitching Type')
+    kinds = typed.groupby(['ID', 'Season'])['Pitching Type'].apply(needs)
     if not kinds.any():
         return None
-    df, players = load()
-    table = get_pitching_stats(df, players, league, split_types = 'main')
     keep = set(kinds[kinds].index)
-    return table[[(i, s) in keep for i, s in zip(table['ID'], table['Season'])]]
+    rows = typed[[(i, s) in keep for i, s in zip(typed['ID'], typed['Season'])]].copy()
+    rows['Pitching Type'] = rows['Pitching Type'].str.split('-').str[0]
+
+    group = ['ID', 'Season', 'Team', 'Pitching Type']
+    counts = [c for c in _PITCHING_COUNTS if c in rows.columns]
+    # everything else is the same for all of a player's rows on a team, or recalculated from the counts
+    constants = [c for c in rows.columns if c not in group + counts + ['G_list', 'FIP Constant', 'lgnERA']]
+    # a main type with a single full type keeps its row as it is; only the others are added up
+    combine = rows.duplicated(group, keep = False)
+    several = rows[combine]
+    table = _aggregate_pitching(several, counts, [], ['G_list'], group)
+    table = table.merge(several.groupby(group)[[c for c in constants if c not in table.columns]].first().reset_index(),
+                        on = group)
+    table['G'] = table['G_list'].map(len)
+    table['Last Session'] = several.groupby(group)['Last Session'].max().to_numpy()
+    return pd.concat([rows[~combine], table], ignore_index = True)
 
 
 # ---- position / lineup spot outputs ----------------------------------------

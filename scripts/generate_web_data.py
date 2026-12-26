@@ -303,7 +303,7 @@ def main():
 
         _write_json(split_stats.type_splits(typed_hitting.copy(), 'Batting Type', False), p_split[0])
         pitching_splits = split_stats.type_splits(typed_pitching.copy(), 'Pitching Type', True)
-        main_rows = split_stats.main_type_splits(load_all, league, typed_pitching)
+        main_rows = split_stats.main_type_splits(typed_pitching)
         if main_rows is not None:
             main_rows = create_pitching_subrows(main_rows, keys = ['Pitching Type']).assign(main_only = True)
             pitching_splits = pd.concat([pitching_splits, main_rows], ignore_index = True)

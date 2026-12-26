@@ -2,8 +2,8 @@
 Game appearances read from the saved lineups (data/game_lineups), used for games played: a player counts for every
 game he is listed in, whether or not he had a plate appearance.
 
-Lineups are only used for enriched seasons (raw gamelogs that carry the Batter Type ... Batting Order columns). Other
-seasons keep relying on the gamelog plus the game-played adjustments sheet.
+Games played use every saved lineup. The position and lineup spot splits are limited to enriched seasons (raw gamelogs
+that carry the Batter Type ... Batting Order columns).
 '''
 import csv
 import functools
@@ -41,7 +41,7 @@ def enriched_seasons(league):
 
 
 @functools.lru_cache(maxsize=None)
-def _all_lineup_rows(league):
+def all_lineup_rows(league):
     frames = []
     for path in sorted((_DATA / 'game_lineups').glob(f'{league.lower()}_S*.csv')):
         m = _LINEUP_FILE.fullmatch(path.name)
@@ -64,7 +64,7 @@ def _all_lineup_rows(league):
 
 def lineup_rows(league):
     '''Lineup rows of one league's enriched seasons (a player can have several rows in one game).'''
-    rows = _all_lineup_rows(league.lower())
+    rows = all_lineup_rows(league.lower())
     return rows[rows['Season'].isin(enriched_seasons(league))].reset_index(drop=True)
 
 
