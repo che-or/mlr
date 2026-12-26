@@ -87,16 +87,16 @@ def _normalize(adj_df, league):
 
 def appearances(league):
     '''
-    Every known game appearance that may have no plate appearance: the saved lineups for enriched seasons, plus the
-    adjustments sheet for other seasons and for any game without a lineup.
+    Every known game appearance that may have no plate appearance: the saved lineups, plus the adjustments sheet for
+    any game without a lineup.
 
     Output columns: ID, Season, Session, Team, GameKey, RawSeason.
     '''
-    from lineup_appearances import lineup_rows # imports this module's season helpers
+    from lineup_appearances import all_lineup_rows # imports this module's season helpers
 
     cols = ['ID', 'Season', 'Session', 'Team', 'GameKey', 'RawSeason']
     sheet = _normalize(load_adjustments(), league)
-    lineups = lineup_rows(league)[cols]
+    lineups = all_lineup_rows(league.lower())[cols]
     if lineups.empty:
         return sheet
     covered = set(zip(lineups['Season'], lineups['GameKey']))
@@ -226,7 +226,10 @@ def apply_hitting_game_adjustments(hitting_stats, league, against=False, partici
     merged.loc[has_add, 'G_list'] = [
         set(gl) | ak for gl, ak in zip(merged.loc[has_add, 'G_list'], merged.loc[has_add, 'add_keys'])
     ]
+    games_before = merged['G']
     merged['G'] = merged['G_list'].apply(len)
+    # most listed games are already in the gamelog, so only count the rows that actually gained one
+    updated = int((has_add & (merged['G'] > games_before)).sum())
     merged = merged.drop(columns='add_keys')
 
     # Missing rows: build synthetic 0-stat rows.
@@ -273,7 +276,7 @@ def apply_hitting_game_adjustments(hitting_stats, league, against=False, partici
     # that (ID, Season). Only meaningful on the primary (own-team) frame.
     if against:
         print(f'  Game-played adjustments for {league}{label}: '
-              f'{int(has_add.sum())} existing row(s) updated, {len(missing)} new row(s) created.')
+              f'{updated} existing row(s) gained games, {len(missing)} new row(s) created.')
         return merged
 
     sheet_last = (adj.sort_values(['ID', 'Season', 'Session', 'GameKey'])
@@ -292,6 +295,6 @@ def apply_hitting_game_adjustments(hitting_stats, league, against=False, partici
                                         zip(merged.loc[lt_mask, 'ID'], merged.loc[lt_mask, 'Season'])]
 
     print(f'  Game-played adjustments for {league}{label}: '
-          f'{int(has_add.sum())} existing row(s) updated, {len(missing)} new row(s) created.')
+          f'{updated} existing row(s) gained games, {len(missing)} new row(s) created.')
 
     return merged
