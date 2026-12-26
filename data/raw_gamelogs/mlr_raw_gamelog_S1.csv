@@ -93,10 +93,10 @@ Hunter Tuzero,346,101,Sonny Streaker,2065,722,LGO,379,B5,2,1,3,2,-2.20%,2.20%,0,
 C.W. Mitzel,2127,969,Cy Hadd,3295,244,FO,275,T6,0,0,3,2,-6.73%,6.73%,0,0,22,2,1,MIN,PHI,FO,FO,,1,BS,R,B,BC,L,9,1
 Dark Bobman,359,210,Cy Hadd,3295,773,LGO,437,T6,1,0,3,2,-6.00%,6.00%,0,0,22,2,1,MIN,PHI,LGO,LGO,,1,BS,R,B,BC,R,4,2
 Twinkie Power,2128,501,Cy Hadd,3295,151,K,350,T6,2,0,3,2,-5.13%,5.13%,0,0,22,2,1,MIN,PHI,K,K,,1,BS,R,B,BN,L,2,3
-Jimbo Fishy,1984,546,Grey Goose McGillicuddy,1961,537,HR,9,T1,0,0,0,0,11.33%,-11.33%,1,1,23,3,1,HOU,ARI,HR,HR,,1,POS,R,,BC,R,5,1
-Rupert Apple,3280,67,Grey Goose McGillicuddy,1961,613,LGO,454,T1,0,0,0,1,-2.09%,2.09%,0,0,23,3,1,HOU,ARI,LGO,LGO,,1,POS,R,,BN,R,4,2
-Triston Uzumaki,125,180,Grey Goose McGillicuddy,1961,818,PO,362,T1,1,0,0,1,-1.84%,1.84%,0,0,23,3,1,HOU,ARI,PO,PO,,1,POS,R,,BC,R,9,3
-Buck Cheeks,457,133,Grey Goose McGillicuddy,1961,400,FO,267,T1,2,0,0,1,-1.47%,1.47%,0,0,23,3,1,HOU,ARI,FO,FO,,1,POS,R,,BP,L,8,4
+Jimbo Fishy,1984,546,Grey Goose McGillicuddy,1961,537,HR,9,T1,0,0,0,0,11.33%,-11.33%,1,1,23,3,1,HOU,ARI,HR,HR,,1,BS,R,B,BC,R,5,1
+Rupert Apple,3280,67,Grey Goose McGillicuddy,1961,613,LGO,454,T1,0,0,0,1,-2.09%,2.09%,0,0,23,3,1,HOU,ARI,LGO,LGO,,1,BS,R,B,BN,R,4,2
+Triston Uzumaki,125,180,Grey Goose McGillicuddy,1961,818,PO,362,T1,1,0,0,1,-1.84%,1.84%,0,0,23,3,1,HOU,ARI,PO,PO,,1,BS,R,B,BC,R,9,3
+Buck Cheeks,457,133,Grey Goose McGillicuddy,1961,400,FO,267,T1,2,0,0,1,-1.47%,1.47%,0,0,23,3,1,HOU,ARI,FO,FO,,1,BS,R,B,BP,L,8,4
 Tsar Zaar,274,287,Willoughby Hoose,112,781,LGO,494,B1,0,0,0,1,-2.79%,2.79%,0,0,24,3,1,ARI,HOU,LGO,LGO,,1,BS,L,B,BC,R,5,1
 Garren Smudge,133,376,Willoughby Hoose,112,348,2B,28,B1,1,0,0,1,4.97%,-4.97%,0,1,24,3,1,ARI,HOU,2B,2B,,1,BS,L,B,BN,L,2,2
 Assassin Panda,15,272,Willoughby Hoose,112,164,1B,108,B1,1,2,0,1,5.70%,-5.70%,0,1,24,3,1,ARI,HOU,1B,1B,,1,BS,L,B,BP,L,7,3
@@ -104,51 +104,51 @@ I.M. Organic,2132,522,Willoughby Hoose,112,635,BB,113,B1,1,5,0,1,5.42%,-5.42%,0,
 Trey Rangers,224,888,Willoughby Hoose,112,14,1B,126,B1,1,7,0,1,10.38%,-10.38%,1,0,24,3,1,ARI,HOU,1B,1B,,1,BS,L,B,BN,R,4,5
 Rico Veringhipster,2014,540,Willoughby Hoose,112,322,Sac,218,B1,1,7,1,1,0.36%,-0.36%,1,0,24,3,1,ARI,HOU,FO,FO,,1,BS,L,B,BC,L,6,6
 Obi-Wan Canoli,3281,888,Willoughby Hoose,112,414,LGO,474,B1,2,4,2,1,-5.08%,5.08%,0,0,24,3,1,ARI,HOU,LGO,LGO,,1,BS,L,B,BN,R,9,7
-Jay Money,241,165,Grey Goose McGillicuddy,1961,211,1B,46,T2,0,0,2,1,3.46%,-3.46%,0,0,25,3,1,HOU,ARI,1B,1B,,1,POS,R,,BC,R,3,5
-Jasper Orbit,1983,400,Grey Goose McGillicuddy,1961,770,K,370,T2,0,1,2,1,-3.57%,3.57%,0,0,25,3,1,HOU,ARI,K,K,,1,POS,R,,BC,L,6,6
-Lemmy Fraser,2166,222,Grey Goose McGillicuddy,1961,948,FO,274,T2,1,1,2,1,-3.11%,3.11%,0,0,25,3,1,HOU,ARI,FO,FO,,1,POS,R,,BN,R,2,7
-Jacques Blaque,2202,457,Grey Goose McGillicuddy,1961,120,K,337,T2,2,1,2,1,-4.20%,4.20%,0,0,25,3,1,HOU,ARI,K,K,,1,POS,R,,BN,R,7,8
+Jay Money,241,165,Grey Goose McGillicuddy,1961,211,1B,46,T2,0,0,2,1,3.46%,-3.46%,0,0,25,3,1,HOU,ARI,1B,1B,,1,BS,R,B,BC,R,3,5
+Jasper Orbit,1983,400,Grey Goose McGillicuddy,1961,770,K,370,T2,0,1,2,1,-3.57%,3.57%,0,0,25,3,1,HOU,ARI,K,K,,1,BS,R,B,BC,L,6,6
+Lemmy Fraser,2166,222,Grey Goose McGillicuddy,1961,948,FO,274,T2,1,1,2,1,-3.11%,3.11%,0,0,25,3,1,HOU,ARI,FO,FO,,1,BS,R,B,BN,R,2,7
+Jacques Blaque,2202,457,Grey Goose McGillicuddy,1961,120,K,337,T2,2,1,2,1,-4.20%,4.20%,0,0,25,3,1,HOU,ARI,K,K,,1,BS,R,B,BN,R,7,8
 S.K. Brettbug,2015,673,Willoughby Hoose,112,232,LGO,441,B2,0,0,2,1,-2.00%,2.00%,0,0,26,3,1,ARI,HOU,LGO,LGO,,1,BS,L,B,BC,L,8,8
 Grey Goose McGillicuddy,1961,344,Willoughby Hoose,112,10,K,334,B2,1,0,2,1,-1.83%,1.83%,0,0,26,3,1,ARI,HOU,K,K,,1,BS,L,B,BC,R,1,9
 Tsar Zaar,274,950,Willoughby Hoose,112,876,1B,74,B2,2,0,2,1,1.60%,-1.60%,0,0,26,3,1,ARI,HOU,1B,1B,,1,BS,L,B,BC,R,5,1
 Garren Smudge,133,42,Willoughby Hoose,112,255,FO,213,B2,2,1,2,1,-3.16%,3.16%,0,0,26,3,1,ARI,HOU,FO,FO,,1,BS,L,B,BN,L,2,2
-Willoughby Hoose,112,665,Grey Goose McGillicuddy,1961,13,K,348,T3,0,0,2,1,-3.32%,3.32%,0,0,27,3,1,HOU,ARI,K,K,,1,POS,R,,BP,L,1,9
-Jimbo Fishy,1984,772,Grey Goose McGillicuddy,1961,40,FO,268,T3,1,0,2,1,-2.85%,2.85%,0,0,27,3,1,HOU,ARI,FO,FO,,1,POS,R,,BC,R,5,1
-Rupert Apple,3280,200,Grey Goose McGillicuddy,1961,720,LGO,480,T3,2,0,2,1,-2.26%,2.26%,0,0,27,3,1,HOU,ARI,LGO,LGO,,1,POS,R,,BN,R,4,2
+Willoughby Hoose,112,665,Grey Goose McGillicuddy,1961,13,K,348,T3,0,0,2,1,-3.32%,3.32%,0,0,27,3,1,HOU,ARI,K,K,,1,BS,R,B,BP,L,1,9
+Jimbo Fishy,1984,772,Grey Goose McGillicuddy,1961,40,FO,268,T3,1,0,2,1,-2.85%,2.85%,0,0,27,3,1,HOU,ARI,FO,FO,,1,BS,R,B,BC,R,5,1
+Rupert Apple,3280,200,Grey Goose McGillicuddy,1961,720,LGO,480,T3,2,0,2,1,-2.26%,2.26%,0,0,27,3,1,HOU,ARI,LGO,LGO,,1,BS,R,B,BN,R,4,2
 Assassin Panda,15,321,Willoughby Hoose,112,125,FO,196,B3,0,0,2,1,-2.04%,2.04%,0,0,28,3,1,ARI,HOU,FO,FO,,1,BS,L,B,BP,L,7,3
 I.M. Organic,2132,450,Willoughby Hoose,112,134,K,316,B3,1,0,2,1,-1.80%,1.80%,0,0,28,3,1,ARI,HOU,K,K,,1,BS,L,B,BP,R,3,4
 Trey Rangers,224,760,Willoughby Hoose,112,962,FO,202,B3,2,0,2,1,-1.62%,1.62%,0,0,28,3,1,ARI,HOU,FO,FO,,1,BS,L,B,BN,R,4,5
-Triston Uzumaki,125,500,Grey Goose McGillicuddy,1961,70,LGO,430,T4,0,0,2,1,-3.96%,3.96%,0,0,29,3,1,HOU,ARI,LGO,LGO,,1,POS,R,,BC,R,9,3
-Buck Cheeks,457,212,Grey Goose McGillicuddy,1961,611,K,399,T4,1,0,2,1,-3.37%,3.37%,0,0,29,3,1,HOU,ARI,K,K,,1,POS,R,,BP,L,8,4
-Jay Money,241,840,Grey Goose McGillicuddy,1961,40,FO,200,T4,2,0,2,1,-2.78%,2.78%,0,0,29,3,1,HOU,ARI,FO,FO,,1,POS,R,,BC,R,3,5
+Triston Uzumaki,125,500,Grey Goose McGillicuddy,1961,70,LGO,430,T4,0,0,2,1,-3.96%,3.96%,0,0,29,3,1,HOU,ARI,LGO,LGO,,1,BS,R,B,BC,R,9,3
+Buck Cheeks,457,212,Grey Goose McGillicuddy,1961,611,K,399,T4,1,0,2,1,-3.37%,3.37%,0,0,29,3,1,HOU,ARI,K,K,,1,BS,R,B,BP,L,8,4
+Jay Money,241,840,Grey Goose McGillicuddy,1961,40,FO,200,T4,2,0,2,1,-2.78%,2.78%,0,0,29,3,1,HOU,ARI,FO,FO,,1,BS,R,B,BC,R,3,5
 Rico Veringhipster,2014,615,Willoughby Hoose,112,631,3B,16,B4,0,0,2,1,7.86%,-7.86%,0,1,30,3,1,ARI,HOU,3B,3B,,1,BS,L,B,BC,L,6,6
 Obi-Wan Canoli,3281,954,Willoughby Hoose,112,886,1B,68,B4,0,3,2,1,2.98%,-2.98%,1,0,30,3,1,ARI,HOU,1B,1B,,1,BS,L,B,BN,R,9,7
 S.K. Brettbug,2015,942,Willoughby Hoose,112,802,1B,140,B4,0,1,3,1,2.07%,-2.07%,0,0,30,3,1,ARI,HOU,1B,1B,,1,BS,L,B,BC,L,8,8
 Grey Goose McGillicuddy,1961,899,Willoughby Hoose,112,587,K,312,B4,0,4,3,1,-1.71%,1.71%,0,0,30,3,1,ARI,HOU,K,K,,1,BS,L,B,BC,R,1,9
 Tsar Zaar,274,391,Willoughby Hoose,112,622,FO,231,B4,1,4,3,1,-1.55%,1.55%,0,0,30,3,1,ARI,HOU,FO,FO,,1,BS,L,B,BC,R,5,1
 Garren Smudge,133,545,Willoughby Hoose,112,887,K,342,B4,2,4,3,1,-2.65%,2.65%,0,0,30,3,1,ARI,HOU,K,K,,1,BS,L,B,BN,L,2,2
-Jasper Orbit,1983,200,Grey Goose McGillicuddy,1961,72,1B,128,T5,0,0,3,1,5.36%,-5.36%,0,0,31,3,1,HOU,ARI,1B,1B,,1,POS,R,,BC,L,6,6
-Lemmy Fraser,2166,812,Grey Goose McGillicuddy,1961,400,K,412,T5,0,1,3,1,-4.68%,4.68%,0,0,31,3,1,HOU,ARI,K,K,,1,POS,R,,BN,R,2,7
-Jacques Blaque,2202,327,Grey Goose McGillicuddy,1961,960,K,367,T5,1,1,3,1,-4.16%,4.16%,0,0,31,3,1,HOU,ARI,K,K,,1,POS,R,,BN,R,7,8
-Willoughby Hoose,112,665,Grey Goose McGillicuddy,1961,13,K,348,T5,2,1,3,1,-4.84%,4.84%,0,0,31,3,1,HOU,ARI,K,K,,1,POS,R,,BP,L,1,9
+Jasper Orbit,1983,200,Grey Goose McGillicuddy,1961,72,1B,128,T5,0,0,3,1,5.36%,-5.36%,0,0,31,3,1,HOU,ARI,1B,1B,,1,BS,R,B,BC,L,6,6
+Lemmy Fraser,2166,812,Grey Goose McGillicuddy,1961,400,K,412,T5,0,1,3,1,-4.68%,4.68%,0,0,31,3,1,HOU,ARI,K,K,,1,BS,R,B,BN,R,2,7
+Jacques Blaque,2202,327,Grey Goose McGillicuddy,1961,960,K,367,T5,1,1,3,1,-4.16%,4.16%,0,0,31,3,1,HOU,ARI,K,K,,1,BS,R,B,BN,R,7,8
+Willoughby Hoose,112,665,Grey Goose McGillicuddy,1961,13,K,348,T5,2,1,3,1,-4.84%,4.84%,0,0,31,3,1,HOU,ARI,K,K,,1,BS,R,B,BP,L,1,9
 Assassin Panda,15,435,Willoughby Hoose,112,398,2B,37,B5,0,0,3,1,1.61%,-1.61%,0,0,32,3,1,ARI,HOU,2B,2B,,1,BS,L,B,BP,L,7,3
 Will Power,8,770,Willoughby Hoose,112,12,FO,242,B5,0,2,3,1,-1.02%,1.02%,0,0,32,3,1,ARI,HOU,FO,FO,,1,BS,L,B,BN,R,11,4
 Trey Rangers,224,242,Willoughby Hoose,112,18,FO,224,B5,1,2,3,1,-0.93%,0.93%,0,0,32,3,1,ARI,HOU,FO,FO,,1,BS,L,B,BN,R,4,5
 Rico Veringhipster,2014,808,Willoughby Hoose,112,358,LGO,450,B5,2,2,3,1,-1.48%,1.48%,0,0,32,3,1,ARI,HOU,LGO,LGO,,1,BS,L,B,BC,L,6,6
-Jimbo Fishy,1984,528,Grey Goose McGillicuddy,1961,210,K,318,T6,0,0,3,1,-3.81%,3.81%,0,0,33,3,1,HOU,ARI,K,K,,1,POS,R,,BC,R,5,1
-Rupert Apple,3280,721,Grey Goose McGillicuddy,1961,770,2B,49,T6,1,0,3,1,7.24%,-7.24%,0,1,33,3,1,HOU,ARI,2B,2B,,1,POS,R,,BN,R,4,2
-Triston Uzumaki,125,696,Grey Goose McGillicuddy,1961,120,LGO,424,T6,1,2,3,1,-6.63%,6.63%,0,0,33,3,1,HOU,ARI,LGO,LGO,,1,POS,R,,BC,R,9,3
-Buck Cheeks,457,31,Grey Goose McGillicuddy,1961,3,HR,28,T6,2,2,3,1,34.28%,-34.28%,2,1,33,3,1,HOU,ARI,HR,HR,,1,POS,R,,BP,L,8,4
-Jay Money,241,856,Grey Goose McGillicuddy,1961,40,BB,184,T6,2,0,3,3,4.02%,-4.02%,0,0,33,3,1,HOU,ARI,BB,BB,,1,POS,R,,BC,R,3,5
-Jasper Orbit,1983,715,Grey Goose McGillicuddy,1961,190,LGO,475,T6,2,1,3,3,-8.93%,8.93%,0,0,33,3,1,HOU,ARI,LGO,LGO,,1,POS,R,,BC,L,6,6
+Jimbo Fishy,1984,528,Grey Goose McGillicuddy,1961,210,K,318,T6,0,0,3,1,-3.81%,3.81%,0,0,33,3,1,HOU,ARI,K,K,,1,BS,R,B,BC,R,5,1
+Rupert Apple,3280,721,Grey Goose McGillicuddy,1961,770,2B,49,T6,1,0,3,1,7.24%,-7.24%,0,1,33,3,1,HOU,ARI,2B,2B,,1,BS,R,B,BN,R,4,2
+Triston Uzumaki,125,696,Grey Goose McGillicuddy,1961,120,LGO,424,T6,1,2,3,1,-6.63%,6.63%,0,0,33,3,1,HOU,ARI,LGO,LGO,,1,BS,R,B,BC,R,9,3
+Buck Cheeks,457,31,Grey Goose McGillicuddy,1961,3,HR,28,T6,2,2,3,1,34.28%,-34.28%,2,1,33,3,1,HOU,ARI,HR,HR,,1,BS,R,B,BP,L,8,4
+Jay Money,241,856,Grey Goose McGillicuddy,1961,40,BB,184,T6,2,0,3,3,4.02%,-4.02%,0,0,33,3,1,HOU,ARI,BB,BB,,1,BS,R,B,BC,R,3,5
+Jasper Orbit,1983,715,Grey Goose McGillicuddy,1961,190,LGO,475,T6,2,1,3,3,-8.93%,8.93%,0,0,33,3,1,HOU,ARI,LGO,LGO,,1,BS,R,B,BC,L,6,6
 Obi-Wan Canoli,3281,623,Willoughby Hoose,112,216,K,407,B6,0,0,3,3,-5.27%,5.27%,0,0,34,3,1,ARI,HOU,K,K,,1,BS,L,B,BN,R,9,7
 S.K. Brettbug,2015,190,Willoughby Hoose,112,841,K,349,B6,1,0,3,3,-5.09%,5.09%,0,0,34,3,1,ARI,HOU,K,K,,1,BS,L,B,BC,L,8,8
 Grey Goose McGillicuddy,1961,404,Willoughby Hoose,112,457,2B,53,B6,2,0,3,3,7.75%,-7.75%,0,0,34,3,1,ARI,HOU,2B,2B,,1,BS,L,B,BC,R,1,9
 Tsar Zaar,274,102,Willoughby Hoose,112,457,K,355,B6,2,2,3,3,-12.86%,12.86%,0,0,34,3,1,ARI,HOU,K,K,,1,BS,L,B,BC,R,5,1
-Lemmy Fraser,2166,952,Grey Goose McGillicuddy,1961,770,FO,182,T7,0,2,3,3,-8.87%,8.87%,0,0,35,3,1,HOU,ARI,FO,FO,,1,POS,R,,BN,R,2,7
-Jacques Blaque,2202,567,Grey Goose McGillicuddy,1961,127,LGO,440,T7,1,2,3,3,-8.19%,8.19%,0,0,35,3,1,HOU,ARI,LGO,LGO,,1,POS,R,,BN,R,7,8
-Willoughby Hoose,112,1,Grey Goose McGillicuddy,1961,960,2B,41,T7,2,2,3,3,28.44%,-28.44%,1,0,35,3,1,HOU,ARI,2B,2B,,1,POS,R,,BP,L,1,9
-Jimbo Fishy,1984,421,Grey Goose McGillicuddy,1961,4,LGO,417,T7,2,2,3,4,-7.32%,7.32%,0,0,35,3,1,HOU,ARI,LGO,LGO,,1,POS,R,,BC,R,5,1
+Lemmy Fraser,2166,952,Grey Goose McGillicuddy,1961,770,FO,182,T7,0,2,3,3,-8.87%,8.87%,0,0,35,3,1,HOU,ARI,FO,FO,,1,BS,R,B,BN,R,2,7
+Jacques Blaque,2202,567,Grey Goose McGillicuddy,1961,127,LGO,440,T7,1,2,3,3,-8.19%,8.19%,0,0,35,3,1,HOU,ARI,LGO,LGO,,1,BS,R,B,BN,R,7,8
+Willoughby Hoose,112,1,Grey Goose McGillicuddy,1961,960,2B,41,T7,2,2,3,3,28.44%,-28.44%,1,0,35,3,1,HOU,ARI,2B,2B,,1,BS,R,B,BP,L,1,9
+Jimbo Fishy,1984,421,Grey Goose McGillicuddy,1961,4,LGO,417,T7,2,2,3,4,-7.32%,7.32%,0,0,35,3,1,HOU,ARI,LGO,LGO,,1,BS,R,B,BC,R,5,1
 Garren Smudge,133,399,Willoughby Hoose,112,652,FO,253,B7,0,2,3,4,-13.61%,13.61%,0,0,36,3,1,ARI,HOU,FO,FO,,1,BS,L,B,BN,L,2,2
 Assassin Panda,15,282,Willoughby Hoose,112,430,BB,148,B7,1,2,3,4,1.97%,-1.97%,0,0,36,3,1,ARI,HOU,BB,BB,,1,BS,L,B,BP,L,7,3
 Will Power,8,197,Willoughby Hoose,112,648,DP,451,B7,1,4,3,4,-34.30%,34.30%,0,0,36,3,1,ARI,HOU,LGO,LGO,,1,BS,L,B,BN,R,3,4
@@ -398,9 +398,9 @@ S.K. Brettbug,2015,777,Timothy Moyer,2345,357,LGO,420,B5,1,0,2,8,-0.30%,0.30%,0,
 Grey Goose McGillicuddy,1961,565,Timothy Moyer,2345,655,1B,90,B5,2,0,2,8,0.25%,-0.25%,0,0,96,8,2,ARI,WAS,1B,1B,,1,BB,L,B,BC,R,1,3
 Trey Rangers,224,511,Timothy Moyer,2345,478,2B,33,B5,2,1,2,8,0.80%,-0.80%,0,0,96,8,2,ARI,WAS,2B,2B,,1,BB,L,B,BN,R,4,4
 Garren Smudge,133,179,Timothy Moyer,2345,734,LGO,445,B5,2,6,2,8,-1.17%,1.17%,0,0,96,8,2,ARI,WAS,LGO,LGO,,1,BB,L,B,BN,L,2,5
-Timothy Moyer,2345,333,Grey Goose McGillicuddy,1961,770,PO,437,T6,0,0,2,8,-0.02%,0.02%,0,0,97,8,2,WAS,ARI,PO,PO,,1,POS,R,,BN,L,1,9
-Gene Hennig,2040,127,Grey Goose McGillicuddy,1961,210,1B,83,T6,1,0,2,8,0.01%,-0.01%,0,0,97,8,2,WAS,ARI,1B,1B,,1,POS,R,,BC,R,4,1
-Mylo Grams,396,710,Grey Goose McGillicuddy,1961,210,DP,500,T6,1,1,2,8,-0.09%,0.09%,0,0,97,8,2,WAS,ARI,LGO,LGO,,1,POS,R,,BC,R,2,2
+Timothy Moyer,2345,333,Grey Goose McGillicuddy,1961,770,PO,437,T6,0,0,2,8,-0.02%,0.02%,0,0,97,8,2,WAS,ARI,PO,PO,,1,BS,R,B,BN,L,1,9
+Gene Hennig,2040,127,Grey Goose McGillicuddy,1961,210,1B,83,T6,1,0,2,8,0.01%,-0.01%,0,0,97,8,2,WAS,ARI,1B,1B,,1,BS,R,B,BC,R,4,1
+Mylo Grams,396,710,Grey Goose McGillicuddy,1961,210,DP,500,T6,1,1,2,8,-0.09%,0.09%,0,0,97,8,2,WAS,ARI,LGO,LGO,,1,BS,R,B,BC,R,2,2
 Will Power,8,527,Timothy Moyer,2345,560,2B,33,B6,0,0,2,8,0.56%,-0.56%,0,1,98,8,2,ARI,WAS,2B,2B,,1,BB,L,B,BN,R,6,6
 Assassin Panda,15,130,Timothy Moyer,2345,48,1B,82,B6,0,2,2,8,1.16%,-1.16%,0,1,98,8,2,ARI,WAS,1B,1B,,1,BB,L,B,BP,L,7,7
 Villar Porn,2184,,Timothy Moyer,2345,,Auto K,,B6,0,5,2,8,-1.03%,1.03%,0,0,98,8,2,ARI,WAS,Auto K,Auto K,,9,BB,L,B,BN,R,3,8
