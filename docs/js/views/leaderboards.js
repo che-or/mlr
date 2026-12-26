@@ -1,6 +1,6 @@
 import { state } from '../state.js';
-import { loadStats, displayName } from '../data.js';
-import { formatStat, getSeasonSort, getTeamName, getMlrFranchiseLabel } from '../utils.js';
+import { loadStats, loadPlayoffBrackets, displayName } from '../data.js';
+import { formatStat, getSeasonSort, getTeamName, getMlrFranchiseLabel, playoffChampions } from '../utils.js';
 import { wireTeamLinks } from './player.js';
 import {
     COUNTING_STATS, STAT_DEFINITIONS, STAT_DESCRIPTIONS,
@@ -19,6 +19,9 @@ function updateSeasonDefaults(league) {
     if (svEl)  svEl.value  = getSeasonMin('sv',  league);
     if (attEl) attEl.value = getSeasonMin('att', league);
 }
+
+// games a season in progress needs before its rate stats join the Single Season card
+const SINGLE_SEASON_MIN_GAMES = 8;
 
 // ── Control wiring ────────────────────────────────────────────────────────────
 
@@ -273,18 +276,19 @@ async function renderLeaderboard() {
 
         // ── Single Season card (only shown when there are multiple seasons) ─
         if (displaySeasons.length > 1) {
-            // The per-season qualifier above is prorated to games played so far, which
-            // correctly handles a past season that ended up genuinely short (a bye week,
-            // a lockout-shortened season) - but a season that has BARELY STARTED prorates
-            // down to almost nothing, letting a couple of PAs on a hot streak look like an
-            // all-time single-season leader next to full seasons. Gate the cross-season
-            // card on a season having played at least half as many games as the fullest
-            // season on record, so a season that's under half done doesn't show up here yet
-            // (its per-season "Season N" card still shows its in-progress leaders as normal).
-            const refGames = Math.max(0, ...Object.values(seasonGames));
-            const eligibleSeasons = new Set(
-                displaySeasons.filter(ds => refGames === 0 || (seasonGames[ds] || 0) >= 0.5 * refGames)
-            );
+            // Counting totals can't be inflated by a short season, so every season counts. Rate stats
+            // leave out a season still being played until it is long enough to be a fair comparison.
+            const eligibleSeasons = new Set(displaySeasons);
+            if (!isCounting) {
+                const latest = displaySeasons[0];
+                // team leaderboards don't load team_hitting; their own rows carry games played
+                const latestGames = isTeam
+                    ? seasonData.filter(r => r['Display Season'] === latest).reduce((m, r) => Math.max(m, r.G || 0), 0)
+                    : seasonGames[latest] || 0;
+                if (latestGames < SINGLE_SEASON_MIN_GAMES && !(await hasChampion(league, latest))) {
+                    eligibleSeasons.delete(latest);
+                }
+            }
             const ssRows = (isTeam
                 ? filterTeamSeasonRows(seasonData, null, stat, isCounting)
                 : filterSeasonRows(seasonData, null, stat, isHitting, isCounting, selTeam, selType, minPA, minOuts, minAtt, minDec, minOpp, seasonGames)
@@ -374,6 +378,14 @@ async function renderLeaderboard() {
         console.error(err);
         display.innerHTML = '<p>Failed to load leaderboard data.</p>';
     }
+}
+
+// A season with a champion is over, however few games it had.
+async function hasChampion(league, season) {
+    const base = league.replace('_playoff', '');
+    if (base === 'fcb') return season in state.fcbChampions;
+    await loadPlayoffBrackets(base).catch(() => null); // leagues without brackets have no champions
+    return season in playoffChampions(base);
 }
 
 // ── Filtering helpers ─────────────────────────────────────────────────────────
