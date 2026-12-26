@@ -109,7 +109,7 @@
       "league": "fcb",
       "season": "S6",
       "games": 8,
-      "hash": "85f8f6c6a10ba5c2",
+      "hash": "3085a160eed05e64",
       "ids": [
         6001,
         6002,
@@ -667,7 +667,7 @@
       "league": "milr",
       "season": "S5",
       "games": 168,
-      "hash": "c35ccc6e18c29244",
+      "hash": "cfe2a709101d8048",
       "ids": [
         5001,
         5002,
@@ -844,7 +844,7 @@
       "league": "milr",
       "season": "S6",
       "games": 196,
-      "hash": "ab0f072997482432",
+      "hash": "52e3736a016c908f",
       "ids": [
         6001,
         6002,
@@ -1049,7 +1049,7 @@
       "league": "milr",
       "season": "S7",
       "games": 112,
-      "hash": "35e868200975d197",
+      "hash": "09c3dc60f628d6b5",
       "ids": [
         7001,
         7002,
@@ -1227,7 +1227,7 @@
       "league": "milr",
       "season": "S8B",
       "games": 32,
-      "hash": "e875ca9a16271d7d",
+      "hash": "abe75159addb4985",
       "ids": [
         8501,
         8502,
@@ -1268,7 +1268,7 @@
       "league": "milr",
       "season": "S9",
       "games": 56,
-      "hash": "089e61c3e61ccd3e",
+      "hash": "85a67fccb8ee3b49",
       "ids": [
         9001,
         9002,
@@ -1333,7 +1333,7 @@
       "league": "milr",
       "season": "S10",
       "games": 70,
-      "hash": "9b9e4933f964bd59",
+      "hash": "84525492cdb54cdc",
       "ids": [
         10001,
         10002,
@@ -1517,7 +1517,7 @@
       "league": "milr",
       "season": "S12",
       "games": 70,
-      "hash": "9c9554ac5e9442da",
+      "hash": "2ffe3bf4efc80bfe",
       "ids": [
         12001,
         12002,
@@ -1596,7 +1596,7 @@
       "league": "milr",
       "season": "S13",
       "games": 40,
-      "hash": "75bf17a14e0068b7",
+      "hash": "82d55a56c7d395f4",
       "ids": [
         13001,
         13002,
@@ -1801,7 +1801,7 @@
       "league": "mlr",
       "season": "S1",
       "games": 42,
-      "hash": "44a2fb284f010864",
+      "hash": "bdfc16a0e1dd2561",
       "ids": [
         1001,
         1002,
@@ -1852,7 +1852,7 @@
       "league": "mlr",
       "season": "S2",
       "games": 191,
-      "hash": "da64716caae58a9b",
+      "hash": "192d4862c37accc5",
       "ids": [
         2001,
         2002,
@@ -2052,7 +2052,7 @@
       "league": "mlr",
       "season": "S3",
       "games": 192,
-      "hash": "8d191d9a8ce3455f",
+      "hash": "c67572d902d183d9",
       "ids": [
         3001,
         3002,
@@ -2253,7 +2253,7 @@
       "league": "mlr",
       "season": "S4",
       "games": 240,
-      "hash": "700981b734c0e12c",
+      "hash": "fad2d960fc5d2978",
       "ids": [
         4001,
         4002,
@@ -2502,7 +2502,7 @@
       "league": "mlr",
       "season": "S5",
       "games": 240,
-      "hash": "5526d61057b95055",
+      "hash": "55f9209aa1cea4eb",
       "ids": [
         5001,
         5002,
@@ -3000,7 +3000,7 @@
       "league": "mlr",
       "season": "S7",
       "games": 240,
-      "hash": "a28e69c8e84c907b",
+      "hash": "7b28e239845452a6",
       "ids": [
         7001,
         7002,
@@ -4623,7 +4623,7 @@
       "league": "mlr_playoff",
       "season": "S1",
       "games": 1,
-      "hash": "fbd6d8ffa7977976",
+      "hash": "0c8a6d2c50f7084d",
       "ids": [
         1001
       ],
@@ -4633,7 +4633,7 @@
       "league": "mlr_playoff",
       "season": "S2",
       "games": 7,
-      "hash": "ed48a5f9345ecdf9",
+      "hash": "50f87ba6a5b16629",
       "ids": [
         2001,
         2002,
@@ -4649,7 +4649,7 @@
       "league": "mlr_playoff",
       "season": "S3",
       "games": 7,
-      "hash": "53b242db9fd0fe32",
+      "hash": "e309665a9c701e6f",
       "ids": [
         3001,
         3002,
@@ -4665,7 +4665,7 @@
       "league": "mlr_playoff",
       "season": "S4",
       "games": 11,
-      "hash": "214a5e37e3129b9e",
+      "hash": "d260cc50e82f9fce",
       "ids": [
         4001,
         4002,
@@ -4685,7 +4685,7 @@
       "league": "mlr_playoff",
       "season": "S5",
       "games": 11,
-      "hash": "7c75000ecbec4e94",
+      "hash": "9886a490ac33d5c1",
       "ids": [
         5001,
         5002,
