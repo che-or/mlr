@@ -40,6 +40,9 @@ STANDARD_HITTING_VS_TEAM_COLS = ['ID', 'Franchise', 'WAR', 'G', 'PA', 'AB', 'R',
 STANDARD_PITCHING_VS_TEAM_COLS = ['ID', 'Franchise', 'WAR', 'W', 'L', 'W-L%', 'ERA', 'G', 'GS',
     'GF', 'CG', 'SHO', 'SV', 'OPP', 'HLD', 'IP', 'H', 'ER', 'HR', 'BB', 'IBB', 'Auto BB', 'SO', 'BF', 'ERA-']
 
+OPPONENT_BATTING_SPLIT_COLS = ['ID', 'BF', 'AB', 'H', '2B', '3B', 'HR', 'BB', 'IBB', 'SO', 'SB', 'CS',
+    'BA', 'OBP', 'SLG', 'OPS', 'BABIP']
+
 def _drop_unused_columns(df):
     '''
     Function for dropping the df columns that aren't used by MLR Reference
@@ -113,7 +116,7 @@ def _split_table(league, name, season, active, gamelog_df, players_df, load_all,
     if active and path.exists():
         cache = pd.read_csv(path)
         cache['G_list'] = cache['G_list'].apply(ast.literal_eval)
-        for col in ['Batting Type', 'Pitching Type', 'Pos', 'Lineup Spot']:
+        for col in ['Batting Type', 'Pitching Type', 'Pos', 'Lineup Spot', 'Out Count', 'Base State']:
             if col in cache.columns: # text columns, blank for unknown
                 cache[col] = cache[col].map(lambda v: '' if pd.isna(v) else str(v).removesuffix('.0'))
         cache = cache[cache['Season'] != season]
@@ -133,6 +136,24 @@ def _split_table(league, name, season, active, gamelog_df, players_df, load_all,
 
 def _write_json(df, path):
     _finalize_stats_df(df).to_json(path, orient = 'records', indent = 2)
+
+
+def _write_situation_splits(league, split_args, paths):
+    '''
+    Career batting by outs and by base state, then the same for the batting line against pitchers. No games or runs:
+    neither belongs to one situation.
+    '''
+    hitting_cols = [c for c in STANDARD_HITTING_VS_TEAM_COLS if c not in ('Franchise', 'G', 'R')]
+    tables = [('hitting', split_stats.build_situation_hitting, hitting_cols),
+              ('opponent_batting', split_stats.build_situation_opponent_batting, OPPONENT_BATTING_SPLIT_COLS)]
+    splits = [('outs', 'Out Count'), ('base_state', 'Base State')]
+    for (kind, build, cols), (name, split), path in zip(
+            [t for t in tables for _ in splits], splits * len(tables), paths):
+        table = _split_table(league, f'{kind}_{name}', *split_args, functools.partial(build, split = split))
+        totals = split_stats.aggregate_split(table, ['ID', split], split)
+        if kind == 'opponent_batting':
+            totals = totals.rename(columns = {'PA': 'BF'})
+        _write_json(totals[cols + [split]], path)
 
 
 def main():
@@ -182,7 +203,9 @@ def main():
         if league in ['mlr', 'mlr_playoff']:
             p_split += [Path(f'../docs/generated/{league}_{name}.json') for name in
                         ('hitting_stats_by_position', 'career_hitting_by_position',
-                         'career_hitting_by_team_position', 'career_hitting_by_order')]
+                         'career_hitting_by_team_position', 'career_hitting_by_order',
+                         'career_hitting_by_outs', 'career_hitting_by_base_state',
+                         'career_pitching_by_outs', 'career_pitching_by_base_state')]
 
         p_hscache = Path(f'../data/cache/{league}_hitting_stats_cache.csv')
         p_pscache = Path(f'../data/cache/{league}_pitching_stats_cache.csv')
@@ -317,12 +340,15 @@ def main():
                                  functools.partial(split_stats.build_split_hitting, split = split)),
                     league, split)
                 for name, split in (('hitting_position', 'Pos'), ('hitting_spot', 'Lineup Spot'))]
-            season_p, career_p, team_p, career_s = p_split[2:]
+            season_p, career_p, team_p, career_s = p_split[2:6]
             _write_json(split_stats.split_season_rows(by_position, 'Pos'), season_p)
             _write_json(split_stats.aggregate_split(by_position, ['ID', 'Pos'], 'Pos'), career_p)
             _write_json(split_stats.aggregate_split(by_position, ['ID', 'Franchise', 'Pos'], 'Pos'), team_p)
             spot_cols = [c for c in STANDARD_HITTING_VS_TEAM_COLS if c != 'Franchise'] + ['Lineup Spot']
             _write_json(split_stats.aggregate_split(by_spot, ['ID', 'Lineup Spot'], 'Lineup Spot')[spot_cols], career_s)
+
+            print('Calculating hitting stats by outs and base state...')
+            _write_situation_splits(league, split_args, p_split[6:])
 
         print('Calculating team hitting stats...')
         team_hitting_stats = get_aggregated_hitting_stats(hitting_stats, 'full-team')

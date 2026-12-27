@@ -559,9 +559,14 @@ nav {
     background: var(--primary-color);
     color: var(--text-color);
     border: 1px solid var(--border-color);
+    border-radius: 0;
     font-size: 0.9rem;
     cursor: pointer;
     font-family: inherit;
+}
+
+.lt-season-btn + .lt-season-btn {
+    border-left: none;
 }
 
 .lt-season-btn:first-child {
@@ -570,7 +575,6 @@ nav {
 
 .lt-season-btn:last-child {
     border-radius: 0 4px 4px 0;
-    border-left: none;
 }
 
 .lt-season-btn.active {
@@ -758,6 +762,11 @@ tr.compare-section-header td {
 
 .stats-section + .stats-section {
     margin-top: 20px;
+}
+
+/* no gap under a section that the Splits dropdown has hidden */
+.stats-section[hidden] + .stats-section {
+    margin-top: 0;
 }
 
 .glossary-select-header {
@@ -2559,4 +2568,22 @@ a.schedule-box:hover { border-color: var(--accent-color); }
 .split-note {
     font-size: 0.85em;
     opacity: 0.75;
+}
+
+.split-tab-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 4px 0 10px;
+}
+
+.base-state-icon {
+    display: block;
+    margin: -3px auto;
+}
+
+.split-tab-row select {
+    padding: 4px 8px;
+    font-size: 0.9rem;
 }
