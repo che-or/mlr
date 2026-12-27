@@ -4,7 +4,9 @@ from pathlib import Path
 
 
 def _get_base_state_svg(obc):
-    bases = {"first": bool(obc & 1), "second": bool(obc & 2), "third": bool(obc & 4)}
+    # OBC codes are not a bitmask: 3 is a runner on third, 4 is runners on first and second
+    runners = [(), (1,), (2,), (3,), (1, 2), (1, 3), (2, 3), (1, 2, 3)][obc]
+    bases = {"first": 1 in runners, "second": 2 in runners, "third": 3 in runners}
     def diamond(filled, points):
         color = "#D7DADC" if filled else "none"
         return f'<polygon points="{points}" fill="{color}" stroke="#D7DADC" stroke-width="1.5"/>'

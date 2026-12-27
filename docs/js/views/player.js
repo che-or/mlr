@@ -498,19 +498,39 @@ function renderLeagueStats(container, label, lgH, lgP, primaryRole, league) {
     // A single tab bar switches between the season-by-season tables and the career breakdowns.
     // Each breakdown is lazy-loaded on first switch, since its JSON files can be large and
     // shouldn't be fetched on every page load.
-    const tabs = [{ key: 'vsteam', label: 'vs Team', build: () => buildVsTeam(prefix, lgH, lgP, primaryRole, league) }];
-    // Hidden for now: uncomment to show the By Position and By Lineup Spot tabs
-    // if (lgH.length) {
-    //     tabs.push({ key: 'position', label: 'By Position', build: () => buildSplit(prefix, league, 'career_hitting_by_position', 'Pos') });
-    //     tabs.push({ key: 'spot', label: 'By Lineup Spot', build: () => buildSplit(prefix, league, 'career_hitting_by_order', 'Lineup Spot') });
-    // }
+    // Splits offered besides vs Team: batting, plus pitching where there is a pitchingStatType. With none listed, the tab is just "vs Team".
+    const extraSplits = [];
+    // Hidden for now: uncomment to add the Position, Lineup Spot, Outs and Base State splits
+    // extraSplits.push({ label: 'Position', statType: 'career_hitting_by_position', column: 'Pos', note: 'S13 not included.' });
+    // extraSplits.push({ label: 'Lineup Spot', statType: 'career_hitting_by_order', column: 'Lineup Spot', note: 'S13 not included.' });
+    // extraSplits.push({ label: 'Outs', statType: 'career_hitting_by_outs', column: 'Out Count', pitchingStatType: 'career_pitching_by_outs' });
+    // extraSplits.push({ label: 'Base State', statType: 'career_hitting_by_base_state', column: 'Base State', pitchingStatType: 'career_pitching_by_base_state' });
+    const tabs = [{
+        key: 'splits',
+        label: extraSplits.length ? 'Splits' : 'vs Team',
+        build: div => buildSplits(div, select, prefix, lgH, lgP, primaryRole, league, extraSplits),
+    }];
 
     const tabBar = document.createElement('div');
     tabBar.className = 'lt-season-toggle';
-    tabBar.style.margin = '4px 0 10px';
     tabBar.innerHTML = '<button class="lt-season-btn active" data-tab="season">Season-by-Season</button>'
         + tabs.map(t => `<button class="lt-season-btn" data-tab="${t.key}">${t.label}</button>`).join('');
-    container.appendChild(tabBar);
+
+    // The split dropdown sits beside the tab bar and only shows while the Splits tab is open
+    const picker = document.createElement('label');
+    picker.style.display = 'none';
+    picker.innerHTML = 'Split: <select>'
+        + [...new Set(['vs Team',
+            ...(lgH.length ? extraSplits : []).map(sp => sp.label),
+            ...(lgP.length ? extraSplits.filter(sp => sp.pitchingStatType) : []).map(sp => sp.label),
+        ])].map(l => `<option>${l}</option>`).join('')
+        + '</select>';
+    const select = picker.querySelector('select');
+
+    const tabRow = document.createElement('div');
+    tabRow.className = 'split-tab-row';
+    tabRow.append(tabBar, picker);
+    container.appendChild(tabRow);
 
     const seasonDiv = document.createElement('div');
     if (primaryRole === 'pitcher') {
@@ -528,67 +548,140 @@ function renderLeagueStats(container, label, lgH, lgP, primaryRole, league) {
         container.appendChild(tab.div);
     }
 
-    tabBar.querySelectorAll('.lt-season-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-            tabBar.querySelectorAll('.lt-season-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            seasonDiv.style.display = btn.dataset.tab === 'season' ? '' : 'none';
-            for (const t of tabs) t.div.style.display = btn.dataset.tab === t.key ? '' : 'none';
+    tabRow.showTab = async key => {
+        tabBar.querySelectorAll('.lt-season-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === key));
+        seasonDiv.style.display = key === 'season' ? '' : 'none';
+        for (const t of tabs) t.div.style.display = key === t.key ? '' : 'none';
+        picker.style.display = key === 'splits' && select.options.length > 1 ? '' : 'none';
 
-            const tab = tabs.find(t => t.key === btn.dataset.tab);
-            if (tab && !tab.loaded) {
-                tab.loaded = true;
-                tab.div.innerHTML = '<p>Loading...</p>';
-                try {
-                    tab.div.innerHTML = await tab.build();
-                    tab.div.querySelectorAll('.stats-table').forEach(t => makeTableSortable(t, { sortableTeam: true }));
-                } catch (err) {
-                    console.error(err);
-                    tab.loaded = false;
-                    tab.div.innerHTML = `<p>Failed to load ${tab.label} stats.</p>`;
-                }
+        const tab = tabs.find(t => t.key === key);
+        if (tab && !tab.loaded) {
+            tab.loaded = true;
+            tab.div.innerHTML = '<p>Loading...</p>';
+            try {
+                await tab.build(tab.div);
+            } catch (err) {
+                console.error(err);
+                tab.loaded = false;
+                tab.div.innerHTML = `<p>Failed to load ${tab.label} stats.</p>`;
             }
-            setStickyColumnOffsets();
+        }
+        setStickyColumnOffsets();
+    };
+
+    // Regular season and postseason have their own copies of these controls; keep them in step
+    tabBar.querySelectorAll('.lt-season-btn').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.split-tab-row').forEach(row => row.showTab(btn.dataset.tab));
+    }));
+    select.addEventListener('change', event => {
+        if (!event.isTrusted) return; // set by the other copy, below
+        document.querySelectorAll('.split-tab-row select').forEach(other => {
+            if (other === select || ![...other.options].some(o => o.value === select.value)) return;
+            other.value = select.value;
+            other.dispatchEvent(new Event('change'));
         });
     });
 }
 
-async function buildVsTeam(prefix, lgH, lgP, primaryRole, league) {
+// Career breakdowns: the dropdown picks one split for every section. A side without that split
+// (pitching by position or lineup spot) is hidden. Files are only fetched when first needed.
+async function buildSplits(container, select, prefix, lgH, lgP, primaryRole, league, extraSplits) {
     const playerId = state.currentPlayerId;
-    const [hittingData, pitchingData] = await Promise.all([
-        lgH.length ? loadStats(league, 'hitting_vs_team')  : Promise.resolve(null),
-        lgP.length ? loadStats(league, 'pitching_vs_team') : Promise.resolve(null),
-    ]);
+    const vsTeam = (statType, isPitching) => ({
+        label: 'vs Team',
+        statType,
+        render: data => {
+            const rows = data.filter(r => r.ID === playerId);
+            const sortField = isPitching ? 'IP' : 'PA';
+            rows.sort((a, b) => (b[sortField] || 0) - (a[sortField] || 0));
+            return createVsTeamTable(rows, isPitching);
+        },
+    });
 
-    const buildSide = (data, isPitching, sectionTitle) => {
-        if (!data) return '';
-        const rows = data.filter(r => r.ID === playerId);
-        const sortField = isPitching ? 'IP' : 'PA';
-        rows.sort((a, b) => (b[sortField] || 0) - (a[sortField] || 0));
-        return createVsTeamTable(sectionTitle, rows, isPitching);
+    const sides = [];
+    if (lgH.length) sides.push({ name: 'Batting', splits: [
+        vsTeam('hitting_vs_team', false),
+        ...extraSplits.map(sp => ({ ...sp, render: data => createSplitTable(data, playerId, sp.column)
+            + (sp.note ? `<p class="split-note">${sp.note}</p>` : '') })),
+    ] });
+    if (lgP.length) sides.push({ name: 'Pitching', splits: [
+        vsTeam('pitching_vs_team', true),
+        ...extraSplits.filter(sp => sp.pitchingStatType).map(sp => ({ label: sp.label, statType: sp.pitchingStatType,
+            render: data => createSplitTable(data, playerId, sp.column, true) })),
+    ] });
+    if (primaryRole === 'pitcher') sides.reverse();
+
+    container.innerHTML = sides.map(side =>
+        `<div class="stats-section"><h3 class="section-title">${prefix}${side.name} Stats</h3><div class="split-content"></div></div>`
+    ).join('');
+
+    let latest = 0;
+    const show = async () => {
+        const label = select.value;
+        const request = ++latest;
+        await Promise.all(sides.map(async (side, i) => {
+            const section = container.children[i];
+            const content = section.querySelector('.split-content');
+            const split = side.splits.find(sp => sp.label === label);
+            section.hidden = !split;
+            if (!split) return;
+            content.innerHTML = '<p>Loading...</p>';
+            try {
+                const data = await loadStats(league, split.statType);
+                if (request !== latest) return; // a newer choice was made while this one was loading
+                content.innerHTML = split.render(data);
+                content.querySelectorAll('.stats-table').forEach(t => makeTableSortable(t, { sortableTeam: true }));
+                setStickyColumnOffsets();
+            } catch (err) {
+                console.error(err);
+                if (request === latest) content.innerHTML = `<p>Failed to load ${label} stats.</p>`;
+            }
+        }));
     };
-
-    const hitting  = buildSide(hittingData,  false, `${prefix}Batting Stats`);
-    const pitching = buildSide(pitchingData, true,  `${prefix}Pitching Stats`);
-    return primaryRole === 'pitcher' ? pitching + hitting : hitting + pitching;
+    select.addEventListener('change', show);
+    await show();
 }
 
-// Career batting by position or lineup spot (MLR / MLR Playoffs only)
+// Career batting by position, lineup spot, outs or base state (MLR / MLR Playoffs only)
 const POSITION_ORDER = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF', 'DH', 'PH', 'PR'];
 
-async function buildSplit(prefix, league, statType, column) {
-    const playerId = state.currentPlayerId;
-    const data = await loadStats(league, statType);
-    const rank = r => column === 'Pos' ? POSITION_ORDER.indexOf(r.Pos) : Number(r[column]);
-    const rows = data.filter(r => r.ID === playerId).sort((a, b) => rank(a) - rank(b));
-    const label = column === 'Pos' ? 'Position' : 'Spot';
-    const cols = [column, ...VS_TEAM_STAT_DEFINITIONS.batting.filter(c => c !== 'Franchise')];
+// Base diamonds as in the Glossary's RE24 matrix; the runners for each OBC code are in the label
+const BASE_STATES = ['Bases empty', 'Runner on 1st', 'Runner on 2nd', 'Runner on 3rd',
+    'Runners on 1st and 2nd', 'Runners on 1st and 3rd', 'Runners on 2nd and 3rd', 'Bases loaded'];
+const OCCUPIED_BASES = [[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]];
+const BASE_POINTS = { 1: '19,9 24,14 19,19 14,14', 2: '12,2 17,7 12,12 7,7', 3: '5,9 10,14 5,19 0,14' };
 
-    let html = `<div class="stats-section"><h3 class="section-title">${prefix}Batting Stats</h3><h4>Batting by ${column === 'Pos' ? 'Position' : 'Lineup Spot'}</h4>`;
-    html += '<div class="stats-table-container"><table class="stats-table"><thead><tr>';
+function baseStateIcon(obc) {
+    const bases = [1, 2, 3].map(base => `<polygon points="${BASE_POINTS[base]}" `
+        + `fill="${OCCUPIED_BASES[obc].includes(base) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5"/>`);
+    return `<svg class="base-state-icon" width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="${BASE_STATES[obc]}">`
+        + `<title>${BASE_STATES[obc]}</title>${bases.join('')}</svg>`;
+}
+
+// First-column heading, table title, sort rank and cell content for each split
+const SPLIT_COLUMNS = {
+    'Pos':         { heading: 'Position', title: 'Position',    rank: v => POSITION_ORDER.indexOf(v) },
+    'Lineup Spot': { heading: 'Spot',     title: 'Lineup Spot', rank: Number },
+    'Out Count':   { heading: 'Outs',     title: 'Outs',        rank: Number },
+    'Base State':  { heading: 'Bases',    title: 'Base State',  rank: Number, cell: v => baseStateIcon(Number(v)) },
+};
+
+// Pitching splits show the batting line against the pitcher
+const OPPONENT_BATTING_COLUMNS = ['BF', 'AB', 'H', '2B', '3B', 'HR', 'BB', 'IBB', 'SO', 'SB', 'CS',
+    'BA', 'OBP', 'SLG', 'OPS', 'BABIP'];
+
+function createSplitTable(data, playerId, column, isPitching = false) {
+    const { heading, title, rank, cell = v => v } = SPLIT_COLUMNS[column];
+    const rows = data.filter(r => r.ID === playerId).sort((a, b) => rank(a[column]) - rank(b[column]));
+    // situational splits have no games or runs
+    const cols = [column, ...(isPitching ? OPPONENT_BATTING_COLUMNS
+        : VS_TEAM_STAT_DEFINITIONS.batting.filter(c => c !== 'Franchise' && (!rows.length || c in rows[0])))];
+
+    let html = `<h4>${isPitching ? 'Opponent Batting' : 'Batting'} by ${title}</h4>`;
+    html += `<div class="stats-table-container"><table class="stats-table${isPitching ? ' opponent-split' : ''}"><thead><tr>`;
     cols.forEach((col, i) => {
         const cls  = i < 2 ? ` class="sticky-col col-${i}"` : '';
-        html += `<th${cls} title="${STAT_DESCRIPTIONS[col] || ''}">${col === column ? label : col}</th>`;
+        html += `<th${cls} title="${STAT_DESCRIPTIONS[col] || ''}">${col === column ? heading : col}</th>`;
     });
     html += '</tr></thead><tbody>';
 
@@ -599,18 +692,17 @@ async function buildSplit(prefix, league, statType, column) {
         cols.forEach((col, i) => {
             const cls = i < 2 ? ` class="sticky-col col-${i}"` : '';
             if (col === column) {
-                html += `<td${cls}>${r[column]}</td>`;
+                html += `<td${cls}>${cell(r[column])}</td>`;
                 return;
             }
             let val = r[col];
-            if (val !== null && val !== undefined) val = suppressRateStat(col, val, r, false, false);
+            if (val !== null && val !== undefined) val = suppressRateStat(col, val, r, isPitching, isPitching);
             html += `<td${cls}>${formatStat(col, val)}</td>`;
         });
         html += '</tr>';
     });
 
     html += '</tbody></table></div>';
-    html += '<p class="split-note">S13 not included.</p></div>';
     return html;
 }
 
@@ -1028,7 +1120,7 @@ function addToggle(btnWrap, contentWrap, label, storageKey, league, lgH, lgP, pr
 }
 
 // ── vs Team breakdown (MLR / MLR Playoffs only) ─────────────────────────────
-// Rendered via the "vs Team" tab built in renderLeagueStats() above; the backing JSON
+// Rendered via the Splits tab built in renderLeagueStats() above; the backing JSON
 // file (docs/generated/{league}_{statType}.json) is only fetched on first switch to that
 // tab, since it's not part of the eager fetch list in displayPlayerPage() and can be large.
 
@@ -1036,10 +1128,10 @@ function addToggle(btnWrap, contentWrap, label, storageKey, league, lgH, lgP, pr
 // two tabs read as the same sections viewed two different ways. The inner "vs Team" h4 is
 // still needed (not just cosmetic) — makeTableSortable() sniffs it for "Pitching"/"Batting"
 // to pick the correct sort direction per stat.
-function createVsTeamTable(sectionTitle, rows, isPitching) {
+function createVsTeamTable(rows, isPitching) {
     const vsLabel = isPitching ? 'Pitching vs Team' : 'Batting vs Team';
     const cols = isPitching ? VS_TEAM_STAT_DEFINITIONS.pitching : VS_TEAM_STAT_DEFINITIONS.batting;
-    let html = `<div class="stats-section"><h3 class="section-title">${sectionTitle}</h3><h4>${vsLabel}</h4>`;
+    let html = `<h4>${vsLabel}</h4>`;
     html += '<div class="stats-table-container"><table class="stats-table vs-team-table"><thead><tr>';
     cols.forEach((col, i) => {
         const cls  = i < 2 ? ` class="sticky-col col-${i}"` : '';
@@ -1072,7 +1164,7 @@ function createVsTeamTable(sectionTitle, rows, isPitching) {
         html += '</tr>';
     });
 
-    html += '</tbody></table></div></div>';
+    html += '</tbody></table></div>';
     return html;
 }
 
@@ -1103,7 +1195,7 @@ function makeTableSortable(table, opts = {}) {
 
     headers.forEach((th, colIdx) => {
         const stat = th.textContent.replace(/[↑↓]/, '').trim();
-        if (['Season', 'Position', 'Spot'].includes(stat) || (stat === 'Team' && !sortableTeam)) return;
+        if (['Season', 'Position', 'Spot', 'Outs', 'Bases'].includes(stat) || (stat === 'Team' && !sortableTeam)) return;
         th.style.cursor = 'pointer';
 
         th.addEventListener('click', () => {
@@ -1117,6 +1209,8 @@ function makeTableSortable(table, opts = {}) {
             const cur         = th.dataset.sortDir;
             const lowerBetter = isTeamCol
                 ? true
+                : table.classList.contains('opponent-split') // a pitcher wants these low, apart from the counts listed
+                    ? !['BF','AB','SO','SB','CS'].includes(stat)
                 : isOpponent
                     ? !['SB','CS','DP'].includes(stat)
                     : (isPitching ? LOWER_BETTER_PITCH.has(stat) : LOWER_BETTER_BAT.has(stat));

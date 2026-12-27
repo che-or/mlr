@@ -4,6 +4,8 @@ Stat tables at a finer grain than player / season / team:
   - by type: the batting or pitching type at the time of each play, for seasons with a mid-season type change and for
     the by-type totals
   - by position and by lineup spot (batting, MLR and MLR playoffs, enriched seasons only)
+  - by number of outs and by base state at the start of the play (batting, and opponent batting for pitchers;
+    MLR and MLR playoffs, all seasons)
 
 The "build" functions make the grain from a gamelog (these are what gets cached); the rest layer on the lineup and
 adjustment sheet games and runs, and turn the tables into the generated files.
@@ -28,6 +30,8 @@ _DATA = Path(__file__).resolve().parent.parent / 'data'
 # gamelog Position numbers: 1-9 fielding positions, 10 DH, 11 PH, 12 PR
 _POSITIONS = {**{n: POS_NAMES[str(n)] for n in range(1, 10)}, 10: 'DH', 11: 'PH', 12: 'PR'}
 _GAMELOG_COLS = {'Pos': 'Position', 'Lineup Spot': 'Batting Order'}
+# situational splits; named apart from the gamelog's own Outs / OBC, which the stat calculations still read
+_SITUATION_COLS = {'Out Count': 'Outs', 'Base State': 'OBC'}
 _HITTING_COUNTS = ['HR', '3B', '2B', '1B', 'BB', 'IBB', 'FO', 'SO', 'Auto K', 'PO', 'RGO', 'LGO', 'LO',
     'SF', 'SH', 'GO', 'GIDP', 'GITP', 'SB', 'CS', 'H', 'PA', 'AB', 'TB', 'G', 'R', 'RBI',
     '1RHR', '2RHR', '3RHR', '4RHR', 'TB+', 'H_RISP', 'AB_RISP',
@@ -70,6 +74,19 @@ def build_split_hitting(df, players, split):
     # rows with no value stay in (as '') so the league averages cover every play; they are dropped from the output
     table = _hitting_stats_table(df.assign(**{split: labels.fillna('')}), split = split)
     return _finish_hitting_split(table, players, split)
+
+
+def build_situation_hitting(df, players, split):
+    '''Batting stats by 'Out Count' or 'Base State' (the OBC code) before each play.'''
+    labels = df[_SITUATION_COLS[split]].astype(int).astype(str)
+    table = _hitting_stats_table(df.assign(**{split: labels}), split = split)
+    return _finish_hitting_split(table, players, split)
+
+
+def build_situation_opponent_batting(df, players, split):
+    '''The batting line against each pitcher by 'Out Count' or 'Base State': the hitting table grouped by pitcher.'''
+    df = df[df['Pitcher ID'].notna()] # the added runner-movement rows have none
+    return build_situation_hitting(df.assign(**{'Hitter ID': df['Pitcher ID'].astype(int)}), players, split)
 
 
 # ---- games and runs -------------------------------------------------------

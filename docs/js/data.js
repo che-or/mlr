@@ -18,7 +18,9 @@ function statPath(league, type) {
     //       'hitting_by_team_type' | 'pitching_by_team_type'
     //       'hitting_type_splits' | 'pitching_type_splits'
     //       'hitting_by_position' | 'career_hitting_by_position'
-    //       'career_hitting_by_team_position' | 'career_hitting_by_order' (MLR / MLR playoffs only)
+    //       'career_hitting_by_team_position' | 'career_hitting_by_order' |
+    //       'career_hitting_by_outs' | 'career_hitting_by_base_state' |
+    //       'career_pitching_by_outs' | 'career_pitching_by_base_state' (MLR / MLR playoffs only)
     const map = {
         hitting:               `${GENERATED}/${league}_hitting_stats.json`,
         pitching:              `${GENERATED}/${league}_pitching_stats.json`,
@@ -41,6 +43,10 @@ function statPath(league, type) {
         hitting_by_position:   `${GENERATED}/${league}_hitting_stats_by_position.json`,
         career_hitting_by_position:      `${GENERATED}/${league}_career_hitting_by_position.json`,
         career_hitting_by_team_position: `${GENERATED}/${league}_career_hitting_by_team_position.json`,
+        career_hitting_by_outs:          `${GENERATED}/${league}_career_hitting_by_outs.json`,
+        career_hitting_by_base_state:    `${GENERATED}/${league}_career_hitting_by_base_state.json`,
+        career_pitching_by_outs:         `${GENERATED}/${league}_career_pitching_by_outs.json`,
+        career_pitching_by_base_state:   `${GENERATED}/${league}_career_pitching_by_base_state.json`,
         career_hitting_by_order:         `${GENERATED}/${league}_career_hitting_by_order.json`,
     };
     return map[type] || null;
@@ -134,22 +140,30 @@ export async function loadCoreData() {
 
 // Returns cached data if already loaded; otherwise fetches and caches.
 // key is e.g. "mlr_hitting", "milr_career_pitching", "mlr_hitting_by_team"
+const pendingStats = new Map(); // downloads still in progress, by key
+
 export async function loadStats(league, type) {
     const key = `${league}_${type}`;
+    if (pendingStats.has(key)) return pendingStats.get(key);
     if (state.loaded.has(key)) return state.stats[key];
 
     const path = statPath(league, type);
     if (!path) throw new Error(`No path known for ${key}`);
 
-    state.loaded.add(key); // mark before fetch to prevent duplicate in-flight requests
-    try {
-        const data = await fetch(path).then(r => r.json());
-        state.stats[key] = data;
-        return data;
-    } catch (err) {
-        state.loaded.delete(key); // allow retry on failure
-        throw err;
-    }
+    state.loaded.add(key);
+    const request = fetch(path)
+        .then(r => r.json())
+        .then(data => {
+            state.stats[key] = data;
+            return data;
+        })
+        .catch(err => {
+            state.loaded.delete(key); // allow retry on failure
+            throw err;
+        })
+        .finally(() => pendingStats.delete(key));
+    pendingStats.set(key, request);
+    return request;
 }
 
 // Convenience: load both hitting and pitching for a league at once
