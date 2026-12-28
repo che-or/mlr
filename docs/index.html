@@ -6,6 +6,15 @@
     <title>MLR Reference</title>
     <link rel="icon" type="image/png" href="baseball_snoo.png">
     <link rel="stylesheet" href="style.css">
+    <script>
+        // 10th anniversary header for all of 2027 (visitor's local date).
+        // Preview either view with ?anniversary=1 or ?anniversary=0.
+        (function () {
+            var forced = new URLSearchParams(location.search).get('anniversary');
+            var on = forced === null ? new Date().getFullYear() === 2027 : forced === '1';
+            if (on) document.documentElement.classList.add('anniversary');
+        })();
+    </script>
 </head>
 <body>
     <div id="loader" class="loader-container">
@@ -15,7 +24,17 @@
 
     <div id="app" style="display: none;">
         <header>
-            <h1>MLR Reference</h1>
+            <svg class="anniversary-snoo" viewBox="-100 0 700 500" role="img" aria-label="10 Years, 2017 to 2027">
+                <image href="baseball_snoo.png" width="500" height="500"/>
+                <path class="ribbon" d="M130 375 L-90 360 L-60 393 L-90 430 L130 440 Z"/>
+                <path class="ribbon" d="M370 375 L590 360 L560 393 L590 430 L370 440 Z"/>
+                <path class="ribbon" d="M95 348 Q250 388 405 348 L405 413 Q250 453 95 413 Z"/>
+                <path id="anniversary-curve" d="M95 401 Q250 441 405 401" fill="none"/>
+                <text font-size="50"><textPath href="#anniversary-curve" startOffset="50%" textLength="270" lengthAdjust="spacingAndGlyphs">10 YEARS</textPath></text>
+                <text font-size="44" x="15" y="416" textLength="115" lengthAdjust="spacingAndGlyphs" transform="rotate(4 15 401)">2017</text>
+                <text font-size="44" x="485" y="416" textLength="115" lengthAdjust="spacingAndGlyphs" transform="rotate(-4 485 401)">2027</text>
+            </svg>
+            <h1><img src="baseball_snoo.png" alt="" class="title-snoo"> MLR Reference</h1>
             <nav>
                 <a href="#/home" class="nav-tab" id="home-tab">Home</a>
                 <a href="#/stats" class="nav-tab" id="stats-tab">Player Stats</a>

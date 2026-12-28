@@ -36,6 +36,61 @@ header h1 {
     margin-bottom: 5px;
 }
 
+/* Everyday header: snoo at the start of the title. */
+.title-snoo {
+    height: 1.45em;  /* fallbacks for browsers without the cap unit */
+    height: 2.078cap;
+    vertical-align: -0.34em;
+    vertical-align: calc(-0.49cap);
+}
+
+/* 10th anniversary header (index.html adds html.anniversary during 2027): the
+   title snoo gives way to one with a "2017 / 10 Years / 2027" ribbon in the top
+   left, beside the title and tabs. */
+html.anniversary .title-snoo,
+.anniversary-snoo {
+    display: none;
+}
+
+html.anniversary .anniversary-snoo {
+    display: block;
+}
+
+.anniversary-snoo {
+    position: absolute;
+    top: 20px;
+    /* Centered between the left edge of <main> (max(20px, 50% - 600px)) and the
+       first tab (50% - 336px, half the tab row). 70px is half the svg width. */
+    left: calc((max(20px, 50% - 600px) + 50% - 336px) / 2 - 70px);
+    /* Gold ribbon. For white use: --ribbon-fill: #fff; --ribbon-ink: #d63a00; */
+    --ribbon-fill: #ffc83d;
+    --ribbon-ink: #111;
+    height: 100px;
+    width: 140px;
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-weight: 900;
+    text-anchor: middle;
+}
+
+.anniversary-snoo .ribbon {
+    fill: var(--ribbon-fill);
+    stroke: #111;
+    stroke-width: 7;
+    stroke-linejoin: round;
+}
+
+.anniversary-snoo text {
+    fill: var(--ribbon-ink);
+}
+
+/* Too narrow to sit beside the tabs: center it above the title instead. */
+@media (max-width: 1040px) {
+    .anniversary-snoo {
+        position: static;
+        margin: 0 auto;
+    }
+}
+
 main {
     max-width: 1200px;
     margin: 0 auto;
