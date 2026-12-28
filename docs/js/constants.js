@@ -156,6 +156,11 @@ export const LEADERBOARD_ONLY_STATS = {
 
 // Leagues that have by-team and by-type breakdown files
 export const LEAGUES_WITH_BREAKDOWNS = ['mlr', 'mlr_playoff'];
+// Leagues with splits on the player page (SPLIT_LEAGUES in generate_web_data.py)
+export const LEAGUES_WITH_SPLITS = ['mlr', 'mlr_playoff', 'milr', 'milr_playoff', 'fcb', 'gib', 'eco', 'llr', 'npr', 'wbc'];
+export const LEAGUES_WITH_VS_TEAM = ['mlr', 'mlr_playoff', 'gib'];
+// Leagues besides MLR whose player pages show career totals per team under the season rows
+export const LEAGUES_WITH_TEAM_TOTALS = ['gib'];
 
 // Leagues that have career stat files
 export const LEAGUES_WITH_CAREER = ['mlr', 'mlr_playoff', 'milr', 'milr_playoff', 'fcb', 'gib'];
