@@ -40,8 +40,12 @@ STANDARD_HITTING_VS_TEAM_COLS = ['ID', 'Franchise', 'WAR', 'G', 'PA', 'AB', 'R',
 STANDARD_PITCHING_VS_TEAM_COLS = ['ID', 'Franchise', 'WAR', 'W', 'L', 'W-L%', 'ERA', 'G', 'GS',
     'GF', 'CG', 'SHO', 'SV', 'OPP', 'HLD', 'IP', 'H', 'ER', 'HR', 'BB', 'IBB', 'Auto BB', 'SO', 'BF', 'ERA-']
 
-OPPONENT_BATTING_SPLIT_COLS = ['ID', 'BF', 'AB', 'H', '2B', '3B', 'HR', 'BB', 'IBB', 'SO', 'SB', 'CS',
-    'BA', 'OBP', 'SLG', 'OPS', 'BABIP']
+PITCHING_SPLIT_COLS = ['ID', 'WAR', 'BF', 'H', 'HR', 'SB', 'CS', 'BB', 'IBB', 'Auto BB', 'SO', 'DP',
+    'BA', 'OBP', 'SLG', 'OPS',
+    'GB%', 'FB%', 'RE24']
+
+INNING_PITCHING_COLS = ['ID', 'WAR', 'ERA', 'G', 'IP', 'BF', 'H', 'ER', 'HR', 'SB', 'CS', 'BB', 'IBB', 'Auto BB',
+    'SO', 'DP', 'BA', 'OBP', 'SLG', 'OPS', 'ERA-']
 
 def _drop_unused_columns(df):
     '''
@@ -116,7 +120,7 @@ def _split_table(league, name, season, active, gamelog_df, players_df, load_all,
     if active and path.exists():
         cache = pd.read_csv(path)
         cache['G_list'] = cache['G_list'].apply(ast.literal_eval)
-        for col in ['Batting Type', 'Pitching Type', 'Pos', 'Lineup Spot', 'Out Count', 'Base State']:
+        for col in ['Batting Type', 'Pitching Type', 'Pos', 'Lineup Spot', 'Out Count', 'Base State', 'Inning Split', 'Home/Away']:
             if col in cache.columns: # text columns, blank for unknown
                 cache[col] = cache[col].map(lambda v: '' if pd.isna(v) else str(v).removesuffix('.0'))
         cache = cache[cache['Season'] != season]
@@ -134,6 +138,18 @@ def _split_table(league, name, season, active, gamelog_df, players_df, load_all,
     return table
 
 
+# Renamed teams, totaled under the newer abbreviation (season rows keep the name of the time). MLR and its playoffs
+# have their own franchise history, applied when gamelogs load.
+_FRANCHISE_RENAMES = {'gib': {'VAN': 'VIP'}}
+
+
+def _merge_franchises(stats, league):
+    '''For totals by franchise: the player's own team, or the opponent in vs-team tables.'''
+    if league not in _FRANCHISE_RENAMES:
+        return stats
+    return stats.assign(Franchise = stats['Franchise'].replace(_FRANCHISE_RENAMES[league]))
+
+
 def _write_json(df, path):
     _finalize_stats_df(df).to_json(path, orient = 'records', indent = 2)
 
@@ -145,15 +161,106 @@ def _write_situation_splits(league, split_args, paths):
     '''
     hitting_cols = [c for c in STANDARD_HITTING_VS_TEAM_COLS if c not in ('Franchise', 'G', 'R')]
     tables = [('hitting', split_stats.build_situation_hitting, hitting_cols),
-              ('opponent_batting', split_stats.build_situation_opponent_batting, OPPONENT_BATTING_SPLIT_COLS)]
+              ('pitcher_against', split_stats.build_situation_opponent_batting, PITCHING_SPLIT_COLS)]
     splits = [('outs', 'Out Count'), ('base_state', 'Base State')]
     for (kind, build, cols), (name, split), path in zip(
             [t for t in tables for _ in splits], splits * len(tables), paths):
         table = _split_table(league, f'{kind}_{name}', *split_args, functools.partial(build, split = split))
         totals = split_stats.aggregate_split(table, ['ID', split], split)
-        if kind == 'opponent_batting':
-            totals = totals.rename(columns = {'PA': 'BF'})
+        if kind == 'pitcher_against':
+            totals = totals.rename(columns = {'PA': 'BF', 'GIDP': 'DP'})
         _write_json(totals[cols + [split]], path)
+
+
+def _write_inning_splits(league, split_args, paths):
+    '''Career batting and pitching by inning.'''
+    hitting_cols = [c for c in STANDARD_HITTING_VS_TEAM_COLS if c not in ('Franchise', 'G', 'R')]
+    hitting = _split_table(league, 'hitting_inning', *split_args,
+                           functools.partial(split_stats.build_inning_hitting, league = league))
+    totals = split_stats.aggregate_split(hitting, ['ID', 'Inning Split'], 'Inning Split')
+    _write_json(totals[hitting_cols + ['Inning Split']], paths[0])
+
+    pitching = _split_table(league, 'pitching_inning', *split_args,
+                            functools.partial(split_stats.build_inning_pitching, league = league))
+    totals = split_stats.aggregate_split_pitching(split_stats.add_split_era_minus(pitching), 'Inning Split')
+    _write_json(totals[INNING_PITCHING_COLS + ['Inning Split']], paths[1])
+
+
+def _write_bonus_type_split(typed_pitching, path):
+    cols = [c for c in STANDARD_PITCHING_VS_TEAM_COLS if c != 'Franchise']
+    _write_json(split_stats.bonus_type_totals(typed_pitching)[cols + ['Pitching Type']], path)
+
+
+# leagues with splits on the player page, and those that also have vs Team
+SPLIT_LEAGUES = ['mlr', 'mlr_playoff', 'milr', 'milr_playoff', 'fcb', 'gib', 'eco', 'llr', 'npr', 'wbc']
+VS_TEAM_LEAGUES = ['mlr', 'mlr_playoff', 'gib']
+TEAM_TOTAL_LEAGUES = ['mlr', 'mlr_playoff', 'gib'] # career totals per team under the player page's season rows
+
+
+def _split_paths(league):
+    names = ['career_hitting_by_position', 'career_hitting_by_order',
+             'career_hitting_by_outs', 'career_hitting_by_base_state',
+             'career_pitching_by_outs', 'career_pitching_by_base_state',
+             'career_hitting_by_inning', 'career_pitching_by_inning',
+             'career_hitting_by_home_away', 'career_pitching_by_home_away',
+             'career_pitching_by_type_bonus']
+    if league in ['mlr', 'mlr_playoff']:
+        names += ['hitting_stats_by_position', 'career_hitting_by_team_position'] # leaderboards
+    else:
+        names += ['hitting_stats_by_type', 'pitching_stats_by_type'] # MLR writes these with its other breakdowns
+    return {name: Path(f'../docs/generated/{league}_{name}.json') for name in names}
+
+
+def _write_splits(league, split_args, load_all, typed_hitting, typed_pitching):
+    paths = _split_paths(league)
+
+    print('Calculating hitting stats by position and lineup spot...')
+    by_position, by_spot = [
+        split_stats.adjust_split_hitting(
+            _split_table(league, name, *split_args,
+                         functools.partial(split_stats.build_split_hitting, split = split)),
+            league, split)
+        for name, split in (('hitting_position', 'Pos'), ('hitting_spot', 'Lineup Spot'))]
+    _write_json(split_stats.aggregate_split(by_position, ['ID', 'Pos'], 'Pos'), paths['career_hitting_by_position'])
+    spot_cols = [c for c in STANDARD_HITTING_VS_TEAM_COLS if c != 'Franchise'] + ['Lineup Spot']
+    _write_json(split_stats.aggregate_split(by_spot, ['ID', 'Lineup Spot'], 'Lineup Spot')[spot_cols],
+                paths['career_hitting_by_order'])
+    if league in ['mlr', 'mlr_playoff']:
+        _write_json(split_stats.split_season_rows(by_position, 'Pos'), paths['hitting_stats_by_position'])
+        _write_json(split_stats.aggregate_split(by_position, ['ID', 'Franchise', 'Pos'], 'Pos'),
+                    paths['career_hitting_by_team_position'])
+    else:
+        for kind, table, col, aggregate in (('hitting', typed_hitting, 'Batting Type', get_aggregated_hitting_stats),
+                                            ('pitching', typed_pitching, 'Pitching Type', get_aggregated_pitching_stats)):
+            by_type = aggregate(split_stats.typed_only(table, col), 'type')
+            _finalize_stats_df(by_type).to_json(paths[f'{kind}_stats_by_type'], orient = 'records', indent = 2)
+
+    print('Calculating hitting stats by outs and base state...')
+    _write_situation_splits(league, split_args, [paths[f'career_{side}_by_{kind}']
+                                                 for side in ('hitting', 'pitching') for kind in ('outs', 'base_state')])
+
+    print('Calculating stats by inning...')
+    _write_inning_splits(league, split_args, [paths['career_hitting_by_inning'], paths['career_pitching_by_inning']])
+
+    print('Calculating home and away stats...')
+    _write_home_away_splits(league, split_args, load_all,
+                            [paths['career_hitting_by_home_away'], paths['career_pitching_by_home_away']])
+    _write_bonus_type_split(typed_pitching, paths['career_pitching_by_type_bonus'])
+
+
+def _write_home_away_splits(league, split_args, load_all, paths):
+    '''Career batting and pitching at home and away.'''
+    hitting_cols = [c for c in STANDARD_HITTING_VS_TEAM_COLS if c != 'Franchise'] # a game has one side, so G and R split
+    hitting = _split_table(league, 'hitting_home_away', *split_args, split_stats.build_home_away_hitting)
+    hitting = split_stats.adjust_home_away_hitting(hitting, league, load_all()[0])
+    totals = split_stats.aggregate_split(hitting, ['ID', 'Home/Away'], 'Home/Away')
+    _write_json(totals[hitting_cols + ['Home/Away']], paths[0])
+
+    pitching = _split_table(league, 'pitching_home_away', *split_args,
+                            functools.partial(split_stats.build_home_away_pitching, league = league))
+    pitching = split_stats.adjust_home_away_pitching(pitching, league, load_all()[0])
+    totals = split_stats.aggregate_split_pitching(split_stats.add_split_era_minus(pitching), 'Home/Away')
+    _write_json(totals[[c for c in STANDARD_PITCHING_VS_TEAM_COLS if c != 'Franchise'] + ['Home/Away']], paths[1])
 
 
 def main():
@@ -200,12 +307,12 @@ def main():
         p_sgr = Path(f'../docs/generated/{league}_single_game_records.json')
         p_ach = Path(f'../docs/generated/{league}_achievements.json')
         p_split = [Path(f'../docs/generated/{league}_{kind}_type_splits.json') for kind in ('hitting', 'pitching')]
-        if league in ['mlr', 'mlr_playoff']:
-            p_split += [Path(f'../docs/generated/{league}_{name}.json') for name in
-                        ('hitting_stats_by_position', 'career_hitting_by_position',
-                         'career_hitting_by_team_position', 'career_hitting_by_order',
-                         'career_hitting_by_outs', 'career_hitting_by_base_state',
-                         'career_pitching_by_outs', 'career_pitching_by_base_state')]
+        if league in SPLIT_LEAGUES:
+            p_split += _split_paths(league).values()
+        if league in VS_TEAM_LEAGUES:
+            p_split += [p_hvt, p_pvt]
+        if league in TEAM_TOTAL_LEAGUES:
+            p_split += [p_hst, p_pst]
 
         p_hscache = Path(f'../data/cache/{league}_hitting_stats_cache.csv')
         p_pscache = Path(f'../data/cache/{league}_pitching_stats_cache.csv')
@@ -332,23 +439,8 @@ def main():
             pitching_splits = pd.concat([pitching_splits, main_rows], ignore_index = True)
         _write_json(pitching_splits, p_split[1])
 
-        if league in ['mlr', 'mlr_playoff']:
-            print('Calculating hitting stats by position and lineup spot...')
-            by_position, by_spot = [
-                split_stats.adjust_split_hitting(
-                    _split_table(league, name, *split_args,
-                                 functools.partial(split_stats.build_split_hitting, split = split)),
-                    league, split)
-                for name, split in (('hitting_position', 'Pos'), ('hitting_spot', 'Lineup Spot'))]
-            season_p, career_p, team_p, career_s = p_split[2:6]
-            _write_json(split_stats.split_season_rows(by_position, 'Pos'), season_p)
-            _write_json(split_stats.aggregate_split(by_position, ['ID', 'Pos'], 'Pos'), career_p)
-            _write_json(split_stats.aggregate_split(by_position, ['ID', 'Franchise', 'Pos'], 'Pos'), team_p)
-            spot_cols = [c for c in STANDARD_HITTING_VS_TEAM_COLS if c != 'Franchise'] + ['Lineup Spot']
-            _write_json(split_stats.aggregate_split(by_spot, ['ID', 'Lineup Spot'], 'Lineup Spot')[spot_cols], career_s)
-
-            print('Calculating hitting stats by outs and base state...')
-            _write_situation_splits(league, split_args, p_split[6:])
+        if league in SPLIT_LEAGUES:
+            _write_splits(league, split_args, load_all, typed_hitting, typed_pitching)
 
         print('Calculating team hitting stats...')
         team_hitting_stats = get_aggregated_hitting_stats(hitting_stats, 'full-team')
@@ -371,17 +463,18 @@ def main():
             career_pitching_stats = _finalize_stats_df(split_stats.label_totals(career_pitching_stats, typed_pitching, 'Pitching Type', ['ID']))
             career_pitching_stats.to_json(p_cps, orient = 'records', indent = 2)
     
-            if league in ['mlr', 'mlr_playoff']:
+            if league in TEAM_TOTAL_LEAGUES:
                 print('Calculating hitting stats by team...')
-                hitting_stats_by_team = get_aggregated_hitting_stats(hitting_stats, 'team')
-                hitting_stats_by_team = _finalize_stats_df(split_stats.label_totals(hitting_stats_by_team, typed_hitting, 'Batting Type', ['ID', 'Franchise']))
+                hitting_stats_by_team = get_aggregated_hitting_stats(_merge_franchises(hitting_stats, league), 'team')
+                hitting_stats_by_team = _finalize_stats_df(split_stats.label_totals(hitting_stats_by_team, _merge_franchises(typed_hitting, league), 'Batting Type', ['ID', 'Franchise']))
                 hitting_stats_by_team.to_json(p_hst, orient = 'records', indent = 2)
     
                 print('Calculating pitching stats by team...')
-                pitching_stats_by_team = get_aggregated_pitching_stats(pitching_stats, 'team')
-                pitching_stats_by_team = _finalize_stats_df(split_stats.label_totals(pitching_stats_by_team, typed_pitching, 'Pitching Type', ['ID', 'Franchise']))
+                pitching_stats_by_team = get_aggregated_pitching_stats(_merge_franchises(pitching_stats, league), 'team')
+                pitching_stats_by_team = _finalize_stats_df(split_stats.label_totals(pitching_stats_by_team, _merge_franchises(typed_pitching, league), 'Pitching Type', ['ID', 'Franchise']))
                 pitching_stats_by_team.to_json(p_pst, orient = 'records', indent = 2)
-    
+
+            if league in ['mlr', 'mlr_playoff']:
                 print('Calculating hitting stats by type...')
                 hitting_stats_by_type = get_aggregated_hitting_stats(split_stats.typed_only(typed_hitting, 'Batting Type'), 'type')
                 hitting_stats_by_type = _finalize_stats_df(hitting_stats_by_type)
@@ -412,7 +505,7 @@ def main():
                 franchise_pitching_stats = _finalize_stats_df(split_stats.null_multi_types(franchise_pitching_stats))
                 franchise_pitching_stats.to_json(p_fps, orient = 'records', indent = 2)
 
-        if league in ['mlr', 'mlr_playoff']:
+        if league in VS_TEAM_LEAGUES:
             print('Calculating vs-team stats...')
 
             p_hvtcache = Path(f'../data/cache/{league}_hitting_stats_vs_team_cache.csv')
@@ -480,11 +573,11 @@ def main():
                 print('Caching vs-team pitching stats...')
                 against_pitching_stats.to_csv(p_pvtcache, index = False)
 
-            hitting_vs_team = get_aggregated_hitting_stats(against_hitting_stats, 'team')
+            hitting_vs_team = get_aggregated_hitting_stats(_merge_franchises(against_hitting_stats, league), 'team')
             hitting_vs_team = hitting_vs_team[STANDARD_HITTING_VS_TEAM_COLS]
             hitting_vs_team.to_json(p_hvt, orient = 'records', indent = 2)
 
-            pitching_vs_team = get_aggregated_pitching_stats(against_pitching_stats, 'team')
+            pitching_vs_team = get_aggregated_pitching_stats(_merge_franchises(against_pitching_stats, league), 'team')
             pitching_vs_team = pitching_vs_team[STANDARD_PITCHING_VS_TEAM_COLS]
             pitching_vs_team = _replace_inf_with_sentinel(pitching_vs_team)
             pitching_vs_team.to_json(p_pvt, orient = 'records', indent = 2)

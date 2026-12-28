@@ -20,7 +20,10 @@ function statPath(league, type) {
     //       'hitting_by_position' | 'career_hitting_by_position'
     //       'career_hitting_by_team_position' | 'career_hitting_by_order' |
     //       'career_hitting_by_outs' | 'career_hitting_by_base_state' |
-    //       'career_pitching_by_outs' | 'career_pitching_by_base_state' (MLR / MLR playoffs only)
+    //       'career_pitching_by_outs' | 'career_pitching_by_base_state' |
+    //       'career_hitting_by_inning' | 'career_pitching_by_inning' |
+    //       'career_hitting_by_home_away' | 'career_pitching_by_home_away' |
+    //       'career_pitching_by_type_bonus' (MLR / MLR playoffs only)
     const map = {
         hitting:               `${GENERATED}/${league}_hitting_stats.json`,
         pitching:              `${GENERATED}/${league}_pitching_stats.json`,
@@ -47,6 +50,11 @@ function statPath(league, type) {
         career_hitting_by_base_state:    `${GENERATED}/${league}_career_hitting_by_base_state.json`,
         career_pitching_by_outs:         `${GENERATED}/${league}_career_pitching_by_outs.json`,
         career_pitching_by_base_state:   `${GENERATED}/${league}_career_pitching_by_base_state.json`,
+        career_hitting_by_inning:        `${GENERATED}/${league}_career_hitting_by_inning.json`,
+        career_pitching_by_inning:       `${GENERATED}/${league}_career_pitching_by_inning.json`,
+        career_hitting_by_home_away:     `${GENERATED}/${league}_career_hitting_by_home_away.json`,
+        career_pitching_by_home_away:    `${GENERATED}/${league}_career_pitching_by_home_away.json`,
+        career_pitching_by_type_bonus:   `${GENERATED}/${league}_career_pitching_by_type_bonus.json`,
         career_hitting_by_order:         `${GENERATED}/${league}_career_hitting_by_order.json`,
     };
     return map[type] || null;

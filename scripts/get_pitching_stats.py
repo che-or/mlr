@@ -225,7 +225,7 @@ def _calculate_pitching_rate_stats(pitching_stats):
     # Opponent batting stats
     pitching_stats['BA'] = pitching_stats['H'] / pitching_stats['AB']
     pitching_stats['OBP'] = (pitching_stats['H'] + pitching_stats['BB']) / (pitching_stats['AB'] + pitching_stats['BB'] + pitching_stats['SF']) # denominator is different from pitching_stats['BF'] if the player has allowed any sacrifice bunts, which count as a batter faced (plate appearance) but don't count toward OBP
-    pitching_stats['SLG'] = pitching_stats['TB'] / pitching_stats['BF']
+    pitching_stats['SLG'] = pitching_stats['TB'] / pitching_stats['AB']
     pitching_stats['OPS'] = pitching_stats['OBP'] + pitching_stats['SLG']
     pitching_stats['BABIP'] = (pitching_stats['H'] - pitching_stats['HR']) / (pitching_stats['AB'] - pitching_stats['SO'] - pitching_stats['HR'] + pitching_stats['SF'])
 
