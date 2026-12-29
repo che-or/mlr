@@ -15,6 +15,7 @@ games decided under other rules) also carry 'w', the winning side ('a' or 'h').
 import argparse
 import json
 import re
+import traceback
 import warnings
 from pathlib import Path
 
@@ -81,6 +82,7 @@ def generate_schedules(force=False, league=None, season=None):
     _OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     built = 0
+    failed = []
     for lg, rows in links.groupby('league', sort=False):
         if league and lg != league.lower():
             continue
@@ -91,17 +93,24 @@ def generate_schedules(force=False, league=None, season=None):
             expected = [f'S{s}' for s in rows[rows['base'] == base]['Season'].astype(str)]
             if not force and not active and all((_OUT_DIR / f'{lg}_{d}.json').exists() for d in expected):
                 continue
-            with warnings.catch_warnings():
-                warnings.simplefilter('ignore')
-                df = _load_gamelogs(base, lg, all_seasons=False)
-                if df.empty:
-                    continue
-                for display in sorted(df['Display Season'].unique()):
-                    games = _games(df[df['Display Season'] == display], lg, display)
-                    (_OUT_DIR / f'{lg}_{display}.json').write_text(
-                        json.dumps({'games': games}, separators=(',', ':')) + '\n', newline='\n')
-                    built += 1
+            # a season that won't build keeps its last file, and the others are still built
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter('ignore')
+                    df = _load_gamelogs(base, lg, all_seasons=False)
+                    if df.empty:
+                        continue
+                    for display in sorted(df['Display Season'].unique()):
+                        games = _games(df[df['Display Season'] == display], lg, display)
+                        (_OUT_DIR / f'{lg}_{display}.json').write_text(
+                            json.dumps({'games': games}, separators=(',', ':')) + '\n', newline='\n')
+                        built += 1
+            except Exception:
+                traceback.print_exc()
+                failed.append(f'{lg} S{base}')
     print(f'Schedules: wrote {built} season file(s).')
+    if failed:
+        raise RuntimeError(f'Schedules failed for: {", ".join(failed)}')
 
 
 if __name__ == '__main__':

@@ -132,7 +132,7 @@ def _load_gamelogs(current_season, league, all_seasons = True):
 
 def _season_types(season, league):
     '''The end-of-season type sheet for one season (or both halves of it), empty if there is none.'''
-    cols = ['Season', 'ID', 'Batting Type', 'Pitching Type']
+    cols = ['Season', 'ID', 'Batting Type', 'Pitching Type', 'Handedness']
     try:
         return _load_player_types(season, league, all_seasons = False)[cols]
     except KeyError: # no type sheet for this season
@@ -141,8 +141,8 @@ def _season_types(season, league):
 
 def _add_row_types(df, league):
     '''
-    Add 'Bat Type' and 'Pit Type' (TYPE-BONUS) columns: each row's batter and pitcher type at the time of the play.
-    Enriched gamelogs carry them; anything blank, and every season without the columns, takes the season's type sheet.
+    Add 'Bat Type' and 'Pit Type' (TYPE-BONUS) columns: each row's batter and pitcher type at the time of the play, and
+    'Bat Hand' and 'Pit Hand' (L / R) likewise. Enriched gamelogs carry them; anything blank, and every season without the columns, takes the season's type sheet.
     Also gives the added Manfred runner and trailing steal rows their own player's position and batting order (they
     are copies of another player's row).
     '''
@@ -159,13 +159,16 @@ def _add_row_types(df, league):
     pit = text('Pitcher Type')
     pit = pit.where(bonus.isna(), pit + '-' + bonus)
 
+    bat_hand = text('Batter Hand')
+
     added = df['PA Type'].isin([0, 15])
     if added.any():
-        carried = df.reindex(columns = ['Position', 'Batting Order']).assign(Bat = bat)
+        carried = df.reindex(columns = ['Position', 'Batting Order']).assign(Bat = bat, Hand = bat_hand)
         carried.loc[added] = np.nan
         keys = [df['Game ID'], df['Hitter ID']]
         carried = carried.groupby(keys).ffill().fillna(carried.groupby(keys).bfill())
         bat = bat.where(~added, carried['Bat'])
+        bat_hand = bat_hand.where(~added, carried['Hand'])
         for col in ['Position', 'Batting Order']:
             if col in df.columns:
                 df.loc[added, col] = carried.loc[added, col]
@@ -177,6 +180,11 @@ def _add_row_types(df, league):
                                       ('Pit Type', pit, 'Pitching Type', 'Pitcher ID')]:
         sheet = types[col].reindex(pd.MultiIndex.from_arrays([df['Season'], df[id_col]]))
         df[name] = values.fillna(pd.Series(sheet.to_numpy(), index = df.index)).fillna('')
+
+    for name, values, id_col in [('Bat Hand', bat_hand, 'Hitter ID'), ('Pit Hand', text('Pitcher Hand'), 'Pitcher ID')]:
+        sheet = types['Handedness'].reindex(pd.MultiIndex.from_arrays([df['Season'], df[id_col]]))
+        sheet = pd.Series(sheet.to_numpy(), index = df.index).map({'Left': 'L', 'Right': 'R'})
+        df[name] = values.fillna(sheet).fillna('')
 
     return df
     

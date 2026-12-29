@@ -23,6 +23,7 @@ function statPath(league, type) {
     //       'career_pitching_by_outs' | 'career_pitching_by_base_state' |
     //       'career_hitting_by_inning' | 'career_pitching_by_inning' |
     //       'career_hitting_by_home_away' | 'career_pitching_by_home_away' |
+    //       'career_hitting_by_hand' | 'career_pitching_by_hand' |
     //       'career_pitching_by_type_bonus' (MLR / MLR playoffs only)
     const map = {
         hitting:               `${GENERATED}/${league}_hitting_stats.json`,
@@ -55,6 +56,8 @@ function statPath(league, type) {
         career_hitting_by_home_away:     `${GENERATED}/${league}_career_hitting_by_home_away.json`,
         career_pitching_by_home_away:    `${GENERATED}/${league}_career_pitching_by_home_away.json`,
         career_pitching_by_type_bonus:   `${GENERATED}/${league}_career_pitching_by_type_bonus.json`,
+        career_hitting_by_hand:          `${GENERATED}/${league}_career_hitting_by_hand.json`,
+        career_pitching_by_hand:         `${GENERATED}/${league}_career_pitching_by_hand.json`,
         career_hitting_by_order:         `${GENERATED}/${league}_career_hitting_by_order.json`,
     };
     return map[type] || null;

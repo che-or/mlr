@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import re
+import traceback
 import sys
 import warnings
 from pathlib import Path
@@ -690,6 +691,7 @@ def generate_box_scores(force=False, league=None, season=None):
 
     cache_key, season_df = None, None
     built = games_built = 0
+    failed = []
     for lg, display_season, path in _lineup_files(league, season):
         digest = _input_hash(lg, display_season, path)
         out = _OUT_DIR / f'{lg}_{display_season}.json'
@@ -698,13 +700,19 @@ def generate_box_scores(force=False, league=None, season=None):
 
         print(f'Building box scores for {lg} {display_season}...')
         base = int(re.sub(r'\D', '', display_season))
-        with warnings.catch_warnings():
-            # pandas FutureWarning / SettingWithCopy noise from the shared loaders and decision logic
-            warnings.simplefilter('ignore')
-            if cache_key != (lg, base):  # 8A and 8B share one load
-                cache_key, season_df = (lg, base), _load_season(lg, base)
-            games = _build_season(lg, display_season, path, season_df,
-                                  lambda msg: print(f'  WARNING: {lg} {display_season}: {msg}'))
+        # a season that won't build keeps its last file, and the others are still built
+        try:
+            with warnings.catch_warnings():
+                # pandas FutureWarning / SettingWithCopy noise from the shared loaders and decision logic
+                warnings.simplefilter('ignore')
+                if cache_key != (lg, base):  # 8A and 8B share one load
+                    cache_key, season_df = (lg, base), _load_season(lg, base)
+                games = _build_season(lg, display_season, path, season_df,
+                                      lambda msg: print(f'  WARNING: {lg} {display_season}: {msg}'))
+        except Exception:
+            traceback.print_exc()
+            failed.append(f'{lg} {display_season}')
+            continue
 
         out.write_text(json.dumps({'games': games}, separators=(',', ':')) + '\n', newline='\n')
         index[(lg, display_season)] = {'league': lg, 'season': display_season, 'games': len(games), 'hash': digest,
@@ -721,6 +729,8 @@ def generate_box_scores(force=False, league=None, season=None):
     index_path.write_text(json.dumps({'seasons': entries}, indent=2) + '\n', newline='\n')
     print(f'Box scores: rebuilt {built} season(s), {games_built} game(s); '
           f'{sum(e["games"] for e in entries)} game(s) available.')
+    if failed:
+        raise RuntimeError(f'Box scores failed for: {", ".join(failed)}')
 
 
 if __name__ == '__main__':
