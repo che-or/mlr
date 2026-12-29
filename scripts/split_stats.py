@@ -8,6 +8,7 @@ Stat tables at a finer grain than player / season / team:
     MLR and MLR playoffs, all seasons)
   - by inning (batting and pitching, MLR and MLR playoffs, all seasons); innings are whole, so pitching has ERA and ERA-
   - by home / away (batting and pitching, as by inning, plus pitcher decisions)
+  - by the player's hand and the opposing hand (batting, and opponent batting for pitchers)
 
 The "build" functions make the grain from a gamelog (these are what gets cached); the rest layer on the lineup and
 adjustment sheet games and runs, and turn the tables into the generated files.
@@ -90,24 +91,43 @@ def build_situation_hitting(df, players, split):
     return _finish_hitting_split(table, players, split)
 
 
-def build_situation_opponent_batting(df, players, split):
+def _opponent_batting(df, players, split, label):
     '''
-    The batting line against each pitcher by 'Out Count' or 'Base State': the hitting table grouped by pitcher, with
-    WAR taken from the pitcher's side of each play. RE24 stays as is, so lower is better for the pitcher.
+    The batting line against each pitcher, split by label(df): the hitting table grouped by pitcher, with WAR taken
+    from the pitcher's side of each play. RE24 stays as is, so lower is better for the pitcher.
     '''
     df = df[df['Pitcher ID'].notna()] # the added runner-movement rows have none
     df = df.assign(**{'Hitter ID': df['Pitcher ID'].astype(int), 'Batter WAR': df['Pitcher WAR']})
-    table = build_situation_hitting(df, players, split)
+    df = df.assign(**{split: label(df)})
+    table = _finish_hitting_split(_hitting_stats_table(df, split = split), players, split)
 
     # automatic walks are only counted on the pitching side
     keys = ['ID', 'Season', 'Team', split]
     auto = (df[df['Exact Result'] == 'AUTO BB']
-            .assign(**{split: lambda d: d[_SITUATION_COLS[split]].astype(int).astype(str)})
             .groupby(['Hitter ID', 'Season', 'Batter Team', split]).size().rename('Auto BB').reset_index()
             .rename(columns = {'Hitter ID': 'ID', 'Batter Team': 'Team'}))
     table = table.merge(auto, on = keys, how = 'left')
     table['Auto BB'] = table['Auto BB'].fillna(0).astype(int)
     return table
+
+
+def build_situation_opponent_batting(df, players, split):
+    '''The batting line against each pitcher by 'Out Count' or 'Base State'.'''
+    return _opponent_batting(df, players, split, lambda d: d[_SITUATION_COLS[split]].astype(int).astype(str))
+
+
+def _matchup_labels(df, own, opposing):
+    '''Both hands as one label, own first ('RL'); '' when either is unknown.'''
+    return (df[own] + df[opposing]).where((df[own] != '') & (df[opposing] != ''), '')
+
+
+def build_hand_hitting(df, players):
+    table = _hitting_stats_table(df.assign(Matchup = _matchup_labels(df, 'Bat Hand', 'Pit Hand')), split = 'Matchup')
+    return _finish_hitting_split(table, players, 'Matchup')
+
+
+def build_hand_opponent_batting(df, players):
+    return _opponent_batting(df, players, 'Matchup', lambda d: _matchup_labels(d, 'Pit Hand', 'Bat Hand'))
 
 
 # Innings in a regulation game where it isn't 6

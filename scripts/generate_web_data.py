@@ -120,7 +120,7 @@ def _split_table(league, name, season, active, gamelog_df, players_df, load_all,
     if active and path.exists():
         cache = pd.read_csv(path)
         cache['G_list'] = cache['G_list'].apply(ast.literal_eval)
-        for col in ['Batting Type', 'Pitching Type', 'Pos', 'Lineup Spot', 'Out Count', 'Base State', 'Inning Split', 'Home/Away']:
+        for col in ['Batting Type', 'Pitching Type', 'Pos', 'Lineup Spot', 'Out Count', 'Base State', 'Inning Split', 'Home/Away', 'Matchup']:
             if col in cache.columns: # text columns, blank for unknown
                 cache[col] = cache[col].map(lambda v: '' if pd.isna(v) else str(v).removesuffix('.0'))
         cache = cache[cache['Season'] != season]
@@ -186,6 +186,22 @@ def _write_inning_splits(league, split_args, paths):
     _write_json(totals[INNING_PITCHING_COLS + ['Inning Split']], paths[1])
 
 
+def _write_hand_splits(league, split_args, paths):
+    '''Career batting by the batter's and pitcher's hands, then the same for the batting line against pitchers.'''
+    hitting_cols = [c for c in STANDARD_HITTING_VS_TEAM_COLS if c not in ('Franchise', 'G', 'R')]
+    tables = [('hitting', split_stats.build_hand_hitting, hitting_cols, 'Pitcher Hand'),
+              ('pitcher_against', split_stats.build_hand_opponent_batting, PITCHING_SPLIT_COLS, 'Batter Hand')]
+    for (kind, build, cols, opposing), path in zip(tables, paths):
+        table = _split_table(league, f'{kind}_hand', *split_args, build)
+        totals = split_stats.aggregate_split(table, ['ID', 'Matchup'], 'Matchup')
+        # a Manfred runner who never batted against that hand would otherwise make an empty row
+        totals = totals[totals[['PA', 'SB', 'CS']].sum(axis = 1) > 0]
+        if kind == 'pitcher_against':
+            totals = totals.rename(columns = {'PA': 'BF', 'GIDP': 'DP'})
+        totals = totals.assign(**{'Hand': totals['Matchup'].str[0], opposing: totals['Matchup'].str[1]})
+        _write_json(totals[cols + ['Hand', opposing]], path)
+
+
 def _write_bonus_type_split(typed_pitching, path):
     cols = [c for c in STANDARD_PITCHING_VS_TEAM_COLS if c != 'Franchise']
     _write_json(split_stats.bonus_type_totals(typed_pitching)[cols + ['Pitching Type']], path)
@@ -203,7 +219,8 @@ def _split_paths(league):
              'career_pitching_by_outs', 'career_pitching_by_base_state',
              'career_hitting_by_inning', 'career_pitching_by_inning',
              'career_hitting_by_home_away', 'career_pitching_by_home_away',
-             'career_pitching_by_type_bonus']
+             'career_pitching_by_type_bonus',
+             'career_hitting_by_hand', 'career_pitching_by_hand']
     if league in ['mlr', 'mlr_playoff']:
         names += ['hitting_stats_by_position', 'career_hitting_by_team_position'] # leaderboards
     else:
@@ -246,6 +263,9 @@ def _write_splits(league, split_args, load_all, typed_hitting, typed_pitching):
     _write_home_away_splits(league, split_args, load_all,
                             [paths['career_hitting_by_home_away'], paths['career_pitching_by_home_away']])
     _write_bonus_type_split(typed_pitching, paths['career_pitching_by_type_bonus'])
+
+    print('Calculating stats by handedness...')
+    _write_hand_splits(league, split_args, [paths['career_hitting_by_hand'], paths['career_pitching_by_hand']])
 
 
 def _write_home_away_splits(league, split_args, load_all, paths):
@@ -358,41 +378,47 @@ def main():
         if hitting_stats_cache_ex and pitching_stats_cache_ex:
             all_seasons = False # if cached files already exist, use them
 
-        if all_seasons:
-            print('Loading gamelogs...')
-        else:
-            print(f'Loading gamelogs for S{season}...')
-        gamelog_df = _load_gamelogs(season, league, all_seasons)
-
-        if gamelog_df.empty:
-            if league in active_leagues and p_hs.exists() and p_ps.exists():
-                # Active season with no games logged yet (offseason gap) and a prior run
-                # already produced this league's output. Nothing new to compute - leave
-                # the existing files in place rather than doing a pointless full recompute
-                # every night until the season starts.
-                print(f'{league} S{season} has no games logged yet; keeping existing generated files.')
-            elif league in active_leagues:
-                # The download/parse steps now raise loudly on real failures (bad downloads,
-                # corrupt CSVs), so a genuinely empty result here should only happen when a
-                # newly-active season hasn't had any games logged yet. Flag it anyway in case
-                # that assumption is wrong, rather than silently treating it as normal.
-                print(f'WARNING: active league {league} S{season} loaded zero gamelog rows. '
-                      f'Expected: brand-new season with no games logged yet. '
-                      f'Unexpected: a download/data issue masking real games - flagging for review.')
-                failed_leagues.append(f'{league} S{season} (zero gamelog rows)')
+        # a league whose data won't load keeps its last generated files, and the others still update
+        try:
+            if all_seasons:
+                print('Loading gamelogs...')
             else:
-                print(f'No gamelog data for {league} S{season} yet, skipping.')
+                print(f'Loading gamelogs for S{season}...')
+            gamelog_df = _load_gamelogs(season, league, all_seasons)
+
+            if gamelog_df.empty:
+                if league in active_leagues and p_hs.exists() and p_ps.exists():
+                    # Active season with no games logged yet (offseason gap) and a prior run
+                    # already produced this league's output. Nothing new to compute - leave
+                    # the existing files in place rather than doing a pointless full recompute
+                    # every night until the season starts.
+                    print(f'{league} S{season} has no games logged yet; keeping existing generated files.')
+                elif league in active_leagues:
+                    # The download/parse steps now raise loudly on real failures (bad downloads,
+                    # corrupt CSVs), so a genuinely empty result here should only happen when a
+                    # newly-active season hasn't had any games logged yet. Flag it anyway in case
+                    # that assumption is wrong, rather than silently treating it as normal.
+                    print(f'WARNING: active league {league} S{season} loaded zero gamelog rows. '
+                          f'Expected: brand-new season with no games logged yet. '
+                          f'Unexpected: a download/data issue masking real games - flagging for review.')
+                    failed_leagues.append(f'{league} S{season} (zero gamelog rows)')
+                else:
+                    print(f'No gamelog data for {league} S{season} yet, skipping.')
+                continue
+
+            gamelog_df = _add_re_column(gamelog_df, league)
+            gamelog_df = _add_war_columns(gamelog_df)
+    
+            if all_seasons:
+                print('Loading players...')
+            else:
+                print(f'Loading players for S{season}...')
+            players_df = _load_player_types(season, league, all_seasons)
+        except Exception:
+            traceback.print_exc()
+            failed_leagues.append(f'{league} S{season} (failed to load)')
             continue
 
-        gamelog_df = _add_re_column(gamelog_df, league)
-        gamelog_df = _add_war_columns(gamelog_df)
-    
-        if all_seasons:
-            print('Loading players...')
-        else:
-            print(f'Loading players for S{season}...')
-        players_df = _load_player_types(season, league, all_seasons)
-    
         print('Calculating hitting stats...')
         hitting_stats = get_hitting_stats(gamelog_df, players_df)
     

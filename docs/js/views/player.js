@@ -506,6 +506,7 @@ function renderLeagueStats(container, label, lgH, lgP, primaryRole, league) {
         extraSplits.push({ label: 'Base State', statType: 'career_hitting_by_base_state', column: 'Base State', pitchingStatType: 'career_pitching_by_base_state' });
         extraSplits.push({ label: 'Inning', statType: 'career_hitting_by_inning', column: 'Inning Split', pitchingStatType: 'career_pitching_by_inning', pitchingColumns: INNING_PITCHING_COLUMNS });
         extraSplits.push({ label: 'Home / Away', statType: 'career_hitting_by_home_away', column: 'Home/Away', pitchingStatType: 'career_pitching_by_home_away', pitchingColumns: VS_TEAM_STAT_DEFINITIONS.pitching.filter(c => c !== 'Franchise') });
+        extraSplits.push({ label: 'Handedness', statType: 'career_hitting_by_hand', column: 'Hand', pitchingStatType: 'career_pitching_by_hand' });
         extraSplits.push({ label: 'Type', statType: 'hitting_by_type', column: 'Batting Type', pitchingStatType: 'pitching_by_type', pitchingColumn: 'Pitching Type', pitchingColumns: VS_TEAM_STAT_DEFINITIONS.pitching.filter(c => c !== 'Franchise'), subRowStatType: 'career_pitching_by_type_bonus' });
     }
 
@@ -693,6 +694,8 @@ const SPLIT_COLUMNS = {
     'Base State':  { heading: 'Bases',    title: 'Base State',  rank: Number, cell: v => baseStateIcon(Number(v)) },
     'Inning Split': { heading: 'Inning',  title: 'Inning',      rank: v => v === 'Extra' ? 7 : Number(v) },
     'Home/Away':    { heading: 'Home/Away', title: 'Home / Away', rank: v => v === 'Home' ? 0 : 1 },
+    // both hands are labelled; the second column is the opposing player's
+    'Hand':         { heading: 'Hand',    title: 'Handedness',  rank: v => v === 'L' ? 0 : 1, opposing: { batting: 'Pitcher Hand', pitching: 'Batter Hand' } },
     // types are ordered by how much they were used (see createSplitTable)
     'Batting Type':  { heading: 'Type', title: 'Type', rank: () => 0, cell: v => typeCell('batting', v) },
     'Pitching Type': { heading: 'Type', title: 'Type', rank: () => 0, cell: v => typeCell('pitching', v) },
@@ -703,11 +706,14 @@ const PITCHING_SPLIT_COLUMNS = ['WAR', 'BF', 'H', 'HR', 'SB', 'CS', 'BB', 'IBB',
     'BA', 'OBP', 'SLG', 'OPS', 'GB%', 'FB%', 'RE24'];
 
 function createSplitTable(data, playerId, column, isPitching = false, pitchingColumns = PITCHING_SPLIT_COLUMNS, subRows = null) {
-    const { heading, title, rank, cell = v => v } = SPLIT_COLUMNS[column];
+    const { heading, title, rank, cell = v => v, opposing } = SPLIT_COLUMNS[column];
+    const second = opposing?.[isPitching ? 'pitching' : 'batting'];
+    const labels = second ? [column, second] : [column];
     const usage = isPitching ? 'IP' : 'PA';
     const isType = column.endsWith(' Type');
     let rows = data.filter(r => r.ID === playerId)
-        .sort((a, b) => rank(a[column]) - rank(b[column]) || (isType ? b[usage] - a[usage] : 0));
+        .sort((a, b) => rank(a[column]) - rank(b[column]) || (isType ? b[usage] - a[usage] : 0)
+            || (second ? rank(a[second]) - rank(b[second]) : 0));
     if (subRows) {
         // A type used with one hand bonus is named with it; with several, they go straight under the type
         const mine = subRows.filter(r => r.ID === playerId).sort((a, b) => b[usage] - a[usage]);
@@ -721,7 +727,7 @@ function createSplitTable(data, playerId, column, isPitching = false, pitchingCo
         rows = out;
     }
     // situational splits have no games or runs
-    const cols = [column, ...(isPitching ? pitchingColumns
+    const cols = [...labels, ...(isPitching ? pitchingColumns
         : VS_TEAM_STAT_DEFINITIONS.batting.filter(c => c !== 'Franchise' && (!rows.length || c in rows[0])))];
 
     let html = `<h4>${isPitching ? 'Pitching' : 'Batting'} by ${title}</h4>`;
@@ -741,8 +747,8 @@ function createSplitTable(data, playerId, column, isPitching = false, pitchingCo
         html += `<tr data-original-index="${idx}"${isSub ? ` class="sub-row" data-sub-of="${parent}"` : ''}>`;
         cols.forEach((col, i) => {
             const cls = i < 2 ? ` class="sticky-col col-${i}"` : '';
-            if (col === column) {
-                html += `<td${cls}>${cell(r[column])}</td>`;
+            if (labels.includes(col)) {
+                html += `<td${cls}>${cell(r[col])}</td>`;
                 return;
             }
             let val = r[col];
@@ -1245,7 +1251,7 @@ function makeTableSortable(table, opts = {}) {
 
     headers.forEach((th, colIdx) => {
         const stat = th.textContent.replace(/[↑↓]/, '').trim();
-        if (['Season', 'Position', 'Spot', 'Outs', 'Bases', 'Inning', 'Home/Away', 'Type'].includes(stat) || (stat === 'Team' && !sortableTeam)) return;
+        if (['Season', 'Position', 'Spot', 'Outs', 'Bases', 'Inning', 'Home/Away', 'Type', 'Hand', 'Pitcher Hand', 'Batter Hand'].includes(stat) || (stat === 'Team' && !sortableTeam)) return;
         th.style.cursor = 'pointer';
 
         th.addEventListener('click', () => {
