@@ -637,6 +637,16 @@
   ],
   "multi_hr": [
     {
+      "id": 2908,
+      "game": 13114,
+      "team": "NYM",
+      "opponent": "ATL",
+      "location": "Home",
+      "season": "S13",
+      "session": 8,
+      "hr": 3
+    },
+    {
       "id": 530,
       "game": 12217,
       "team": "MIN",
