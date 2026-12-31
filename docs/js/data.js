@@ -392,15 +392,20 @@ export function setHideBanned(value) {
     } catch (_) { /* storage unavailable; mode lasts for this page load only */ }
 }
 
+// Lower case with straight quotes, so typing " or ' also finds names written with curly ones
+export function searchKey(text) {
+    return text.toLowerCase().replace(/[\u201C\u201D]/g, '"').replace(/[\u2018\u2019]/g, "'");
+}
+
 // Search player map — returns array of matching player objects.
 // In hide-banned mode, banned players are excluded from name matches
 // (they can still be found by typing their full ID).
 export function searchPlayers(query) {
     if (!query) return [];
-    const q = query.toLowerCase();
+    const q = searchKey(query);
     const matchedIds = new Set();
     for (const [name, ids] of state.playerMap) {
-        if (name.includes(q)) ids.forEach(id => { if (!isHidden(id)) matchedIds.add(id); });
+        if (searchKey(name).includes(q)) ids.forEach(id => { if (!isHidden(id)) matchedIds.add(id); });
     }
     return [...matchedIds].map(id => getPlayerById(id)).filter(Boolean);
 }

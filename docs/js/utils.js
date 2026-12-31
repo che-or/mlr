@@ -33,6 +33,34 @@ export function formatStat(stat, value) {
     return Math.round(value);
 }
 
+// Blanks rate stats with nothing to divide by (player page and comparison)
+export function suppressRateStat(col, val, r, isPitching, isOpponent) {
+    // "Inf." (e.g. runs allowed in 0.0 IP) is a meaningful value distinct from the
+    // zero-denominator/zero-numerator case below, which really is undefined - don't blank it.
+    if (val === 'Inf.') return val;
+
+    const ip  = r.IP  || 0, ab  = r.AB  || 0, pa  = r.PA  || 0;
+    const bb  = r.BB  || 0, bf  = r.BF  || 0;
+    const w   = r.W   || 0, l   = r.L   || 0, opp = r.OPP || 0;
+    const sb  = r.SB  || 0, cs  = r.CS  || 0;
+
+    if (isPitching && !isOpponent) {
+        if (['ERA','FIP','WHIP','H6','HR6','BB6','SO6','ERA-'].includes(col) && ip === 0) return null;
+        if (col === 'SO/BB' && bb === 0) return null;
+        if (col === 'W-L%' && (w + l) === 0) return null;
+        if (col === 'SV%'  && opp === 0) return null;
+        if (['HR%','K%','BB%','GB%','FB%','GB/FB'].includes(col) && bf === 0) return null;
+    } else if (isPitching && isOpponent) {
+        if (['BA','OBP','SLG','OPS','BABIP'].includes(col) && bf === 0) return null;
+        if (col === 'SB%' && (sb + cs) === 0) return null;
+    } else {
+        if (['BA','ISO','BABIP','SLG','OPS','OPS+'].includes(col) && ab === 0) return null;
+        if (['OBP','HR%','K%','BB%','GB%','FB%','GB/FB'].includes(col) && pa === 0) return null;
+        if (col === 'SB%' && (sb + cs) === 0) return null;
+    }
+    return val;
+}
+
 // Parses a rendered table cell's text back into a value usable in a numeric sort comparator.
 // "Inf." is a real (extreme) value, not a missing one, so it always sorts as +Infinity —
 // unlike a blank cell ('-'), which sorts toward whichever end of the list is "last" for the
