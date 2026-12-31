@@ -929,7 +929,12 @@ function buildTeamCell(r, isCareer, isFranchise, league, stickyCls) {
     const ds = r['Display Season'] || '';
     const cls = classAttr([stickyCls]);
 
-    // Career and Franchise rows are not clickable links
+    // Franchise rows link to the franchise page, which only MLR has
+    if (isFranchise && team && (league === 'mlr' || league === 'mlr_playoff')) {
+        return `<td${cls}><a class="team-link" href="#/franchises?team=${encodeURIComponent(team)}">${team}</a></td>`;
+    }
+
+    // Career rows, and Franchise rows in other leagues, are not clickable links
     if (isCareer || isFranchise || isMultiTeam || !team || !ds.startsWith('S')) {
         return `<td${cls}>${team || ''}</td>`;
     }
