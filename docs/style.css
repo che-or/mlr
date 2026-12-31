@@ -1053,6 +1053,11 @@ a:hover {
     color: var(--text-color);
 }
 
+/* franchise rows keep their dimmed text until hovered */
+.sub-row a.team-link:not(:hover) {
+    color: inherit;
+}
+
 .team-link:hover {
     color: var(--accent-color);
 }
@@ -1175,16 +1180,72 @@ input:disabled {
     opacity: 1; /* Prevent default browser opacity change */
 }
 
+/* Light mode follows Reddit's light theme: white page, faint cool-gray panels. */
 :root.light-mode {
-    --bg-color: #e9ecef;
-    --primary-color: #f0f2f5;
-    --secondary-color: #ffffff;
-    --text-color: #0e1113;
-    --header-color: #000000;
+    --bg-color: #FFFFFF;
+    --primary-color: #F6F8F9;
+    --secondary-color: #EAEDEF;
+    --text-color: #333D42;
+    --header-color: #181C1F;
     --accent-color: #FF4500;
-    --border-color: #ced4da;
-    --subtle-text-color: #555; /* New variable for light mode */
+    --border-color: #D7DFE2;
+    --subtle-text-color: #5C6C74; /* New variable for light mode */
     --slider-thumb-bg: white; /* New variable for slider thumb background in light mode */
+}
+
+:root.light-mode .loader-container {
+    background: var(--bg-color);
+}
+
+:root.light-mode .team-list-item,
+:root.light-mode .hof-player-card,
+:root.light-mode .division-standings-container {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+:root.light-mode .team-list-item:hover,
+:root.light-mode .hof-player-card:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+/* dividers drawn in the secondary color are too faint on white */
+:root.light-mode .tx-line,
+:root.light-mode .box-info {
+    border-color: var(--border-color);
+}
+
+:root.light-mode .stats-table.box-line th.box-total-start,
+:root.light-mode .stats-table.box-line td.box-total-start {
+    border-left-color: var(--border-color);
+}
+
+:root.light-mode .suggestion-item:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Playoff losers: fade only what is inside the box, so the box itself still
+   stands out from the pale bracket background. */
+:root.light-mode .bracket-team-slot.bracket-loser {
+    opacity: 1;
+    border-color: #AEBBC2;
+}
+
+:root.light-mode .bracket-loser > * {
+    opacity: 0.55;
+}
+
+:root.light-mode .bracket-team-slot.bracket-loser:hover {
+    border-color: var(--subtle-text-color);
+}
+
+:root.light-mode .bracket-loser:hover > * {
+    opacity: 1;
+}
+
+/* the cup is mostly white, so trace its outline to keep it visible */
+:root.light-mode .paper-cup {
+    filter: drop-shadow(1px 0 0 #333D42) drop-shadow(-1px 0 0 #333D42)
+        drop-shadow(0 1px 0 #333D42) drop-shadow(0 -1px 0 #333D42);
 }
 
 .theme-switch-container {
@@ -2248,7 +2309,7 @@ span.draft-pick-name {
 }
 
 .bracket-abbr {
-    font-size: 0.55em;
+    font-size: 1em;
     font-weight: 700;
     color: var(--subtle-text-color);
     text-align: center;
