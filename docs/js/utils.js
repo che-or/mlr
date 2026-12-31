@@ -458,3 +458,16 @@ export function setStickyColumnOffsets(containerSelector = '#stats-content-displ
         table.querySelectorAll('.col-1').forEach(c => { c.style.left = `${w}px`; });
     });
 }
+
+// Base diamonds as in the Glossary's RE24 matrix; the runners for each OBC code are in the label
+const BASE_STATES = ['Bases empty', 'Runner on 1st', 'Runner on 2nd', 'Runner on 3rd',
+    'Runners on 1st and 2nd', 'Runners on 1st and 3rd', 'Runners on 2nd and 3rd', 'Bases loaded'];
+const OCCUPIED_BASES = [[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]];
+const BASE_POINTS = { 1: '19,9 24,14 19,19 14,14', 2: '12,2 17,7 12,12 7,7', 3: '5,9 10,14 5,19 0,14' };
+
+export function baseStateIcon(obc) {
+    const bases = [1, 2, 3].map(base => `<polygon points="${BASE_POINTS[base]}" `
+        + `fill="${OCCUPIED_BASES[obc].includes(base) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5"/>`);
+    return `<svg class="base-state-icon" width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="${BASE_STATES[obc]}">`
+        + `<title>${BASE_STATES[obc]}</title>${bases.join('')}</svg>`;
+}

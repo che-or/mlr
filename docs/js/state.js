@@ -57,6 +57,8 @@ export const state = {
 
     // Lazy-loaded box scores: the index promise, and one promise per "<league>_<season>"
     boxScoreIndex: null,
+    matchupIndex: null,    // generated/matchups/index.json (a promise)
+    matchups: {},          // 'mlr_S12' -> promise of that season's plate appearances
     transactions: null,
     boxScores: {},
     schedules: {},

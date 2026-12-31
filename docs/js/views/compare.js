@@ -1,5 +1,6 @@
 import { state } from '../state.js';
-import { loadStats, getPlayerById, searchPlayers, searchKey, displayName } from '../data.js';
+import { loadStats, getPlayerById, displayName } from '../data.js';
+import { playerSearch, cardLogo, teamAbbrMark } from '../player_search.js';
 import { formatStat, getSeasonSort, recordFranchiseKey, getLogoPair, makeLogoImg, suppressRateStat } from '../utils.js';
 import { STAT_DESCRIPTIONS, STAT_DEFINITIONS, LEAGUES_WITH_CAREER, LEAGUE_LABELS, COUNTING_STATS } from '../constants.js';
 import { getAlltimeMin } from '../leaders.js';
@@ -345,11 +346,10 @@ function renderCards() {
     slots.forEach(slot => wrap.appendChild(slot.id ? playerCard(slot) : searchCard(slot)));
 
     if (slots.length < MAX_SLOTS) {
-        const add = document.createElement('button');
-        add.type = 'button';
+        const add = document.createElement('div');
         add.className = 'compare-card compare-card-add';
-        add.textContent = '+ Add player';
-        add.addEventListener('click', () => {
+        add.innerHTML = '<button type="button" class="action-button">Add Player</button>';
+        add.querySelector('button').addEventListener('click', () => {
             const slot = newSlot(freeColor());
             slots.push(slot);
             renderCards();
@@ -378,13 +378,18 @@ function teamLogo(slot) {
         row = seasonRows(slot.id, league, type).sort((a, b) =>
             getSeasonSort(b['Display Season']) - getSeasonSort(a['Display Season']))[0];
     }
-    if (!row) return '';
+    if (!row) return null;
     const season = row['Display Season'];
     const usesFranchise = league.startsWith('mlr') || league.startsWith('milr');
     const team = usesFranchise || /^\d+TM$/.test(row.Team) ? recordFranchiseKey(row) : row.Team;
     const logo = getLogoPair(league, team, season);
-    return logo ? makeLogoImg(logo.dark, logo.light, 'compare-logo') : '';
+    if (logo) return makeLogoImg(logo.dark, logo.light, '');
+    // as with the logo, a season on two teams shows the latest one
+    return teamAbbrMark(/^\d+TM$/.test(row.Team) ? team : row.Team);
 }
+
+// Numbered by position, so there are no gaps after one is removed
+const cardLabel = slot => `<h4>Player ${slots.indexOf(slot) + 1}</h4>`;
 
 function playerCard(slot) {
     const options = slot.options;
@@ -393,11 +398,9 @@ function playerCard(slot) {
     const card = document.createElement('div');
     card.className = `compare-card compare-color-${slot.color}`;
     card.innerHTML = `
+        ${cardLabel(slot)}
         <button type="button" class="compare-remove" title="Remove" aria-label="Remove ${esc(name)}">×</button>
-        <div class="compare-card-head">
-            ${teamLogo(slot)}
-            <a class="compare-name" href="#/stats?id=${slot.id}">${esc(name)}</a>
-        </div>
+        <a class="compare-name" href="#/stats?id=${slot.id}">${cardLogo(teamLogo(slot))}${esc(name)}</a>
         ${options.length
             ? `<select class="compare-season" aria-label="Season for ${esc(name)}">
                    ${options.map(s => `<option${s === slot.season ? ' selected' : ''}>${s}</option>`).join('')}
@@ -413,75 +416,19 @@ function playerCard(slot) {
     return card;
 }
 
-function findPlayers(query) {
-    if (/^\d+$/.test(query)) {
-        const player = getPlayerById(Number(query));
-        return player ? [player] : [];
-    }
-    if (query.length < 2) return [];
-    const q = searchKey(query);
-    const score = p => {
-        const name = searchKey(displayName(p.ID));
-        return name === q ? 0 : name.startsWith(q) ? 1 : name.includes(q) ? 2 : 3;  // 3: a former name
-    };
-    return searchPlayers(query).sort((a, b) => score(a) - score(b)).slice(0, 8);
-}
-
 function searchCard(slot) {
     const card = document.createElement('div');
     card.className = `compare-card compare-card-empty compare-color-${slot.color}`;
-    card.innerHTML = `
-        ${slots.length > MIN_SLOTS ? '<button type="button" class="compare-remove" title="Remove" aria-label="Remove">×</button>' : ''}
-        <div class="compare-search">
-            <input type="text" data-color="${slot.color}" placeholder="Search name or ID" aria-label="Search for a player" autocomplete="off">
-            <div class="compare-suggestions" role="listbox"></div>
-        </div>`;
-
-    const input = card.querySelector('input');
-    const list = card.querySelector('.compare-suggestions');
-    let matches = [];
-    let active = 0;
-
-    const show = () => {
-        matches = findPlayers(input.value.trim());
-        active = 0;
-        const names = matches.map(p => displayName(p.ID));
-        list.innerHTML = matches.map((p, i) => {
-            const label = names.indexOf(names[i]) !== names.lastIndexOf(names[i]) ? `${names[i]} (#${p.ID})` : names[i];
-            return `<div class="suggestion-item${i === 0 ? ' active' : ''}" role="option" data-i="${i}">${esc(label)}</div>`;
-        }).join('');
-        list.style.display = matches.length ? 'block' : 'none';
-    };
-    const pick = i => {
-        if (!matches[i]) return;
-        slot.id = matches[i].ID;
+    card.innerHTML = cardLabel(slot) + (slots.length > MIN_SLOTS
+        ? '<button type="button" class="compare-remove" title="Remove" aria-label="Remove">×</button>'
+        : '');
+    const search = playerSearch(id => {
+        slot.id = id;
         slot.season = null;
-        input.value = '';
         render();
-    };
-
-    input.addEventListener('input', show);
-    input.addEventListener('focus', show);
-    input.addEventListener('blur', () => { list.style.display = 'none'; });
-    input.addEventListener('keydown', e => {
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-            e.preventDefault();
-            if (!matches.length) return;
-            active = (active + (e.key === 'ArrowDown' ? 1 : matches.length - 1)) % matches.length;
-            [...list.children].forEach((item, i) => item.classList.toggle('active', i === active));
-            list.children[active].scrollIntoView({ block: 'nearest' });
-        } else if (e.key === 'Enter') {
-            pick(active);
-        } else if (e.key === 'Escape') {
-            list.style.display = 'none';
-        }
     });
-    // mousedown, so the pick happens before the input's blur hides the list
-    list.addEventListener('mousedown', e => {
-        e.preventDefault();
-        const item = e.target.closest('.suggestion-item');
-        if (item) pick(Number(item.dataset.i));
-    });
+    search.querySelector('input').dataset.color = slot.color;
+    card.appendChild(search);
     card.querySelector('.compare-remove')?.addEventListener('click', () => removeSlot(slot));
     return card;
 }

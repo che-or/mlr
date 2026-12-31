@@ -44,6 +44,7 @@ export async function renderHome() {
                 <li><a href="#/single-game-records"><strong>Single-Game Records:</strong></a> All-time single-game record holders for batting and pitching stats for all leagues.</li>
                 <li><a href="#/streaks"><strong>Streaks:</strong></a> MLR all-time and active streak records for hitting, on-base, scoreless innings, and more.</li>
                 <li><a href="#/compare"><strong>Player Comparison:</strong></a> Compare up to four players side-by-side across any league and season.</li>
+                <li><a href="#/matchups"><strong>Batter vs. Pitcher:</strong></a> Every plate appearance and steal attempt between a batter and a pitcher, or everyone a player has faced.</li>
                 <li><a href="#/glossary"><strong>Glossary:</strong></a> Definitions and equations for advanced and calculated stats.</li>
             </ul>
             <br>
