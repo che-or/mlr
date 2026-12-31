@@ -649,7 +649,8 @@ nav {
 
 /* ── Player Comparison ─────────────────────────────────────────────────────── */
 
-#compare-view {
+#compare-view,
+#matchups-view {
     background-color: var(--primary-color);
     padding: 20px;
     border-radius: 8px;
@@ -680,11 +681,12 @@ nav {
     cursor: default;
 }
 
-/* Cards */
+/* Cards, in the style of the Hall of Fame and featured player cards (the logo box is the Hall of Fame's) */
 .compare-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(224px, 260px));
+    justify-content: center;
+    gap: 20px;
     margin-bottom: 20px;
 }
 
@@ -692,49 +694,51 @@ nav {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    min-height: 118px;
-    box-sizing: border-box;
-    padding: 14px;
-    background: var(--compare-surface);
-    border: 1px solid var(--border-color);
-    border-top: 4px solid var(--player-color, var(--border-color));
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    background: var(--secondary-color);
     border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.compare-card-empty { justify-content: center; align-items: stretch; }
-.compare-card-empty .compare-remove + .compare-search { margin-top: 12px; }
+:root.light-mode .compare-card { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
 
-button.compare-card-add {
-    align-items: center;
-    justify-content: center;
-    background: transparent;
+/* a strip in the player's color (as under their column of the comparison table), holding the role or number */
+.compare-card h4 {
+    align-self: stretch;
+    margin: -20px -20px 16px;
+    padding: 7px 0;
+    background: var(--player-color);
+    border-radius: 8px 8px 0 0;
+    color: #111;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.compare-card-empty .compare-search { margin: auto 0; }
+
+.compare-card .compare-remove,
+.compare-card .compare-remove:hover { top: 5px; color: #111; }
+
+.card-abbr {
     color: var(--subtle-text-color);
-    border: 2px dashed var(--border-color);
-    font-weight: normal;
+    font-size: 1.8rem;
+    font-weight: bold;
 }
 
-button.compare-card-add:hover {
-    background: var(--compare-surface);
-    color: var(--text-color);
-}
+/* nothing but the search box, in the middle of the card */
+.compare-card-empty { justify-content: center; }
 
-.compare-card-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-right: 18px;
-}
-
-.compare-logo { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
+.compare-card-add { justify-content: center; }
 
 .compare-name {
-    color: var(--header-color);
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 1.15em;
+    color: var(--text-color);
+    font-size: 1.2em;
     font-weight: bold;
     text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
 .compare-name:hover { text-decoration: underline; }
@@ -742,10 +746,13 @@ button.compare-card-add:hover {
 .compare-note {
     color: var(--subtle-text-color);
     font-size: 0.85em;
+    font-style: italic;
 }
 
-select.compare-season { padding: 5px 8px; margin-top: auto; }
-.compare-note { margin-top: auto; font-style: italic; }
+/* pushed to the bottom, so they line up across cards whose names wrap differently */
+.compare-card select.compare-season,
+.compare-card > .compare-note { margin: auto 0 0; }
+.compare-card .compare-name { margin-bottom: 10px; }
 
 button.compare-remove {
     position: absolute;
@@ -760,8 +767,9 @@ button.compare-remove {
 
 button.compare-remove:hover { background: none; color: var(--text-color); }
 
-.compare-search { position: relative; }
-.compare-search input[type="text"] { width: 100%; box-sizing: border-box; }
+.compare-search { position: relative; align-self: stretch; }
+.compare-search input[type="text"] { width: 100%; box-sizing: border-box; text-align: center; background: var(--bg-color); }
+.compare-card select.compare-season { background: var(--bg-color); }
 
 .compare-suggestions {
     display: none;
@@ -775,13 +783,11 @@ button.compare-remove:hover { background: none; color: var(--text-color); }
     background: var(--secondary-color);
     border: 1px solid var(--border-color);
     border-radius: 0 0 4px 4px;
+    text-align: left;
 }
 
-.compare-suggestions .suggestion-item.active,
-:root.light-mode .compare-suggestions .suggestion-item.active {
-    background: var(--accent-color);
-    color: #fff;
-}
+/* the arrow keys' highlight, the same as hovering */
+.compare-suggestions .suggestion-item.active { background: var(--accent-color); }
 
 .compare-hint { color: var(--subtle-text-color); }
 
@@ -864,8 +870,11 @@ button.compare-remove:hover { background: none; color: var(--text-color); }
 }
 
 @media (max-width: 600px) {
-    #compare-view { padding: 10px; }
-    .compare-cards { grid-template-columns: 1fr; }
+    #compare-view, #matchups-view { padding: 10px; }
+    .compare-cards { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .compare-card { padding: 14px 8px; }
+    .compare-card h4 { margin: -14px -8px 12px; }
+    .compare-card .compare-season { max-width: 100%; }
     /* sideways only, for columns that don't fit */
     .compare-table-wrap { overflow-x: auto; }
     .compare-table { table-layout: auto; }
@@ -874,6 +883,40 @@ button.compare-remove:hover { background: none; color: var(--text-color); }
 }
 
 /* ── End Player Comparison ─────────────────────────────────────────────────── */
+
+/* ── Batter vs Pitcher ─────────────────────────────────────────────────────── */
+
+/* cards, search and toolbar are the comparison's */
+
+#matchup-result h3 { margin: 20px 0 8px; }
+
+#matchup-result .stats-table { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.matchup-table button.matchup-sort,
+.matchup-table button.matchup-open {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.matchup-table button.matchup-open { text-decoration: underline; }
+
+.matchup-table th[aria-sort] { color: var(--header-color); }
+.matchup-table th[aria-sort="descending"] button::after { content: ' ▼'; font-size: 0.7em; }
+.matchup-table th[aria-sort="ascending"] button::after { content: ' ▲'; font-size: 0.7em; }
+
+#matchup-result .matchup-table td:first-child, #matchup-result .matchup-table th:first-child,
+#matchup-result .matchup-log td:first-child, #matchup-result .matchup-log th:first-child { text-align: left; }
+
+.matchup-log td a { color: var(--header-color); text-decoration: underline; }
+
+/* lined up with the other right-aligned columns */
+.matchup-log .base-state-icon { margin: -3px 0 -3px auto; }
+
+/* ── End Batter vs Pitcher ─────────────────────────────────────────────────── */
 
 .toggle-league-section {
     border-top: 2px solid var(--border-color);
@@ -1285,8 +1328,10 @@ input:disabled {
     border-left-color: var(--border-color);
 }
 
-:root.light-mode .suggestion-item:hover {
-    background-color: var(--secondary-color);
+/* white on the orange, as the dark theme's text is */
+:root.light-mode .suggestion-item:hover,
+:root.light-mode .suggestion-item.active {
+    color: #fff;
 }
 
 /* Playoff losers: fade only what is inside the box, so the box itself still

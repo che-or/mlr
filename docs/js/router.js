@@ -4,6 +4,7 @@ import { renderGlossary } from './views/glossary.js';
 import { renderAwards, renderHof } from './views/awards.js';
 import { renderDraftHistory } from './views/draft.js';
 import { renderCompare } from './views/compare.js';
+import { renderMatchups } from './views/matchups.js';
 import { displayTeamList, displayTeamStatsPage } from './views/teams.js';
 import { populateLeaderboardStatSelect } from './views/leaderboards.js';
 import { displayPlayerPage } from './views/player.js';
@@ -24,6 +25,7 @@ const views = {
     hof:         el('hof-view'),
     franchises:  el('franchises-view'),
     compare:     el('compare-view'),
+    matchups:    el('matchups-view'),
     teamStats:   el('team-stats-view'),
     draft:             el('draft-view'),
     singleGameRecords: el('single-game-records-view'),
@@ -128,6 +130,12 @@ export function updateView() {
     if (hash.startsWith('#/compare')) {
         show('compare');
         renderCompare();
+        return;
+    }
+
+    if (hash.startsWith('#/matchups')) {
+        show('matchups');
+        renderMatchups();
         return;
     }
 

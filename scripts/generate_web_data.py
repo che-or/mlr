@@ -27,6 +27,7 @@ from get_single_game_stats import (
 from get_single_game_achievements import get_no_hitters, get_cycles, get_triangles, get_multi_hr_games
 from get_streak_records import get_streak_records, _load_streak_cache
 from generate_box_scores import generate_box_scores
+from generate_matchups import generate_matchups
 from generate_transactions import generate_transactions
 from generate_schedules import generate_schedules
 from generate_mlr_debuts import generate_mlr_debuts
@@ -749,6 +750,13 @@ def main():
     except Exception:
         traceback.print_exc()
         failed_leagues.append('box scores')
+
+    print('Generating matchups...')
+    try:
+        generate_matchups()
+    except Exception:
+        traceback.print_exc()
+        failed_leagues.append('matchups')
 
     print('Generating transactions...')
     try:

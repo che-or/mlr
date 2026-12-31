@@ -1,0 +1,406 @@
+{
+  "seasons": [
+    {
+      "league": "eco",
+      "season": "S1",
+      "plays": 957,
+      "hash": "8a9bf013ab846b37"
+    },
+    {
+      "league": "fcb",
+      "season": "S3",
+      "plays": 231,
+      "hash": "99fed78163e1a09b"
+    },
+    {
+      "league": "fcb",
+      "season": "S4",
+      "plays": 393,
+      "hash": "1ac176e2e6bccb81"
+    },
+    {
+      "league": "fcb",
+      "season": "S5",
+      "plays": 841,
+      "hash": "cd9880a78ce11843"
+    },
+    {
+      "league": "fcb",
+      "season": "S6",
+      "plays": 291,
+      "hash": "68d90ad15f51636c"
+    },
+    {
+      "league": "fcb",
+      "season": "S7",
+      "plays": 526,
+      "hash": "9488beffe0d2c5e6"
+    },
+    {
+      "league": "fcb",
+      "season": "S8",
+      "plays": 820,
+      "hash": "7798be082b2a3ffc"
+    },
+    {
+      "league": "fcb",
+      "season": "S9",
+      "plays": 869,
+      "hash": "2bd0cb8bc162aa16"
+    },
+    {
+      "league": "fcb",
+      "season": "S10",
+      "plays": 750,
+      "hash": "aad5751ff18434a7"
+    },
+    {
+      "league": "fcb",
+      "season": "S11",
+      "plays": 955,
+      "hash": "08e4cf9bc382587a"
+    },
+    {
+      "league": "fcb",
+      "season": "S12",
+      "plays": 946,
+      "hash": "d8a1a6e4f9dcbad6"
+    },
+    {
+      "league": "fcb",
+      "season": "S13",
+      "plays": 927,
+      "hash": "ec14cc743f238095"
+    },
+    {
+      "league": "gib",
+      "season": "S1",
+      "plays": 657,
+      "hash": "9b576e2b095ff3eb"
+    },
+    {
+      "league": "gib",
+      "season": "S2",
+      "plays": 1245,
+      "hash": "2e96c9dc04634c30"
+    },
+    {
+      "league": "gib",
+      "season": "S3",
+      "plays": 1291,
+      "hash": "fc3a48bedd588e9c"
+    },
+    {
+      "league": "llr",
+      "season": "S1",
+      "plays": 1750,
+      "hash": "70d98b1d14483a9e"
+    },
+    {
+      "league": "milr",
+      "season": "S2",
+      "plays": 120,
+      "hash": "0b2caecf986c1059"
+    },
+    {
+      "league": "milr",
+      "season": "S3",
+      "plays": 2608,
+      "hash": "46d34151f6b5f7bf"
+    },
+    {
+      "league": "milr",
+      "season": "S4",
+      "plays": 5788,
+      "hash": "5eb5f501bab27a92"
+    },
+    {
+      "league": "milr",
+      "season": "S5",
+      "plays": 8452,
+      "hash": "19b6bb7c457ca022"
+    },
+    {
+      "league": "milr",
+      "season": "S6",
+      "plays": 9629,
+      "hash": "66e4508ae85d292d"
+    },
+    {
+      "league": "milr",
+      "season": "S7",
+      "plays": 5492,
+      "hash": "ea6101116e80fb00"
+    },
+    {
+      "league": "milr",
+      "season": "S8A",
+      "plays": 2521,
+      "hash": "55b5ab065d827470"
+    },
+    {
+      "league": "milr",
+      "season": "S8B",
+      "plays": 1662,
+      "hash": "98d3eccc019d6fb2"
+    },
+    {
+      "league": "milr",
+      "season": "S9",
+      "plays": 3007,
+      "hash": "d0e259d61dea074a"
+    },
+    {
+      "league": "milr",
+      "season": "S10",
+      "plays": 3718,
+      "hash": "40b21135b7e78596"
+    },
+    {
+      "league": "milr",
+      "season": "S11",
+      "plays": 5066,
+      "hash": "5f36e7c2066de302"
+    },
+    {
+      "league": "milr",
+      "season": "S12",
+      "plays": 3680,
+      "hash": "ee9b131f48d1510e"
+    },
+    {
+      "league": "milr",
+      "season": "S13",
+      "plays": 2148,
+      "hash": "f5f2217057a813fc"
+    },
+    {
+      "league": "milr_playoff",
+      "season": "S3",
+      "plays": 174,
+      "hash": "8fd12f9ad4ace6c4"
+    },
+    {
+      "league": "milr_playoff",
+      "season": "S4",
+      "plays": 349,
+      "hash": "2480500363cc129f"
+    },
+    {
+      "league": "milr_playoff",
+      "season": "S5",
+      "plays": 342,
+      "hash": "7151807dcfd86af9"
+    },
+    {
+      "league": "milr_playoff",
+      "season": "S6",
+      "plays": 549,
+      "hash": "a1f0f27fa08e4891"
+    },
+    {
+      "league": "milr_playoff",
+      "season": "S7",
+      "plays": 568,
+      "hash": "20081b89df824494"
+    },
+    {
+      "league": "milr_playoff",
+      "season": "S8A",
+      "plays": 134,
+      "hash": "59934e4d35eedcb8"
+    },
+    {
+      "league": "milr_playoff",
+      "season": "S8B",
+      "plays": 191,
+      "hash": "6223910d591425a7"
+    },
+    {
+      "league": "milr_playoff",
+      "season": "S9",
+      "plays": 156,
+      "hash": "1ed3441d0462117a"
+    },
+    {
+      "league": "milr_playoff",
+      "season": "S10",
+      "plays": 154,
+      "hash": "76e1cdd9d706b12e"
+    },
+    {
+      "league": "milr_playoff",
+      "season": "S11",
+      "plays": 170,
+      "hash": "b7f9dc048641345d"
+    },
+    {
+      "league": "milr_playoff",
+      "season": "S12",
+      "plays": 156,
+      "hash": "6498b6e1a20a5b5f"
+    },
+    {
+      "league": "mlr",
+      "season": "S1",
+      "plays": 2140,
+      "hash": "3cf0327ea04de7c9"
+    },
+    {
+      "league": "mlr",
+      "season": "S2",
+      "plays": 9547,
+      "hash": "1104ed6bbc9595eb"
+    },
+    {
+      "league": "mlr",
+      "season": "S3",
+      "plays": 9459,
+      "hash": "069184841851cc63"
+    },
+    {
+      "league": "mlr",
+      "season": "S4",
+      "plays": 12118,
+      "hash": "c5121aa618469ebf"
+    },
+    {
+      "league": "mlr",
+      "season": "S5",
+      "plays": 12536,
+      "hash": "296f066268dba34c"
+    },
+    {
+      "league": "mlr",
+      "season": "S6",
+      "plays": 12259,
+      "hash": "6074364b61b3ffd9"
+    },
+    {
+      "league": "mlr",
+      "season": "S7",
+      "plays": 12232,
+      "hash": "091851d2588053d9"
+    },
+    {
+      "league": "mlr",
+      "season": "S8",
+      "plays": 12651,
+      "hash": "ee9db6fbdca99a2c"
+    },
+    {
+      "league": "mlr",
+      "season": "S9",
+      "plays": 12856,
+      "hash": "0911f1c4a7f40cea"
+    },
+    {
+      "league": "mlr",
+      "season": "S10",
+      "plays": 12818,
+      "hash": "2329fb2f42cec184"
+    },
+    {
+      "league": "mlr",
+      "season": "S11",
+      "plays": 12596,
+      "hash": "ddd5753e576fb99a"
+    },
+    {
+      "league": "mlr",
+      "season": "S12",
+      "plays": 12549,
+      "hash": "a5c5b3c7a1e81dbd"
+    },
+    {
+      "league": "mlr",
+      "season": "S13",
+      "plays": 6233,
+      "hash": "bbb272a36e2ff62a"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S1",
+      "plays": 47,
+      "hash": "f84444c98df2b7eb"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S2",
+      "plays": 348,
+      "hash": "0afeec5650aab0e2"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S3",
+      "plays": 341,
+      "hash": "44c3e3e6be897909"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S4",
+      "plays": 597,
+      "hash": "04932927668d7bbf"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S5",
+      "plays": 576,
+      "hash": "636cca10db24c210"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S6",
+      "plays": 592,
+      "hash": "42d78d90689465cd"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S7",
+      "plays": 596,
+      "hash": "6c52626f21ccbbf7"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S8",
+      "plays": 605,
+      "hash": "19d50b856131fd15"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S9",
+      "plays": 564,
+      "hash": "d20de6a38a2b2305"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S10",
+      "plays": 571,
+      "hash": "5035637d30854753"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S11",
+      "plays": 568,
+      "hash": "64822142d125e093"
+    },
+    {
+      "league": "mlr_playoff",
+      "season": "S12",
+      "plays": 538,
+      "hash": "6ae77b0053cae28d"
+    },
+    {
+      "league": "npr",
+      "season": "S1",
+      "plays": 931,
+      "hash": "0a20f8dec2e19644"
+    },
+    {
+      "league": "wbc",
+      "season": "S1",
+      "plays": 1389,
+      "hash": "93ed69acd31c47f7"
+    }
+  ]
+}

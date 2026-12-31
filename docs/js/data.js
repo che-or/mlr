@@ -256,6 +256,29 @@ export function loadBoxScoreIndex() {
     return state.boxScoreIndex;
 }
 
+// { seasons: [{ league, season, plays, hash }] } - which plate appearance files exist
+export function loadMatchupIndex() {
+    if (!state.matchupIndex) {
+        state.matchupIndex = fetch(`${GENERATED}/matchups/index.json`, { cache: 'no-cache' }).then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.json();
+        }).catch(err => { state.matchupIndex = null; throw err; });
+    }
+    return state.matchupIndex;
+}
+
+// { dates: { session: 'YYYY-MM-DD' }, plays: [[...]] } - one season's plate appearances (scripts/generate_matchups.py)
+export function loadMatchups(league, season, hash) {
+    const key = `${league}_${season}`;
+    if (!state.matchups[key]) {
+        state.matchups[key] = fetch(`${GENERATED}/matchups/${key}.json?v=${hash}`).then(r => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.json();
+        }).catch(err => { delete state.matchups[key]; throw err; });
+    }
+    return state.matchups[key];
+}
+
 // { games: [{ id, s, a, h, ar, hr, w? }] } - one season's schedule with final scores, or no games if none was built
 export function loadSchedule(league, season) {
     const key = `${league}_${season}`;

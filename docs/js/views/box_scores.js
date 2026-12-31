@@ -89,7 +89,7 @@ const teamKey = (league, abbr, season) => league.startsWith('mlr') ? getFranchis
 // The team's page in the team stats section, around `inner`. That page takes the season's own abbreviation and finds
 // the franchise itself (passing the franchise key would land on whichever team used that abbreviation that season).
 // Playoff leagues link to the base league's page.
-function teamLink(league, abbr, season, inner) {
+export function teamLink(league, abbr, season, inner) {
     const base = league.replace('_playoff', '');
     const lg = base === 'mlr' ? '' : `&league=${base}`;
     return `<a class="box-team-link" href="#/team-stats?season=${season}&team=${encodeURIComponent(abbr)}${lg}">${inner}</a>`;

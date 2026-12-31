@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { loadStats, searchPlayers, getPlayerById, displayName, loadDraftHistory, loadMlrDebuts, loadBoxScoreIndex, loadPlayoffBrackets } from '../data.js';
-import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrLogo, getMlrLogoPair, getMilrTeamName, getMilrLogoPair, getFcbTeamName, getHistoricalLogoPair, setStickyColumnOffsets, recordFranchiseKey, makeLogoImg, getLogoPair, getPlayerDefaultLogoOverride, getSessionAlias, suppressRateStat } from '../utils.js';
+import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrLogo, getMlrLogoPair, getMilrTeamName, getMilrLogoPair, getFcbTeamName, getHistoricalLogoPair, setStickyColumnOffsets, recordFranchiseKey, makeLogoImg, getLogoPair, getPlayerDefaultLogoOverride, getSessionAlias, suppressRateStat, baseStateIcon } from '../utils.js';
 import { STAT_DEFINITIONS, STAT_DESCRIPTIONS, VS_TEAM_STAT_DEFINITIONS, LEAGUES_WITH_CAREER, LEAGUES_WITH_SPLITS, LEAGUES_WITH_VS_TEAM, LEAGUES_WITH_TEAM_TOTALS, COUNTING_STATS } from '../constants.js';
 import { getPlayerAwards, getPlayerChampionships } from './awards.js';
 import { playerTransactionsHtml } from './transactions.js';
@@ -667,19 +667,6 @@ async function buildSplits(container, select, prefix, lgH, lgP, primaryRole, lea
 
 // Career batting by position, lineup spot, outs or base state
 const POSITION_ORDER = ['P', 'C', '1B', '2B', '3B', 'SS', 'LF', 'CF', 'RF', 'DH', 'PH', 'PR'];
-
-// Base diamonds as in the Glossary's RE24 matrix; the runners for each OBC code are in the label
-const BASE_STATES = ['Bases empty', 'Runner on 1st', 'Runner on 2nd', 'Runner on 3rd',
-    'Runners on 1st and 2nd', 'Runners on 1st and 3rd', 'Runners on 2nd and 3rd', 'Bases loaded'];
-const OCCUPIED_BASES = [[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]];
-const BASE_POINTS = { 1: '19,9 24,14 19,19 14,14', 2: '12,2 17,7 12,12 7,7', 3: '5,9 10,14 5,19 0,14' };
-
-function baseStateIcon(obc) {
-    const bases = [1, 2, 3].map(base => `<polygon points="${BASE_POINTS[base]}" `
-        + `fill="${OCCUPIED_BASES[obc].includes(base) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5"/>`);
-    return `<svg class="base-state-icon" width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="${BASE_STATES[obc]}">`
-        + `<title>${BASE_STATES[obc]}</title>${bases.join('')}</svg>`;
-}
 
 function typeCell(category, code) {
     return `<span title="${state.typeDefinitions[category]?.[code] || ''}">${code}</span>`;
