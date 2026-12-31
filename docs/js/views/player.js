@@ -1,6 +1,6 @@
 import { state } from '../state.js';
 import { loadStats, searchPlayers, getPlayerById, displayName, loadDraftHistory, loadMlrDebuts, loadBoxScoreIndex, loadPlayoffBrackets } from '../data.js';
-import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrLogo, getMlrLogoPair, getMilrTeamName, getMilrLogoPair, getFcbTeamName, getHistoricalLogoPair, setStickyColumnOffsets, recordFranchiseKey, makeLogoImg, getLogoPair, getPlayerDefaultLogoOverride, getSessionAlias } from '../utils.js';
+import { formatStat, parseSortValue, getSeasonSort, getFranchiseKey, getMlrLogo, getMlrLogoPair, getMilrTeamName, getMilrLogoPair, getFcbTeamName, getHistoricalLogoPair, setStickyColumnOffsets, recordFranchiseKey, makeLogoImg, getLogoPair, getPlayerDefaultLogoOverride, getSessionAlias, suppressRateStat } from '../utils.js';
 import { STAT_DEFINITIONS, STAT_DESCRIPTIONS, VS_TEAM_STAT_DEFINITIONS, LEAGUES_WITH_CAREER, LEAGUES_WITH_SPLITS, LEAGUES_WITH_VS_TEAM, LEAGUES_WITH_TEAM_TOTALS, COUNTING_STATS } from '../constants.js';
 import { getPlayerAwards, getPlayerChampionships } from './awards.js';
 import { playerTransactionsHtml } from './transactions.js';
@@ -60,7 +60,6 @@ export function initPlayerSearch() {
     suggestions.addEventListener('click', e => {
         const item = e.target.closest('.suggestion-item');
         if (!item) return;
-        input.value = item.dataset.name;
         suggestions.style.display = 'none';
         state.currentPlayerId = parseInt(item.dataset.id);
         displayPlayerPage(state.currentPlayerId);
@@ -84,7 +83,7 @@ function showSuggestions(players, container) {
     container.innerHTML = players.map(p => {
         const name = nameOf(p);
         const label = nameCounts[name] > 1 ? `${name} (#${p.ID})` : name;
-        return `<div class="suggestion-item" data-id="${p.ID}" data-name="${name}">${label}</div>`;
+        return `<div class="suggestion-item" data-id="${p.ID}">${label}</div>`;
     }).join('');
     container.style.display = 'block';
 }
@@ -894,33 +893,6 @@ function buildCell(col, r, isPitching, isCareer, isFranchise, groupName, league,
 
     const cls = classAttr([stickyCls, isSeasonLeader && 'stat-season-leader', isCareerLeader && 'stat-career-leader']);
     return `<td${cls}>${formatStat(col, val)}</td>`;
-}
-
-function suppressRateStat(col, val, r, isPitching, isOpponent) {
-    // "Inf." (e.g. runs allowed in 0.0 IP) is a meaningful value distinct from the
-    // zero-denominator/zero-numerator case below, which really is undefined - don't blank it.
-    if (val === 'Inf.') return val;
-
-    const ip  = r.IP  || 0, ab  = r.AB  || 0, pa  = r.PA  || 0;
-    const bb  = r.BB  || 0, bf  = r.BF  || 0;
-    const w   = r.W   || 0, l   = r.L   || 0, opp = r.OPP || 0;
-    const sb  = r.SB  || 0, cs  = r.CS  || 0;
-
-    if (isPitching && !isOpponent) {
-        if (['ERA','FIP','WHIP','H6','HR6','BB6','SO6','ERA-'].includes(col) && ip === 0) return null;
-        if (col === 'SO/BB' && bb === 0) return null;
-        if (col === 'W-L%' && (w + l) === 0) return null;
-        if (col === 'SV%'  && opp === 0) return null;
-        if (['HR%','K%','BB%','GB%','FB%','GB/FB'].includes(col) && bf === 0) return null;
-    } else if (isPitching && isOpponent) {
-        if (['BA','OBP','SLG','OPS','BABIP'].includes(col) && bf === 0) return null;
-        if (col === 'SB%' && (sb + cs) === 0) return null;
-    } else {
-        if (['BA','ISO','BABIP','SLG','OPS','OPS+'].includes(col) && ab === 0) return null;
-        if (['OBP','HR%','K%','BB%','GB%','FB%','GB/FB'].includes(col) && pa === 0) return null;
-        if (col === 'SB%' && (sb + cs) === 0) return null;
-    }
-    return val;
 }
 
 function buildTeamCell(r, isCareer, isFranchise, league, stickyCls) {

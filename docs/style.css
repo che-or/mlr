@@ -649,162 +649,228 @@ nav {
 
 /* ── Player Comparison ─────────────────────────────────────────────────────── */
 
-.compare-controls {
+#compare-view {
+    background-color: var(--primary-color);
+    padding: 20px;
+    border-radius: 8px;
+    --compare-surface: var(--bg-color);
+}
+
+/* Player colors, the same in both themes: Reddit orange, Hall of Fame gold, then
+   Reddit's downvote periwinkle and teal */
+.compare-color-0 { --player-color: var(--accent-color); }
+.compare-color-1 { --player-color: #D4AF37; }
+.compare-color-2 { --player-color: #7193FF; }
+.compare-color-3 { --player-color: #00A6A5; }
+
+.compare-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.compare-toolbar .compare-note { margin: 0; }
+
+/* a type none of the selected players has */
+.compare-toolbar .lt-season-btn:disabled {
+    background: var(--primary-color);
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Cards */
+.compare-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
     margin-bottom: 20px;
 }
 
-.compare-slots-area {
+.compare-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 10px;
+    min-height: 118px;
+    box-sizing: border-box;
+    padding: 14px;
+    background: var(--compare-surface);
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--player-color, var(--border-color));
+    border-radius: 8px;
 }
 
-#compare-slots {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+.compare-card-empty { justify-content: center; align-items: stretch; }
+.compare-card-empty .compare-remove + .compare-search { margin-top: 12px; }
+
+button.compare-card-add {
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--subtle-text-color);
+    border: 2px dashed var(--border-color);
+    font-weight: normal;
 }
 
-.compare-slot {
-    position: relative;
-    width: 200px;
+button.compare-card-add:hover {
+    background: var(--compare-surface);
+    color: var(--text-color);
 }
 
-.compare-slot-inner {
+.compare-card-head {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 10px;
+    padding-right: 18px;
 }
 
-.compare-player-input {
-    flex: 1;
-    min-width: 0;
-    padding: 6px 8px;
-    font-size: 0.9rem;
-    background: var(--primary-color);
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    box-sizing: border-box;
+.compare-logo { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
+
+.compare-name {
+    color: var(--header-color);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 1.15em;
+    font-weight: bold;
+    text-decoration: none;
 }
 
-.compare-player-input:focus {
-    outline: none;
-    border-color: var(--accent-color);
-}
+.compare-name:hover { text-decoration: underline; }
 
-.compare-remove-slot {
-    flex-shrink: 0;
-    background: none;
-    border: none;
+.compare-note {
     color: var(--subtle-text-color);
-    font-size: 1.1rem;
-    cursor: pointer;
-    padding: 2px 4px;
+    font-size: 0.85em;
+}
+
+select.compare-season { padding: 5px 8px; margin-top: auto; }
+.compare-note { margin-top: auto; font-style: italic; }
+
+button.compare-remove {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: none;
+    color: var(--subtle-text-color);
+    font-size: 1.2rem;
     line-height: 1;
+    padding: 2px 6px;
 }
 
-.compare-remove-slot:hover {
-    color: var(--text-color);
-}
+button.compare-remove:hover { background: none; color: var(--text-color); }
 
-.compare-slot .compare-suggestions {
+.compare-search { position: relative; }
+.compare-search input[type="text"] { width: 100%; box-sizing: border-box; }
+
+.compare-suggestions {
+    display: none;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
     z-index: 100;
-    background: var(--secondary-color);
-    border: 1px solid var(--border-color);
-    border-top: none;
-    border-radius: 0 0 4px 4px;
-    max-height: 200px;
+    max-height: 240px;
     overflow-y: auto;
-}
-
-.compare-add-btn {
-    background: var(--primary-color);
-    color: var(--text-color);
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    padding: 6px 12px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.compare-add-btn:hover {
     background: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 4px 4px;
 }
 
-.compare-control-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
+.compare-suggestions .suggestion-item.active,
+:root.light-mode .compare-suggestions .suggestion-item.active {
+    background: var(--accent-color);
+    color: #fff;
 }
 
-.compare-context-label {
-    font-size: 0.85rem;
-    color: var(--subtle-text-color);
-    margin-bottom: 8px;
+.compare-hint { color: var(--subtle-text-color); }
+
+/* Stat table */
+/* No height limit or overflow here, so the page is the only thing that scrolls
+   and the player names stick to the top of the window */
+.compare-table-wrap {
+    background: var(--compare-surface);
+    border: 1px solid var(--border-color);
 }
 
 .compare-table {
-    width: auto;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9em;
+    font-variant-numeric: tabular-nums;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 6px 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .compare-table thead th {
-    text-align: center;
-    min-width: 100px;
     position: sticky;
     top: 0;
     z-index: 3;
-    background-color: var(--secondary-color);
+    min-width: 110px;
+    background: var(--secondary-color);
+    border-bottom: 3px solid var(--player-color, var(--border-color));
 }
 
-.compare-table thead th:first-child {
-    min-width: 80px;
+.compare-table th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: 90px;
     text-align: left;
-}
-
-.compare-stat-name {
-    text-align: left;
+    background: var(--compare-surface);
     font-weight: normal;
-    padding-right: 16px;
     white-space: nowrap;
 }
 
-tr.compare-section-header td {
-    font-weight: bold;
-    background: var(--secondary-color);
-    padding: 4px 8px;
-    font-size: 0.85rem;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    text-align: center;
-}
+.compare-table thead th:first-child { z-index: 4; background: var(--secondary-color); }
 
-.compare-best {
-    font-weight: bold;
-    color: var(--accent-color);
-}
+.compare-th-name { display: block; overflow-wrap: anywhere; }
 
-.compare-no-data {
-    padding: 12px;
-    font-style: italic;
+.compare-th-season {
+    display: block;
     color: var(--subtle-text-color);
+    font-size: 0.85em;
+    font-weight: normal;
 }
 
-.compare-player-link {
-    color: var(--link-color, var(--accent-color));
-    text-decoration: none;
+.compare-table tr.compare-section th {
+    position: static;
+    background: var(--secondary-color);
+    font-weight: bold;
+    font-size: 0.85em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
-.compare-player-link:hover {
-    text-decoration: underline;
+/* keeps the section name in view while a narrow screen scrolls sideways */
+.compare-section th span { position: sticky; left: 10px; }
+
+.compare-table td.compare-heat {
+    background: color-mix(in srgb, var(--accent-color) var(--heat), transparent);
+}
+
+/* an inset shadow, so the border does not change the cell size */
+.compare-table td.compare-best {
+    font-weight: bold;
+    color: var(--header-color);
+    box-shadow: inset 0 0 0 2px var(--accent-color);
+}
+
+@media (max-width: 600px) {
+    #compare-view { padding: 10px; }
+    .compare-cards { grid-template-columns: 1fr; }
+    /* sideways only, for columns that don't fit */
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table { table-layout: auto; }
+    .compare-table thead th { min-width: 84px; }
+    .compare-table th:first-child { width: auto; }
 }
 
 /* ── End Player Comparison ─────────────────────────────────────────────────── */
